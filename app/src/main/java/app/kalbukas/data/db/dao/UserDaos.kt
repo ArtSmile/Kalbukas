@@ -2,6 +2,7 @@ package app.kalbukas.data.db.dao
 
 import androidx.room.Dao
 import androidx.room.Insert
+import androidx.room.OnConflictStrategy
 import androidx.room.Query
 import androidx.room.Upsert
 import app.kalbukas.data.db.entity.AchievementProgressEntity
@@ -16,6 +17,7 @@ import app.kalbukas.data.db.entity.LeagueMemberEntity
 import app.kalbukas.data.db.entity.LeagueStateEntity
 import app.kalbukas.data.db.entity.LessonProgressEntity
 import app.kalbukas.data.db.entity.MistakeEntity
+import app.kalbukas.data.db.entity.StoryProgressEntity
 import app.kalbukas.data.db.entity.WalletTxEntity
 import app.kalbukas.data.db.entity.XpEventEntity
 import kotlinx.coroutines.flow.Flow
@@ -42,6 +44,36 @@ interface FsrsDao {
 
     @Query("SELECT * FROM fsrs_card WHERE due <= :now ORDER BY due LIMIT :limit")
     suspend fun getDueCards(now: Long, limit: Int): List<FsrsCardEntity>
+
+    /** Cards already seen (learning, review, relearning) that are due. */
+    @Query("SELECT * FROM fsrs_card WHERE state != 'NEW' AND due <= :now ORDER BY due LIMIT :limit")
+    suspend fun getDueSeenCards(now: Long, limit: Int): List<FsrsCardEntity>
+
+    @Query("SELECT COUNT(*) FROM fsrs_card WHERE state != 'NEW' AND due <= :now")
+    suspend fun countDueSeen(now: Long): Int
+
+    @Query("SELECT * FROM fsrs_card WHERE state = 'NEW' ORDER BY createdAt, id LIMIT :limit")
+    suspend fun getNewCards(limit: Int): List<FsrsCardEntity>
+
+    @Query("SELECT COUNT(*) FROM fsrs_card WHERE state = 'NEW'")
+    suspend fun countNew(): Int
+
+    @Query("SELECT COUNT(*) FROM fsrs_card")
+    suspend fun countCards(): Int
+
+    /** New cards started since [since] (their first rating was logged in state NEW). */
+    @Query("SELECT COUNT(DISTINCT cardId) FROM fsrs_review_log WHERE state = 'NEW' AND reviewedAt >= :since")
+    suspend fun countNewStartedSince(since: Long): Int
+
+    @Insert(onConflict = OnConflictStrategy.IGNORE)
+    suspend fun insertCardsIfAbsent(cards: List<FsrsCardEntity>): List<Long>
+
+    @Query("SELECT id FROM fsrs_card")
+    fun observeCardIds(): Flow<List<String>>
+
+    /** Puts seen cards of these words back in today's review after a mistake; S and D stay as they are. */
+    @Query("UPDATE fsrs_card SET due = :now WHERE vocabId IN (:vocabIds) AND state != 'NEW' AND due > :now")
+    suspend fun resurface(vocabIds: List<String>, now: Long)
 
     @Query("SELECT COUNT(*) FROM fsrs_card WHERE due <= :now")
     fun observeDueCount(now: Long): Flow<Int>
@@ -156,4 +188,16 @@ interface GamificationDao {
 
     @Query("SELECT COUNT(*) FROM duel_result WHERE won = 1")
     fun observeDuelsWon(): Flow<Int>
+}
+
+@Dao
+interface StoryProgressDao {
+    @Query("SELECT * FROM story_progress")
+    fun observeAll(): Flow<List<StoryProgressEntity>>
+
+    @Query("SELECT * FROM story_progress WHERE storyId = :storyId")
+    suspend fun get(storyId: String): StoryProgressEntity?
+
+    @Upsert
+    suspend fun upsert(progress: StoryProgressEntity)
 }

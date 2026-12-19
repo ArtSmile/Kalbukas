@@ -128,6 +128,9 @@ interface ContentDao {
     @Query("SELECT * FROM vocab_item WHERE id = :id")
     suspend fun getVocab(id: String): VocabItemEntity?
 
+    @Query("SELECT * FROM vocab_item WHERE id IN (:ids)")
+    suspend fun getVocabByIds(ids: List<String>): List<VocabItemEntity>
+
     @Query("SELECT * FROM cheat_sheet WHERE unitId = :unitId")
     suspend fun getCheatSheet(unitId: String): CheatSheetEntity?
 
@@ -140,6 +143,15 @@ interface ContentDao {
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertStoryQuestions(questions: List<StoryQuestionEntity>)
+
+    @Query("SELECT * FROM story WHERE id = :storyId")
+    suspend fun getStory(storyId: String): StoryEntity?
+
+    @Query("SELECT * FROM story_line WHERE storyId = :storyId ORDER BY sort_order")
+    suspend fun getStoryLines(storyId: String): List<StoryLineEntity>
+
+    @Query("SELECT * FROM story_question WHERE storyId = :storyId ORDER BY sort_order")
+    suspend fun getStoryQuestions(storyId: String): List<StoryQuestionEntity>
 
     @Query("DELETE FROM story WHERE id = :storyId")
     suspend fun deleteStory(storyId: String)
@@ -168,6 +180,18 @@ interface ContentDao {
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertDrills(drills: List<CaseDrillEntity>)
+
+    @Query("SELECT * FROM case_info WHERE code = :code")
+    suspend fun getCase(code: String): CaseInfoEntity?
+
+    @Query("SELECT COUNT(*) FROM case_drill WHERE caseCode = :code")
+    suspend fun countDrills(code: String): Int
+
+    @Query("SELECT * FROM case_drill ORDER BY id")
+    suspend fun getAllDrills(): List<CaseDrillEntity>
+
+    @Query("SELECT * FROM case_drill WHERE id IN (:ids)")
+    suspend fun getDrillsByIds(ids: List<String>): List<CaseDrillEntity>
 
     @Query("DELETE FROM case_drill")
     suspend fun clearDrills()

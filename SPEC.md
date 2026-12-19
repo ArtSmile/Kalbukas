@@ -1,4 +1,4 @@
-# Kalbukas — техническая спецификация (v0.3, после Фазы 2)
+# Kalbukas — техническая спецификация (v0.4, после Фазы 3)
 
 > Офлайновое однопользовательское Android-приложение для изучения литовского языка (A1–B1).
 > Язык интерфейса и объяснений — русский. Этот документ — источник истины для архитектуры,
@@ -351,8 +351,14 @@ assets/
 ```
 Конкатенация `tokens[].t` обязана давать `lt` — проверяется валидатором. Пробел ставится перед каждым
 токеном, кроме первого и кроме «приклеенных»: `glue` по умолчанию `true` для `PUNCT` и `false` для слов;
-явное `"glue": false` у тире в середине фразы даёт пробел перед ним. Токен без `vocabRef` при «Добавить в FSRS» создаёт пользовательскую
-карточку `user.<lemma>` с контекстом этой строки.
+явное `"glue": false` у тире в середине фразы даёт пробел перед ним. «Добавить в повторение» на слове создаёт карточку
+с контекстом этой строки и выделенной формой слова: со `vocabRef` — карточку словаря (id = `vocabRef`), без него —
+пользовательскую `user.<lemma>` с переводом токена в `fsrs_card.userRu`. Уже существующая карточка не меняется.
+Экран истории: построчное аудио (клип строки) и «Слушать всю историю» с подсветкой текущей строки и автопрокруткой;
+перевод строки по кнопке или для всех строк сразу; нажатие на слово — карточка с переводом, леммой, частью речи,
+числом, родом, временем/лицом/наклонением и падежом (цвет и название из `cases.json`). После вопросов — «Завершить»:
+`10 XP` (источник `STORY`) один раз за историю в локальный день, запись в `story_progress`.
+`requiresUnit` пока только рекомендация: истории не блокируются.
 
 ### 3.6 Падежи — `grammar/cases.json` и `grammar/case_drills.json`
 ```json
@@ -485,7 +491,7 @@ assets/
 | Таблица | Ключевые поля |
 |---|---|
 | `lesson_progress` | `lessonId PK, status(LOCKED/AVAILABLE/COMPLETED), bestAccuracy, completions, lastCompletedAt` |
-| `fsrs_card` | `id PK, vocabId?, userLemma?, contextLt, contextRu, highlight, state, due, stability, difficulty, elapsedDays, scheduledDays, reps, lapses, step, lastReview` |
+| `fsrs_card` | `id PK, vocabId?, userLemma?, userRu? (v2), contextLt, contextRu, highlight (JSON-массив), state, due, stability, difficulty, elapsedDays, scheduledDays, reps, lapses, step, lastReview, createdAt` |
 | `fsrs_review_log` | `id, cardId, rating, state, due, stability, difficulty, elapsedDays, reviewedAt, durationMs` |
 | `mistake` | `id, exerciseId?, drillId?, grammarTag?, vocabRefs, userAnswer, expected, createdAt, fixedAt?, fixCount` |
 | `xp_event` | `id, amount, source(LESSON/MISTAKES/REVIEW/STORY/DRILL/DUEL/QUEST/ACHIEVEMENT), multiplier, at, localDate, weekId` |
@@ -498,13 +504,16 @@ assets/
 | `achievement_progress` | `achievementId PK, value, tierReached, unlockedAt` |
 | `duel_result` | `id, botProfileId, playerScore, botScore, won, at` |
 | `activity_day` | `localDate PK, xp, lessons, reviews, frozen(bool)` (календарь стрика) |
+| `story_progress` (v2) | `storyId PK, completions, bestCorrect, lastCompletedAt` |
 
 DataStore (`settings`): `answerStrictness(SOFT/STRICT)`, `showStress`, `ttsSpeed`, `slowSpeed`, `autoplayAudio`,
 `challengeMode`, `hearts`, `heartsUpdatedAt`, `dailyGoalXp(10/20/30/50)`, `reminderTime`, `notificationsEnabled`,
 `theme`, `equippedAccessories`, `onboardingDone`, `speakingEnabled`.
 DataStore (`streak`): `currentStreak`, `longestStreak`, `lastActiveDate`. Число заморозок хранится только в `inventory` (`shop.freeze`).
 
-Миграции: `exportSchema = true`, схемы в `app/schemas/`, `MigrationTestHelper` для каждой миграции начиная с v2.
+Миграции: `exportSchema = true`, схемы в `app/schemas/`, ручные `Migration` в `data/db/migrations/` и тест на каждую.
+`MigrationTest` (Robolectric) строит БД ровно по `1.json`, наполняет её и открывает текущей Room — Room сверяет все
+таблицы с текущей схемой. **v1 → v2 (Фаза 3):** `fsrs_card.userRu TEXT NULL`, новая таблица `story_progress`.
 
 ---
 
@@ -526,16 +535,32 @@ learningSteps = [1 мин, 10 мин];  relearningSteps = [10 мин];  fuzz = o
 - Сложность: `D' = D − w₆·(G−3)`; линейное затухание `D'' = D + (D' − D)·(10 − D)/9`;
   возврат к среднему `D''' = w₇·D₀(4) + (1 − w₇)·D''`, clamp `[1,10]`
 - Успешное повторение: `S'ᵣ = S·(1 + e^w₈·(11−D)·S^(−w₉)·(e^(w₁₀·(1−R)) − 1)·h·b)`, `h = w₁₅` для HARD, `b = w₁₆` для EASY
-- Забывание: `S'_f = min(S, w₁₁·D^(−w₁₂)·((S+1)^w₁₃ − 1)·e^(w₁₄·(1−R)))`
+- Забывание: `S'_f = min(w₁₁·D^(−w₁₂)·((S+1)^w₁₃ − 1)·e^(w₁₄·(1−R)), S / e^(w₁₇·w₁₈))` (как в py-fsrs 5.x)
 - Краткосрочное (в тот же день): `S' = S·e^(w₁₇·(G − 3 + w₁₈))`
 
 API: `FsrsScheduler.preview(card, now): Map<Rating, SchedulingInfo>` (для подписей «через 10 мин / 3 дн / 8 дн»)
 и `review(card, rating, now): Pair<Card, ReviewLog>`. Время — `java.time.Instant`/`Duration` через инжектируемый `java.time.Clock`.
-Тесты: эталонные последовательности против py-fsrs (значения зафиксированы в `FsrsGoldenTest`).
+Тесты: эталонные последовательности против py-fsrs 5.1.3 (значения зафиксированы в `FsrsGoldenTest`: 7 сценариев,
+включая забывание, «Трудно» на шагах, просроченные и ранние повторения).
+
+Детали, совпадающие с py-fsrs 5.x: `NEW` ведёт себя как `LEARNING` на шаге 0 без S/D; `S₀ ≥ 0.1`; прошедшие дни —
+целые сутки (`floor`); «в тот же день» (< 1 сут.) — краткосрочная формула и в `REVIEW`; «Трудно» на шаге 0 —
+среднее первых двух шагов (5,5 мин); округление интервала — к ближайшему чётному при .5. Fuzz — диапазоны py-fsrs
+(для интервалов ≥ 2,5 дн.), но вместо `random()` — `SplitMix64(seedOf(cardId, reps))`, поэтому превью кнопок
+совпадает с реальной оценкой.
+
+Сессия «Умного повторения» (`ReviewSession`): до 20 карточек; сначала `LEARNING/RELEARNING`, затем `REVIEW` по `due`,
+затем новые; новых — не больше 15 в локальные сутки (считаются по `fsrs_review_log` с `state = NEW`). Карточка,
+чей новый `due` ≤ сейчас + 20 мин, возвращается в конец очереди (как learn-ahead в Anki), так что сессия кончается,
+когда все карточки ушли с коротких шагов. Каждая оценка сохраняется сразу; XP (`1` за карточку, ≤ 20, источник
+`REVIEW`) и `activity_day.reviews` пишутся в конце или при выходе.
+Экран: фраза-контекст с выделенным словом и аудио → «Показать ответ» → слово (с ударением, если включено и есть в
+словаре), перевод, перевод фразы → 4 кнопки с прогнозом интервала («1 мин», «10 мин», «16 дн»).
 
 Наполнение колоды: по завершении урока каждая `vocabRef` из `newVocab` становится карточкой
-(`NEW`) с контекстом = `example` слова. Ошибки в уроке по `vocabRefs` ставят существующую карточку
-`due = now` (без изменения S/D — на изменение влияет только оценка в режиме повторения).
+(`NEW`, id = id слова) с контекстом = `example` слова; у фраз без примера контекстом служит сама фраза.
+Повторное прохождение урока карточки не дублирует. Неверный ответ в любом режиме ставит уже виденные карточки
+его `vocabRefs` на `due = now` (без изменения S/D — на них влияет только оценка в режиме повторения).
 
 ### 5.2 Проверка ответов (`AnswerChecker`)
 Нормализация `LtNormalizer.normalize(s)`: NFC → lowercase (Locale `lt`) → удалить знаки ударения
@@ -558,7 +583,11 @@ API: `FsrsScheduler.preview(card, now): Map<Rating, SchedulingInfo>` (для п�
 Ошибочные упражнения повторяются в конце урока (один раз). Комбо: 3+ правильных подряд → анимация и
 `+1 XP` за каждый ответ комбо (макс. +5 за урок).
 XP: урок `15` + идеальный `+5` + комбо ≤ `5`; ×1.25 в режиме вызова; ×2 при активном бустере.
-Повторение: `1 XP` за карточку (≤ 20 за сессию). История: `10 XP`. Дриллы: `1 XP` за верный (≤ 10 за сессию).
+Повторение: `1 XP` за карточку (≤ 20 за сессию). История: `10 XP` (раз в день на историю). Дриллы: `1 XP` за верный
+с первой попытки (≤ 10 за сессию), без Gintarai, источник `DRILL`.
+Дриллы падежей идут через тот же `LessonSession` (режим `DRILL`) как `cloze` с вариантами: дрилл одного падежа —
+все его дриллы (4–7), смешанный — 10 из всех; порядок — `SplitMix64` с сидом «падеж + локальная дата».
+Ошибки дриллов (id `cd.*`, `grammarTag` = код падежа) попадают в «Исправить ошибки».
 Дуэль: победа `15`, поражение `5`. Сердца (режим вызова): 5, `−1` за ошибку, `+1` каждые 30 мин, 0 → урок прерывается без XP.
 Gintarai: урок `5`, идеальный `+5`, квесты и места в лиге — по JSON.
 
@@ -606,7 +635,8 @@ Gintarai: урок `5`, идеальный `+5`, квесты и места в �
 
 ### 6.1 Навигация
 Bottom bar (5 вкладок): **Учиться** · **Повторение** · **Истории** · **Лига** · **Профиль**.
-Полноэкранные маршруты без bottom bar: `lesson/{id}`, `cheatsheet/{unitId}`, `review/session`, `caselab/drill/{case}`,
+Полноэкранные маршруты без bottom bar: `lesson/{id}`, `cheatsheet/{unitId}`, `review/session`, `caselab/{case}`
+(справочник падежа), `caselab/drill/{case|MIX}`,
 `story/{id}`, `duel/{botId}`, `mistakes/session`, `shop`, `settings`, `achievements`, `onboarding`, `about`.
 Навигация — type-safe маршруты Navigation Compose (`@Serializable` объекты).
 
@@ -707,6 +737,8 @@ Bottom bar (5 вкладок): **Учиться** · **Повторение** ·
 4. Истории: интерактивный текст (тап по слову → перевод, лемма, грамматика, «Добавить в FSRS»), построчное
    воспроизведение с подсветкой, вопросы на понимание.
 **Результат:** полный цикл «урок → карточки → повторение», 3 истории, ≥ 30 дриллов.
+**Статус:** выполнено. БД v2 (миграция с тестом). Справочник падежа — отдельный экран со списком «Когда нужен» и
+таблицей окончаний по типам слов; кнопка «Тренировать» ведёт в дриллы.
 
 ### Фаза 4 — Геймификация, лиги, дуэль, экономика
 1. `LeagueSimulationEngine` (архетипы, почасовая детерминированная симуляция, rubber-banding, финал недели,

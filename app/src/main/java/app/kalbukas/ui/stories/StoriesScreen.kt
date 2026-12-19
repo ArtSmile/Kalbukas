@@ -33,33 +33,50 @@ import app.kalbukas.domain.model.CefrLevel
 import app.kalbukas.domain.model.StorySummary
 import app.kalbukas.domain.model.ThemeMode
 import app.kalbukas.domain.repository.CurriculumRepository
+import app.kalbukas.domain.repository.StoryRepository
 import app.kalbukas.ui.components.LevelChip
 import app.kalbukas.ui.components.ScreenHeader
 import app.kalbukas.ui.theme.KalbukasTheme
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import javax.inject.Inject
 
 @HiltViewModel
 class StoriesViewModel
     @Inject
-    constructor(curriculum: CurriculumRepository) : ViewModel() {
+    constructor(
+        curriculum: CurriculumRepository,
+        stories: StoryRepository,
+    ) : ViewModel() {
         val stories: StateFlow<List<StorySummary>> =
             curriculum
                 .observeStories()
                 .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
+
+        val read: StateFlow<Set<String>> =
+            stories
+                .observeProgress()
+                .map { it.keys }
+                .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptySet())
     }
 
 @Composable
 fun StoriesScreenRoute(onOpenStory: (String) -> Unit, viewModel: StoriesViewModel = hiltViewModel()) {
     val stories by viewModel.stories.collectAsStateWithLifecycle()
-    StoriesScreen(stories, onOpenStory)
+    val read by viewModel.read.collectAsStateWithLifecycle()
+    StoriesScreen(stories, read, onOpenStory)
 }
 
 @Composable
-fun StoriesScreen(stories: List<StorySummary>, onOpenStory: (String) -> Unit, modifier: Modifier = Modifier) {
+fun StoriesScreen(
+    stories: List<StorySummary>,
+    read: Set<String>,
+    onOpenStory: (String) -> Unit,
+    modifier: Modifier = Modifier,
+) {
     LazyColumn(
         modifier.fillMaxSize(),
         contentPadding = PaddingValues(bottom = 24.dp),
@@ -91,6 +108,13 @@ fun StoriesScreen(stories: List<StorySummary>, onOpenStory: (String) -> Unit, mo
                             style = MaterialTheme.typography.labelMedium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
+                        if (story.id in read) {
+                            Text(
+                                stringResource(R.string.story_read),
+                                style = MaterialTheme.typography.labelMedium,
+                                color = KalbukasTheme.colors.success,
+                            )
+                        }
                     }
                     LevelChip(story.level)
                 }
@@ -108,11 +132,11 @@ private val previewStories =
 @Preview(name = "Light", showBackground = true)
 @Composable
 private fun StoriesLightPreview() {
-    KalbukasTheme(ThemeMode.LIGHT) { StoriesScreen(previewStories, {}) }
+    KalbukasTheme(ThemeMode.LIGHT) { StoriesScreen(previewStories, setOf("s01"), {}) }
 }
 
 @Preview(name = "Dark", showBackground = true, backgroundColor = 0xFF1C2124)
 @Composable
 private fun StoriesDarkPreview() {
-    KalbukasTheme(ThemeMode.DARK) { StoriesScreen(previewStories, {}) }
+    KalbukasTheme(ThemeMode.DARK) { StoriesScreen(previewStories, emptySet(), {}) }
 }

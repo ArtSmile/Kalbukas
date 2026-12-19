@@ -40,6 +40,8 @@ data class Feedback(
 
 data class FinishedUi(
     val summary: SessionSummary,
+    /** New words this lesson put into the review deck. */
+    val newCards: Int = 0,
 )
 
 data class LessonUiState(

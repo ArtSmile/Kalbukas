@@ -8,6 +8,9 @@ enum class SessionMode {
 
     /** "Fix mistakes": exercises answered wrongly before. */
     MISTAKES,
+
+    /** Case lab drills (one case or mixed). */
+    DRILL,
 }
 
 /** How an answer counts. Speaking exercises that were skipped or self-rated low are [NEUTRAL]. */
@@ -166,6 +169,10 @@ class LessonSession(
 
                 SessionMode.MISTAKES -> {
                     Rewards.mistakesXp(fixed.size, multiplier) to 0
+                }
+
+                SessionMode.DRILL -> {
+                    Rewards.drillXp(firstTryCorrect, multiplier) to 0
                 }
             }
         return SessionSummary(

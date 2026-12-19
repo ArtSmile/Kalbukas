@@ -181,7 +181,7 @@ fun LessonScreen(
             }
 
             state.finished != null -> {
-                LessonSummaryScreen(state.finished.summary, onDone = onClose)
+                LessonSummaryScreen(state.finished.summary, onDone = onClose, newCards = state.finished.newCards)
             }
 
             state.outOfHeartsMinutes != null -> {

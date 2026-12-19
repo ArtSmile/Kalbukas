@@ -15,6 +15,7 @@
     <string name="startup_error_body">Учебные материалы внутри приложения повреждены или не читаются. Попробуй ещё раз; если не поможет — переустанови приложение.</string>
     <string name="action_retry">Повторить</string>
     <string name="action_back">Назад</string>
+    <string name="action_close">Закрыть</string>
 
     <!-- Learn -->
     <string name="learn_subtitle">Литовский язык, шаг за шагом</string>
@@ -39,7 +40,6 @@
     <!-- Review -->
     <string name="review_subtitle">Карточки FSRS и Лаборатория падежей</string>
     <string name="review_fsrs_title">Умное повторение</string>
-    <string name="review_fsrs_body">Колода появится, когда ты пройдёшь первые уроки: каждое новое слово попадёт сюда с примером из урока.</string>
     <string name="review_case_lab">Лаборатория падежей</string>
     <plurals name="review_drill_count">
         <item quantity="one">%d дрилл</item>
@@ -230,12 +230,98 @@
     <string name="about_voice_license">Лицензия голоса (NewGenLTU Open RAIL-D)</string>
     <string name="about_attribution">Атрибуция</string>
 
+    <!-- Smart review (FSRS) -->
+    <string name="review_deck_empty">Колода пока пуста. Пройди урок — его новые слова сами попадут сюда с примерами.</string>
+    <string name="review_deck_stats">К повторению: %1$d · Новых: %2$d · Всего: %3$d</string>
+    <string name="review_start">Начать повторение · %1$d</string>
+    <string name="review_all_done">На сегодня всё! Следующие карточки появятся позже.</string>
+    <string name="review_mixed_title">Смешанная тренировка</string>
+    <string name="review_mixed_body">10 предложений на все падежи сразу</string>
+    <string name="review_session_title">Повторение</string>
+    <string name="review_remaining">Осталось: %1$d</string>
+    <string name="review_show_answer">Показать ответ</string>
+    <string name="review_question">Что значит выделенное слово?</string>
+    <string name="review_rating_again">Снова</string>
+    <string name="review_rating_hard">Трудно</string>
+    <string name="review_rating_good">Хорошо</string>
+    <string name="review_rating_easy">Легко</string>
+    <string name="review_rating_description">%1$s, следующий показ через %2$s</string>
+    <string name="review_finished_title">Повторение завершено</string>
+    <plurals name="review_finished_cards">
+        <item quantity="one">%d карточка повторена</item>
+        <item quantity="few">%d карточки повторены</item>
+        <item quantity="many">%d карточек повторено</item>
+        <item quantity="other">%d карточки повторено</item>
+    </plurals>
+    <string name="review_nothing_due">Сейчас нечего повторять</string>
+    <string name="review_nothing_due_body">Новые карточки появятся после уроков, а знакомые вернутся, когда придёт их время.</string>
+    <string name="review_done">Готово</string>
+    <string name="interval_minutes">%1$s мин</string>
+    <string name="interval_hours">%1$s ч</string>
+    <string name="interval_days">%1$s дн</string>
+    <string name="interval_months">%1$s мес</string>
+    <string name="interval_years">%1$s г</string>
+    <plurals name="summary_new_cards">
+        <item quantity="one">%d новое слово добавлено в повторение</item>
+        <item quantity="few">%d новых слова добавлено в повторение</item>
+        <item quantity="many">%d новых слов добавлено в повторение</item>
+        <item quantity="other">%d нового слова добавлено в повторение</item>
+    </plurals>
+    <string name="summary_title_drill">Тренировка завершена</string>
+    <string name="summary_breakdown_drill">За верные ответы</string>
+
+    <!-- Case lab -->
+    <string name="case_questions">Вопросы: %1$s</string>
+    <string name="case_usage">Когда нужен</string>
+    <string name="case_endings">Окончания</string>
+    <string name="case_column_paradigm">Тип слова</string>
+    <string name="case_column_singular">Ед. ч.</string>
+    <string name="case_column_plural">Мн. ч.</string>
+    <string name="case_train">Тренировать · %1$d</string>
+    <string name="case_missing">Падеж не найден</string>
+
+    <!-- Stories -->
+    <string name="story_play_all">Слушать всю историю</string>
+    <string name="story_stop">Остановить</string>
+    <string name="story_show_translation">Показать перевод</string>
+    <string name="story_hide_translation">Скрыть перевод</string>
+    <string name="story_line_translation">Перевод строки</string>
+    <string name="story_tap_hint">Нажми на любое слово, чтобы увидеть перевод и форму.</string>
+    <string name="story_questions">Проверь себя</string>
+    <string name="story_check">Проверить ответы</string>
+    <string name="story_score">Верно: %1$d из %2$d</string>
+    <string name="story_finish">Завершить историю</string>
+    <string name="story_finished_xp">История прочитана! +%1$d XP</string>
+    <string name="story_finished_again">История прочитана ещё раз. XP за неё сегодня уже получен.</string>
+    <string name="story_read">Прочитано</string>
+    <string name="story_missing">История не найдена</string>
+    <string name="word_lemma">Начальная форма: %1$s</string>
+    <string name="word_add">Добавить в повторение</string>
+    <string name="word_in_deck">Уже в повторении</string>
+    <string name="word_case">%1$s · %2$s</string>
+    <string name="grammar_pos_NOUN">существительное</string>
+    <string name="grammar_pos_VERB">глагол</string>
+    <string name="grammar_pos_ADJ">прилагательное</string>
+    <string name="grammar_pos_ADV">наречие</string>
+    <string name="grammar_pos_PRON">местоимение</string>
+    <string name="grammar_pos_PREP">предлог</string>
+    <string name="grammar_pos_NUM">числительное</string>
+    <string name="grammar_pos_PART">частица</string>
+    <string name="grammar_pos_CONJ">союз</string>
+    <string name="grammar_pos_INTJ">междометие</string>
+    <string name="grammar_num_SG">ед. ч.</string>
+    <string name="grammar_num_PL">мн. ч.</string>
+    <string name="grammar_gender_M">м. р.</string>
+    <string name="grammar_gender_F">ж. р.</string>
+    <string name="grammar_tense_PRES">наст. вр.</string>
+    <string name="grammar_tense_PAST">прош. вр.</string>
+    <string name="grammar_tense_FUT">буд. вр.</string>
+    <string name="grammar_person">%1$s-е лицо</string>
+    <string name="grammar_mood_IMP">повелит. накл.</string>
+    <string name="grammar_mood_COND">условн. накл.</string>
+
     <!-- Stub screens -->
     <string name="stub_title">Скоро</string>
-    <string name="stub_story">Мини-история</string>
-    <string name="stub_story_body">Интерактивный текст с переводом по нажатию и аудио — в Фазе 3.</string>
-    <string name="stub_case_drill">Дрилл падежа</string>
-    <string name="stub_case_drill_body">Тренировка окончаний с цветовой подсказкой — в Фазе 3.</string>
     <string name="stub_duel">Блиц-дуэль</string>
     <string name="stub_duel_body">Двухминутный раунд против призрака соперника — в Фазе 4.</string>
     <string name="stub_achievements_body">Медали за серию, словарь, лиги и дуэли — в Фазе 4.</string>

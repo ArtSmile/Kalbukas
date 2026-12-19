@@ -8,6 +8,8 @@ import app.kalbukas.data.db.dao.ContentDao
 import app.kalbukas.domain.model.CheatSheet
 import app.kalbukas.domain.model.Exercise
 import app.kalbukas.domain.model.LessonContent
+import app.kalbukas.domain.model.isDrillId
+import app.kalbukas.domain.model.toExercise
 import app.kalbukas.domain.repository.LessonRepository
 import kotlinx.serialization.builtins.ListSerializer
 import javax.inject.Inject
@@ -29,8 +31,11 @@ class LessonRepositoryImpl
 
         override suspend fun getExercises(ids: List<String>): List<Exercise> {
             if (ids.isEmpty()) return emptyList()
-            val byId = dao.getExercisesByIds(ids).associateBy { it.id }
-            return ids.mapNotNull { id -> byId[id]?.let { decodeExercise(it.payloadJson) } }
+            val (drillIds, exerciseIds) = ids.partition(::isDrillId)
+            val byId: Map<String, Exercise> =
+                dao.getExercisesByIds(exerciseIds).associate { it.id to decodeExercise(it.payloadJson) } +
+                    dao.getDrillsByIds(drillIds).mapNotNull { it.toDomain()?.toExercise() }.associateBy { it.id }
+            return ids.mapNotNull { byId[it] }
         }
 
         override suspend fun stressMarks(): Map<String, String> =

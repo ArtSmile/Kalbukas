@@ -2,15 +2,13 @@ package app.kalbukas.data.repository
 
 import androidx.room.withTransaction
 import app.kalbukas.data.db.KalbukasDatabase
-import app.kalbukas.data.db.entity.ActivityDayEntity
 import app.kalbukas.data.db.entity.LessonProgressEntity
 import app.kalbukas.data.db.entity.WalletTxEntity
-import app.kalbukas.data.db.entity.XpEventEntity
 import app.kalbukas.domain.engine.lesson.SessionMode
 import app.kalbukas.domain.engine.lesson.SessionSummary
 import app.kalbukas.domain.model.LessonProgress
 import app.kalbukas.domain.model.LessonStatus
-import app.kalbukas.domain.model.LocalCalendar
+import app.kalbukas.domain.model.XpSource
 import app.kalbukas.domain.repository.ProgressRepository
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
@@ -25,8 +23,8 @@ class ProgressRepositoryImpl
         private val clock: Clock,
     ) : ProgressRepository {
         private val lessonDao = db.lessonProgressDao()
-        private val xpDao = db.xpDao()
         private val walletDao = db.walletDao()
+        private val ledger = XpLedger(db)
 
         override fun observeLessonProgress(): Flow<Map<String, LessonProgress>> =
             lessonDao.observeAll().map { rows ->
@@ -38,9 +36,14 @@ class ProgressRepositoryImpl
             summary: SessionSummary,
             at: Instant,
         ) {
-            val date = LocalCalendar.localDate(at, clock.zone)
             val millis = at.toEpochMilli()
             val isLesson = summary.mode == SessionMode.LESSON && lessonId != null
+            val source =
+                when (summary.mode) {
+                    SessionMode.LESSON -> XpSource.LESSON
+                    SessionMode.MISTAKES -> XpSource.MISTAKES
+                    SessionMode.DRILL -> XpSource.DRILL
+                }
             db.withTransaction {
                 if (isLesson) {
                     val old = lessonDao.get(lessonId)
@@ -54,32 +57,32 @@ class ProgressRepositoryImpl
                         ),
                     )
                 }
-                if (summary.xp.total > 0) {
-                    xpDao.insertEvent(
-                        XpEventEntity(
-                            amount = summary.xp.total,
-                            source = if (isLesson) SOURCE_LESSON else SOURCE_MISTAKES,
-                            multiplier = summary.xp.multiplier,
-                            at = millis,
-                            localDate = date.toString(),
-                            weekId = LocalCalendar.weekId(date),
-                        ),
-                    )
-                }
                 if (summary.gintarai > 0) {
                     walletDao.insertTx(
                         WalletTxEntity(delta = summary.gintarai, reason = SOURCE_LESSON, refId = lessonId, at = millis),
                     )
                 }
-                val day = xpDao.getDay(date.toString()) ?: ActivityDayEntity(date.toString(), 0, 0, 0, false)
-                xpDao.upsertDay(
-                    day.copy(xp = day.xp + summary.xp.total, lessons = day.lessons + if (isLesson) 1 else 0),
+                ledger.add(
+                    source,
+                    summary.xp.total,
+                    summary.xp.multiplier,
+                    at,
+                    clock.zone,
+                    lessons = if (isLesson) 1 else 0,
                 )
             }
         }
 
+        override suspend fun recordXp(
+            source: XpSource,
+            amount: Int,
+            at: Instant,
+            reviews: Int,
+        ) {
+            db.withTransaction { ledger.add(source, amount, 1.0, at, clock.zone, reviews = reviews) }
+        }
+
         private companion object {
             const val SOURCE_LESSON = "LESSON"
-            const val SOURCE_MISTAKES = "MISTAKES"
         }
     }

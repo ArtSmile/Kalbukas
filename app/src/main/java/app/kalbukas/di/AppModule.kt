@@ -18,20 +18,27 @@ import app.kalbukas.data.db.dao.LessonProgressDao
 import app.kalbukas.data.db.dao.MistakeDao
 import app.kalbukas.data.db.dao.WalletDao
 import app.kalbukas.data.db.dao.XpDao
+import app.kalbukas.data.db.migrations.ALL_MIGRATIONS
 import app.kalbukas.data.prefs.HeartsStore
 import app.kalbukas.data.prefs.SettingsStore
 import app.kalbukas.data.prefs.StreakStore
+import app.kalbukas.data.repository.CaseLabRepositoryImpl
 import app.kalbukas.data.repository.CurriculumRepositoryImpl
 import app.kalbukas.data.repository.LessonRepositoryImpl
 import app.kalbukas.data.repository.MistakeRepositoryImpl
 import app.kalbukas.data.repository.ProgressRepositoryImpl
+import app.kalbukas.data.repository.ReviewRepositoryImpl
+import app.kalbukas.data.repository.StoryRepositoryImpl
+import app.kalbukas.domain.repository.CaseLabRepository
 import app.kalbukas.domain.repository.ContentSync
 import app.kalbukas.domain.repository.CurriculumRepository
 import app.kalbukas.domain.repository.HeartsRepository
 import app.kalbukas.domain.repository.LessonRepository
 import app.kalbukas.domain.repository.MistakeRepository
 import app.kalbukas.domain.repository.ProgressRepository
+import app.kalbukas.domain.repository.ReviewRepository
 import app.kalbukas.domain.repository.SettingsRepository
+import app.kalbukas.domain.repository.StoryRepository
 import app.kalbukas.domain.repository.StreakRepository
 import app.kalbukas.platform.audio.CascadingSpeechOutput
 import app.kalbukas.platform.audio.SpeechOutput
@@ -68,7 +75,10 @@ object AppModule {
     fun database(
         @ApplicationContext context: Context,
     ): KalbukasDatabase =
-        Room.databaseBuilder(context, KalbukasDatabase::class.java, KalbukasDatabase.NAME).build()
+        Room
+            .databaseBuilder(context, KalbukasDatabase::class.java, KalbukasDatabase.NAME)
+            .addMigrations(*ALL_MIGRATIONS)
+            .build()
 
     @Provides fun contentDao(db: KalbukasDatabase): ContentDao = db.contentDao()
 
@@ -115,6 +125,12 @@ abstract class BindingsModule {
     @Binds abstract fun lessons(impl: LessonRepositoryImpl): LessonRepository
 
     @Binds abstract fun mistakes(impl: MistakeRepositoryImpl): MistakeRepository
+
+    @Binds abstract fun review(impl: ReviewRepositoryImpl): ReviewRepository
+
+    @Binds abstract fun stories(impl: StoryRepositoryImpl): StoryRepository
+
+    @Binds abstract fun caseLab(impl: CaseLabRepositoryImpl): CaseLabRepository
 
     @Binds abstract fun hearts(impl: HeartsStore): HeartsRepository
 

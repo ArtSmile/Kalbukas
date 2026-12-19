@@ -6,7 +6,9 @@ import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import app.kalbukas.data.content.AndroidAssetSource
 import app.kalbukas.data.content.ContentImporter
+import app.kalbukas.data.repository.CaseLabRepositoryImpl
 import app.kalbukas.data.repository.LessonRepositoryImpl
+import app.kalbukas.data.repository.StoryRepositoryImpl
 import app.kalbukas.domain.model.CheatSheetBlock
 import app.kalbukas.domain.model.ClozeExercise
 import app.kalbukas.domain.model.DialogueChoiceExercise
@@ -17,6 +19,7 @@ import app.kalbukas.domain.model.MatchPairsExercise
 import app.kalbukas.domain.model.ShadowingExercise
 import app.kalbukas.domain.model.TranslateExercise
 import app.kalbukas.domain.model.WordBankExercise
+import app.kalbukas.domain.model.toExercise
 import app.kalbukas.inMemoryDatabase
 import com.google.common.truth.Truth.assertWithMessage
 import kotlinx.coroutines.Dispatchers
@@ -86,6 +89,14 @@ class ClipCoverageTest {
                     .filterIsInstance<CheatSheetBlock.Example>()
                     .forEach { phrases += it.lt }
             }
+            val stories = StoryRepositoryImpl(db, Clock.systemUTC())
+            listOf("s01", "s02", "s03").forEach { id ->
+                stories.getStory(id)!!.lines.forEach { line ->
+                    phrases += line.lt
+                    phrases += line.tokens.filter { it.isWord }.map { it.text }
+                }
+            }
+            CaseLabRepositoryImpl(db.contentDao()).drills(null).forEach { phrases += it.toExercise().solved }
             db.close()
             phrases.forEach { assertWithMessage("clip for «$it»").that(index.assetPath(it)).isNotNull() }
             assertWithMessage("phrases checked").that(phrases.size).isGreaterThan(200)

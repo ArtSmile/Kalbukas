@@ -37,6 +37,8 @@ data class FsrsCardEntity(
     val step: Int,
     val lastReview: Long?,
     val createdAt: Long,
+    /** Translation of [userLemma] for cards added from a story word without a vocabulary entry (v2). */
+    val userRu: String? = null,
 )
 
 @Entity(tableName = "fsrs_review_log", indices = [Index("cardId")])
@@ -162,4 +164,13 @@ data class ActivityDayEntity(
     val lessons: Int,
     val reviews: Int,
     val frozen: Boolean,
+)
+
+/** Stories read to the end (v2). */
+@Entity(tableName = "story_progress")
+data class StoryProgressEntity(
+    @PrimaryKey val storyId: String,
+    val completions: Int,
+    val bestCorrect: Int,
+    val lastCompletedAt: Long,
 )

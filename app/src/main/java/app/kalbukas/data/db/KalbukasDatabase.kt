@@ -8,6 +8,7 @@ import app.kalbukas.data.db.dao.GamificationDao
 import app.kalbukas.data.db.dao.LeagueDao
 import app.kalbukas.data.db.dao.LessonProgressDao
 import app.kalbukas.data.db.dao.MistakeDao
+import app.kalbukas.data.db.dao.StoryProgressDao
 import app.kalbukas.data.db.dao.WalletDao
 import app.kalbukas.data.db.dao.XpDao
 import app.kalbukas.data.db.entity.AchievementDefEntity
@@ -36,6 +37,7 @@ import app.kalbukas.data.db.entity.QuestTemplateEntity
 import app.kalbukas.data.db.entity.ShopItemEntity
 import app.kalbukas.data.db.entity.StoryEntity
 import app.kalbukas.data.db.entity.StoryLineEntity
+import app.kalbukas.data.db.entity.StoryProgressEntity
 import app.kalbukas.data.db.entity.StoryQuestionEntity
 import app.kalbukas.data.db.entity.UnitEntity
 import app.kalbukas.data.db.entity.VocabItemEntity
@@ -43,7 +45,7 @@ import app.kalbukas.data.db.entity.WalletTxEntity
 import app.kalbukas.data.db.entity.XpEventEntity
 
 @Database(
-    version = 1,
+    version = 2,
     exportSchema = true,
     entities = [
         // content
@@ -57,6 +59,7 @@ import app.kalbukas.data.db.entity.XpEventEntity
         XpEventEntity::class, WalletTxEntity::class, InventoryEntity::class, LeagueStateEntity::class,
         LeagueMemberEntity::class, LeagueHistoryEntity::class, DailyQuestEntity::class,
         AchievementProgressEntity::class, DuelResultEntity::class, ActivityDayEntity::class,
+        StoryProgressEntity::class,
     ],
 )
 abstract class KalbukasDatabase : RoomDatabase() {
@@ -75,6 +78,8 @@ abstract class KalbukasDatabase : RoomDatabase() {
     abstract fun leagueDao(): LeagueDao
 
     abstract fun gamificationDao(): GamificationDao
+
+    abstract fun storyProgressDao(): StoryProgressDao
 
     companion object {
         const val NAME = "kalbukas.db"

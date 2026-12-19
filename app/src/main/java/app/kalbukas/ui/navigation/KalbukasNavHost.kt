@@ -32,10 +32,13 @@ import app.kalbukas.ui.profile.ProfileScreenRoute
 import app.kalbukas.ui.review.ReviewScreenRoute
 import app.kalbukas.ui.stories.StoriesScreenRoute
 import app.kalbukas.ui.about.AboutRoute as AboutScreenRoute
+import app.kalbukas.ui.caselab.CaseRoute as CaseScreenRoute
 import app.kalbukas.ui.cheatsheet.CheatSheetRoute as CheatSheetScreenRoute
 import app.kalbukas.ui.learn.LearnRoute as LearnScreenRoute
 import app.kalbukas.ui.lesson.LessonRoute as LessonScreenRoute
+import app.kalbukas.ui.review.ReviewSessionRoute as ReviewSessionScreenRoute
 import app.kalbukas.ui.settings.SettingsRoute as SettingsScreenRoute
+import app.kalbukas.ui.story.StoryRoute as StoryScreenRoute
 
 @Composable
 fun KalbukasApp(navController: NavHostController = rememberNavController()) {
@@ -75,7 +78,11 @@ fun KalbukasApp(navController: NavHostController = rememberNavController()) {
                 )
             }
             composable<ReviewRoute> {
-                ReviewScreenRoute(onOpenCase = { navController.navigate(CaseDrillRoute(it)) })
+                ReviewScreenRoute(
+                    onStartReview = { navController.navigate(ReviewSessionRoute) },
+                    onOpenCase = { navController.navigate(CaseRoute(it)) },
+                    onMixedDrill = { navController.navigate(CaseDrillRoute(CaseDrillRoute.MIXED)) },
+                )
             }
             composable<StoriesRoute> {
                 StoriesScreenRoute(onOpenStory = { navController.navigate(StoryRoute(it)) })
@@ -94,14 +101,15 @@ fun KalbukasApp(navController: NavHostController = rememberNavController()) {
             composable<LessonRoute> { LessonScreenRoute(onClose = { navController.popBackStack() }) }
             composable<MistakesRoute> { LessonScreenRoute(onClose = { navController.popBackStack() }) }
             composable<CheatSheetRoute> { CheatSheetScreenRoute(onBack = { navController.popBackStack() }) }
-            stub<StoryRoute>(
-                navController,
-                R.string.stub_story,
-                R.string.stub_story_body,
-            ) { it.toRoute<StoryRoute>().storyId }
-            stub<CaseDrillRoute>(navController, R.string.stub_case_drill, R.string.stub_case_drill_body) {
-                it.toRoute<CaseDrillRoute>().caseCode
+            composable<StoryRoute> { StoryScreenRoute(onBack = { navController.popBackStack() }) }
+            composable<CaseRoute> {
+                CaseScreenRoute(
+                    onBack = { navController.popBackStack() },
+                    onTrain = { navController.navigate(CaseDrillRoute(it)) },
+                )
             }
+            composable<CaseDrillRoute> { LessonScreenRoute(onClose = { navController.popBackStack() }) }
+            composable<ReviewSessionRoute> { ReviewSessionScreenRoute(onClose = { navController.popBackStack() }) }
             stub<DuelRoute>(navController, R.string.stub_duel, R.string.stub_duel_body)
             stub<AchievementsRoute>(navController, R.string.profile_achievements, R.string.stub_achievements_body)
             stub<ShopRoute>(navController, R.string.profile_shop, R.string.stub_shop_body)

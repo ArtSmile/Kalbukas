@@ -8,9 +8,11 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import app.kalbukas.data.content.AndroidAssetSource
 import app.kalbukas.data.content.ContentImporter
 import app.kalbukas.data.db.KalbukasDatabase
+import app.kalbukas.data.repository.CaseLabRepositoryImpl
 import app.kalbukas.data.repository.LessonRepositoryImpl
 import app.kalbukas.data.repository.MistakeRepositoryImpl
 import app.kalbukas.data.repository.ProgressRepositoryImpl
+import app.kalbukas.data.repository.ReviewRepositoryImpl
 import app.kalbukas.domain.engine.lesson.HeartsState
 import app.kalbukas.domain.engine.lesson.SessionMode
 import app.kalbukas.domain.model.ClozeExercise
@@ -78,11 +80,20 @@ class LessonViewModelTest {
     private fun viewModel(
         lessonId: String?,
         settings: UserSettings = UserSettings(autoplayAudio = false),
+        caseCode: String? = null,
     ) = LessonViewModel(
-        savedStateHandle = SavedStateHandle(lessonId?.let { mapOf(LessonViewModel.LESSON_ID_ARG to it) } ?: emptyMap()),
+        savedStateHandle =
+            SavedStateHandle(
+                listOfNotNull(
+                    lessonId?.let { LessonViewModel.LESSON_ID_ARG to it },
+                    caseCode?.let { LessonViewModel.CASE_CODE_ARG to it },
+                ).toMap(),
+            ),
         lessons = LessonRepositoryImpl(db.contentDao()),
         mistakes = MistakeRepositoryImpl(db.mistakeDao()),
         progress = ProgressRepositoryImpl(db, clock),
+        review = ReviewRepositoryImpl(db, clock),
+        caseLab = CaseLabRepositoryImpl(db.contentDao()),
         settingsRepository = FakeSettings(settings),
         heartsRepository = FakeHearts(),
         speech = FakeSpeech(spoken),
@@ -123,6 +134,65 @@ class LessonViewModelTest {
             // fixed only in its own repeat: stays in "Fix mistakes"
             assertThat(db.mistakeDao().getOpen().map { it.exerciseId }).containsExactly(wrongId)
             assertThat(db.walletDao().observeBalance().first()).isEqualTo(5)
+            // the lesson's new words are now in the review deck
+            awaitDb { db.fsrsDao().countCards() == 12 }
+            awaitState(vm) { it.finished?.newCards == 12 }
+        }
+
+    @Test
+    fun `a case drill session uses the case drills, gives drill XP and logs drill mistakes`() =
+        runBlocking<Unit> {
+            val vm = viewModel(lessonId = null, caseCode = "LOC")
+            awaitState(vm) { !it.loading }
+            assertThat(vm.state.value.mode).isEqualTo(SessionMode.DRILL)
+            assertThat(vm.state.value.title).isEqualTo("Vietininkas")
+            var first = true
+            var wrongId = ""
+            while (vm.state.value.finished == null) {
+                val e =
+                    vm.state.value.current!!
+                        .exercise as ClozeExercise
+                assertThat(e.grammarTag).isEqualTo("LOC")
+                if (first) {
+                    wrongId = e.id
+                    vm.submitText(e.options!!.first { it != e.accepted.first() })
+                    first = false
+                } else {
+                    vm.submitText(e.accepted.first())
+                }
+                vm.continueNext()
+            }
+            val summary =
+                vm.state.value.finished!!
+                    .summary
+            assertThat(summary.xp.total).isEqualTo(5) // 6 drills, 5 right the first time
+            assertThat(summary.gintarai).isEqualTo(0)
+            awaitDb { db.mistakeDao().getOpen().map { it.exerciseId } == listOf(wrongId) }
+            awaitDb { db.xpDao().observeTotalXp().first() == 5 }
+        }
+
+    @Test
+    fun `the mixed drill takes ten drills from several cases`() =
+        runBlocking<Unit> {
+            val vm = viewModel(lessonId = null, caseCode = "MIX")
+            awaitState(vm) { !it.loading }
+            val tags = mutableSetOf<String?>()
+            var count = 0
+            while (vm.state.value.finished == null) {
+                val e =
+                    vm.state.value.current!!
+                        .exercise as ClozeExercise
+                tags += e.grammarTag
+                count++
+                vm.submitText(e.accepted.first())
+                vm.continueNext()
+            }
+            assertThat(count).isEqualTo(10)
+            assertThat(tags.size).isAtLeast(3)
+            assertThat(
+                vm.state.value.finished!!
+                    .summary.xp.total,
+            ).isEqualTo(10)
         }
 
     @Test

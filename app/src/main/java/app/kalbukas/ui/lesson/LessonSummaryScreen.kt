@@ -42,6 +42,7 @@ import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.drawscope.rotate
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
@@ -70,6 +71,7 @@ fun LessonSummaryScreen(
     summary: SessionSummary,
     onDone: () -> Unit,
     modifier: Modifier = Modifier,
+    newCards: Int = 0,
 ) {
     val haptics = rememberKalbukasHaptics()
     val crestScale = remember { Animatable(0.55f) }
@@ -99,6 +101,7 @@ fun LessonSummaryScreen(
     val title =
         when {
             summary.mode == SessionMode.MISTAKES -> R.string.summary_title_mistakes
+            summary.mode == SessionMode.DRILL -> R.string.summary_title_drill
             summary.perfect -> R.string.summary_title_perfect
             else -> R.string.summary_title_lesson
         }
@@ -146,6 +149,15 @@ fun LessonSummaryScreen(
             ) {
                 StatsRow(summary)
                 BreakdownCard(summary)
+                if (newCards > 0) {
+                    Text(
+                        text = pluralStringResource(R.plurals.summary_new_cards, newCards, newCards),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.secondary,
+                        textAlign = TextAlign.Center,
+                        modifier = Modifier.fillMaxWidth(),
+                    )
+                }
                 Spacer(Modifier.height(4.dp))
                 Button(
                     onClick = {
@@ -203,7 +215,7 @@ private fun StatsRow(summary: SessionSummary) {
         modifier = Modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.spacedBy(10.dp),
     ) {
-        if (summary.mode == SessionMode.LESSON) {
+        if (summary.mode != SessionMode.MISTAKES) {
             StatCard(
                 label = stringResource(R.string.summary_accuracy),
                 value = "${(summary.accuracy * PERCENT).roundToInt()}%",
@@ -218,13 +230,15 @@ private fun StatsRow(summary: SessionSummary) {
                 accent = baltic.streak,
                 modifier = Modifier.weight(1f),
             )
-            StatCard(
-                label = stringResource(R.string.summary_gintarai),
-                value = "+${summary.gintarai}",
-                iconRes = R.drawable.ic_star,
-                accent = baltic.gintarai,
-                modifier = Modifier.weight(1f),
-            )
+            if (summary.mode == SessionMode.LESSON) {
+                StatCard(
+                    label = stringResource(R.string.summary_gintarai),
+                    value = "+${summary.gintarai}",
+                    iconRes = R.drawable.ic_star,
+                    accent = baltic.gintarai,
+                    modifier = Modifier.weight(1f),
+                )
+            }
         } else {
             StatCard(
                 label = stringResource(R.string.summary_fixed),
@@ -313,6 +327,8 @@ private fun BreakdownCard(summary: SessionSummary) {
                 if (xp.combo > 0) {
                     BreakdownLine(stringResource(R.string.summary_breakdown_combo), "+${xp.combo} XP")
                 }
+            } else if (summary.mode == SessionMode.DRILL) {
+                BreakdownLine(stringResource(R.string.summary_breakdown_drill), "+${xp.base} XP")
             } else {
                 BreakdownLine(stringResource(R.string.summary_breakdown_mistakes), "+${xp.base} XP")
             }

@@ -21,18 +21,23 @@ import app.kalbukas.domain.model.ClozeExercise
 import app.kalbukas.domain.model.DialogueChoiceExercise
 import app.kalbukas.domain.model.Direction
 import app.kalbukas.domain.model.Exercise
+import app.kalbukas.domain.model.GrammaticalCase
 import app.kalbukas.domain.model.ListenExercise
 import app.kalbukas.domain.model.ListenMode
+import app.kalbukas.domain.model.LocalCalendar
 import app.kalbukas.domain.model.MatchPairsExercise
 import app.kalbukas.domain.model.NewMistake
 import app.kalbukas.domain.model.ShadowingExercise
 import app.kalbukas.domain.model.TranslateExercise
 import app.kalbukas.domain.model.UserSettings
 import app.kalbukas.domain.model.WordBankExercise
+import app.kalbukas.domain.model.toExercise
+import app.kalbukas.domain.repository.CaseLabRepository
 import app.kalbukas.domain.repository.HeartsRepository
 import app.kalbukas.domain.repository.LessonRepository
 import app.kalbukas.domain.repository.MistakeRepository
 import app.kalbukas.domain.repository.ProgressRepository
+import app.kalbukas.domain.repository.ReviewRepository
 import app.kalbukas.domain.repository.SettingsRepository
 import app.kalbukas.platform.audio.SpeechOutput
 import app.kalbukas.platform.speech.RecognitionEvent
@@ -63,6 +68,8 @@ class LessonViewModel
         private val lessons: LessonRepository,
         private val mistakes: MistakeRepository,
         private val progress: ProgressRepository,
+        private val review: ReviewRepository,
+        private val caseLab: CaseLabRepository,
         private val settingsRepository: SettingsRepository,
         private val heartsRepository: HeartsRepository,
         private val speech: SpeechOutput,
@@ -71,7 +78,13 @@ class LessonViewModel
         private val clock: Clock,
     ) : ViewModel() {
         private val lessonId: String? = savedStateHandle.get<String>(LESSON_ID_ARG)
-        private val mode = if (lessonId == null) SessionMode.MISTAKES else SessionMode.LESSON
+        private val caseCode: String? = savedStateHandle.get<String>(CASE_CODE_ARG)
+        private val mode =
+            when {
+                lessonId != null -> SessionMode.LESSON
+                caseCode != null -> SessionMode.DRILL
+                else -> SessionMode.MISTAKES
+            }
 
         private val mutableState = MutableStateFlow(LessonUiState(mode = mode))
         val state: StateFlow<LessonUiState> = mutableState.asStateFlow()
@@ -101,6 +114,22 @@ class LessonViewModel
                 exercises = lesson.exercises
                 title = lesson.titleRu
                 stress = lesson.stressMarks
+            } else if (caseCode != null) {
+                val case = GrammaticalCase.fromCode(caseCode)
+                val drills = caseLab.drills(case)
+                if (drills.isEmpty()) {
+                    mutableState.update { it.copy(loading = false, notFound = true) }
+                    return
+                }
+                // A new order every day, the same one within a day.
+                val day = LocalCalendar.localDate(clock.instant(), clock.zone).toString()
+                exercises =
+                    SplitMix64(SplitMix64.seedOf(caseCode + day))
+                        .shuffled(drills)
+                        .take(DRILLS_PER_SESSION)
+                        .map { it.toExercise() }
+                title = case?.let { caseLab.getCase(it)?.name }.orEmpty()
+                stress = emptyMap()
             } else {
                 val ids =
                     mistakes
@@ -320,10 +349,15 @@ class LessonViewModel
             mutableState.update {
                 it.copy(feedback = feedback, hearts = next.hearts, combo = next.combo, progress = next.progress)
             }
-            if (grade == Grade.WRONG && mode == SessionMode.LESSON) {
+            if (grade == Grade.WRONG) {
                 val e = current.exercise
                 viewModelScope.launch {
-                    mistakes.log(NewMistake(e.id, e.grammarTag, e.vocabRefs, userAnswer, expected), clock.instant())
+                    val now = clock.instant()
+                    if (mode != SessionMode.MISTAKES) {
+                        mistakes.log(NewMistake(e.id, e.grammarTag, e.vocabRefs, userAnswer, expected), now)
+                    }
+                    // A forgotten word comes back in today's review.
+                    review.resurface(e.vocabRefs, now)
                 }
             }
             if (state.value.prefs.autoplay) feedback.audioText?.let { if (grade != Grade.NEUTRAL) speak(it) }
@@ -380,6 +414,10 @@ class LessonViewModel
             val now = clock.instant()
             viewModelScope.launch {
                 progress.recordSession(lessonId, summary, now)
+                if (lessonId != null) {
+                    val added = review.addLessonVocab(lessonId, now)
+                    mutableState.update { it.copy(finished = it.finished?.copy(newCards = added)) }
+                }
                 // In a lesson only first-try answers close old mistakes; one fixed in its own repeat stays open.
                 val fixed =
                     if (mode == SessionMode.MISTAKES) {
@@ -471,7 +509,9 @@ class LessonViewModel
         companion object {
             /** Argument name of `LessonRoute.lessonId` in the saved state. */
             const val LESSON_ID_ARG = "lessonId"
+            const val CASE_CODE_ARG = "caseCode"
             const val MISTAKES_PER_SESSION = 12
+            const val DRILLS_PER_SESSION = 10
             private const val LISTEN_DISTRACTORS = 2
         }
     }

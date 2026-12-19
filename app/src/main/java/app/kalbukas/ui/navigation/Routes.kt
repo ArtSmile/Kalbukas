@@ -22,7 +22,16 @@ import kotlinx.serialization.Serializable
 
 @Serializable data class StoryRoute(val storyId: String)
 
-@Serializable data class CaseDrillRoute(val caseCode: String)
+@Serializable data class CaseRoute(val caseCode: String)
+
+/** Drills of one case, or of all cases for [MIXED]. */
+@Serializable data class CaseDrillRoute(val caseCode: String) {
+    companion object {
+        const val MIXED = "MIX"
+    }
+}
+
+@Serializable data object ReviewSessionRoute
 
 @Serializable data object DuelRoute
 

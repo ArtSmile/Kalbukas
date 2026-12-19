@@ -12,6 +12,11 @@ object Rewards {
     const val MISTAKES_MAX_XP = 10
     const val CHALLENGE_MULTIPLIER = 1.25
     const val BOOSTER_MULTIPLIER = 2.0
+    const val DRILL_XP = 1
+    const val DRILL_MAX_XP = 10
+    const val REVIEW_CARD_XP = 1
+    const val REVIEW_MAX_XP = 20
+    const val STORY_XP = 10
     const val LESSON_GINTARAI = 5
     const val PERFECT_BONUS_GINTARAI = 5
 
@@ -40,6 +45,18 @@ object Rewards {
         val base = (fixed * MISTAKE_FIX_XP).coerceAtMost(MISTAKES_MAX_XP)
         return XpBreakdown(base, 0, 0, multiplier, (base * multiplier).roundToInt())
     }
+
+    /** Case drills: 1 XP per first-try correct answer, at most 10 per session. */
+    fun drillXp(
+        correct: Int,
+        multiplier: Double,
+    ): XpBreakdown {
+        val base = (correct * DRILL_XP).coerceAtMost(DRILL_MAX_XP)
+        return XpBreakdown(base, 0, 0, multiplier, (base * multiplier).roundToInt())
+    }
+
+    /** Smart review: 1 XP per card rated, at most 20 per session. */
+    fun reviewXp(cards: Int): Int = (cards * REVIEW_CARD_XP).coerceIn(0, REVIEW_MAX_XP)
 
     fun lessonGintarai(perfect: Boolean): Int = LESSON_GINTARAI + if (perfect) PERFECT_BONUS_GINTARAI else 0
 }
