@@ -113,6 +113,18 @@ interface ContentDao {
     @Query("SELECT * FROM exercise")
     suspend fun getAllExercises(): List<ExerciseEntity>
 
+    @Query("SELECT * FROM unit WHERE id = :id")
+    suspend fun getUnit(id: String): UnitEntity?
+
+    @Query("SELECT * FROM lesson WHERE id = :id")
+    suspend fun getLesson(id: String): LessonEntity?
+
+    @Query("SELECT * FROM exercise WHERE id IN (:ids)")
+    suspend fun getExercisesByIds(ids: List<String>): List<ExerciseEntity>
+
+    @Query("SELECT lt, ltStress FROM vocab_item WHERE ltStress IS NOT NULL AND ltStress != lt")
+    suspend fun getStressMarks(): List<StressMarkRow>
+
     @Query("SELECT * FROM vocab_item WHERE id = :id")
     suspend fun getVocab(id: String): VocabItemEntity?
 
@@ -238,4 +250,9 @@ data class ContentCounts(
     val achievements: Int,
     val questTemplates: Int,
     val shopItems: Int,
+)
+
+data class StressMarkRow(
+    val lt: String,
+    val ltStress: String,
 )

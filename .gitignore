@@ -10,3 +10,6 @@ captures/
 __pycache__/
 tools/audio/.venv/
 tools/audio/cache/
+
+# IDE build output (VS Code / Eclipse Java tooling)
+**/bin/

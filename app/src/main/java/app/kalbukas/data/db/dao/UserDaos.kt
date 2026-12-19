@@ -64,8 +64,17 @@ interface MistakeDao {
     @Query("SELECT COUNT(*) FROM mistake WHERE fixedAt IS NULL")
     fun observeOpenCount(): Flow<Int>
 
+    @Query("SELECT * FROM mistake WHERE fixedAt IS NULL ORDER BY createdAt DESC, id DESC")
+    suspend fun getOpen(): List<MistakeEntity>
+
+    @Query("SELECT COUNT(*) FROM mistake WHERE fixedAt IS NULL AND exerciseId = :exerciseId")
+    suspend fun countOpenForExercise(exerciseId: String): Int
+
     @Query("UPDATE mistake SET fixedAt = :at, fixCount = fixCount + 1 WHERE id = :id")
     suspend fun markFixed(id: Long, at: Long)
+
+    @Query("UPDATE mistake SET fixedAt = :at, fixCount = fixCount + 1 WHERE fixedAt IS NULL AND exerciseId IN (:ids)")
+    suspend fun markFixedForExercises(ids: List<String>, at: Long)
 }
 
 @Dao

@@ -19,6 +19,7 @@
     <!-- Learn -->
     <string name="learn_subtitle">Литовский язык, шаг за шагом</string>
     <string name="learn_mistakes">Ошибки</string>
+    <string name="learn_mistakes_count">Ошибки · %1$d</string>
     <string name="learn_cheat_sheet">Шпаргалка</string>
     <string name="learn_unit_number">Модуль %1$d</string>
     <plurals name="learn_unit_progress">
@@ -71,14 +72,157 @@
     <string name="profile_settings">Настройки</string>
     <string name="profile_about">О приложении</string>
 
+    <!-- Lesson -->
+    <string name="lesson_close">Закрыть урок</string>
+    <string name="lesson_exit_title">Выйти из урока?</string>
+    <string name="lesson_exit_body">Прогресс этого урока не сохранится. Ошибки, которые ты уже сделал, останутся в разделе «Ошибки».</string>
+    <string name="lesson_exit_confirm">Выйти</string>
+    <string name="lesson_exit_stay">Остаться</string>
+    <string name="lesson_progress">Пройдено %1$d%%</string>
+    <string name="lesson_hearts">Сердца: %1$d</string>
+    <string name="lesson_combo">Комбо ×%1$d</string>
+    <string name="lesson_repeat_badge">Повторим</string>
+    <string name="lesson_check">Проверить</string>
+    <string name="lesson_continue">Продолжить</string>
+    <string name="lesson_not_found">Урок не найден. Возможно, обновился учебный контент.</string>
+    <string name="lesson_mistakes_empty_title">Ошибок нет</string>
+    <string name="lesson_mistakes_empty_body">Здесь соберутся задания, в которых ты ошибёшься. Пока исправлять нечего — так держать!</string>
+
+    <string name="exercise_word_bank_ru_lt">Переведи на литовский</string>
+    <string name="exercise_word_bank_lt_ru">Переведи на русский</string>
+    <string name="exercise_translate_ru_lt">Напиши по-литовски</string>
+    <string name="exercise_translate_lt_ru">Напиши по-русски</string>
+    <string name="exercise_cloze">Вставь пропущенное слово</string>
+    <string name="exercise_listen_type">Напиши, что услышал</string>
+    <string name="exercise_listen_assemble">Собери услышанную фразу</string>
+    <string name="exercise_match_lt_ru">Найди пары</string>
+    <string name="exercise_match_word_case">Соедини форму слова с падежом</string>
+    <string name="exercise_dialogue">Выбери подходящий ответ</string>
+    <string name="exercise_shadowing">Послушай и повтори вслух</string>
+    <string name="exercise_answer_hint">Твой ответ</string>
+    <string name="exercise_tiles_empty">Нажимай на слова ниже</string>
+    <string name="exercise_hint">Подсказка: %1$s</string>
+    <string name="exercise_listen_again">Прослушать</string>
+    <string name="exercise_listen_slow">Медленно</string>
+    <string name="exercise_remove_tile">Убрать «%1$s»</string>
+    <string name="exercise_add_tile">Добавить «%1$s»</string>
+
+    <string name="situation_cafe">В кафе</string>
+    <string name="situation_shop">В магазине</string>
+    <string name="situation_transport">В транспорте</string>
+    <string name="situation_doctor">У врача</string>
+    <string name="situation_meeting">Знакомство</string>
+    <string name="situation_city">В городе</string>
+    <string name="situation_home">Дома</string>
+
+    <string name="feedback_correct">Верно!</string>
+    <string name="feedback_correct_alt">Отлично!</string>
+    <string name="feedback_correct_alt2">Так держать!</string>
+    <string name="feedback_diacritics">Засчитано. Обрати внимание на диакритику:</string>
+    <string name="feedback_typo">Засчитано, но есть опечатка. Правильно:</string>
+    <string name="feedback_diacritics_strict">Ошибка в диакритике. Правильно:</string>
+    <string name="feedback_wrong">Правильный ответ:</string>
+    <string name="feedback_wrong_title">Не совсем</string>
+    <string name="feedback_match_wrong">Есть ошибки в парах. Запомни:</string>
+    <string name="feedback_speaking_skipped">Ничего страшного, вернёмся к этому позже.</string>
+    <string name="feedback_play_answer">Прослушать правильный ответ</string>
+
+    <!-- Speaking -->
+    <string name="speaking_tap_to_speak">Нажми и скажи фразу</string>
+    <string name="speaking_listening">Слушаю…</string>
+    <string name="speaking_heard">Распознано: «%1$s»</string>
+    <string name="speaking_not_matched">Похоже, не совсем. Попробуй ещё раз или продолжай.</string>
+    <string name="speaking_skip">Не могу сейчас говорить</string>
+    <string name="speaking_self_check_intro">Распознавание литовской речи на этом устройстве недоступно без интернета, поэтому проверим себя сами: послушай эталон, запиши себя и сравни.</string>
+    <string name="speaking_record">Записать себя</string>
+    <string name="speaking_stop">Остановить</string>
+    <string name="speaking_recording">Идёт запись…</string>
+    <string name="speaking_play_mine">Моя запись</string>
+    <string name="speaking_play_reference">Эталон</string>
+    <string name="speaking_rate_title">Насколько похоже?</string>
+    <string name="speaking_rate_good">Похоже</string>
+    <string name="speaking_rate_almost">Почти</string>
+    <string name="speaking_rate_bad">Не похоже</string>
+    <string name="speaking_permission_rationale">Для упражнения на говорение нужен микрофон. Запись остаётся на телефоне и удаляется после урока.</string>
+    <string name="speaking_permission_grant">Разрешить микрофон</string>
+    <string name="speaking_permission_denied">Без микрофона это упражнение пропускаем — без штрафа.</string>
+    <string name="speaking_mic_error">Не удалось включить микрофон.</string>
+    <string name="speaking_disabled">Упражнения на говорение выключены в настройках.</string>
+
+    <!-- Audio -->
+    <string name="audio_play">Прослушать по-литовски</string>
+    <string name="audio_no_voice">Нет голоса</string>
+
+    <!-- Lesson summary -->
+    <string name="summary_title_lesson">Урок пройден!</string>
+    <string name="summary_title_perfect">Без единой ошибки!</string>
+    <string name="summary_title_mistakes">Ошибки разобраны</string>
+    <string name="summary_xp">+%1$d XP</string>
+    <string name="summary_accuracy">Точность</string>
+    <string name="summary_combo">Лучшее комбо</string>
+    <string name="summary_gintarai">Gintarai</string>
+    <string name="summary_fixed">Исправлено</string>
+    <string name="summary_breakdown_base">За урок</string>
+    <string name="summary_breakdown_perfect">Без ошибок</string>
+    <string name="summary_breakdown_combo">Комбо</string>
+    <string name="summary_breakdown_mistakes">За исправленные ошибки</string>
+    <string name="summary_breakdown_multiplier">Множитель ×%1$s</string>
+    <string name="summary_done">Продолжить</string>
+    <string name="out_of_hearts_title">Сердца закончились</string>
+    <string name="out_of_hearts_body">В режиме вызова урок прерывается без XP. Одно сердце восстанавливается каждые 30 минут — или выключи режим вызова в настройках.</string>
+    <string name="out_of_hearts_next">Следующее сердце через %1$d мин</string>
+
+    <!-- Cheat sheet -->
+    <string name="cheat_sheet_title">Шпаргалка: %1$s</string>
+    <string name="cheat_sheet_page">Страница %1$d из %2$d</string>
+    <string name="cheat_sheet_next">Дальше</string>
+    <string name="cheat_sheet_done">Понятно</string>
+    <string name="cheat_sheet_tip">Совет</string>
+    <string name="cheat_sheet_missing">Шпаргалка не найдена.</string>
+
+    <!-- Settings -->
+    <string name="settings_section_answers">Проверка ответов</string>
+    <string name="settings_strictness">Диакритика</string>
+    <string name="settings_strictness_soft">Мягко</string>
+    <string name="settings_strictness_strict">Строго</string>
+    <string name="settings_strictness_soft_body">Ответ без ą, č, ė… засчитывается с подсказкой.</string>
+    <string name="settings_strictness_strict_body">Ответ без диакритики считается ошибкой.</string>
+    <string name="settings_show_stress">Показывать ударения</string>
+    <string name="settings_show_stress_body">Знаки ударения в словах, где они есть в словаре.</string>
+    <string name="settings_challenge">Режим вызова</string>
+    <string name="settings_challenge_body">5 сердец, ошибка стоит сердце, +25%% XP.</string>
+    <string name="settings_section_voice">Голос и речь</string>
+    <string name="settings_speed">Скорость голоса: %1$s×</string>
+    <string name="settings_slow_speed">Медленно: %1$s×</string>
+    <string name="settings_autoplay">Автовоспроизведение</string>
+    <string name="settings_autoplay_body">Сразу озвучивать фразы в заданиях.</string>
+    <string name="settings_speaking">Упражнения на говорение</string>
+    <string name="settings_speaking_body">Повтори фразу вслух. Распознавание — только на устройстве.</string>
+    <string name="settings_voice_test">Прослушать пример</string>
+    <string name="settings_voice_title">Голос Ingutė</string>
+    <plurals name="settings_voice_clips">
+        <item quantity="one">%d фраза озвучена заранее и работает без интернета.</item>
+        <item quantity="few">%d фразы озвучены заранее и работают без интернета.</item>
+        <item quantity="many">%d фраз озвучены заранее и работают без интернета.</item>
+        <item quantity="other">%d фразы озвучены заранее и работают без интернета.</item>
+    </plurals>
+    <string name="settings_voice_ai">Голос синтезирован ИИ (Piper, модель Ingutė).</string>
+    <string name="settings_tts_title">Системный голос (запасной)</string>
+    <string name="settings_tts_ready">Литовский голос системы установлен.</string>
+    <string name="settings_tts_checking">Проверяем системный голос…</string>
+    <string name="settings_tts_missing">Литовский голос системы не установлен. Он нужен только для фраз без готовой озвучки.</string>
+    <string name="settings_tts_no_engine">На устройстве нет движка синтеза речи.</string>
+    <string name="settings_tts_install">Установить голосовой пакет</string>
+    <string name="voice_sample_text" translatable="false">Labas rytas!</string>
+
+    <!-- About -->
+    <string name="about_version">Версия %1$s</string>
+    <string name="about_body">Kalbukas работает полностью офлайн: без аккаунтов, рекламы и аналитики. Весь прогресс хранится только на этом устройстве.</string>
+    <string name="about_voice_license">Лицензия голоса (NewGenLTU Open RAIL-D)</string>
+    <string name="about_attribution">Атрибуция</string>
+
     <!-- Stub screens -->
     <string name="stub_title">Скоро</string>
-    <string name="stub_lesson">Урок</string>
-    <string name="stub_lesson_body">Упражнения урока появятся в Фазе 2: облако слов, перевод, пропуски, аудирование, пары, диалоги и говорение.</string>
-    <string name="stub_cheat_sheet">Шпаргалка</string>
-    <string name="stub_cheat_sheet_body">Короткие правила модуля откроются в Фазе 2.</string>
-    <string name="stub_mistakes">Работа над ошибками</string>
-    <string name="stub_mistakes_body">Здесь соберутся задания, в которых ты ошибся. Режим появится в Фазе 2.</string>
     <string name="stub_story">Мини-история</string>
     <string name="stub_story_body">Интерактивный текст с переводом по нажатию и аудио — в Фазе 3.</string>
     <string name="stub_case_drill">Дрилл падежа</string>
@@ -87,6 +231,4 @@
     <string name="stub_duel_body">Двухминутный раунд против призрака соперника — в Фазе 4.</string>
     <string name="stub_achievements_body">Медали за серию, словарь, лиги и дуэли — в Фазе 4.</string>
     <string name="stub_shop_body">Заморозки серии, бустеры и украшения для Kalbukas — в Фазе 4.</string>
-    <string name="stub_settings_body">Строгость проверки, ударения, скорость голоса и напоминания — в Фазе 2 и 5.</string>
-    <string name="stub_about_body">Лицензии и атрибуция голоса Ingutė — в Фазе 5.</string>
 </resources>

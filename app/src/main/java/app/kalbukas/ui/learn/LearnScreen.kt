@@ -116,7 +116,13 @@ fun LearnScreen(
                 FilledTonalButton(onClick = onOpenMistakes) {
                     Icon(painterResource(R.drawable.ic_mistakes), contentDescription = null, Modifier.size(18.dp))
                     Spacer(Modifier.width(6.dp))
-                    Text(stringResource(R.string.learn_mistakes))
+                    Text(
+                        if (state.openMistakes > 0) {
+                            stringResource(R.string.learn_mistakes_count, state.openMistakes)
+                        } else {
+                            stringResource(R.string.learn_mistakes)
+                        },
+                    )
                 }
             }
         }

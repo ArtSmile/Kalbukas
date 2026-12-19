@@ -1,4 +1,4 @@
-# Kalbukas — техническая спецификация (v0.1, Фаза 0)
+# Kalbukas — техническая спецификация (v0.3, после Фазы 2)
 
 > Офлайновое однопользовательское Android-приложение для изучения литовского языка (A1–B1).
 > Язык интерфейса и объяснений — русский. Этот документ — источник истины для архитектуры,
@@ -71,10 +71,22 @@ tools/    — не Gradle: Python-скрипты валидации контен
 (Sonic). «Замедленно» = 0.7×.
 
 **Каскад `SpeechOutput` (рантайм):**
-1. `BundledClipSource` — клип Ingutė из `assets/audio/` по ключу `sha1(normalize(text))[0..16]`.
+1. `BundledClipSource` — клип Ingutė из `assets/audio/` по ключу: первые 16 hex-символов SHA-1 от UTF-8 текста
+   после NFC, обрезки краёв и схлопывания пробелов (регистр и пунктуация сохраняются — они влияют на интонацию).
+   Ключ считают одинаково `tools/audio/render.py` и `ClipKey` в `:domain`; тестовый вектор:
+   `"Labas rytas!"` → `7ec518ca7cca242c`.
 2. `SystemTtsSource` — Android `TextToSpeech` с `Locale("lt","LT")`, если язык доступен.
 3. Нет ни того, ни другого → кнопки аудио показывают текст + бейдж «Нет голоса»; в Настройках —
    карточка-подсказка «Установите литовский голосовой пакет» (`TextToSpeech.Engine.ACTION_INSTALL_TTS_DATA`).
+
+**Реализация (Фаза 2).** `piper-tts` 1.9.2 содержит литовский фонемизатор (`phoneme_type: "lithuanian"`), поэтому
+`render.py` использует его напрямую, без скриптов из репозитория голоса. Голос скачивается в
+`tools/audio/cache/voice/` с закреплённой ревизией HF и проверкой SHA-256; venv — `tools/audio/.venv` (Python 3.12).
+Озвучиваются: слова словаря и их примеры, примеры шпаргалок, все литовские строки упражнений (для `word_bank`/`translate`
+RU→LT — первый эталон, для `cloze` — фраза с первым ответом, для `match_pairs` — левая часть пар), реплики и токены
+историй, дриллы с подставленным ответом. Opus 24 кбит/с, 24 кГц, моно; длительность клипов 0,4–5,5 с;
+616 клипов ≈ 2,3 МБ. `render.py --check` (без тяжёлых зависимостей) падает, если какого-то клипа нет.
+Плеер: Media3 без оценки пропускной способности (`setResetOnNetworkTypeChange(false)`), так что за сетью он не следит.
 
 **Бэклог (вне 5 фаз, при необходимости):** on-device Piper для произвольного текста — Kotlin-порт
 фонемизатора + espeak-ng через NDK + `onnxruntime-android` 1.32. Интерфейс `SpeechOutput` сразу
@@ -89,11 +101,14 @@ tools/    — не Gradle: Python-скрипты валидации контен
 ### ADR-4. Распознавание речи — только on-device
 `SpeechRecognizer` с `lt-LT` допускается **только в офлайн-режиме**, чтобы не отправлять голос
 в облако: API 31+ → `SpeechRecognizer.createOnDeviceSpeechRecognizer()`; API 33+ →
-`checkRecognitionSupport()` для `lt-LT`; API < 31 → `EXTRA_PREFER_OFFLINE=true` и
-проверка результата. Если офлайн-распознавания литовского нет → режим самопроверки:
+`checkRecognitionSupport()` для `lt-LT` (с таймаутом 2 с: некоторые распознаватели не отвечают); API < 31 →
+всегда самопроверка (обычный распознаватель с `EXTRA_PREFER_OFFLINE` не гарантирует, что звук не уйдёт в облако).
+Ошибка `ERROR_LANGUAGE_NOT_SUPPORTED/UNAVAILABLE` во время упражнения переключает сессию на самопроверку.
+Если офлайн-распознавания литовского нет → режим самопроверки:
 «Послушай эталон → Запиши себя (`MediaRecorder`, файл во временном кэше) → Прослушай оба
 по очереди → Оцени себя (Похоже / Почти / Не похоже)». Разрешение `RECORD_AUDIO` запрашивается
-при первом упражнении на говорение, отказ → упражнение пропускается без штрафа.
+при первом упражнении на говорение, отказ → упражнение пропускается без штрафа. Говорение никогда не считается
+ошибкой: оценка `CORRECT` (распознано / «Похоже» / «Почти») или нейтральная `NEUTRAL` (пропуск / «Не похоже»).
 
 ### ADR-5. Детерминированная симуляция ботов
 XP ботов — чистая функция от `(weekId, groupSeed, botId, hourIndex, playerPaceSnapshot)` на
@@ -163,8 +178,9 @@ assets/
 │   ├── grammar/case_drills.json       // ≥ 30 контекстных дриллов
 │   └── gamification/{bots,achievements,quests,shop,leagues}.json
 ├── audio/
-│   ├── index.json                     // { "<key>": "a/3f/3f9c….ogg" }
-│   └── a/…                            // Ogg/Opus клипы Ingutė
+│   ├── index.json                     // {"version":1,"voice":"lt_LT-ingute-medium","format":"ogg/opus",
+│   │                                  //  "clips":{"<key>":{"f":"clips/7e/<key>.ogg","t":"<текст>"}}}
+│   └── clips/<key[0:2]>/<key>.ogg     // Ogg/Opus клипы Ingutė
 └── licenses/LICENSE-VOICE, ATTRIBUTION.md
 ```
 
@@ -472,7 +488,7 @@ assets/
 | `fsrs_card` | `id PK, vocabId?, userLemma?, contextLt, contextRu, highlight, state, due, stability, difficulty, elapsedDays, scheduledDays, reps, lapses, step, lastReview` |
 | `fsrs_review_log` | `id, cardId, rating, state, due, stability, difficulty, elapsedDays, reviewedAt, durationMs` |
 | `mistake` | `id, exerciseId?, drillId?, grammarTag?, vocabRefs, userAnswer, expected, createdAt, fixedAt?, fixCount` |
-| `xp_event` | `id, amount, source(LESSON/REVIEW/STORY/DRILL/DUEL/QUEST/ACHIEVEMENT), multiplier, at, localDate, weekId` |
+| `xp_event` | `id, amount, source(LESSON/MISTAKES/REVIEW/STORY/DRILL/DUEL/QUEST/ACHIEVEMENT), multiplier, at, localDate, weekId` |
 | `wallet_tx` | `id, delta, reason, refId, at` (баланс = SUM) |
 | `inventory` | `itemId PK, count, activeUntil?, equipped` |
 | `league_state` | `id=1, currentTier, currentWeekId, lastSimulatedAt, groupSeed` |
@@ -545,6 +561,14 @@ XP: урок `15` + идеальный `+5` + комбо ≤ `5`; ×1.25 в ре
 Повторение: `1 XP` за карточку (≤ 20 за сессию). История: `10 XP`. Дриллы: `1 XP` за верный (≤ 10 за сессию).
 Дуэль: победа `15`, поражение `5`. Сердца (режим вызова): 5, `−1` за ошибку, `+1` каждые 30 мин, 0 → урок прерывается без XP.
 Gintarai: урок `5`, идеальный `+5`, квесты и места в лиге — по JSON.
+
+Оценки: `CORRECT`, `WRONG`, `NEUTRAL` (говорение: не влияет на комбо, точность и сердца). Точность — доля верных с первой
+попытки среди оценённых заданий. «Идеальный» — ни одного `WRONG`, включая повторы.
+«Исправить ошибки»: до 12 последних открытых ошибок (по одной на задание), те же правила повтора; `1 XP` за задание,
+верно решённое в последней попытке (≤ 10), без Gintarai, источник XP — `MISTAKES`; такие ошибки закрываются.
+В обычном уроке ошибка закрывается, только если задание решено с первой попытки; неверный ответ записывается в журнал,
+если у задания ещё нет открытой ошибки. Сердца хранятся в DataStore `settings` (`hearts`, `hearts_updated_at`).
+Раскладка плиток и вариантов перемешивается `SplitMix64` с сидом `hash(exerciseId) + attempt`.
 
 ### 5.4 Лиги (`LeagueSimulationEngine`)
 - **Неделя:** `weekId = ISO-неделя` (`2026-W51`), начало — понедельник 00:00 локального времени, конец — воскресенье 23:59:59.999.
@@ -626,7 +650,9 @@ Bottom bar (5 вкладок): **Учиться** · **Повторение** ·
 
 ## 9. Приватность и сеть
 - В манифесте **нет** `android.permission.INTERNET`. Это и есть гарантия офлайна; тест `ManifestTest` проверяет отсутствие.
-- Разрешения: `RECORD_AUDIO` (по запросу), `POST_NOTIFICATIONS` (по запросу).
+- Разрешения: `RECORD_AUDIO` (по запросу), `POST_NOTIFICATIONS` (по запросу). `ACCESS_NETWORK_STATE` и `WAKE_LOCK`,
+  которые приносит Media3, удаляются из итогового манифеста (`tools:node="remove"`); `ManifestTest` это проверяет.
+- `<queries>`: `TTS_SERVICE` (запасной системный голос) и `RecognitionService` (распознавание на устройстве).
 - `android:allowBackup="false"` — резервная копия только явная, через экспорт.
 
 ## 10. Качество
@@ -671,6 +697,8 @@ Bottom bar (5 вкладок): **Учиться** · **Повторение** ·
 5. Говорение: on-device `SpeechRecognizer` lt-LT или режим самопроверки с записью.
 6. Журнал ошибок + режим «Исправить ошибки»; разблокировка уроков; шпаргалки перед модулем; настройки (строгость, ударения, скорость).
 **Результат:** все 12 уроков проходятся от начала до конца, ошибки логируются.
+**Статус:** выполнено. Кроме плана: экран «О приложении» с лицензией голоса и атрибуцией (обязательство лицензии,
+раз голос уже в APK). Ударения показываются только там, где они есть в словаре (`ltStress` есть у 8 из 154 слов).
 
 ### Фаза 3 — FSRS, Лаборатория падежей, Мини-истории
 1. FSRS-5 в `domain/engine/fsrs` с golden-тестами; наполнение колоды из уроков.

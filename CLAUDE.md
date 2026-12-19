@@ -5,7 +5,7 @@
 При конфликте приоритет: явное указание пользователя → SPEC.md → project-rules.md → этот файл.
 
 ## Текущая фаза
-Фазы 0–1 завершены (каркас, Room, DataStore, навигация, дизайн-система, импорт контента, стартовый контент). Следующая — **Фаза 2** после подтверждения пользователем.
+Фазы 0–2 завершены (каркас и контент; движок уроков, 7 типов заданий, проверка ответов, озвучка Ingutė, говорение, «Исправить ошибки»). Следующая — **Фаза 3** после подтверждения пользователем.
 Работаем строго по фазам; после каждой фазы — сборка и юнит-тесты, затем отчёт и ожидание подтверждения.
 
 ## Стек
@@ -29,7 +29,8 @@ Kotlin не поднимать до 2.5, пока Hilt не поддержит �
 ./gradlew :app:installDebug             # установка на устройство/эмулятор
 python3 tools/content/validate.py       # валидация JSON-контента (--skip-sha при правке, --fix-manifest после)
 python3 tools/content/link_story_vocab.py  # проставить vocabRef в историях по леммам словаря
-python3 tools/audio/render.py           # (пере)генерация клипов Ingutė для нового/изменённого контента
+tools/audio/.venv/bin/python tools/audio/render.py   # (пере)озвучка нового/изменённого контента (--prune, --force)
+python3 tools/audio/render.py --check   # все ли нужные клипы на месте (без зависимостей)
 ```
 Окружение: `export JAVA_HOME=/opt/homebrew/opt/openjdk@21/libexec/openjdk.jdk/Contents/Home` (системный `java` — 25, он не подходит), `ANDROID_HOME=$HOME/Library/Android/sdk`.
 Путь к SDK — в `local.properties` (`sdk.dir=…`), файл не коммитится.
@@ -49,3 +50,4 @@ python3 tools/audio/render.py           # (пере)генерация клип�
 2. Для движков — сначала тесты в `:domain`, затем реализация.
 3. `./gradlew :domain:test testDebugUnitTest assembleDebug` перед отчётом. Ошибки сборки/тестов — честно в отчёте.
 4. Изменил формат JSON или схему БД — обнови SPEC.md в том же изменении.
+5. Изменил или добавил литовский текст в контенте — `render.py` для новых клипов; `ClipCoverageTest` и `render.py --check` поймают пропуск.

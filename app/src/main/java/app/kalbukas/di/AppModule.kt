@@ -18,15 +18,23 @@ import app.kalbukas.data.db.dao.LessonProgressDao
 import app.kalbukas.data.db.dao.MistakeDao
 import app.kalbukas.data.db.dao.WalletDao
 import app.kalbukas.data.db.dao.XpDao
+import app.kalbukas.data.prefs.HeartsStore
 import app.kalbukas.data.prefs.SettingsStore
 import app.kalbukas.data.prefs.StreakStore
 import app.kalbukas.data.repository.CurriculumRepositoryImpl
+import app.kalbukas.data.repository.LessonRepositoryImpl
+import app.kalbukas.data.repository.MistakeRepositoryImpl
 import app.kalbukas.data.repository.ProgressRepositoryImpl
 import app.kalbukas.domain.repository.ContentSync
 import app.kalbukas.domain.repository.CurriculumRepository
+import app.kalbukas.domain.repository.HeartsRepository
+import app.kalbukas.domain.repository.LessonRepository
+import app.kalbukas.domain.repository.MistakeRepository
 import app.kalbukas.domain.repository.ProgressRepository
 import app.kalbukas.domain.repository.SettingsRepository
 import app.kalbukas.domain.repository.StreakRepository
+import app.kalbukas.platform.audio.CascadingSpeechOutput
+import app.kalbukas.platform.audio.SpeechOutput
 import dagger.Binds
 import dagger.Module
 import dagger.Provides
@@ -103,6 +111,14 @@ abstract class BindingsModule {
     @Binds abstract fun curriculum(impl: CurriculumRepositoryImpl): CurriculumRepository
 
     @Binds abstract fun progress(impl: ProgressRepositoryImpl): ProgressRepository
+
+    @Binds abstract fun lessons(impl: LessonRepositoryImpl): LessonRepository
+
+    @Binds abstract fun mistakes(impl: MistakeRepositoryImpl): MistakeRepository
+
+    @Binds abstract fun hearts(impl: HeartsStore): HeartsRepository
+
+    @Binds abstract fun speechOutput(impl: CascadingSpeechOutput): SpeechOutput
 
     @Binds
     @Singleton

@@ -1,5 +1,6 @@
 package app.kalbukas.ui.navigation
 
+import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Icon
 import androidx.compose.material3.NavigationBar
@@ -30,7 +31,11 @@ import app.kalbukas.ui.placeholder.StubScreen
 import app.kalbukas.ui.profile.ProfileScreenRoute
 import app.kalbukas.ui.review.ReviewScreenRoute
 import app.kalbukas.ui.stories.StoriesScreenRoute
+import app.kalbukas.ui.about.AboutRoute as AboutScreenRoute
+import app.kalbukas.ui.cheatsheet.CheatSheetRoute as CheatSheetScreenRoute
 import app.kalbukas.ui.learn.LearnRoute as LearnScreenRoute
+import app.kalbukas.ui.lesson.LessonRoute as LessonScreenRoute
+import app.kalbukas.ui.settings.SettingsRoute as SettingsScreenRoute
 
 @Composable
 fun KalbukasApp(navController: NavHostController = rememberNavController()) {
@@ -59,7 +64,7 @@ fun KalbukasApp(navController: NavHostController = rememberNavController()) {
         NavHost(
             navController = navController,
             startDestination = LearnRoute,
-            modifier = Modifier.padding(padding),
+            modifier = Modifier.padding(padding).consumeWindowInsets(padding),
         ) {
             composable<LearnRoute> {
                 LearnScreenRoute(
@@ -86,15 +91,9 @@ fun KalbukasApp(navController: NavHostController = rememberNavController()) {
                     onOpenAbout = { navController.navigate(AboutRoute) },
                 )
             }
-            stub<LessonRoute>(
-                navController,
-                R.string.stub_lesson,
-                R.string.stub_lesson_body,
-            ) { it.toRoute<LessonRoute>().lessonId }
-            stub<CheatSheetRoute>(navController, R.string.stub_cheat_sheet, R.string.stub_cheat_sheet_body) {
-                it.toRoute<CheatSheetRoute>().unitId
-            }
-            stub<MistakesRoute>(navController, R.string.stub_mistakes, R.string.stub_mistakes_body)
+            composable<LessonRoute> { LessonScreenRoute(onClose = { navController.popBackStack() }) }
+            composable<MistakesRoute> { LessonScreenRoute(onClose = { navController.popBackStack() }) }
+            composable<CheatSheetRoute> { CheatSheetScreenRoute(onBack = { navController.popBackStack() }) }
             stub<StoryRoute>(
                 navController,
                 R.string.stub_story,
@@ -106,8 +105,8 @@ fun KalbukasApp(navController: NavHostController = rememberNavController()) {
             stub<DuelRoute>(navController, R.string.stub_duel, R.string.stub_duel_body)
             stub<AchievementsRoute>(navController, R.string.profile_achievements, R.string.stub_achievements_body)
             stub<ShopRoute>(navController, R.string.profile_shop, R.string.stub_shop_body)
-            stub<SettingsRoute>(navController, R.string.profile_settings, R.string.stub_settings_body)
-            stub<AboutRoute>(navController, R.string.profile_about, R.string.stub_about_body)
+            composable<SettingsRoute> { SettingsScreenRoute(onBack = { navController.popBackStack() }) }
+            composable<AboutRoute> { AboutScreenRoute(onBack = { navController.popBackStack() }) }
         }
     }
 }

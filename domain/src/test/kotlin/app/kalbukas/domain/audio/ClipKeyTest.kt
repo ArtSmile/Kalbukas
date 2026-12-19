@@ -1,0 +1,30 @@
+package app.kalbukas.domain.audio
+
+import com.google.common.truth.Truth.assertThat
+import org.junit.jupiter.api.Test
+
+class ClipKeyTest {
+    @Test
+    fun `key is 16 lowercase hex digits and ignores outer and repeated spaces`() {
+        val key = ClipKey.of("Labas rytas!")
+        assertThat(key).matches("[0-9a-f]{16}")
+        assertThat(ClipKey.of("  Labas \t rytas!\n")).isEqualTo(key)
+        assertThat(ClipKey.of("labas rytas!")).isNotEqualTo(key)
+    }
+
+    @Test
+    fun `matches the keys written by tools audio render py`() {
+        assertThat(ClipKey.of("Labas rytas!")).isEqualTo("7ec518ca7cca242c")
+        assertThat(ClipKey.of("A\u0063\u030Ciu\u0304")).isEqualTo("c6f56c4a51c5f528")
+    }
+
+    @Test
+    fun `decomposed and composed text give the same key`() {
+        assertThat(ClipKey.of("Ac\u030Ciu\u0304")).isEqualTo(ClipKey.of("Ačiū"))
+    }
+
+    @Test
+    fun `path is sharded by the first two digits`() {
+        assertThat(ClipKey.path("ab12cd34ef567890")).isEqualTo("clips/ab/ab12cd34ef567890.ogg")
+    }
+}

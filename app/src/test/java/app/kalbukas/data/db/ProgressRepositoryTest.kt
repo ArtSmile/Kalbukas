@@ -18,7 +18,7 @@ import org.robolectric.annotation.Config
 @Config(application = Application::class)
 class ProgressRepositoryTest {
     private val db = inMemoryDatabase()
-    private val repository = ProgressRepositoryImpl(db.lessonProgressDao())
+    private val repository = ProgressRepositoryImpl(db, java.time.Clock.systemUTC())
 
     @After
     fun tearDown() {
