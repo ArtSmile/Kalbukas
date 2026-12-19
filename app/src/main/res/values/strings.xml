@@ -27,7 +27,7 @@
         <item quantity="one">%1$d из %2$d урока</item>
         <item quantity="few">%1$d из %2$d уроков</item>
         <item quantity="many">%1$d из %2$d уроков</item>
-        <item quantity="other">%1$d из %2$d урока</item>
+        <item quantity="other">%1$d из %2$d уроков</item>
     </plurals>
     <string name="learn_locked_hint">Сначала пройди предыдущий урок</string>
     <string name="learn_lesson_completed">Урок «%1$s» пройден</string>
@@ -42,10 +42,10 @@
     <string name="review_fsrs_title">Умное повторение</string>
     <string name="review_case_lab">Лаборатория падежей</string>
     <plurals name="review_drill_count">
-        <item quantity="one">%d дрилл</item>
-        <item quantity="few">%d дрилла</item>
-        <item quantity="many">%d дриллов</item>
-        <item quantity="other">%d дрилла</item>
+        <item quantity="one">%d задание</item>
+        <item quantity="few">%d задания</item>
+        <item quantity="many">%d заданий</item>
+        <item quantity="other">%d заданий</item>
     </plurals>
 
     <!-- Stories -->
@@ -54,7 +54,7 @@
         <item quantity="one">%d реплика</item>
         <item quantity="few">%d реплики</item>
         <item quantity="many">%d реплик</item>
-        <item quantity="other">%d реплики</item>
+        <item quantity="other">%d реплик</item>
     </plurals>
 
     <!-- League -->
@@ -65,14 +65,9 @@
     <!-- Profile -->
     <string name="profile_subtitle">Статистика, достижения и настройки</string>
     <string name="profile_theme">Тема оформления</string>
-    <string name="theme_system">Как в системе</string>
+    <string name="theme_system">Системная</string>
     <string name="theme_light">Светлая</string>
     <string name="theme_dark">Тёмная</string>
-    <string name="profile_theme_style">Стиль оформления</string>
-    <string name="theme_style_classic">Классическая</string>
-    <string name="theme_style_classic_desc">Янтарь и балтийский лён</string>
-    <string name="theme_style_modern">Модерн</string>
-    <string name="theme_style_modern_desc">Песок, кобальт и контраст</string>
     <string name="profile_achievements">Достижения</string>
     <string name="profile_shop">Магазин Gintarai</string>
     <string name="profile_settings">Настройки</string>
@@ -217,7 +212,7 @@
         <item quantity="one">%d фраза озвучена заранее и работает без интернета.</item>
         <item quantity="few">%d фразы озвучены заранее и работают без интернета.</item>
         <item quantity="many">%d фраз озвучены заранее и работают без интернета.</item>
-        <item quantity="other">%d фразы озвучены заранее и работают без интернета.</item>
+        <item quantity="other">%d фраз озвучены заранее и работают без интернета.</item>
     </plurals>
     <string name="settings_voice_ai">Голос синтезирован ИИ (Piper, модель Ingutė).</string>
     <string name="settings_tts_title">Системный голос (запасной)</string>
@@ -265,7 +260,7 @@
         <item quantity="one">%d карточка повторена</item>
         <item quantity="few">%d карточки повторены</item>
         <item quantity="many">%d карточек повторено</item>
-        <item quantity="other">%d карточки повторено</item>
+        <item quantity="other">%d карточек повторено</item>
     </plurals>
     <string name="review_nothing_due">Сейчас нечего повторять</string>
     <string name="review_nothing_due_body">Новые карточки появятся после уроков, а знакомые вернутся, когда придёт их время.</string>
@@ -279,7 +274,7 @@
         <item quantity="one">%d новое слово добавлено в повторение</item>
         <item quantity="few">%d новых слова добавлено в повторение</item>
         <item quantity="many">%d новых слов добавлено в повторение</item>
-        <item quantity="other">%d нового слова добавлено в повторение</item>
+        <item quantity="other">%d новых слов добавлено в повторение</item>
     </plurals>
     <string name="summary_title_drill">Тренировка завершена</string>
     <string name="summary_breakdown_drill">За верные ответы</string>
@@ -296,7 +291,7 @@
     <string name="case_missing">Падеж не найден</string>
 
     <!-- Stories -->
-    <string name="story_play_all">Слушать всю историю</string>
+    <string name="story_play_all">Слушать историю</string>
     <string name="story_playing_now">Идёт озвучка истории…</string>
     <string name="story_stop">Остановить</string>
     <string name="story_translations_short">Перевод</string>
@@ -434,7 +429,7 @@
         <item quantity="one">%d карточка ждёт повторения</item>
         <item quantity="few">%d карточки ждут повторения</item>
         <item quantity="many">%d карточек ждут повторения</item>
-        <item quantity="other">%d карточки ждут повторения</item>
+        <item quantity="other">%d карточек ждут повторения</item>
     </plurals>
     <string name="reminder_body_cards">Пара минут повторения поможет закрепить новые слова.</string>
 

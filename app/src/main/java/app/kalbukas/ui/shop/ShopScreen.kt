@@ -270,7 +270,7 @@ fun ShopScreen(
                 ) {
                     boosterMinutes?.let { mins ->
                         Surface(
-                            shape = MaterialTheme.shapes.medium,
+                            shape = MaterialTheme.shapes.large,
                             color = KalbukasTheme.colors.warningContainer,
                             border = BorderStroke(1.dp, KalbukasTheme.colors.warning.copy(alpha = 0.45f)),
                             modifier = Modifier.fillMaxWidth(),
@@ -327,17 +327,12 @@ private fun ShopHeroCard(
     balance: Int,
     equippedIds: Set<String>,
 ) {
-    val scheme = MaterialTheme.colorScheme
     val baltic = KalbukasTheme.colors
-    val modern = KalbukasTheme.isModern
-    val bannerBg = if (modern) baltic.darkCardBg else baltic.unitBanner
-    val bannerFg = if (modern) baltic.darkCardFg else baltic.onUnitBanner
-    val bannerMuted = if (modern) baltic.darkCardMuted else baltic.onUnitBanner.copy(alpha = 0.8f)
     Surface(
         shape = MaterialTheme.shapes.large,
-        color = bannerBg,
-        contentColor = bannerFg,
-        border = if (modern) BorderStroke(1.dp, baltic.darkCardBorder) else null,
+        color = baltic.darkCardBg,
+        contentColor = baltic.darkCardFg,
+        border = BorderStroke(1.dp, baltic.darkCardBorder),
         modifier = Modifier.fillMaxWidth(),
     ) {
         Row(
@@ -350,20 +345,8 @@ private fun ShopHeroCard(
                 modifier =
                     Modifier
                         .size(80.dp)
-                        .background(
-                            if (modern) baltic.unitBanner else baltic.onUnitBanner.copy(alpha = 0.14f),
-                            if (modern) RoundedCornerShape(20.dp) else CircleShape,
-                        ).border(
-                            1.5.dp,
-                            if (modern) {
-                                baltic.bannerAccent.copy(
-                                    alpha = 0.45f,
-                                )
-                            } else {
-                                baltic.onUnitBanner.copy(alpha = 0.35f)
-                            },
-                            if (modern) RoundedCornerShape(20.dp) else CircleShape,
-                        ),
+                        .background(baltic.unitBanner, RoundedCornerShape(20.dp))
+                        .border(1.5.dp, baltic.bannerAccent.copy(alpha = 0.45f), RoundedCornerShape(20.dp)),
             ) {
                 KalbukasMascot(equippedIds = equippedIds, size = 68.dp, animated = true)
             }
@@ -372,13 +355,13 @@ private fun ShopHeroCard(
                 Text(
                     stringResource(R.string.shop_balance, balance),
                     style = MaterialTheme.typography.titleSmall,
-                    color = if (modern) baltic.bannerAccent else scheme.primary,
+                    color = baltic.bannerAccent,
                 )
                 if (equippedIds.isEmpty()) {
                     Text(
                         stringResource(R.string.shop_mascot_none),
                         style = MaterialTheme.typography.bodySmall,
-                        color = bannerMuted,
+                        color = baltic.darkCardMuted,
                     )
                 }
             }

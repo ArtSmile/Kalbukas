@@ -4,20 +4,6 @@ enum class AnswerStrictness { SOFT, STRICT }
 
 enum class ThemeMode { SYSTEM, LIGHT, DARK }
 
-enum class AppThemeStyle(val id: String) {
-    CLASSIC("classic"),
-    MODERN("modern"),
-    ;
-
-    companion object {
-        fun fromId(raw: String?): AppThemeStyle =
-            when (raw) {
-                MODERN.id -> MODERN
-                else -> CLASSIC
-            }
-    }
-}
-
 /** User preferences (SPEC.md §4, DataStore `settings`). Defaults are the first-launch values. */
 data class UserSettings(
     val answerStrictness: AnswerStrictness = AnswerStrictness.SOFT,
@@ -30,14 +16,11 @@ data class UserSettings(
     val reminderMinuteOfDay: Int = 19 * 60,
     val notificationsEnabled: Boolean = true,
     val themeMode: ThemeMode = ThemeMode.SYSTEM,
-    val colorTheme: String = DEFAULT_COLOR_THEME,
     val speakingEnabled: Boolean = true,
     val onboardingDone: Boolean = false,
     val autoCheckUpdates: Boolean = true,
 ) {
     companion object {
-        const val DEFAULT_COLOR_THEME = "classic"
-        const val MODERN_COLOR_THEME = "modern"
         val DAILY_GOAL_OPTIONS = listOf(10, 20, 30, 50)
     }
 }

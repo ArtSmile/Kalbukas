@@ -42,7 +42,6 @@ class SettingsStore
                 reminderMinuteOfDay = this[Keys.REMINDER] ?: d.reminderMinuteOfDay,
                 notificationsEnabled = this[Keys.NOTIFICATIONS] ?: d.notificationsEnabled,
                 themeMode = enumOr(this[Keys.THEME_MODE], d.themeMode),
-                colorTheme = this[Keys.COLOR_THEME] ?: d.colorTheme,
                 speakingEnabled = this[Keys.SPEAKING] ?: d.speakingEnabled,
                 onboardingDone = this[Keys.ONBOARDING] ?: d.onboardingDone,
                 autoCheckUpdates = this[Keys.AUTO_CHECK_UPDATES] ?: d.autoCheckUpdates,
@@ -60,7 +59,6 @@ class SettingsStore
             this[Keys.REMINDER] = s.reminderMinuteOfDay
             this[Keys.NOTIFICATIONS] = s.notificationsEnabled
             this[Keys.THEME_MODE] = s.themeMode.name
-            this[Keys.COLOR_THEME] = s.colorTheme
             this[Keys.SPEAKING] = s.speakingEnabled
             this[Keys.ONBOARDING] = s.onboardingDone
             this[Keys.AUTO_CHECK_UPDATES] = s.autoCheckUpdates
@@ -80,7 +78,6 @@ class SettingsStore
             val REMINDER = intPreferencesKey("reminder_minute_of_day")
             val NOTIFICATIONS = booleanPreferencesKey("notifications_enabled")
             val THEME_MODE = stringPreferencesKey("theme_mode")
-            val COLOR_THEME = stringPreferencesKey("color_theme")
             val SPEAKING = booleanPreferencesKey("speaking_enabled")
             val ONBOARDING = booleanPreferencesKey("onboarding_done")
             val AUTO_CHECK_UPDATES = booleanPreferencesKey("auto_check_updates")

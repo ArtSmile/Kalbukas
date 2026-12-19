@@ -7,9 +7,7 @@ import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -23,8 +21,6 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
@@ -65,7 +61,6 @@ import app.kalbukas.ui.components.PlaceholderContent
 import app.kalbukas.ui.components.rememberKalbukasHaptics
 import app.kalbukas.ui.theme.KalbukasMotion
 import app.kalbukas.ui.theme.KalbukasTheme
-import app.kalbukas.ui.theme.ModernUi
 import kotlinx.coroutines.launch
 
 @Composable
@@ -211,17 +206,24 @@ private fun PageContent(
 
 @Composable
 private fun TipCard(text: String) {
-    Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.secondaryContainer)) {
+    val scheme = MaterialTheme.colorScheme
+    Surface(
+        modifier = Modifier.fillMaxWidth(),
+        shape = MaterialTheme.shapes.large,
+        color = scheme.secondaryContainer,
+        contentColor = scheme.onSecondaryContainer,
+        border = BorderStroke(1.dp, scheme.outlineVariant),
+    ) {
         Column(Modifier.padding(16.dp)) {
             Text(
                 stringResource(R.string.cheat_sheet_tip),
                 style = MaterialTheme.typography.labelLarge,
-                color = MaterialTheme.colorScheme.onSecondaryContainer,
+                color = scheme.onSecondaryContainer,
             )
             Text(
                 text,
                 style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSecondaryContainer,
+                color = scheme.onSecondaryContainer,
             )
         }
     }
@@ -272,48 +274,25 @@ private fun ExampleRow(
 @Composable
 private fun TableBlock(table: CheatSheetBlock.Table) {
     val case = table.case
-    val modern = KalbukasTheme.isModern
     val scheme = MaterialTheme.colorScheme
-    if (modern) {
-        Surface(
-            modifier = Modifier.fillMaxWidth(),
-            shape = MaterialTheme.shapes.large,
-            color = scheme.surface,
-            border = BorderStroke(1.dp, scheme.outlineVariant),
-            shadowElevation = ModernUi.cardElevation(1.dp),
-        ) {
-            Column(Modifier.horizontalScroll(rememberScrollState()).padding(14.dp)) {
-                if (case != null) {
-                    CaseTagPill(
-                        case = case,
-                        label = case.displayName(),
-                        modifier = Modifier.padding(bottom = 8.dp),
-                    )
-                }
-                TableRow(table.header, header = true)
-                HorizontalDivider(color = scheme.outlineVariant)
-                table.rows.forEach { TableRow(it, header = false) }
+    Surface(
+        modifier = Modifier.fillMaxWidth(),
+        shape = MaterialTheme.shapes.large,
+        color = scheme.surface,
+        border = BorderStroke(1.dp, scheme.outlineVariant),
+        shadowElevation = 0.dp,
+    ) {
+        Column(Modifier.horizontalScroll(rememberScrollState()).padding(14.dp)) {
+            if (case != null) {
+                CaseTagPill(
+                    case = case,
+                    label = case.displayName(),
+                    modifier = Modifier.padding(bottom = 8.dp),
+                )
             }
-        }
-    } else {
-        Card(Modifier.fillMaxWidth()) {
-            Row(Modifier.height(IntrinsicSize.Min)) {
-                if (case != null) {
-                    Box(Modifier.width(6.dp).fillMaxHeight().background(KalbukasTheme.colors.case(case)))
-                }
-                Column(Modifier.horizontalScroll(rememberScrollState()).padding(12.dp)) {
-                    if (case != null) {
-                        Text(
-                            case.displayName(),
-                            style = MaterialTheme.typography.labelLarge,
-                            color = KalbukasTheme.colors.case(case),
-                        )
-                    }
-                    TableRow(table.header, header = true)
-                    HorizontalDivider()
-                    table.rows.forEach { TableRow(it, header = false) }
-                }
-            }
+            TableRow(table.header, header = true)
+            HorizontalDivider(color = scheme.outlineVariant)
+            table.rows.forEach { TableRow(it, header = false) }
         }
     }
 }

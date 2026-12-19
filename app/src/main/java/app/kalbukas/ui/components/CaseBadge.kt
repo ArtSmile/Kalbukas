@@ -8,7 +8,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -22,36 +21,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import app.kalbukas.domain.model.GrammaticalCase
 import app.kalbukas.ui.theme.KalbukasTheme
-
-/**
- * Rounded Baltic badge with the 3-letter case code (`NOM`..`VOC`) in the case's color,
- * so all seven cases are visually distinct even without relying on color alone (SPEC.md §3.1, §6.4).
- */
-@Composable
-fun CaseAvatar(
-    case: GrammaticalCase,
-    modifier: Modifier = Modifier,
-    size: Dp = 44.dp,
-) {
-    val accent = KalbukasTheme.colors.case(case)
-    Surface(
-        modifier = modifier.size(size),
-        shape = RoundedCornerShape(14.dp),
-        color = accent.copy(alpha = 0.16f),
-        border = BorderStroke(1.5.dp, accent.copy(alpha = 0.55f)),
-    ) {
-        Box(contentAlignment = Alignment.Center) {
-            Text(
-                text = case.code,
-                style = MaterialTheme.typography.labelMedium,
-                fontWeight = FontWeight.Bold,
-                color = accent,
-                maxLines = 1,
-                softWrap = false,
-            )
-        }
-    }
-}
 
 /**
  * Non-clickable color-coded pill for a grammatical case (dot + text label so color is never the sole cue).
@@ -116,6 +85,18 @@ fun GrammaticalCase.lithuanianName(): String =
         GrammaticalCase.VOCATIVE -> "Šauksmininkas"
     }
 
+/** Russian display name of each grammatical case. */
+fun GrammaticalCase.russianName(): String =
+    when (this) {
+        GrammaticalCase.NOMINATIVE -> "Именительный"
+        GrammaticalCase.GENITIVE -> "Родительный"
+        GrammaticalCase.DATIVE -> "Дательный"
+        GrammaticalCase.ACCUSATIVE -> "Винительный"
+        GrammaticalCase.INSTRUMENTAL -> "Творительный"
+        GrammaticalCase.LOCATIVE -> "Местный"
+        GrammaticalCase.VOCATIVE -> "Звательный"
+    }
+
 /** Soft tinted pill for non-case grammar metadata or questions. */
 @Composable
 fun TintedPill(
@@ -125,31 +106,22 @@ fun TintedPill(
     contentColor: Color = MaterialTheme.colorScheme.onSurfaceVariant,
     borderColor: Color? = null,
 ) {
-    val modern = KalbukasTheme.isModern
-    val resolvedBorder = borderColor ?: if (modern) contentColor.copy(alpha = 0.25f) else null
+    val resolvedBorder = borderColor ?: contentColor.copy(alpha = 0.25f)
     Surface(
         modifier = modifier,
         shape = CircleShape,
         color = containerColor,
-        border = resolvedBorder?.let { BorderStroke(1.dp, it) },
+        border = BorderStroke(1.dp, resolvedBorder),
     ) {
         Text(
-            text = if (modern) text.uppercase() else text,
+            text = text.uppercase(),
             style =
-                if (modern) {
-                    MaterialTheme.typography.labelSmall.copy(
-                        fontWeight = FontWeight.SemiBold,
-                        letterSpacing = 0.5.sp,
-                    )
-                } else {
-                    MaterialTheme.typography.labelMedium
-                },
-            color = contentColor,
-            modifier =
-                Modifier.padding(
-                    horizontal = if (modern) 12.dp else 10.dp,
-                    vertical = if (modern) 5.dp else 5.dp,
+                MaterialTheme.typography.labelSmall.copy(
+                    fontWeight = FontWeight.SemiBold,
+                    letterSpacing = 0.5.sp,
                 ),
+            color = contentColor,
+            modifier = Modifier.padding(horizontal = 12.dp, vertical = 5.dp),
         )
     }
 }

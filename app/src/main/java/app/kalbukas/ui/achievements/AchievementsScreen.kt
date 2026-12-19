@@ -227,7 +227,7 @@ private fun AchievementCard(status: AchievementStatus) {
                 },
                 if (status.tierReached > 0) medalColor.copy(alpha = 0.55f) else scheme.outlineVariant,
             ),
-        shadowElevation = if (status.tierReached > 0) 1.5.dp else 0.5.dp,
+        shadowElevation = 0.dp,
         modifier = Modifier.fillMaxWidth(),
     ) {
         Row(

@@ -14,7 +14,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
-import app.kalbukas.ui.theme.KalbukasTheme
 
 @Composable
 fun ScreenHeader(
@@ -22,17 +21,13 @@ fun ScreenHeader(
     modifier: Modifier = Modifier,
     subtitle: String? = null,
 ) {
-    val modern = KalbukasTheme.isModern
     Column(
-        modifier =
-            modifier
-                .fillMaxWidth()
-                .padding(horizontal = 20.dp, vertical = if (modern) 14.dp else 16.dp),
-        verticalArrangement = Arrangement.spacedBy(if (modern) 4.dp else 0.dp),
+        modifier = modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 14.dp),
+        verticalArrangement = Arrangement.spacedBy(4.dp),
     ) {
         Text(
             text = title,
-            style = if (modern) MaterialTheme.typography.headlineLarge else MaterialTheme.typography.headlineMedium,
+            style = MaterialTheme.typography.headlineLarge,
             modifier = Modifier.semantics { heading() },
         )
         if (subtitle != null) {
@@ -42,9 +37,7 @@ fun ScreenHeader(
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
-        if (modern) {
-            Spacer(Modifier.height(8.dp))
-            HorizontalDivider(thickness = 2.dp, color = MaterialTheme.colorScheme.onBackground)
-        }
+        Spacer(Modifier.height(8.dp))
+        HorizontalDivider(thickness = 2.dp, color = MaterialTheme.colorScheme.onBackground)
     }
 }

@@ -1,20 +1,56 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Kalbukas mark: an amber speech bubble with a small "amber stone" dot. -->
+<!-- Kalbukas mark: waving Lithuanian tricolor flag on a tilted pole, inside the 66dp adaptive safe zone. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp"
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
+
+    <!-- Back wave: red stripe -->
     <path
-        android:fillColor="#FFF2B45A"
-        android:pathData="M38,34h32a8,8 0,0 1,8 8v18a8,8 0,0 1,-8 8H54l-11,9v-9h-5a8,8 0,0 1,-8 -8V42a8,8 0,0 1,8 -8z" />
+        android:fillColor="#FFAA3033"
+        android:pathData="M51.27,56.95 C54.94,65.69 66.64,66.78 75.84,61.47 C73.73,59.91 71.86,57.73 70.93,55.08 C67.96,56.33 63.91,56.64 59.85,56.01 L51.27,56.95 Z" />
+
+    <!-- Tucked S-fold shadow beneath the front red wave -->
     <path
-        android:fillColor="#FF1F5C4A"
-        android:pathData="M44,47m-4,0a4,4 0,1 1,8 0a4,4 0,1 1,-8 0" />
+        android:fillColor="#FF972B2B"
+        android:pathData="M51.11,56.01 L61.88,57.89 C61.95,60.35 62.25,62.65 62.60,64.30 C58.65,64.25 54.45,63.35 51.80,61.40 C51.40,59.80 51.15,57.95 51.11,56.01 Z" />
+
+    <!-- Back wave: green stripe (0.4 overlap downward into red) -->
     <path
-        android:fillColor="#FF1F5C4A"
-        android:pathData="M54,47m-4,0a4,4 0,1 1,8 0a4,4 0,1 1,-8 0" />
+        android:fillColor="#FF26593A"
+        android:pathData="M59.07,46.65 C63.52,47.43 67.65,47.12 70.77,45.25 C70.30,48.53 70.38,51.96 71.02,55.48 C67.96,56.73 63.91,57.04 59.85,56.41 L59.07,46.65 Z" />
+
+    <!-- Back wave: yellow stripe (0.4 overlap downward into green) -->
     <path
-        android:fillColor="#FF1F5C4A"
-        android:pathData="M64,47m-4,0a4,4 0,1 1,8 0a4,4 0,1 1,-8 0" />
+        android:fillColor="#FFE3AF42"
+        android:pathData="M57.82,38.23 C63.91,40.26 69.76,39.79 73.89,37.14 C72.33,40.10 71.24,42.68 70.85,45.65 C67.65,47.52 63.52,47.83 59.07,47.05 L57.82,38.23 Z" />
+
+    <!-- Front wave: red stripe -->
+    <path
+        android:fillColor="#FFB33634"
+        android:pathData="M38.32,50.16 L39.80,57.96 C46.90,55.23 56.50,55.23 61.88,58.04 L61.25,50.87 C55.33,47.36 45.34,47.28 38.32,50.16 Z" />
+
+    <!-- Front wave: green stripe (0.4 overlap downward into red) -->
+    <path
+        android:fillColor="#FF2D6947"
+        android:pathData="M36.76,41.97 L38.40,50.56 C45.34,47.68 55.33,47.76 61.30,51.27 L60.32,43.22 C53.92,38.54 43.78,38.54 36.76,41.97 Z" />
+
+    <!-- Front wave: yellow stripe (0.4 overlap downward into green) -->
+    <path
+        android:fillColor="#FFF3BB44"
+        android:pathData="M35.28,34.33 L36.84,42.37 C43.78,38.94 53.92,38.94 60.38,43.62 L59.07,36.20 C52.60,31.37 42.46,31.52 35.28,34.33 Z" />
+
+    <!-- Flagpole shaft -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M34.27,32.61 L43.16,79.10"
+        android:strokeColor="#FF6F685B"
+        android:strokeLineCap="round"
+        android:strokeWidth="2.65" />
+
+    <!-- Spherical finial -->
+    <path
+        android:fillColor="#FF6F685B"
+        android:pathData="M34.03,29.57 a1.95,1.95 0 1,0 0,3.90 a1.95,1.95 0 1,0 0,-3.90 Z" />
 </vector>

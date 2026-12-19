@@ -52,7 +52,6 @@ import app.kalbukas.ui.components.ScreenHeader
 import app.kalbukas.ui.components.rememberKalbukasHaptics
 import app.kalbukas.ui.theme.KalbukasMotion
 import app.kalbukas.ui.theme.KalbukasTheme
-import app.kalbukas.ui.theme.ModernUi
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -132,7 +131,6 @@ private fun StoryListCard(
 ) {
     val scheme = MaterialTheme.colorScheme
     val baltic = KalbukasTheme.colors
-    val modern = KalbukasTheme.isModern
     val cardBorder =
         if (completed) {
             baltic.success.copy(alpha = 0.5f)
@@ -154,7 +152,7 @@ private fun StoryListCard(
         color = scheme.surface,
         contentColor = scheme.onSurface,
         border = BorderStroke(1.dp, cardBorder),
-        shadowElevation = ModernUi.cardElevation(if (pressed) 0.dp else 1.dp),
+        shadowElevation = 0.dp,
         modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp).scale(scale),
     ) {
         Row(
@@ -168,32 +166,21 @@ private fun StoryListCard(
                     Modifier
                         .size(48.dp)
                         .background(
-                            when {
-                                completed && modern -> baltic.pillGreenBg
-                                completed -> baltic.successContainer
-                                modern -> baltic.unitBanner
-                                else -> scheme.primaryContainer
-                            },
-                            RoundedCornerShape(if (modern) 16.dp else 14.dp),
+                            if (completed) baltic.pillGreenBg else baltic.unitBanner,
+                            RoundedCornerShape(16.dp),
                         ),
             ) {
                 Icon(
                     painterResource(if (completed) R.drawable.ic_check else R.drawable.ic_tab_stories),
                     contentDescription = null,
-                    tint =
-                        when {
-                            completed && modern -> baltic.pillGreenFg
-                            completed -> baltic.success
-                            modern -> baltic.onUnitBanner
-                            else -> scheme.onPrimaryContainer
-                        },
+                    tint = if (completed) baltic.pillGreenFg else baltic.onUnitBanner,
                     modifier = Modifier.size(24.dp),
                 )
             }
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
                 Text(
                     story.titleRu,
-                    style = if (modern) MaterialTheme.typography.titleLarge else MaterialTheme.typography.titleMedium,
+                    style = MaterialTheme.typography.titleLarge,
                     color = scheme.onSurface,
                     maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
@@ -219,25 +206,16 @@ private fun StoryListCard(
                     if (completed) {
                         Surface(
                             shape = CircleShape,
-                            color = if (modern) baltic.pillGreenBg else baltic.successContainer,
+                            color = baltic.pillGreenBg,
                         ) {
                             Text(
-                                text =
-                                    if (modern) {
-                                        stringResource(R.string.story_read).uppercase()
-                                    } else {
-                                        stringResource(R.string.story_read)
-                                    },
+                                text = stringResource(R.string.story_read).uppercase(),
                                 style =
-                                    if (modern) {
-                                        MaterialTheme.typography.labelSmall.copy(
-                                            fontWeight = FontWeight.Bold,
-                                            letterSpacing = 0.6.sp,
-                                        )
-                                    } else {
-                                        MaterialTheme.typography.labelSmall
-                                    },
-                                color = if (modern) baltic.pillGreenFg else baltic.onSuccessContainer,
+                                    MaterialTheme.typography.labelSmall.copy(
+                                        fontWeight = FontWeight.Bold,
+                                        letterSpacing = 0.6.sp,
+                                    ),
+                                color = baltic.pillGreenFg,
                                 modifier = Modifier.padding(horizontal = 8.dp, vertical = 2.dp),
                             )
                         }

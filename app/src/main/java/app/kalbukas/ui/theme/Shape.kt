@@ -4,6 +4,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Shapes
 import androidx.compose.ui.unit.dp
 
+// Unified concentric radii: large (24dp) for top-level cards, medium (16dp) for nested tiles, small (12dp) for inputs.
 internal val KalbukasShapes =
     Shapes(
         extraSmall = RoundedCornerShape(8.dp),
@@ -11,14 +12,4 @@ internal val KalbukasShapes =
         medium = RoundedCornerShape(16.dp),
         large = RoundedCornerShape(24.dp),
         extraLarge = RoundedCornerShape(32.dp),
-    )
-
-// Larger bento radii inspired by ArtSmile/CV (--radius-sm, --radius-inner, mobile --radius-container).
-internal val ModernShapes =
-    Shapes(
-        extraSmall = RoundedCornerShape(10.dp),
-        small = RoundedCornerShape(14.dp),
-        medium = RoundedCornerShape(20.dp),
-        large = RoundedCornerShape(28.dp),
-        extraLarge = RoundedCornerShape(36.dp),
     )

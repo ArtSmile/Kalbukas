@@ -12,28 +12,6 @@ import androidx.compose.ui.text.style.LineHeightStyle
 import androidx.compose.ui.unit.sp
 import app.kalbukas.R
 
-// System sans-serif (Roboto / Noto): reliable rendering of Lithuanian diacritics and stress marks (SPEC.md §6.2).
-// Generous line heights give vertical headroom for ogoneks (ą ę į ų) and combining stress accents (ė́, ū̃).
-private val Base = TextStyle(fontFamily = FontFamily.SansSerif)
-
-internal val KalbukasTypography =
-    Typography(
-        displayMedium = Base.copy(fontWeight = FontWeight.Bold, fontSize = 40.sp, lineHeight = 48.sp),
-        displaySmall = Base.copy(fontWeight = FontWeight.Bold, fontSize = 34.sp, lineHeight = 42.sp),
-        headlineLarge = Base.copy(fontWeight = FontWeight.Bold, fontSize = 30.sp, lineHeight = 38.sp),
-        headlineMedium = Base.copy(fontWeight = FontWeight.Bold, fontSize = 26.sp, lineHeight = 34.sp),
-        headlineSmall = Base.copy(fontWeight = FontWeight.SemiBold, fontSize = 22.sp, lineHeight = 30.sp),
-        titleLarge = Base.copy(fontWeight = FontWeight.SemiBold, fontSize = 20.sp, lineHeight = 28.sp),
-        titleMedium = Base.copy(fontWeight = FontWeight.SemiBold, fontSize = 16.sp, lineHeight = 24.sp),
-        titleSmall = Base.copy(fontWeight = FontWeight.SemiBold, fontSize = 14.sp, lineHeight = 20.sp),
-        bodyLarge = Base.copy(fontSize = 16.sp, lineHeight = 24.sp),
-        bodyMedium = Base.copy(fontSize = 14.sp, lineHeight = 21.sp),
-        bodySmall = Base.copy(fontSize = 12.sp, lineHeight = 18.sp),
-        labelLarge = Base.copy(fontWeight = FontWeight.SemiBold, fontSize = 15.sp, lineHeight = 20.sp),
-        labelMedium = Base.copy(fontWeight = FontWeight.Medium, fontSize = 12.sp, lineHeight = 16.sp),
-        labelSmall = Base.copy(fontWeight = FontWeight.Medium, fontSize = 11.sp, lineHeight = 16.sp),
-    )
-
 // Bundled OFL 1.1 variable fonts matching ArtSmile/CV (Playfair Display editorial serif + Onest geometric grotesk).
 // Body styles stay on system sans-serif so Lithuanian combining stress accents (ė́, ū̃) remain 100% crisp.
 @OptIn(ExperimentalTextApi::class)
@@ -82,7 +60,7 @@ private val TightLineHeightStyle =
         trim = LineHeightStyle.Trim.Both,
     )
 
-private val ModernDisplay =
+private val Display =
     TextStyle(
         fontFamily = PlayfairDisplayFamily,
         fontFeatureSettings = "lnum",
@@ -90,84 +68,89 @@ private val ModernDisplay =
         lineHeightStyle = TightLineHeightStyle,
     )
 
-private val ModernUiFont =
+private val UiFont =
     TextStyle(
         fontFamily = OnestFamily,
         platformStyle = PlatformTextStyle(includeFontPadding = false),
         lineHeightStyle = TightLineHeightStyle,
     )
 
-internal val ModernTypography =
-    KalbukasTypography.copy(
+private val BodyBase = TextStyle(fontFamily = FontFamily.SansSerif)
+
+internal val KalbukasTypography =
+    Typography(
         displayMedium =
-            ModernDisplay.copy(
+            Display.copy(
                 fontWeight = FontWeight.ExtraBold,
                 fontSize = 40.sp,
                 lineHeight = 46.sp,
                 letterSpacing = (-1.2).sp,
             ),
         displaySmall =
-            ModernDisplay.copy(
+            Display.copy(
                 fontWeight = FontWeight.ExtraBold,
                 fontSize = 34.sp,
                 lineHeight = 40.sp,
                 letterSpacing = (-1.0).sp,
             ),
         headlineLarge =
-            ModernDisplay.copy(
+            Display.copy(
                 fontWeight = FontWeight.ExtraBold,
                 fontSize = 30.sp,
                 lineHeight = 36.sp,
                 letterSpacing = (-0.8).sp,
             ),
         headlineMedium =
-            ModernDisplay.copy(
+            Display.copy(
                 fontWeight = FontWeight.ExtraBold,
                 fontSize = 27.sp,
                 lineHeight = 33.sp,
                 letterSpacing = (-0.7).sp,
             ),
         headlineSmall =
-            ModernDisplay.copy(
+            Display.copy(
                 fontWeight = FontWeight.Bold,
                 fontSize = 23.sp,
                 lineHeight = 29.sp,
                 letterSpacing = (-0.6).sp,
             ),
         titleLarge =
-            ModernDisplay.copy(
+            Display.copy(
                 fontWeight = FontWeight.Bold,
                 fontSize = 21.sp,
                 lineHeight = 27.sp,
                 letterSpacing = (-0.5).sp,
             ),
         titleMedium =
-            ModernUiFont.copy(
+            UiFont.copy(
                 fontWeight = FontWeight.SemiBold,
                 fontSize = 16.sp,
                 lineHeight = 23.sp,
                 letterSpacing = (-0.1).sp,
             ),
         titleSmall =
-            ModernUiFont.copy(
+            UiFont.copy(
                 fontWeight = FontWeight.SemiBold,
                 fontSize = 14.sp,
                 lineHeight = 20.sp,
             ),
+        bodyLarge = BodyBase.copy(fontSize = 16.sp, lineHeight = 24.sp),
+        bodyMedium = BodyBase.copy(fontSize = 14.sp, lineHeight = 21.sp),
+        bodySmall = BodyBase.copy(fontSize = 12.sp, lineHeight = 18.sp),
         labelLarge =
-            ModernUiFont.copy(
+            UiFont.copy(
                 fontWeight = FontWeight.SemiBold,
                 fontSize = 14.sp,
                 lineHeight = 20.sp,
             ),
         labelMedium =
-            ModernUiFont.copy(
+            UiFont.copy(
                 fontWeight = FontWeight.Medium,
                 fontSize = 12.sp,
                 lineHeight = 16.sp,
             ),
         labelSmall =
-            ModernUiFont.copy(
+            UiFont.copy(
                 fontWeight = FontWeight.Medium,
                 fontSize = 11.sp,
                 lineHeight = 15.sp,

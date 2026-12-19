@@ -37,6 +37,7 @@ import app.kalbukas.ui.components.DiacriticBar
 import app.kalbukas.ui.components.grammaticalCaseFromTag
 import app.kalbukas.ui.components.insert
 import app.kalbukas.ui.components.lithuanianName
+import app.kalbukas.ui.components.russianName
 import app.kalbukas.ui.lesson.CurrentExercise
 
 /** Translation typed from memory (SPEC.md §3.4 type 2). */
@@ -100,7 +101,7 @@ fun ClozeTypeContent(
             grammaticalCaseFromTag(exercise.grammarTag)?.let { grammaticalCase ->
                 CaseTagPill(
                     case = grammaticalCase,
-                    label = "${grammaticalCase.lithuanianName()} · ${grammaticalCase.code}",
+                    label = "${grammaticalCase.lithuanianName()} · ${grammaticalCase.russianName()}",
                 )
             }
             ClozeSentence(exercise, filled = null, env = env)

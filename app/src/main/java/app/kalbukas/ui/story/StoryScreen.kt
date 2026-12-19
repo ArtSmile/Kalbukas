@@ -6,7 +6,6 @@ import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.animateFloat
-import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
@@ -61,11 +60,8 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.draw.scale
-import androidx.compose.ui.geometry.CornerRadius
-import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.res.painterResource
@@ -338,18 +334,11 @@ private fun StoryContent(
                 Column(Modifier.fillMaxWidth().padding(start = 4.dp, end = 4.dp, top = 16.dp, bottom = 2.dp)) {
                     Text(
                         stringResource(R.string.story_questions),
-                        style =
-                            if (KalbukasTheme.isModern) {
-                                MaterialTheme.typography.headlineSmall
-                            } else {
-                                MaterialTheme.typography.titleLarge
-                            },
+                        style = MaterialTheme.typography.headlineSmall,
                         modifier = Modifier.semantics { heading() },
                     )
-                    if (KalbukasTheme.isModern) {
-                        Spacer(Modifier.height(6.dp))
-                        HorizontalDivider(thickness = 2.dp, color = MaterialTheme.colorScheme.onBackground)
-                    }
+                    Spacer(Modifier.height(6.dp))
+                    HorizontalDivider(thickness = 2.dp, color = MaterialTheme.colorScheme.onBackground)
                 }
             }
             itemsIndexed(story.questions, key = { _, q -> q.id }) { _, question ->
@@ -367,64 +356,37 @@ private fun StoryHeaderCard(
     state: StoryUiState,
     actions: StoryActions,
 ) {
-    val scheme = MaterialTheme.colorScheme
     val tokens = KalbukasTheme.colors
-    val modern = KalbukasTheme.isModern
     val haptics = rememberKalbukasHaptics()
-    val cardBg = if (modern) tokens.unitBanner else scheme.surface
-    val cardFg = if (modern) tokens.onUnitBanner else scheme.onSurface
-    val cardMuted = if (modern) tokens.onUnitBanner.copy(alpha = 0.85f) else scheme.onSurfaceVariant
     Surface(
         shape = MaterialTheme.shapes.large,
-        color = cardBg,
-        contentColor = cardFg,
-        border = if (modern) null else BorderStroke(1.dp, scheme.outlineVariant),
-        shadowElevation = ModernUi.cardElevation(1.dp),
+        color = tokens.unitBanner,
+        contentColor = tokens.onUnitBanner,
+        shadowElevation = 0.dp,
         modifier = Modifier.fillMaxWidth().padding(bottom = 4.dp),
     ) {
         Column(
             modifier =
                 Modifier
                     .fillMaxWidth()
-                    .then(
-                        if (modern) {
-                            Modifier.drawCvWaveAccents(
-                                color1 = tokens.onUnitBanner.copy(alpha = 0.06f),
-                                color2 = tokens.bannerAccent.copy(alpha = 0.14f),
-                                color3 = tokens.cvPurple.copy(alpha = 0.12f),
-                            )
-                        } else {
-                            Modifier
-                        },
-                    ).padding(if (modern) 18.dp else 16.dp),
+                    .drawCvWaveAccents(
+                        color1 = tokens.onUnitBanner.copy(alpha = 0.06f),
+                        color2 = tokens.bannerAccent.copy(alpha = 0.14f),
+                        color3 = tokens.cvPurple.copy(alpha = 0.12f),
+                    ).padding(18.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
-            if (modern) {
-                LevelChip(story.level)
-                Text(
-                    story.title,
-                    style = MaterialTheme.typography.headlineMedium,
-                    color = cardFg,
-                    modifier = Modifier.semantics { heading() },
-                )
-            } else {
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(10.dp),
-                ) {
-                    Text(
-                        story.title,
-                        style = MaterialTheme.typography.headlineSmall,
-                        fontStyle = FontStyle.Italic,
-                        modifier = Modifier.weight(1f).semantics { heading() },
-                    )
-                    LevelChip(story.level)
-                }
-            }
+            LevelChip(story.level)
+            Text(
+                story.title,
+                style = MaterialTheme.typography.headlineMedium,
+                color = tokens.onUnitBanner,
+                modifier = Modifier.semantics { heading() },
+            )
             Text(
                 stringResource(R.string.story_tap_hint),
                 style = MaterialTheme.typography.bodyMedium,
-                color = cardMuted,
+                color = tokens.onUnitBanner.copy(alpha = 0.85f),
             )
             FlowRow(
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -437,34 +399,16 @@ private fun StoryHeaderCard(
                     },
                     shape = ModernUi.pillButtonShape(),
                     colors =
-                        when {
-                            modern && state.playingAll -> {
-                                ButtonDefaults.filledTonalButtonColors(
-                                    containerColor = tokens.pillYellowBg,
-                                    contentColor = tokens.pillYellowFg,
-                                )
-                            }
-
-                            modern -> {
-                                ButtonDefaults.filledTonalButtonColors(
-                                    containerColor = tokens.bannerActionBg,
-                                    contentColor = tokens.bannerActionFg,
-                                )
-                            }
-
-                            state.playingAll -> {
-                                ButtonDefaults.filledTonalButtonColors(
-                                    containerColor = scheme.primaryContainer,
-                                    contentColor = scheme.onPrimaryContainer,
-                                )
-                            }
-
-                            else -> {
-                                ButtonDefaults.filledTonalButtonColors(
-                                    containerColor = scheme.secondaryContainer,
-                                    contentColor = scheme.onSecondaryContainer,
-                                )
-                            }
+                        if (state.playingAll) {
+                            ButtonDefaults.filledTonalButtonColors(
+                                containerColor = tokens.pillYellowBg,
+                                contentColor = tokens.pillYellowFg,
+                            )
+                        } else {
+                            ButtonDefaults.filledTonalButtonColors(
+                                containerColor = tokens.bannerActionBg,
+                                contentColor = tokens.bannerActionFg,
+                            )
                         },
                     modifier = Modifier.heightIn(min = 48.dp),
                 ) {
@@ -483,27 +427,24 @@ private fun StoryHeaderCard(
                     },
                     shape = ModernUi.pillButtonShape(),
                     colors =
-                        if (modern && state.showAllTranslations) {
+                        if (state.showAllTranslations) {
                             ButtonDefaults.outlinedButtonColors(
                                 containerColor = tokens.onUnitBanner,
                                 contentColor = tokens.unitBanner,
                             )
-                        } else if (modern) {
+                        } else {
                             ButtonDefaults.outlinedButtonColors(
                                 containerColor = tokens.onUnitBanner.copy(alpha = 0.14f),
                                 contentColor = tokens.onUnitBanner,
                             )
-                        } else {
-                            ButtonDefaults.outlinedButtonColors()
                         },
                     border =
                         BorderStroke(
                             1.dp,
-                            when {
-                                modern && state.showAllTranslations -> tokens.onUnitBanner
-                                modern -> tokens.onUnitBanner.copy(alpha = 0.45f)
-                                state.showAllTranslations -> scheme.primary
-                                else -> scheme.outlineVariant
+                            if (state.showAllTranslations) {
+                                tokens.onUnitBanner
+                            } else {
+                                tokens.onUnitBanner.copy(alpha = 0.45f)
                             },
                         ),
                     modifier = Modifier.heightIn(min = 48.dp),
@@ -511,25 +452,13 @@ private fun StoryHeaderCard(
                     Icon(
                         painterResource(R.drawable.ic_translate),
                         contentDescription = null,
-                        tint =
-                            when {
-                                modern && state.showAllTranslations -> tokens.unitBanner
-                                modern -> tokens.onUnitBanner
-                                state.showAllTranslations -> scheme.primary
-                                else -> scheme.onSurfaceVariant
-                            },
+                        tint = if (state.showAllTranslations) tokens.unitBanner else tokens.onUnitBanner,
                         modifier = Modifier.size(18.dp),
                     )
                     Spacer(Modifier.width(6.dp))
                     Text(
                         stringResource(R.string.story_translations_short),
-                        color =
-                            when {
-                                modern && state.showAllTranslations -> tokens.unitBanner
-                                modern -> tokens.onUnitBanner
-                                state.showAllTranslations -> scheme.primary
-                                else -> scheme.onSurface
-                            },
+                        color = if (state.showAllTranslations) tokens.unitBanner else tokens.onUnitBanner,
                     )
                 }
             }
@@ -538,14 +467,14 @@ private fun StoryHeaderCard(
                 enter = expandVertically() + fadeIn(),
                 exit = shrinkVertically() + fadeOut(),
             ) {
-                PlayingBanner(onCobalt = modern)
+                PlayingBanner()
             }
         }
     }
 }
 
 @Composable
-private fun PlayingBanner(onCobalt: Boolean = false) {
+private fun PlayingBanner() {
     val transition = rememberInfiniteTransition(label = "story-playing")
     val pulse by transition.animateFloat(
         initialValue = 0.7f,
@@ -555,14 +484,9 @@ private fun PlayingBanner(onCobalt: Boolean = false) {
     )
     val tokens = KalbukasTheme.colors
     Surface(
-        shape = if (onCobalt) CircleShape else MaterialTheme.shapes.small,
-        color =
-            if (onCobalt) {
-                tokens.onUnitBanner.copy(alpha = 0.16f)
-            } else {
-                MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.65f)
-            },
-        border = if (onCobalt) BorderStroke(1.dp, tokens.onUnitBanner.copy(alpha = 0.28f)) else null,
+        shape = CircleShape,
+        color = tokens.onUnitBanner.copy(alpha = 0.16f),
+        border = BorderStroke(1.dp, tokens.onUnitBanner.copy(alpha = 0.28f)),
         modifier = Modifier.fillMaxWidth(),
     ) {
         Row(
@@ -578,16 +502,13 @@ private fun PlayingBanner(onCobalt: Boolean = false) {
                     Modifier
                         .scale(pulse)
                         .size(9.dp)
-                        .background(
-                            if (onCobalt) tokens.bannerAccent else MaterialTheme.colorScheme.primary,
-                            CircleShape,
-                        ),
+                        .background(tokens.bannerAccent, CircleShape),
                 )
             }
             Text(
                 stringResource(R.string.story_playing_now),
                 style = MaterialTheme.typography.labelMedium,
-                color = if (onCobalt) tokens.onUnitBanner else MaterialTheme.colorScheme.onPrimaryContainer,
+                color = tokens.onUnitBanner,
             )
         }
     }
@@ -605,21 +526,10 @@ private fun LineCard(
 ) {
     val scheme = MaterialTheme.colorScheme
     val tokens = KalbukasTheme.colors
-    val modern = KalbukasTheme.isModern
     val haptics = rememberKalbukasHaptics()
     val isNarrator = line.speaker == NARRATOR_SPEAKER
-    val baseBg =
-        if (modern && isNarrator) {
-            tokens.grayCardBg
-        } else {
-            scheme.surface
-        }
-    val activeContainer =
-        if (modern) {
-            lerp(baseBg, scheme.primaryContainer, 0.25f)
-        } else {
-            lerp(scheme.surface, scheme.primaryContainer, 0.52f)
-        }
+    val baseBg = if (isNarrator) tokens.grayCardBg else scheme.surface
+    val activeContainer = lerp(baseBg, scheme.primaryContainer, 0.25f)
     val container by animateColorAsState(
         targetValue = if (playing) activeContainer else baseBg,
         animationSpec = tween(KalbukasMotion.MEDIUM_MS),
@@ -631,31 +541,10 @@ private fun LineCard(
         label = "line-border-${line.id}",
     )
     val borderWidth by animateDpAsState(
-        targetValue =
-            when {
-                playing && modern -> 2.dp
-                playing -> 1.75.dp
-                else -> 1.dp
-            },
+        targetValue = if (playing) 2.dp else 1.dp,
         animationSpec = tween(KalbukasMotion.MEDIUM_MS),
         label = "line-border-w-${line.id}",
     )
-    val elevation by animateDpAsState(
-        targetValue =
-            when {
-                modern -> 0.dp
-                playing -> 2.dp
-                else -> 0.5.dp
-            },
-        animationSpec = tween(KalbukasMotion.MEDIUM_MS),
-        label = "line-elev-${line.id}",
-    )
-    val accentAlpha by animateFloatAsState(
-        targetValue = if (playing) 1f else 0f,
-        animationSpec = tween(KalbukasMotion.MEDIUM_MS),
-        label = "line-accent-${line.id}",
-    )
-    val accentColor = scheme.primary
     val audioScale =
         if (playing) {
             val audioPulseTransition = rememberInfiniteTransition(label = "line-audio-pulse")
@@ -672,84 +561,39 @@ private fun LineCard(
 
     Surface(
         color = container,
-        shape = if (modern) MaterialTheme.shapes.large else MaterialTheme.shapes.medium,
+        shape = MaterialTheme.shapes.large,
         border = BorderStroke(borderWidth, borderColor),
-        shadowElevation = elevation,
+        shadowElevation = 0.dp,
         modifier = Modifier.fillMaxWidth(),
     ) {
         Column(
             modifier =
                 Modifier
                     .fillMaxWidth()
-                    .then(
-                        if (!modern) {
-                            Modifier.drawBehind {
-                                if (accentAlpha > 0.01f) {
-                                    val pillWidth = 3.dp.toPx()
-                                    val verticalInset = 12.dp.toPx()
-                                    val pillHeight = (size.height - verticalInset * 2f).coerceAtLeast(0f)
-                                    if (pillHeight > 0f) {
-                                        drawRoundRect(
-                                            color = accentColor.copy(alpha = accentAlpha),
-                                            topLeft = Offset(x = 6.dp.toPx(), y = verticalInset),
-                                            size = Size(width = pillWidth, height = pillHeight),
-                                            cornerRadius = CornerRadius(pillWidth / 2f, pillWidth / 2f),
-                                        )
-                                    }
-                                }
-                            }
-                        } else {
-                            Modifier
-                        },
-                    ).padding(start = 16.dp, top = 12.dp, bottom = 10.dp, end = 6.dp),
+                    .padding(start = 16.dp, top = 12.dp, bottom = 10.dp, end = 6.dp),
         ) {
             if (showSpeaker) {
-                if (modern) {
-                    if (isNarrator) {
-                        Text(
-                            text = line.speaker.uppercase(),
-                            style =
-                                MaterialTheme.typography.labelSmall.copy(
-                                    fontWeight = FontWeight.Bold,
-                                    letterSpacing = 0.8.sp,
-                                ),
-                            color = scheme.onSurfaceVariant,
-                            modifier = Modifier.padding(bottom = 4.dp),
-                        )
-                    } else {
-                        val (pillBg, pillFg) = speakerPillColors(line.speaker)
-                        Surface(
-                            shape = CircleShape,
-                            color = pillBg,
-                            modifier = Modifier.padding(bottom = 6.dp),
-                        ) {
-                            Text(
-                                text = line.speaker.uppercase(),
-                                style =
-                                    MaterialTheme.typography.labelSmall.copy(
-                                        fontWeight = FontWeight.Bold,
-                                        letterSpacing = 0.7.sp,
-                                    ),
-                                color = pillFg,
-                                modifier = Modifier.padding(horizontal = 10.dp, vertical = 3.dp),
-                            )
-                        }
-                    }
-                } else {
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(6.dp),
-                        modifier = Modifier.padding(bottom = 2.dp),
-                    ) {
-                        if (!isNarrator) {
-                            Box(Modifier.size(7.dp).background(scheme.secondary, CircleShape))
-                        }
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(6.dp),
+                    modifier = Modifier.padding(bottom = 4.dp),
+                ) {
+                    if (!isNarrator) {
+                        val accent = speakerColor(line.speaker)
+                        Box(Modifier.size(8.dp).background(accent, CircleShape))
                         Text(
                             text = line.speaker,
                             style = MaterialTheme.typography.labelMedium,
-                            fontStyle = if (isNarrator) FontStyle.Italic else FontStyle.Normal,
-                            fontWeight = if (isNarrator) FontWeight.Medium else FontWeight.SemiBold,
-                            color = if (isNarrator) scheme.onSurfaceVariant else scheme.secondary,
+                            fontWeight = FontWeight.SemiBold,
+                            color = accent,
+                        )
+                    } else {
+                        Text(
+                            text = line.speaker,
+                            style = MaterialTheme.typography.labelMedium,
+                            fontStyle = FontStyle.Italic,
+                            fontWeight = FontWeight.Medium,
+                            color = scheme.onSurfaceVariant,
                         )
                     }
                 }
@@ -778,13 +622,9 @@ private fun LineCard(
                                 .graphicsLayer {
                                     scaleX = audioScale
                                     scaleY = audioScale
-                                }.size(if (modern) 36.dp else 32.dp)
+                                }.size(36.dp)
                                 .background(
-                                    when {
-                                        playing -> scheme.primary
-                                        modern -> scheme.surfaceVariant.copy(alpha = 0.7f)
-                                        else -> scheme.surface.copy(alpha = 0f)
-                                    },
+                                    if (playing) scheme.primary else scheme.surfaceVariant.copy(alpha = 0.7f),
                                     CircleShape,
                                 ),
                     ) {
@@ -806,12 +646,12 @@ private fun LineCard(
                         contentAlignment = Alignment.Center,
                         modifier =
                             Modifier
-                                .size(if (modern) 36.dp else 32.dp)
+                                .size(36.dp)
                                 .background(
-                                    when {
-                                        modern && showTranslation -> scheme.primaryContainer
-                                        modern -> scheme.surfaceVariant.copy(alpha = 0.7f)
-                                        else -> scheme.surface.copy(alpha = 0f)
+                                    if (showTranslation) {
+                                        scheme.primaryContainer
+                                    } else {
+                                        scheme.surfaceVariant.copy(alpha = 0.7f)
                                     },
                                     CircleShape,
                                 ),
@@ -848,17 +688,8 @@ private fun LineCard(
 }
 
 @Composable
-private fun speakerPillColors(
-    speaker: String,
-): Pair<androidx.compose.ui.graphics.Color, androidx.compose.ui.graphics.Color> {
-    val tokens = KalbukasTheme.colors
-    val palette =
-        listOf(
-            tokens.pillBlueBg to tokens.pillBlueFg,
-            tokens.pillInkBg to tokens.pillInkFg,
-            tokens.pillYellowBg to tokens.pillYellowFg,
-            tokens.pillOrangeBg to tokens.pillOrangeFg,
-        )
+private fun speakerColor(speaker: String): Color {
+    val palette = KalbukasTheme.colors.speakerColors
     val index = (speaker.hashCode() and Int.MAX_VALUE) % palette.size
     return palette[index]
 }
@@ -872,9 +703,8 @@ private fun InteractiveLine(
     onSelectWord: (Int, Int) -> Unit,
     modifier: Modifier,
 ) {
-    val modern = KalbukasTheme.isModern
     val selectedColor = MaterialTheme.colorScheme.primary
-    val deckColor = if (modern) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.secondary
+    val deckColor = MaterialTheme.colorScheme.primary
     val text =
         buildAnnotatedString {
             line.tokens.forEachIndexed { i, token ->
@@ -910,16 +740,12 @@ private fun InteractiveLine(
             }
         }
     val lineStyle =
-        if (modern) {
-            MaterialTheme.typography.bodyLarge.copy(
-                fontFamily = FontFamily.SansSerif,
-                fontSize = 18.sp,
-                lineHeight = 27.sp,
-                fontWeight = FontWeight.Medium,
-            )
-        } else {
-            MaterialTheme.typography.titleLarge
-        }
+        MaterialTheme.typography.bodyLarge.copy(
+            fontFamily = FontFamily.SansSerif,
+            fontSize = 18.sp,
+            lineHeight = 27.sp,
+            fontWeight = FontWeight.Medium,
+        )
     Text(text, style = lineStyle, modifier = modifier.padding(vertical = 4.dp))
 }
 
@@ -941,7 +767,7 @@ private fun WordSheet(
     ModalBottomSheet(
         onDismissRequest = onDismiss,
         containerColor = scheme.surface,
-        shape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp),
+        shape = RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp),
     ) {
         Column(
             Modifier.fillMaxWidth().navigationBarsPadding().padding(start = 24.dp, end = 24.dp, bottom = 28.dp),
@@ -1268,7 +1094,7 @@ private fun QuestionsFooter(
 
             state.finishedXp == null -> {
                 Surface(
-                    shape = MaterialTheme.shapes.medium,
+                    shape = MaterialTheme.shapes.large,
                     color = MaterialTheme.colorScheme.surface,
                     border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
                     modifier = Modifier.fillMaxWidth(),

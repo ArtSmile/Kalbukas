@@ -3,7 +3,6 @@ package app.kalbukas.ui.main
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import app.kalbukas.domain.model.ThemeMode
-import app.kalbukas.domain.model.UserSettings
 import app.kalbukas.domain.repository.GamificationRepository
 import app.kalbukas.domain.repository.LeagueRepository
 import app.kalbukas.domain.repository.SettingsRepository
@@ -53,11 +52,6 @@ class MainViewModel
             settings.settings
                 .map { it.themeMode }
                 .stateIn(viewModelScope, SharingStarted.Eagerly, ThemeMode.SYSTEM)
-
-        val colorTheme: StateFlow<String> =
-            settings.settings
-                .map { it.colorTheme }
-                .stateIn(viewModelScope, SharingStarted.Eagerly, UserSettings.DEFAULT_COLOR_THEME)
 
         val onboardingDone: StateFlow<Boolean?> =
             settings.settings

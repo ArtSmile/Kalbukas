@@ -46,7 +46,6 @@ data class BackupSettings(
     val reminderMinuteOfDay: Int,
     val notificationsEnabled: Boolean,
     val themeMode: String,
-    val colorTheme: String,
     val speakingEnabled: Boolean,
     val onboardingDone: Boolean,
     val autoCheckUpdates: Boolean = true,

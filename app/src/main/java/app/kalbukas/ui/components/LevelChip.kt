@@ -18,33 +18,24 @@ fun LevelChip(
     level: CefrLevel,
     modifier: Modifier = Modifier,
 ) {
-    val modern = KalbukasTheme.isModern
     val tokens = KalbukasTheme.colors
     val (bg, fg) =
-        if (modern) {
-            when (level) {
-                CefrLevel.A1 -> tokens.pillYellowBg to tokens.pillYellowFg
-                CefrLevel.A2 -> tokens.pillOrangeBg to tokens.pillOrangeFg
-                CefrLevel.B1 -> tokens.pillBlueBg to tokens.pillBlueFg
-            }
-        } else {
-            MaterialTheme.colorScheme.secondaryContainer to MaterialTheme.colorScheme.onSecondaryContainer
+        when (level) {
+            CefrLevel.A1 -> tokens.pillYellowBg to tokens.pillYellowFg
+            CefrLevel.A2 -> tokens.pillOrangeBg to tokens.pillOrangeFg
+            CefrLevel.B1 -> tokens.pillBlueBg to tokens.pillBlueFg
         }
     Text(
         text = level.name.uppercase(),
         style =
-            if (modern) {
-                MaterialTheme.typography.labelSmall.copy(
-                    fontWeight = FontWeight.Bold,
-                    letterSpacing = 0.8.sp,
-                )
-            } else {
-                MaterialTheme.typography.labelMedium
-            },
+            MaterialTheme.typography.labelSmall.copy(
+                fontWeight = FontWeight.Bold,
+                letterSpacing = 0.8.sp,
+            ),
         color = fg,
         modifier =
             modifier
-                .background(bg, if (modern) CircleShape else MaterialTheme.shapes.extraSmall)
-                .padding(horizontal = if (modern) 10.dp else 8.dp, vertical = if (modern) 4.dp else 2.dp),
+                .background(bg, CircleShape)
+                .padding(horizontal = 10.dp, vertical = 4.dp),
     )
 }

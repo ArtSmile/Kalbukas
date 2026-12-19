@@ -52,13 +52,13 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.draw.scale
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
@@ -72,7 +72,6 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
-import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
@@ -192,7 +191,6 @@ private fun LearnTopHeader(
     onOpenMistakes: () -> Unit,
 ) {
     val hasMistakes = openMistakes > 0
-    val modern = KalbukasTheme.isModern
     val tokens = KalbukasTheme.colors
     Row(
         verticalAlignment = Alignment.CenterVertically,
@@ -206,39 +204,19 @@ private fun LearnTopHeader(
         FilledTonalButton(
             onClick = onOpenMistakes,
             shape = ModernUi.pillButtonShape(),
-            border =
-                if (modern && !hasMistakes) {
-                    BorderStroke(1.dp, MaterialTheme.colorScheme.onBackground)
-                } else {
-                    null
-                },
+            border = if (!hasMistakes) BorderStroke(1.dp, MaterialTheme.colorScheme.onBackground) else null,
             contentPadding = PaddingValues(horizontal = 14.dp, vertical = 10.dp),
             colors =
-                when {
-                    modern && hasMistakes -> {
-                        ButtonDefaults.filledTonalButtonColors(
-                            containerColor = tokens.pillOrangeBg,
-                            contentColor = tokens.pillOrangeFg,
-                        )
-                    }
-
-                    modern -> {
-                        ButtonDefaults.filledTonalButtonColors(
-                            containerColor = Color.Transparent,
-                            contentColor = MaterialTheme.colorScheme.onBackground,
-                        )
-                    }
-
-                    hasMistakes -> {
-                        ButtonDefaults.filledTonalButtonColors(
-                            containerColor = tokens.warningContainer,
-                            contentColor = tokens.onWarningContainer,
-                        )
-                    }
-
-                    else -> {
-                        ButtonDefaults.filledTonalButtonColors()
-                    }
+                if (hasMistakes) {
+                    ButtonDefaults.filledTonalButtonColors(
+                        containerColor = tokens.pillOrangeBg,
+                        contentColor = tokens.pillOrangeFg,
+                    )
+                } else {
+                    ButtonDefaults.filledTonalButtonColors(
+                        containerColor = Color.Transparent,
+                        contentColor = MaterialTheme.colorScheme.onBackground,
+                    )
                 },
             modifier = Modifier.heightIn(min = 48.dp),
         ) {
@@ -272,53 +250,27 @@ private fun UnitHeader(
         animationSpec = tween(KalbukasMotion.MEDIUM_MS, easing = KalbukasMotion.Emphasized),
         label = "unit-progress-${unit.id}",
     )
-    val modern = KalbukasTheme.isModern
     val tokens = KalbukasTheme.colors
-    val isDarkCard = modern && unit.order % 2 == 0
+    val isDarkCard = unit.order % 2 == 0
     val bannerContainer = if (isDarkCard) tokens.darkCardBg else tokens.unitBanner
     val bannerContent = if (isDarkCard) tokens.darkCardFg else tokens.onUnitBanner
     val bannerBorder = if (isDarkCard) BorderStroke(1.dp, tokens.darkCardBorder) else null
-    val waveTint = bannerContent.copy(alpha = 0.08f)
 
     Card(
         modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 14.dp),
         shape = MaterialTheme.shapes.large,
         border = bannerBorder,
         colors = CardDefaults.cardColors(containerColor = bannerContainer, contentColor = bannerContent),
-        elevation = CardDefaults.cardElevation(defaultElevation = ModernUi.cardElevation(2.dp)),
+        elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
     ) {
         Column(
             modifier =
                 Modifier
                     .fillMaxWidth()
-                    .then(
-                        if (modern) {
-                            Modifier.drawCvWaveAccents(
-                                color1 = bannerContent.copy(alpha = 0.06f),
-                                color2 = tokens.bannerAccent.copy(alpha = 0.14f),
-                                color3 = tokens.cvPurple.copy(alpha = 0.12f),
-                            )
-                        } else {
-                            Modifier.drawBehind {
-                                // Subtle Baltic dune contour across the lower half of the banner.
-                                val wave =
-                                    Path().apply {
-                                        moveTo(0f, size.height * 0.72f)
-                                        cubicTo(
-                                            size.width * 0.30f,
-                                            size.height * 0.48f,
-                                            size.width * 0.68f,
-                                            size.height * 0.94f,
-                                            size.width,
-                                            size.height * 0.62f,
-                                        )
-                                        lineTo(size.width, size.height)
-                                        lineTo(0f, size.height)
-                                        close()
-                                    }
-                                drawPath(wave, color = waveTint)
-                            }
-                        },
+                    .drawCvWaveAccents(
+                        color1 = bannerContent.copy(alpha = 0.06f),
+                        color2 = tokens.bannerAccent.copy(alpha = 0.14f),
+                        color3 = tokens.cvPurple.copy(alpha = 0.12f),
                     ).padding(18.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
@@ -359,45 +311,26 @@ private fun UnitHeader(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.SpaceBetween,
             ) {
-                if (modern) {
-                    Surface(
-                        shape = CircleShape,
-                        color = bannerContent.copy(alpha = 0.14f),
-                        border = BorderStroke(1.dp, bannerContent.copy(alpha = 0.28f)),
-                        modifier = Modifier.weight(1f, fill = false).padding(end = 10.dp),
-                    ) {
-                        Row(
-                            modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(6.dp),
-                        ) {
-                            Text(
-                                text = "${pathUnit.completedCount}/$total",
-                                style = MaterialTheme.typography.titleSmall,
-                                fontWeight = FontWeight.Bold,
-                                color = tokens.bannerAccent,
-                            )
-                            Text(
-                                text =
-                                    pluralStringResource(
-                                        R.plurals.learn_unit_progress,
-                                        total,
-                                        pathUnit.completedCount,
-                                        total,
-                                    ),
-                                style = MaterialTheme.typography.labelSmall,
-                                color = bannerContent.copy(alpha = 0.92f),
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis,
-                            )
-                        }
-                    }
-                } else {
+                val progressDesc =
+                    pluralStringResource(R.plurals.learn_unit_progress, total, pathUnit.completedCount, total)
+                Surface(
+                    shape = CircleShape,
+                    color = bannerContent.copy(alpha = 0.14f),
+                    border = BorderStroke(1.dp, bannerContent.copy(alpha = 0.28f)),
+                    modifier =
+                        Modifier
+                            .weight(1f, fill = false)
+                            .padding(end = 10.dp)
+                            .semantics { contentDescription = progressDesc },
+                ) {
                     Text(
-                        pluralStringResource(R.plurals.learn_unit_progress, total, pathUnit.completedCount, total),
-                        style = MaterialTheme.typography.labelMedium,
-                        color = bannerContent.copy(alpha = 0.88f),
-                        modifier = Modifier.weight(1f).padding(end = 12.dp),
+                        text = "${pathUnit.completedCount}/$total",
+                        style = MaterialTheme.typography.titleSmall,
+                        fontWeight = FontWeight.Bold,
+                        color = tokens.bannerAccent,
+                        maxLines = 1,
+                        softWrap = false,
+                        modifier = Modifier.padding(horizontal = 14.dp, vertical = 6.dp),
                     )
                 }
                 OutlinedButton(
@@ -510,34 +443,6 @@ private fun LessonNode(
     val lesson = pathLesson.lesson
     val scheme = MaterialTheme.colorScheme
     val baltic = KalbukasTheme.colors
-    val modern = KalbukasTheme.isModern
-    val (container, rim, content, iconRes) =
-        when (pathLesson.status) {
-            LessonStatus.COMPLETED -> {
-                if (modern) {
-                    NodeColors(baltic.success, baltic.pineRim, baltic.onSuccess, R.drawable.ic_check)
-                } else {
-                    NodeColors(scheme.secondary, baltic.pineRim, scheme.onSecondary, R.drawable.ic_check)
-                }
-            }
-
-            LessonStatus.AVAILABLE -> {
-                if (modern) {
-                    NodeColors(baltic.pillInkBg, baltic.bannerAccent, baltic.pillInkFg, R.drawable.ic_play)
-                } else {
-                    NodeColors(scheme.primary, baltic.amberRim, scheme.onPrimary, R.drawable.ic_play)
-                }
-            }
-
-            LessonStatus.LOCKED -> {
-                NodeColors(
-                    baltic.lockedNode,
-                    baltic.lockedRim,
-                    scheme.onSurfaceVariant,
-                    R.drawable.ic_lock,
-                )
-            }
-        }
     val description =
         when (pathLesson.status) {
             LessonStatus.COMPLETED -> stringResource(R.string.learn_lesson_completed, lesson.titleRu)
@@ -554,6 +459,13 @@ private fun LessonNode(
     val isPerfect =
         pathLesson.status == LessonStatus.COMPLETED &&
             (pathLesson.bestAccuracy ?: 0f) >= PERFECT_ACCURACY
+    val outerSize =
+        when {
+            isCurrentFocus -> NODE_FOCUS_OUTER_SIZE
+            pathLesson.status == LessonStatus.AVAILABLE -> NODE_ACTIVE_RING_SIZE + 2.dp
+            pathLesson.status == LessonStatus.COMPLETED -> NODE_COMPLETED_OUTER_SIZE
+            else -> NODE_LOCKED_OUTER_SIZE
+        }
 
     Column(
         modifier =
@@ -566,101 +478,147 @@ private fun LessonNode(
         if (isCurrentFocus) {
             Surface(
                 shape = CircleShape,
-                color = if (modern) baltic.pillYellowBg else scheme.primaryContainer,
-                border =
-                    if (modern) {
-                        null
-                    } else {
-                        BorderStroke(1.dp, scheme.primary.copy(alpha = 0.45f))
-                    },
+                color = baltic.pillInkBg,
                 modifier = Modifier.padding(bottom = 6.dp),
             ) {
-                Text(
-                    text =
-                        if (modern) {
-                            stringResource(R.string.learn_start_badge).uppercase()
-                        } else {
-                            stringResource(R.string.learn_start_badge)
-                        },
-                    style =
-                        if (modern) {
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(6.dp),
+                    modifier = Modifier.padding(horizontal = 11.dp, vertical = 4.dp),
+                ) {
+                    Box(Modifier.size(6.dp).background(baltic.bannerAccent, CircleShape))
+                    Text(
+                        text = stringResource(R.string.learn_start_badge).uppercase(),
+                        style =
                             MaterialTheme.typography.labelSmall.copy(
                                 fontWeight = FontWeight.Bold,
                                 letterSpacing = 0.6.sp,
-                            )
-                        } else {
-                            MaterialTheme.typography.labelSmall
-                        },
-                    color = if (modern) baltic.pillYellowFg else scheme.onPrimaryContainer,
-                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 3.dp),
-                )
+                            ),
+                        color = baltic.pillInkFg,
+                    )
+                }
             }
         }
         Box(
             contentAlignment = Alignment.Center,
-            modifier = Modifier.size(NODE_OUTER_SIZE).scale(pressScale),
+            modifier = Modifier.size(outerSize).scale(pressScale),
         ) {
-            if (isCurrentFocus) {
-                BreathingAmberRing(color = scheme.primary)
-            }
-            // Tactile bottom rim for subtle Baltic depth.
-            Box(
-                modifier =
-                    Modifier
-                        .size(NODE_DISC_SIZE)
-                        .offset { IntOffset(0, (if (pressed) 1.dp else 4.dp).roundToPx()) }
-                        .background(rim, CircleShape),
-            )
-            Box(
-                contentAlignment = Alignment.Center,
-                modifier =
-                    Modifier
-                        .size(NODE_DISC_SIZE)
-                        .offset { IntOffset(0, (if (pressed) 2.dp else 0.dp).roundToPx()) }
-                        .clip(CircleShape)
-                        .background(container, CircleShape)
-                        .then(
-                            if (pathLesson.status == LessonStatus.AVAILABLE) {
-                                Modifier.border(
-                                    2.5.dp,
-                                    if (modern) baltic.bannerAccent else scheme.primaryContainer,
-                                    CircleShape,
-                                )
-                            } else {
-                                Modifier
-                            },
-                        ).clickable(
-                            interactionSource = interactionSource,
-                            indication = LocalIndication.current,
-                            role = Role.Button,
-                            onClick = onClick,
-                        ).semantics { contentDescription = description },
-            ) {
-                Icon(
-                    painterResource(iconRes),
-                    contentDescription = null,
-                    tint = content,
-                    modifier = Modifier.size(30.dp),
-                )
-            }
-            if (isPerfect) {
-                Box(
-                    contentAlignment = Alignment.Center,
-                    modifier =
+            when (pathLesson.status) {
+                LessonStatus.AVAILABLE -> {
+                    if (isCurrentFocus) {
+                        FocusRippleRing(color = scheme.primary)
+                    }
+                    Box(
                         Modifier
-                            .align(Alignment.BottomEnd)
-                            .offset(x = (-2).dp, y = (-2).dp)
-                            .size(24.dp)
-                            .background(scheme.background, CircleShape)
-                            .padding(2.dp)
-                            .background(baltic.gintarai, CircleShape),
-                ) {
-                    Icon(
-                        painterResource(R.drawable.ic_star),
-                        contentDescription = stringResource(R.string.learn_perfect_badge),
-                        tint = scheme.onPrimary,
-                        modifier = Modifier.size(13.dp),
+                            .size(NODE_ACTIVE_RING_SIZE)
+                            .border(1.5.dp, scheme.primary.copy(alpha = 0.28f), CircleShape),
                     )
+                    Box(
+                        contentAlignment = Alignment.Center,
+                        modifier =
+                            Modifier
+                                .size(NODE_ACTIVE_DISC_SIZE)
+                                .clip(CircleShape)
+                                .background(scheme.primary, CircleShape)
+                                .clickable(
+                                    interactionSource = interactionSource,
+                                    indication = LocalIndication.current,
+                                    role = Role.Button,
+                                    onClick = onClick,
+                                ).semantics { contentDescription = description },
+                    ) {
+                        Icon(
+                            painterResource(R.drawable.ic_play),
+                            contentDescription = null,
+                            tint = scheme.onPrimary,
+                            modifier = Modifier.size(30.dp),
+                        )
+                    }
+                }
+
+                LessonStatus.COMPLETED -> {
+                    Box(
+                        contentAlignment = Alignment.Center,
+                        modifier =
+                            Modifier
+                                .size(NODE_COMPLETED_SIZE)
+                                .clip(CircleShape)
+                                .background(scheme.surface, CircleShape)
+                                .border(1.5.dp, baltic.success.copy(alpha = 0.45f), CircleShape)
+                                .clickable(
+                                    interactionSource = interactionSource,
+                                    indication = LocalIndication.current,
+                                    role = Role.Button,
+                                    onClick = onClick,
+                                ).semantics { contentDescription = description },
+                    ) {
+                        Box(
+                            contentAlignment = Alignment.Center,
+                            modifier =
+                                Modifier
+                                    .size(NODE_COMPLETED_CORE_SIZE)
+                                    .background(baltic.success, CircleShape),
+                        ) {
+                            Icon(
+                                painterResource(R.drawable.ic_check),
+                                contentDescription = null,
+                                tint = baltic.onSuccess,
+                                modifier = Modifier.size(26.dp),
+                            )
+                        }
+                    }
+                    if (isPerfect) {
+                        Box(
+                            contentAlignment = Alignment.Center,
+                            modifier =
+                                Modifier
+                                    .align(Alignment.BottomEnd)
+                                    .size(22.dp)
+                                    .background(scheme.background, CircleShape)
+                                    .padding(2.dp)
+                                    .background(baltic.bannerAccent, CircleShape),
+                        ) {
+                            Icon(
+                                painterResource(R.drawable.ic_star),
+                                contentDescription = stringResource(R.string.learn_perfect_badge),
+                                tint = baltic.pillYellowFg,
+                                modifier = Modifier.size(11.dp),
+                            )
+                        }
+                    }
+                }
+
+                LessonStatus.LOCKED -> {
+                    Box(
+                        contentAlignment = Alignment.Center,
+                        modifier =
+                            Modifier
+                                .size(NODE_LOCKED_SIZE)
+                                .clip(CircleShape)
+                                .background(scheme.surface, CircleShape)
+                                .border(1.dp, scheme.outlineVariant, CircleShape)
+                                .clickable(
+                                    interactionSource = interactionSource,
+                                    indication = LocalIndication.current,
+                                    role = Role.Button,
+                                    onClick = onClick,
+                                ).semantics { contentDescription = description },
+                    ) {
+                        Box(
+                            contentAlignment = Alignment.Center,
+                            modifier =
+                                Modifier
+                                    .size(NODE_LOCKED_CORE_SIZE)
+                                    .background(baltic.grayCardBg, CircleShape),
+                        ) {
+                            Icon(
+                                painterResource(R.drawable.ic_lock),
+                                contentDescription = null,
+                                tint = scheme.onSurfaceVariant.copy(alpha = 0.72f),
+                                modifier = Modifier.size(22.dp),
+                            )
+                        }
+                    }
                 }
             }
         }
@@ -686,42 +644,44 @@ private fun LessonNode(
 }
 
 @Composable
-private fun BreathingAmberRing(color: Color) {
-    val transition = rememberInfiniteTransition(label = "node-halo")
-    val pulse by transition.animateFloat(
+private fun FocusRippleRing(color: Color) {
+    val transition = rememberInfiniteTransition(label = "node-ripple")
+    val progress by transition.animateFloat(
         initialValue = 0f,
         targetValue = 1f,
         animationSpec =
             infiniteRepeatable(
-                tween(KalbukasMotion.PULSE_MS, easing = KalbukasMotion.Emphasized),
-                RepeatMode.Reverse,
+                animation = tween(KalbukasMotion.PULSE_MS, easing = KalbukasMotion.EmphasizedDecel),
+                repeatMode = RepeatMode.Restart,
             ),
-        label = "node-halo-progress",
+        label = "node-ripple-progress",
     )
-    val scale = 0.98f + pulse * 0.14f
-    val alpha = 0.34f - pulse * 0.24f
+    val scale = 1f + progress * 0.18f
+    val alpha = (1f - progress) * 0.42f
     Box(
         Modifier
-            .scale(scale)
-            .size(NODE_HALO_BASE_SIZE)
-            .border(3.dp, color.copy(alpha = alpha), CircleShape),
+            .size(NODE_ACTIVE_RING_SIZE)
+            .graphicsLayer {
+                scaleX = scale
+                scaleY = scale
+                this.alpha = alpha
+            }.border(1.5.dp, color, CircleShape),
     )
 }
-
-private data class NodeColors(
-    val container: Color,
-    val rim: Color,
-    val content: Color,
-    val iconRes: Int,
-)
 
 private val LABEL_RESERVED_WIDTH = 196.dp
 private val LABEL_MAX_WIDTH = 176.dp
 private val MAX_ZIGZAG_OFFSET = 64.dp
 private val CONNECTOR_HEIGHT = 28.dp
-private val NODE_OUTER_SIZE = 92.dp
-private val NODE_HALO_BASE_SIZE = 76.dp
-private val NODE_DISC_SIZE = 68.dp
+private val NODE_FOCUS_OUTER_SIZE = 92.dp
+private val NODE_ACTIVE_RING_SIZE = 76.dp
+private val NODE_ACTIVE_DISC_SIZE = 68.dp
+private val NODE_COMPLETED_OUTER_SIZE = 68.dp
+private val NODE_COMPLETED_SIZE = 64.dp
+private val NODE_COMPLETED_CORE_SIZE = 52.dp
+private val NODE_LOCKED_OUTER_SIZE = 62.dp
+private val NODE_LOCKED_SIZE = 60.dp
+private val NODE_LOCKED_CORE_SIZE = 48.dp
 private const val PERFECT_ACCURACY = 0.999f
 
 private val previewState =

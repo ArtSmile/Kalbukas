@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Monochrome adaptive icon layer: waving tricolor with clean gaps between bands and fold. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Back wave: red stripe -->
+    <path
+        android:fillColor="#FF000000"
+        android:pathData="M52.35,58.15 C55.60,65.70 66.85,66.65 75.70,61.47 C73.70,59.95 71.95,57.95 71.08,55.70 C68.25,56.82 64.90,57.10 62.55,56.85 L62.95,59.05 C60.10,58.05 56.20,57.85 52.35,58.15 Z" />
+
+    <!-- Back wave: green stripe -->
+    <path
+        android:fillColor="#FF000000"
+        android:pathData="M61.85,47.85 C65.15,48.20 68.10,47.80 70.62,46.40 C70.25,49.25 70.35,52.00 70.82,54.45 C68.20,55.58 65.10,55.85 62.40,55.60 L61.85,47.85 Z" />
+
+    <!-- Back wave: yellow stripe -->
+    <path
+        android:fillColor="#FF000000"
+        android:pathData="M60.45,39.40 C65.10,40.55 69.90,39.95 73.75,37.25 C72.30,39.95 71.30,42.55 70.82,45.05 C68.00,46.60 64.55,46.95 61.55,46.50 L60.45,39.40 Z" />
+
+    <!-- Front wave: red stripe -->
+    <path
+        android:fillColor="#FF000000"
+        android:pathData="M38.55,50.85 L39.80,57.85 C46.55,55.25 55.60,55.20 60.85,57.60 L60.35,51.45 C54.90,48.10 45.40,48.05 38.55,50.85 Z" />
+
+    <!-- Front wave: green stripe -->
+    <path
+        android:fillColor="#FF000000"
+        android:pathData="M37.00,42.65 L38.30,49.60 C45.00,46.90 54.40,46.95 60.05,50.15 L59.30,43.75 C53.40,39.35 43.80,39.35 37.00,42.65 Z" />
+
+    <!-- Front wave: yellow stripe -->
+    <path
+        android:fillColor="#FF000000"
+        android:pathData="M35.35,34.40 L36.75,41.40 C43.45,38.10 53.15,38.15 59.10,42.45 L58.10,36.25 C52.00,31.55 42.30,31.65 35.35,34.40 Z" />
+
+    <!-- Flagpole shaft -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M34.27,32.61 L43.16,79.10"
+        android:strokeColor="#FF000000"
+        android:strokeLineCap="round"
+        android:strokeWidth="2.65" />
+
+    <!-- Spherical finial -->
+    <path
+        android:fillColor="#FF000000"
+        android:pathData="M34.03,29.57 a1.95,1.95 0 1,0 0,3.90 a1.95,1.95 0 1,0 0,-3.90 Z" />
+</vector>

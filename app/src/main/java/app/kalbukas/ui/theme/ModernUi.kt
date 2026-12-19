@@ -3,9 +3,7 @@ package app.kalbukas.ui.theme
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.ButtonColors
 import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.graphics.Color
@@ -14,26 +12,20 @@ import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 
-/** Shared Look & Feel helpers translating ArtSmile/CV design cues for the Modern theme. */
+/** Shared Look & Feel helpers for Kalbukas's unified CV-inspired design system. */
 object ModernUi {
-    @Composable
-    @ReadOnlyComposable
-    fun cardElevation(classic: Dp = 1.dp): Dp = if (KalbukasTheme.isModern) 0.dp else classic
+    fun cardElevation(
+        @Suppress("UNUSED_PARAMETER") default: Dp = 0.dp,
+    ): Dp = 0.dp
 
-    @Composable
-    @ReadOnlyComposable
-    fun pillButtonShape(): Shape = if (KalbukasTheme.isModern) CircleShape else MaterialTheme.shapes.medium
+    fun pillButtonShape(): Shape = CircleShape
 
     @Composable
     fun primaryPillColors(): ButtonColors =
-        if (KalbukasTheme.isModern) {
-            ButtonDefaults.buttonColors(
-                containerColor = KalbukasTheme.colors.pillInkBg,
-                contentColor = KalbukasTheme.colors.pillInkFg,
-            )
-        } else {
-            ButtonDefaults.buttonColors()
-        }
+        ButtonDefaults.buttonColors(
+            containerColor = KalbukasTheme.colors.pillInkBg,
+            contentColor = KalbukasTheme.colors.pillInkFg,
+        )
 
     /** Subtle layered corner wave ribbons echoing ArtSmile/CV's `.pl-waves` / `.liquid-waves`. */
     fun Modifier.drawCvWaveAccents(

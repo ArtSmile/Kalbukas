@@ -7,14 +7,11 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
-import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
@@ -64,12 +61,10 @@ import app.kalbukas.domain.model.CaseInfo
 import app.kalbukas.domain.model.GrammaticalCase
 import app.kalbukas.domain.model.ThemeMode
 import app.kalbukas.domain.repository.CaseLabRepository
-import app.kalbukas.ui.components.CaseAvatar
 import app.kalbukas.ui.components.PlaceholderContent
 import app.kalbukas.ui.components.TintedPill
 import app.kalbukas.ui.components.rememberKalbukasHaptics
 import app.kalbukas.ui.theme.KalbukasTheme
-import app.kalbukas.ui.theme.ModernUi
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -229,8 +224,8 @@ private fun CaseHeroCard(
         modifier = Modifier.fillMaxWidth(),
     ) {
         Column(Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
-                CaseAvatar(info.case, size = 56.dp)
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                Box(Modifier.size(12.dp).background(color, CircleShape))
                 Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                     Text(info.name, style = MaterialTheme.typography.headlineSmall, color = color)
                     Text(
@@ -310,28 +305,22 @@ private fun EndingsTable(
     color: Color,
 ) {
     val scheme = MaterialTheme.colorScheme
-    val modern = KalbukasTheme.isModern
     Surface(
         shape = MaterialTheme.shapes.large,
         color = scheme.surface,
         border = BorderStroke(1.dp, scheme.outlineVariant),
-        shadowElevation = ModernUi.cardElevation(1.dp),
+        shadowElevation = 0.dp,
         modifier = Modifier.fillMaxWidth(),
     ) {
-        Row(Modifier.height(IntrinsicSize.Min)) {
-            if (!modern) {
-                Box(Modifier.width(6.dp).fillMaxHeight().background(color))
+        Column(Modifier.fillMaxWidth()) {
+            Box(Modifier.fillMaxWidth().background(color.copy(alpha = 0.12f))) {
+                EndingHeaderRow()
             }
-            Column(Modifier.weight(1f)) {
-                Box(Modifier.fillMaxWidth().background(color.copy(alpha = 0.12f))) {
-                    EndingHeaderRow()
-                }
-                endings.forEachIndexed { index, ending ->
-                    HorizontalDivider(color = scheme.outlineVariant.copy(alpha = 0.6f))
-                    val rowBg = if (index % 2 == 1) scheme.surfaceContainerLow else scheme.surface
-                    Box(Modifier.fillMaxWidth().background(rowBg)) {
-                        EndingDataRow(ending, color)
-                    }
+            endings.forEachIndexed { index, ending ->
+                HorizontalDivider(color = scheme.outlineVariant.copy(alpha = 0.6f))
+                val rowBg = if (index % 2 == 1) scheme.surfaceContainerLow else scheme.surface
+                Box(Modifier.fillMaxWidth().background(rowBg)) {
+                    EndingDataRow(ending, color)
                 }
             }
         }

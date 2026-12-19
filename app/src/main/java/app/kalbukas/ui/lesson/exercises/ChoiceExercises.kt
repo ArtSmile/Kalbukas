@@ -60,6 +60,7 @@ import app.kalbukas.ui.components.CaseTagPill
 import app.kalbukas.ui.components.grammaticalCaseFromTag
 import app.kalbukas.ui.components.lithuanianName
 import app.kalbukas.ui.components.rememberKalbukasHaptics
+import app.kalbukas.ui.components.russianName
 import app.kalbukas.ui.lesson.CurrentExercise
 import app.kalbukas.ui.theme.KalbukasMotion
 import app.kalbukas.ui.theme.KalbukasTheme
@@ -85,7 +86,7 @@ fun ClozeChoiceContent(
             grammaticalCaseFromTag(exercise.grammarTag)?.let { grammaticalCase ->
                 CaseTagPill(
                     case = grammaticalCase,
-                    label = "${grammaticalCase.lithuanianName()} · ${grammaticalCase.code}",
+                    label = "${grammaticalCase.lithuanianName()} · ${grammaticalCase.russianName()}",
                 )
             }
             ClozeSentence(exercise, filled = selected?.let { options[it] }, env = env)

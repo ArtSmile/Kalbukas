@@ -237,7 +237,6 @@ class BackupManager
                                 reminderMinuteOfDay = settings.reminderMinuteOfDay,
                                 notificationsEnabled = settings.notificationsEnabled,
                                 themeMode = settings.themeMode.name,
-                                colorTheme = settings.colorTheme,
                                 speakingEnabled = settings.speakingEnabled,
                                 onboardingDone = settings.onboardingDone,
                                 autoCheckUpdates = settings.autoCheckUpdates,
@@ -458,7 +457,6 @@ class BackupManager
                     notificationsEnabled = s.notificationsEnabled,
                     themeMode =
                         ThemeMode.entries.firstOrNull { e -> e.name == s.themeMode } ?: ThemeMode.SYSTEM,
-                    colorTheme = s.colorTheme,
                     speakingEnabled = s.speakingEnabled,
                     onboardingDone = s.onboardingDone,
                     autoCheckUpdates = s.autoCheckUpdates,

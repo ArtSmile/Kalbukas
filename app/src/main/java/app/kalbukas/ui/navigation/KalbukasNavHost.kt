@@ -9,9 +9,6 @@ import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.Icon
-import androidx.compose.material3.NavigationBar
-import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
@@ -24,7 +21,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.navigation.NavDestination
 import androidx.navigation.NavDestination.Companion.hasRoute
@@ -46,7 +42,6 @@ import app.kalbukas.ui.profile.ProfileScreenRoute
 import app.kalbukas.ui.review.ReviewScreenRoute
 import app.kalbukas.ui.stories.StoriesScreenRoute
 import app.kalbukas.ui.theme.KalbukasMotion
-import app.kalbukas.ui.theme.KalbukasTheme
 import app.kalbukas.ui.update.UpdateAvailableBanner
 import app.kalbukas.ui.update.UpdateDetailsDialog
 import app.kalbukas.ui.update.rememberApkInstallLauncher
@@ -112,23 +107,10 @@ fun KalbukasApp(
         snackbarHost = { SnackbarHost(snackbarHostState) },
         bottomBar = {
             if (showBottomBar) {
-                if (KalbukasTheme.isModern) {
-                    ModernFloatingNavBar(
-                        isSelected = { currentDestination.isOn(it) },
-                        onSelect = { navController.navigateToTab(it) },
-                    )
-                } else {
-                    NavigationBar {
-                        TopLevelDestination.entries.forEach { destination ->
-                            NavigationBarItem(
-                                selected = currentDestination.isOn(destination),
-                                onClick = { navController.navigateToTab(destination) },
-                                icon = { Icon(painterResource(destination.icon), contentDescription = null) },
-                                label = { Text(stringResource(destination.label)) },
-                            )
-                        }
-                    }
-                }
+                ModernFloatingNavBar(
+                    isSelected = { currentDestination.isOn(it) },
+                    onSelect = { navController.navigateToTab(it) },
+                )
             }
         },
     ) { padding ->
