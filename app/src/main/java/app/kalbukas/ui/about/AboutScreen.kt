@@ -68,6 +68,7 @@ import javax.inject.Inject
 data class AboutUiState(
     val attribution: String = "",
     val voiceLicense: String = "",
+    val supertonicLicense: String = "",
 )
 
 /** Shows the voice licence and attribution that NewGenLTU Open RAIL-D requires us to ship (SPEC.md ADR-3). */
@@ -88,6 +89,8 @@ class AboutViewModel
                         AboutUiState(
                             attribution = runCatching { assets.readText("licenses/ATTRIBUTION.md") }.getOrDefault(""),
                             voiceLicense = runCatching { assets.readText("licenses/LICENSE-VOICE") }.getOrDefault(""),
+                            supertonicLicense =
+                                runCatching { assets.readText("licenses/LICENSE-SUPERTONIC") }.getOrDefault(""),
                         )
                     }
             }
@@ -114,6 +117,7 @@ fun AboutScreen(
     val scheme = MaterialTheme.colorScheme
     val baltic = KalbukasTheme.colors
     var licenseExpanded by rememberSaveable { mutableStateOf(true) }
+    var supertonicExpanded by rememberSaveable { mutableStateOf(false) }
 
     Scaffold(
         modifier = modifier,
@@ -274,6 +278,47 @@ fun AboutScreen(
                     )
                 }
             }
+
+            if (state.supertonicLicense.isNotBlank()) {
+                Heading(stringResource(R.string.about_supertonic_license))
+                OutlinedButton(
+                    onClick = {
+                        haptics.tap()
+                        supertonicExpanded = !supertonicExpanded
+                    },
+                    shape = MaterialTheme.shapes.medium,
+                    modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
+                ) {
+                    Text(
+                        stringResource(
+                            if (supertonicExpanded) {
+                                R.string.about_license_toggle_hide
+                            } else {
+                                R.string.about_license_toggle_show
+                            },
+                        ),
+                    )
+                }
+                AnimatedVisibility(
+                    visible = supertonicExpanded,
+                    enter = expandVertically() + fadeIn(),
+                    exit = shrinkVertically(),
+                ) {
+                    Surface(
+                        shape = MaterialTheme.shapes.large,
+                        color = scheme.surface,
+                        border = BorderStroke(1.dp, scheme.outlineVariant),
+                        modifier = Modifier.fillMaxWidth(),
+                    ) {
+                        Text(
+                            state.supertonicLicense,
+                            Modifier.horizontalScroll(rememberScrollState()).padding(16.dp),
+                            style = MaterialTheme.typography.bodySmall,
+                            fontFamily = FontFamily.Monospace,
+                        )
+                    }
+                }
+            }
         }
     }
 }
@@ -295,6 +340,9 @@ private val previewAbout =
         voiceLicense =
             "NewGenLTU Open RAIL-D License 1.0\n" +
                 "Full license text shipped in assets/licenses/LICENSE-VOICE.",
+        supertonicLicense =
+            "BigScience Open RAIL-M License\n" +
+                "Full license text shipped in assets/licenses/LICENSE-SUPERTONIC.",
     )
 
 @Preview(name = "Light 360dp", widthDp = 360, showBackground = true)

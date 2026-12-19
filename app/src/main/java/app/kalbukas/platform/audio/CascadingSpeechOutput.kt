@@ -7,6 +7,7 @@ import android.media.MediaPlayer
 import android.speech.tts.TextToSpeech
 import android.speech.tts.UtteranceProgressListener
 import androidx.annotation.MainThread
+import app.kalbukas.domain.audio.ClipKey
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -39,9 +40,12 @@ class CascadingSpeechOutput
         private var tts: TextToSpeech? = null
         private var pendingTts: Pair<String, Float>? = null
 
-        override fun sourceFor(text: String): VoiceSource =
+        override fun sourceFor(
+            text: String,
+            voice: String,
+        ): VoiceSource =
             when {
-                clips.assetPath(text) != null -> {
+                clips.assetPath(text, voice) != null -> {
                     VoiceSource.INGUTE_CLIP
                 }
 
@@ -58,10 +62,11 @@ class CascadingSpeechOutput
         override fun speak(
             text: String,
             speed: Float,
+            voice: String,
         ) {
             stop()
             val rate = speed.coerceIn(MIN_SPEED, MAX_SPEED)
-            val asset = clips.assetPath(text)
+            val asset = clips.assetPath(text, voice)
             if (asset != null) {
                 playClip(text, asset, rate)
             } else {

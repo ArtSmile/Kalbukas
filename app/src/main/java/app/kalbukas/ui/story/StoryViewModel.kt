@@ -3,6 +3,8 @@ package app.kalbukas.ui.story
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import app.kalbukas.domain.audio.ClipKey
+import app.kalbukas.domain.audio.StoryVoices
 import app.kalbukas.domain.model.CaseInfo
 import app.kalbukas.domain.model.GrammaticalCase
 import app.kalbukas.domain.model.NewCard
@@ -111,12 +113,17 @@ class StoryViewModel
             }
         }
 
-        fun speak(text: String) {
-            stopAll()
-            speech.speak(text, speed)
-        }
+        fun speak(text: String) = speakWithVoice(text, ClipKey.DEFAULT_VOICE)
 
-        fun playLine(line: StoryLine) = speak(line.lt)
+        fun playLine(line: StoryLine) = speakWithVoice(line.lt, StoryVoices.voiceForSpeaker(line.speaker))
+
+        private fun speakWithVoice(
+            text: String,
+            voice: String,
+        ) {
+            stopAll()
+            speech.speak(text, speed, voice)
+        }
 
         /** Reads the story line by line; the screen highlights the line being spoken. */
         fun playAll() {
@@ -126,7 +133,7 @@ class StoryViewModel
             playJob =
                 viewModelScope.launch {
                     for (line in lines) {
-                        if (!speakAndWait(line.lt)) break
+                        if (!speakAndWait(line.lt, StoryVoices.voiceForSpeaker(line.speaker))) break
                         delay(PAUSE_BETWEEN_LINES_MS)
                     }
                     mutableState.update { it.copy(playingAll = false) }
@@ -140,9 +147,12 @@ class StoryViewModel
             mutableState.update { it.copy(playingAll = false) }
         }
 
-        private suspend fun speakAndWait(text: String): Boolean {
-            if (speech.sourceFor(text) == VoiceSource.NONE) return false
-            speech.speak(text, speed)
+        private suspend fun speakAndWait(
+            text: String,
+            voice: String,
+        ): Boolean {
+            if (speech.sourceFor(text, voice) == VoiceSource.NONE) return false
+            speech.speak(text, speed, voice)
             withTimeoutOrNull(START_TIMEOUT_MS) { speech.speaking.first { it == text } } ?: return false
             withTimeoutOrNull(LINE_TIMEOUT_MS) { speech.speaking.first { it != text } }
             return true

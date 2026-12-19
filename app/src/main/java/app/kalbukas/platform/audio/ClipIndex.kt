@@ -20,9 +20,10 @@ data class ClipIndexDto(
 data class ClipEntryDto(
     val f: String,
     val t: String,
+    val v: String? = null,
 )
 
-/** Which Lithuanian texts have a pre-rendered Ingutė clip. Loaded once, on first use. */
+/** Which Lithuanian texts have a pre-rendered clip. Loaded once, on first use. */
 @Singleton
 class ClipIndex
     @Inject
@@ -38,8 +39,24 @@ class ClipIndex
         /** Asset paths of all indexed clips. */
         val assetPaths: List<String> get() = clips.values.map { "$ROOT${it.f}" }
 
-        /** Asset path (under `assets/`) of the clip for [text], or null when there is none. */
-        fun assetPath(text: String): String? = clips[ClipKey.of(text)]?.let { "$ROOT${it.f}" }
+        /**
+         * Asset path (under `assets/`) of the clip for [text] in [voice], falling back to the default Ingutė voice
+         * if a character-specific clip is absent, or null when there is none.
+         */
+        fun assetPath(
+            text: String,
+            voice: String = ClipKey.DEFAULT_VOICE,
+        ): String? {
+            val exact = clips[ClipKey.of(text, voice)]
+            val entry = exact ?: if (voice != ClipKey.DEFAULT_VOICE) clips[ClipKey.of(text)] else null
+            return entry?.let { "$ROOT${it.f}" }
+        }
+
+        /** True only when an exact clip exists for [text] in [voice] (without falling back to the default voice). */
+        fun hasExactClip(
+            text: String,
+            voice: String = ClipKey.DEFAULT_VOICE,
+        ): Boolean = clips[ClipKey.of(text, voice)] != null
 
         private companion object {
             const val ROOT = "audio/"

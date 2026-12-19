@@ -226,7 +226,8 @@
     <!-- About -->
     <string name="about_version">Версия %1$s</string>
     <string name="about_body">Kalbukas работает полностью офлайн: без аккаунтов, рекламы и аналитики. Весь прогресс хранится только на этом устройстве.</string>
-    <string name="about_voice_license">Лицензия голоса (NewGenLTU Open RAIL-D)</string>
+    <string name="about_voice_license">Лицензия голосов Ingutė (NewGenLTU Open RAIL-D)</string>
+    <string name="about_supertonic_license">Лицензия Supertonic 3 (BigScience Open RAIL-M)</string>
     <string name="about_attribution">Атрибуция</string>
 
     <!-- Smart review (FSRS) -->
@@ -457,14 +458,14 @@
     <string name="onboarding_goal_title">Ежедневная цель</string>
     <string name="onboarding_goal_option">%1$d XP</string>
     <string name="onboarding_ai_title">Голос синтезирован ИИ</string>
-    <string name="onboarding_ai_body">Литовские фразы озвучены моделью Ingutė (Piper) заранее — это не запись живого человека.</string>
+    <string name="onboarding_ai_body">Литовские фразы озвучены заранее ИИ-моделями Ingutė, Reginutė (Piper) и Supertonic 3 — это не записи живых людей.</string>
     <string name="onboarding_notifications">Включить напоминания</string>
     <string name="onboarding_notifications_on">Напоминания включены</string>
     <string name="onboarding_start">Начать обучение</string>
 
     <string name="about_offline_badge">100% офлайн · без рекламы и аналитики</string>
     <string name="about_ai_disclosure_title">Синтезированный голос</string>
-    <string name="about_ai_disclosure_body">Все литовские аудиозаписи созданы заранее ИИ-моделью Ingutė (lt_LT-ingute-medium, Piper), а не живым диктором. Лицензия NewGenLTU Open RAIL-D 1.0.</string>
+    <string name="about_ai_disclosure_body">Все литовские аудиозаписи созданы заранее ИИ-моделями Ingutė и Reginutė (Piper) для женских ролей и словаря, а также Supertonic 3 (M2/M3) для мужских ролей и рассказчика в историях. Лицензии: NewGenLTU Open RAIL-D 1.0, CC BY 4.0 и BigScience Open RAIL-M.</string>
     <string name="about_license_toggle_show">Показать полный текст лицензии</string>
     <string name="about_license_toggle_hide">Скрыть текст лицензии</string>
 

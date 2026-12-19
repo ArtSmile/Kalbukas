@@ -34,4 +34,26 @@ class ClipKeyTest {
         assertThat(ClipKey.of("\u00A0Labas\u00A0\u2007\u202F\t\n\rrytas!\u00A0")).isEqualTo(expected)
         assertThat(ClipKey.normalize("   \u00A0\t ")).isEmpty()
     }
+
+    @Test
+    fun `non-default voice hashes separately from default voice`() {
+        val ingute = ClipKey.of("Labas rytas!")
+        val reginute = ClipKey.of("Labas rytas!", StoryVoices.REGINUTE)
+        val narrator = ClipKey.of("Labas rytas!", StoryVoices.NARRATOR)
+        assertThat(ClipKey.of("Labas rytas!", StoryVoices.DEFAULT)).isEqualTo(ingute)
+        assertThat(reginute).isNotEqualTo(ingute)
+        assertThat(narrator).isNotEqualTo(ingute)
+        assertThat(narrator).isNotEqualTo(reginute)
+        assertThat(reginute).matches("[0-9a-f]{16}")
+    }
+
+    @Test
+    fun `story speaker roles map to distinct voices`() {
+        assertThat(StoryVoices.voiceForSpeaker("Pasakotojas")).isEqualTo(StoryVoices.NARRATOR)
+        assertThat(StoryVoices.voiceForSpeaker("Padavėja")).isEqualTo(StoryVoices.REGINUTE)
+        assertThat(StoryVoices.voiceForSpeaker("Pardavėja")).isEqualTo(StoryVoices.REGINUTE)
+        assertThat(StoryVoices.voiceForSpeaker("Praeivė")).isEqualTo(StoryVoices.REGINUTE)
+        assertThat(StoryVoices.voiceForSpeaker("Turistas")).isEqualTo(StoryVoices.MALE_YOUNG)
+        assertThat(StoryVoices.voiceForSpeaker("Rūta")).isEqualTo(StoryVoices.DEFAULT)
+    }
 }

@@ -9,6 +9,7 @@ import app.kalbukas.data.content.ContentImporter
 import app.kalbukas.data.repository.CaseLabRepositoryImpl
 import app.kalbukas.data.repository.LessonRepositoryImpl
 import app.kalbukas.data.repository.StoryRepositoryImpl
+import app.kalbukas.domain.audio.StoryVoices
 import app.kalbukas.domain.model.CheatSheetBlock
 import app.kalbukas.domain.model.ClozeExercise
 import app.kalbukas.domain.model.DialogueChoiceExercise
@@ -92,7 +93,10 @@ class ClipCoverageTest {
             val stories = StoryRepositoryImpl(db, Clock.systemUTC())
             listOf("s01", "s02", "s03").forEach { id ->
                 stories.getStory(id)!!.lines.forEach { line ->
-                    phrases += line.lt
+                    val voice = StoryVoices.voiceForSpeaker(line.speaker)
+                    assertWithMessage("story $id ${line.id} voice=$voice clip for «${line.lt}»")
+                        .that(index.hasExactClip(line.lt, voice))
+                        .isTrue()
                     phrases += line.tokens.filter { it.isWord }.map { it.text }
                 }
             }

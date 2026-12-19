@@ -376,11 +376,15 @@ class LessonViewModelTest {
         override val systemTtsStatus: StateFlow<SystemTtsStatus> = MutableStateFlow(SystemTtsStatus.READY)
         override val bundledClipCount = 0
 
-        override fun sourceFor(text: String) = VoiceSource.INGUTE_CLIP
+        override fun sourceFor(
+            text: String,
+            voice: String,
+        ) = VoiceSource.INGUTE_CLIP
 
         override fun speak(
             text: String,
             speed: Float,
+            voice: String,
         ) {
             log += text
         }
