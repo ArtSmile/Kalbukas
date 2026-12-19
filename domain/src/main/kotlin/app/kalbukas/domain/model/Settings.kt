@@ -19,6 +19,7 @@ data class UserSettings(
     val colorTheme: String = DEFAULT_COLOR_THEME,
     val speakingEnabled: Boolean = true,
     val onboardingDone: Boolean = false,
+    val autoCheckUpdates: Boolean = true,
 ) {
     companion object {
         const val DEFAULT_COLOR_THEME = "default"

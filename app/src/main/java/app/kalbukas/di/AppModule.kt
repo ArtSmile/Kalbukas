@@ -6,6 +6,7 @@ import androidx.datastore.preferences.core.PreferenceDataStoreFactory
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.preferencesDataStoreFile
 import androidx.room.Room
+import app.kalbukas.BuildConfig
 import app.kalbukas.data.content.AndroidAssetSource
 import app.kalbukas.data.content.AssetSource
 import app.kalbukas.data.content.ContentImporter
@@ -49,8 +50,13 @@ import app.kalbukas.domain.repository.SettingsRepository
 import app.kalbukas.domain.repository.ShopRepository
 import app.kalbukas.domain.repository.StoryRepository
 import app.kalbukas.domain.repository.StreakRepository
+import app.kalbukas.domain.update.AppUpdateManager
 import app.kalbukas.platform.audio.CascadingSpeechOutput
 import app.kalbukas.platform.audio.SpeechOutput
+import app.kalbukas.platform.update.AppUpdateManagerImpl
+import app.kalbukas.platform.update.GitHubReleaseClient
+import app.kalbukas.platform.update.HttpUrlConnectionUpdateClient
+import app.kalbukas.platform.update.UpdateHttpClient
 import dagger.Binds
 import dagger.Module
 import dagger.Provides
@@ -124,6 +130,24 @@ object AppModule {
         @ApplicationContext context: Context,
     ): DataStore<Preferences> =
         PreferenceDataStoreFactory.create { context.preferencesDataStoreFile("streak") }
+
+    @Provides
+    @Singleton
+    fun updateHttpClient(
+        @IoDispatcher io: CoroutineDispatcher,
+    ): UpdateHttpClient =
+        HttpUrlConnectionUpdateClient(
+            userAgent = "Kalbukas/${BuildConfig.VERSION_NAME}",
+            io = io,
+        )
+
+    @Provides
+    @Singleton
+    fun gitHubReleaseClient(httpClient: UpdateHttpClient): GitHubReleaseClient =
+        GitHubReleaseClient(
+            repo = BuildConfig.UPDATE_REPO,
+            httpClient = httpClient,
+        )
 }
 
 @Module
@@ -164,4 +188,8 @@ abstract class BindingsModule {
     @Binds
     @Singleton
     abstract fun streak(impl: StreakStore): StreakRepository
+
+    @Binds
+    @Singleton
+    abstract fun appUpdateManager(impl: AppUpdateManagerImpl): AppUpdateManager
 }

@@ -36,7 +36,13 @@ class BackupManagerTest {
         runBlocking {
             val db1 = inMemoryDatabase()
             val settings1 =
-                FakeSettings(UserSettings(answerStrictness = AnswerStrictness.STRICT, themeMode = ThemeMode.DARK))
+                FakeSettings(
+                    UserSettings(
+                        answerStrictness = AnswerStrictness.STRICT,
+                        themeMode = ThemeMode.DARK,
+                        autoCheckUpdates = false,
+                    ),
+                )
             val streak1 = FakeStreak(StreakState(7, 14, "2026-12-19"))
             val hearts1 = FakeHearts(HeartsState(3, now))
             db1.lessonProgressDao().upsert(LessonProgressEntity("u01.l01", "COMPLETED", 1.0f, 2, 100L))
@@ -72,6 +78,7 @@ class BackupManagerTest {
             assertThat(db2.storyProgressDao().get("s01")?.bestCorrect).isEqualTo(3)
             assertThat(settings2.settings.first().answerStrictness).isEqualTo(AnswerStrictness.STRICT)
             assertThat(settings2.settings.first().themeMode).isEqualTo(ThemeMode.DARK)
+            assertThat(settings2.settings.first().autoCheckUpdates).isFalse()
             assertThat(streak2.streak.first()).isEqualTo(StreakState(7, 14, "2026-12-19"))
             assertThat(hearts2.load()?.hearts).isEqualTo(3)
             db2.close()

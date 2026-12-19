@@ -463,11 +463,45 @@
     <string name="onboarding_notifications_on">Напоминания включены</string>
     <string name="onboarding_start">Начать обучение</string>
 
-    <string name="about_offline_badge">100% офлайн · без рекламы и аналитики</string>
+    <string name="about_offline_badge">Обучение 100% офлайн · без рекламы и аналитики</string>
     <string name="about_ai_disclosure_title">Синтезированный голос</string>
     <string name="about_ai_disclosure_body">Все литовские аудиозаписи созданы заранее ИИ-моделями Ingutė и Reginutė (Piper) для женских ролей и словаря, а также Supertonic 3 (M2/M3) для мужских ролей и рассказчика в историях. Лицензии: NewGenLTU Open RAIL-D 1.0, CC BY 4.0 и BigScience Open RAIL-M.</string>
     <string name="about_license_toggle_show">Показать полный текст лицензии</string>
     <string name="about_license_toggle_hide">Скрыть текст лицензии</string>
+
+    <!-- OTA updates (GitHub Releases) -->
+    <string name="settings_section_updates">Обновления</string>
+    <string name="settings_updates_auto_title">Проверять автоматически</string>
+    <string name="settings_updates_auto_body">Раз в сутки проверять новые релизы на GitHub.</string>
+    <string name="settings_updates_version">Текущая версия: %1$s</string>
+    <string name="settings_updates_check">Проверить обновления</string>
+    <string name="settings_updates_checking">Проверяем…</string>
+    <string name="settings_updates_up_to_date">Установлена последняя версия (%1$s)</string>
+    <string name="settings_updates_available">Доступна версия %1$s</string>
+    <string name="settings_updates_download">Скачать и установить</string>
+    <string name="settings_updates_install">Установить</string>
+    <string name="settings_updates_retry">Повторить</string>
+    <string name="settings_updates_later">Позже</string>
+    <string name="settings_updates_downloading">Загрузка… %1$d%%</string>
+    <string name="settings_updates_downloading_unknown">Загрузка…</string>
+    <string name="settings_updates_ready">Обновление %1$s готово к установке</string>
+    <string name="settings_updates_size">Размер APK: %1$s МБ</string>
+    <string name="settings_updates_checksum_ok">Проверка SHA-256 включена</string>
+    <string name="settings_updates_no_notes">Описание изменений не указано.</string>
+    <string name="update_banner_title">Доступен Kalbukas %1$s</string>
+    <string name="update_banner_ready">Kalbukas %1$s готов к установке</string>
+    <string name="update_banner_action">Обновить</string>
+    <string name="update_banner_dismiss">Скрыть уведомление об обновлении</string>
+    <string name="update_dialog_title">Обновление Kalbukas %1$s</string>
+    <string name="update_perm_title">Разрешить установку обновлений</string>
+    <string name="update_perm_body">Android требует один раз разрешить Kalbukas установку APK из этого источника, чтобы обновления ставились поверх текущей версии без потери прогресса.</string>
+    <string name="update_perm_open_settings">Открыть настройки</string>
+    <string name="update_perm_cancel">Отмена</string>
+    <string name="update_err_network">Не удалось подключиться к GitHub. Проверь интернет и попробуй снова.</string>
+    <string name="update_err_no_apk">В последнем релизе на GitHub пока нет APK-файла.</string>
+    <string name="update_err_checksum">Файл обновления повреждён (не совпал SHA-256). Попробуй скачать ещё раз.</string>
+    <string name="update_err_io">Не удалось сохранить файл обновления на устройстве.</string>
+    <string name="update_err_install">Не удалось открыть установщик Android: %1$s</string>
 
     <!-- Stub screens -->
     <string name="stub_title">Скоро</string>

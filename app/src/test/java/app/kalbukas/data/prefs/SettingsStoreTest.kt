@@ -28,6 +28,7 @@ class SettingsStoreTest {
                     answerStrictness = AnswerStrictness.STRICT,
                     themeMode = ThemeMode.DARK,
                     dailyGoalXp = 50,
+                    autoCheckUpdates = false,
                 )
             }
 
@@ -35,6 +36,7 @@ class SettingsStoreTest {
             assertThat(saved.answerStrictness).isEqualTo(AnswerStrictness.STRICT)
             assertThat(saved.themeMode).isEqualTo(ThemeMode.DARK)
             assertThat(saved.dailyGoalXp).isEqualTo(50)
+            assertThat(saved.autoCheckUpdates).isFalse()
             assertThat(saved.showStress).isFalse()
         }
 

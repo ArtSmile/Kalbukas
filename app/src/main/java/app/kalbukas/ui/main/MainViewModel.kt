@@ -7,6 +7,9 @@ import app.kalbukas.domain.model.UserSettings
 import app.kalbukas.domain.repository.GamificationRepository
 import app.kalbukas.domain.repository.LeagueRepository
 import app.kalbukas.domain.repository.SettingsRepository
+import app.kalbukas.domain.update.AppUpdateManager
+import app.kalbukas.domain.update.ReleaseInfo
+import app.kalbukas.domain.update.UpdateState
 import app.kalbukas.domain.usecase.SyncContentUseCase
 import app.kalbukas.platform.notifications.ReminderScheduler
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -40,6 +43,7 @@ class MainViewModel
         private val league: LeagueRepository,
         private val reminders: ReminderScheduler,
         private val settings: SettingsRepository,
+        private val appUpdateManager: AppUpdateManager,
         private val clock: Clock,
     ) : ViewModel() {
         private val _startup = MutableStateFlow<StartupState>(StartupState.Loading)
@@ -60,8 +64,23 @@ class MainViewModel
                 .map { it.onboardingDone }
                 .stateIn(viewModelScope, SharingStarted.Eagerly, null)
 
+        val updateState: StateFlow<UpdateState> = appUpdateManager.state
+        val dismissedUpdateTag: StateFlow<String?> = appUpdateManager.dismissedTag
+
         init {
             sync()
+        }
+
+        fun downloadUpdate(release: ReleaseInfo) {
+            viewModelScope.launch { appUpdateManager.downloadUpdate(release) }
+        }
+
+        fun checkForUpdatesManual() {
+            viewModelScope.launch { appUpdateManager.checkForUpdates(manual = true) }
+        }
+
+        fun dismissUpdateBanner(tagName: String) {
+            appUpdateManager.dismissBanner(tagName)
         }
 
         fun completeOnboarding(
@@ -92,6 +111,7 @@ class MainViewModel
                         league.sync(now)
                         val s = settings.settings.first()
                         reminders.schedule(s.notificationsEnabled, s.reminderMinuteOfDay)
+                        viewModelScope.launch { appUpdateManager.checkForUpdates(manual = false) }
                         StartupState.Ready
                     } catch (e: CancellationException) {
                         throw e

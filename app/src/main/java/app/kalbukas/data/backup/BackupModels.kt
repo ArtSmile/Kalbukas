@@ -49,6 +49,7 @@ data class BackupSettings(
     val colorTheme: String,
     val speakingEnabled: Boolean,
     val onboardingDone: Boolean,
+    val autoCheckUpdates: Boolean = true,
 )
 
 @Serializable

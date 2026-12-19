@@ -1,3 +1,5 @@
+import java.util.Properties
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
@@ -20,15 +22,66 @@ android {
         applicationId = "app.kalbukas"
         minSdk = 26
         targetSdk = 35
-        versionCode = 1
-        versionName = "0.1.0"
+        versionCode =
+            providers
+                .gradleProperty("kalbukas.versionCode")
+                .map(String::toInt)
+                .orElse(200)
+                .get()
+        versionName =
+            providers
+                .gradleProperty("kalbukas.versionName")
+                .orElse("0.2.0")
+                .get()
+        buildConfigField("String", "UPDATE_REPO", "\"ArtSmile/Kalbukas\"")
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+    }
+
+    val keystoreProps =
+        Properties().apply {
+            val propsFile = rootProject.file("keystore.properties")
+            if (propsFile.isFile) {
+                propsFile.inputStream().use(::load)
+            }
+        }
+    val releaseStorePath =
+        System.getenv("KALBUKAS_KEYSTORE_PATH")
+            ?: keystoreProps.getProperty("storeFile")
+    val releaseStorePassword =
+        System.getenv("KALBUKAS_KEYSTORE_PASSWORD")
+            ?: keystoreProps.getProperty("storePassword")
+    val releaseKeyAlias =
+        System.getenv("KALBUKAS_KEY_ALIAS")
+            ?: keystoreProps.getProperty("keyAlias")
+    val releaseKeyPassword =
+        System.getenv("KALBUKAS_KEY_PASSWORD")
+            ?: keystoreProps.getProperty("keyPassword")
+    val releaseKeystoreFile = releaseStorePath?.takeIf(String::isNotBlank)?.let(::file)
+    val hasReleaseSigning =
+        releaseKeystoreFile != null &&
+            releaseKeystoreFile.isFile &&
+            !releaseStorePassword.isNullOrBlank() &&
+            !releaseKeyAlias.isNullOrBlank() &&
+            !releaseKeyPassword.isNullOrBlank()
+
+    signingConfigs {
+        if (hasReleaseSigning) {
+            create("release") {
+                storeFile = releaseKeystoreFile
+                storePassword = releaseStorePassword
+                keyAlias = releaseKeyAlias
+                keyPassword = releaseKeyPassword
+            }
+        }
     }
 
     buildTypes {
         release {
             isMinifyEnabled = true
             isShrinkResources = true
+            if (hasReleaseSigning) {
+                signingConfig = signingConfigs.getByName("release")
+            }
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
         }
     }

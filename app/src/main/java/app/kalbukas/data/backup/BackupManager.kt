@@ -240,6 +240,7 @@ class BackupManager
                                 colorTheme = settings.colorTheme,
                                 speakingEnabled = settings.speakingEnabled,
                                 onboardingDone = settings.onboardingDone,
+                                autoCheckUpdates = settings.autoCheckUpdates,
                             ),
                         streak = BackupStreak(streak.current, streak.longest, streak.lastActiveDate),
                         hearts = hearts?.let { BackupHearts(it.hearts, it.updatedAt.toEpochMilli()) },
@@ -460,6 +461,7 @@ class BackupManager
                     colorTheme = s.colorTheme,
                     speakingEnabled = s.speakingEnabled,
                     onboardingDone = s.onboardingDone,
+                    autoCheckUpdates = s.autoCheckUpdates,
                 )
             }
             streakRepo.update {

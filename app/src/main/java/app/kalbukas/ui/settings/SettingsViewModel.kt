@@ -6,6 +6,9 @@ import app.kalbukas.data.backup.BackupImportResult
 import app.kalbukas.data.backup.BackupManager
 import app.kalbukas.domain.model.UserSettings
 import app.kalbukas.domain.repository.SettingsRepository
+import app.kalbukas.domain.update.AppUpdateManager
+import app.kalbukas.domain.update.ReleaseInfo
+import app.kalbukas.domain.update.UpdateState
 import app.kalbukas.platform.audio.SpeechOutput
 import app.kalbukas.platform.audio.SystemTtsStatus
 import app.kalbukas.platform.notifications.ReminderScheduler
@@ -25,6 +28,8 @@ data class SettingsUiState(
     val settings: UserSettings = UserSettings(),
     val clipCount: Int = 0,
     val ttsStatus: SystemTtsStatus = SystemTtsStatus.UNKNOWN,
+    val currentVersion: String = "",
+    val updateState: UpdateState = UpdateState.Idle,
 )
 
 sealed interface SettingsEffect {
@@ -35,6 +40,8 @@ sealed interface SettingsEffect {
     data object ImportInvalid : SettingsEffect
 
     data class BackupError(val message: String) : SettingsEffect
+
+    data class UpdateInstallError(val message: String) : SettingsEffect
 }
 
 @HiltViewModel
@@ -45,11 +52,22 @@ class SettingsViewModel
         private val speech: SpeechOutput,
         private val reminders: ReminderScheduler,
         private val backupManager: BackupManager,
+        private val appUpdateManager: AppUpdateManager,
         private val clock: Clock,
     ) : ViewModel() {
         val state: StateFlow<SettingsUiState> =
-            combine(repository.settings, speech.systemTtsStatus) { settings, tts ->
-                SettingsUiState(settings, speech.bundledClipCount, tts)
+            combine(
+                repository.settings,
+                speech.systemTtsStatus,
+                appUpdateManager.state,
+            ) { settings, tts, update ->
+                SettingsUiState(
+                    settings = settings,
+                    clipCount = speech.bundledClipCount,
+                    ttsStatus = tts,
+                    currentVersion = appUpdateManager.currentVersionName,
+                    updateState = update,
+                )
             }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT_MS), SettingsUiState())
 
         val speaking: StateFlow<String?> = speech.speaking
@@ -87,6 +105,18 @@ class SettingsViewModel
 
         fun notifyBackupError(message: String) {
             viewModelScope.launch { _effects.send(SettingsEffect.BackupError(message)) }
+        }
+
+        fun checkForUpdates() {
+            viewModelScope.launch { appUpdateManager.checkForUpdates(manual = true) }
+        }
+
+        fun downloadUpdate(release: ReleaseInfo) {
+            viewModelScope.launch { appUpdateManager.downloadUpdate(release) }
+        }
+
+        fun notifyInstallError(message: String) {
+            viewModelScope.launch { _effects.send(SettingsEffect.UpdateInstallError(message)) }
         }
 
         fun importBackupJson(raw: String) {

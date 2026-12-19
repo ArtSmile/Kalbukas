@@ -13,3 +13,8 @@ tools/audio/cache/
 
 # IDE build output (VS Code / Eclipse Java tooling)
 **/bin/
+
+# Release signing secrets (never commit!)
+keystore.properties
+*.jks
+*.keystore

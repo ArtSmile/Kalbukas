@@ -679,9 +679,16 @@ Bottom bar (5 вкладок): **Учиться** · **Повторение** ·
 одной транзакции. Контент не экспортируется (он в APK).
 
 ## 9. Приватность и сеть
-- В манифесте **нет** `android.permission.INTERNET`. Это и есть гарантия офлайна; тест `ManifestTest` проверяет отсутствие.
-- Разрешения: `RECORD_AUDIO` (по запросу), `POST_NOTIFICATIONS` (по запросу). `ACCESS_NETWORK_STATE` и `WAKE_LOCK`,
-  которые приносит Media3, удаляются из итогового манифеста (`tools:node="remove"`); `ManifestTest` это проверяет.
+- Весь учебный цикл (уроки, аудио, FSRS, истории, падежи, лиги, напоминания, резервная копия) работает **на 100% офлайн**
+  — без аналитики, рекламы и телеметрии.
+- Для встроенных OTA-обновлений из GitHub Releases приложение запрашивает `android.permission.INTERNET` (только HTTPS
+  через `network_security_config.xml`, без cleartext-трафика и только к доверенным хостам GitHub) и
+  `android.permission.REQUEST_INSTALL_PACKAGES` + `FileProvider` для передачи проверенного по SHA-256 APK системному
+  установщику Android. Автопроверку можно отключить в Настройках.
+- Разрешения: `RECORD_AUDIO` (по запросу), `POST_NOTIFICATIONS` (по запросу), `INTERNET` (только OTA-обновления),
+  `REQUEST_INSTALL_PACKAGES` (по подтверждению пользователя). `ACCESS_NETWORK_STATE`, `WAKE_LOCK` и
+  `FOREGROUND_SERVICE`, которые подтягивают зависимости, удаляются из итогового манифеста (`tools:node="remove"`);
+  `ManifestTest` проверяет точный список разрешений и наличие `FileProvider`.
 - `<queries>`: `TTS_SERVICE` (запасной системный голос) и `RecognitionService` (распознавание на устройстве).
 - `android:allowBackup="false"` — резервная копия только явная, через экспорт.
 

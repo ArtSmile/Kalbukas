@@ -1,8 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- No INTERNET permission on purpose: the app is 100% offline (SPEC.md §9). -->
+<!-- Learning stays 100% offline; INTERNET & REQUEST_INSTALL_PACKAGES are used only for HTTPS OTA updates (SPEC.md §9). -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
+    <!-- Optional in-app OTA updates from GitHub Releases (SPEC.md §9). -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
     <!-- Speaking exercises (SPEC.md ADR-4): asked for on the first speaking exercise, never required. -->
     <uses-permission android:name="android.permission.RECORD_AUDIO" />
     <!-- Daily study reminders (SPEC.md §7): asked for on API 33+ during onboarding or settings, never required. -->
@@ -34,6 +37,7 @@
         android:allowBackup="false"
         android:fullBackupContent="false"
         android:dataExtractionRules="@xml/data_extraction_rules"
+        android:networkSecurityConfig="@xml/network_security_config"
         android:icon="@mipmap/ic_launcher"
         android:roundIcon="@mipmap/ic_launcher"
         android:label="@string/app_name"
@@ -51,5 +55,15 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths" />
+        </provider>
     </application>
 </manifest>

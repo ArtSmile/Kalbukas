@@ -38,6 +38,8 @@ class MainActivity : ComponentActivity() {
             val colorTheme by viewModel.colorTheme.collectAsStateWithLifecycle()
             val onboardingDone by viewModel.onboardingDone.collectAsStateWithLifecycle()
             val startup by viewModel.startup.collectAsStateWithLifecycle()
+            val updateState by viewModel.updateState.collectAsStateWithLifecycle()
+            val dismissedUpdateTag by viewModel.dismissedUpdateTag.collectAsStateWithLifecycle()
             KalbukasTheme(themeMode, colorTheme) {
                 Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
                     when (val s = startup) {
@@ -47,9 +49,23 @@ class MainActivity : ComponentActivity() {
 
                         StartupState.Ready -> {
                             when (onboardingDone) {
-                                null -> StartupLoading()
-                                false -> OnboardingScreen(onFinish = viewModel::completeOnboarding)
-                                true -> KalbukasApp()
+                                null -> {
+                                    StartupLoading()
+                                }
+
+                                false -> {
+                                    OnboardingScreen(onFinish = viewModel::completeOnboarding)
+                                }
+
+                                true -> {
+                                    KalbukasApp(
+                                        updateState = updateState,
+                                        dismissedUpdateTag = dismissedUpdateTag,
+                                        onDownloadUpdate = viewModel::downloadUpdate,
+                                        onRetryUpdateCheck = viewModel::checkForUpdatesManual,
+                                        onDismissUpdateBanner = viewModel::dismissUpdateBanner,
+                                    )
+                                }
                             }
                         }
 

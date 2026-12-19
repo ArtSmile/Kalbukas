@@ -45,6 +45,7 @@ class SettingsStore
                 colorTheme = this[Keys.COLOR_THEME] ?: d.colorTheme,
                 speakingEnabled = this[Keys.SPEAKING] ?: d.speakingEnabled,
                 onboardingDone = this[Keys.ONBOARDING] ?: d.onboardingDone,
+                autoCheckUpdates = this[Keys.AUTO_CHECK_UPDATES] ?: d.autoCheckUpdates,
             )
         }
 
@@ -62,6 +63,7 @@ class SettingsStore
             this[Keys.COLOR_THEME] = s.colorTheme
             this[Keys.SPEAKING] = s.speakingEnabled
             this[Keys.ONBOARDING] = s.onboardingDone
+            this[Keys.AUTO_CHECK_UPDATES] = s.autoCheckUpdates
         }
 
         private inline fun <reified E : Enum<E>> enumOr(name: String?, default: E): E =
@@ -81,5 +83,6 @@ class SettingsStore
             val COLOR_THEME = stringPreferencesKey("color_theme")
             val SPEAKING = booleanPreferencesKey("speaking_enabled")
             val ONBOARDING = booleanPreferencesKey("onboarding_done")
+            val AUTO_CHECK_UPDATES = booleanPreferencesKey("auto_check_updates")
         }
     }

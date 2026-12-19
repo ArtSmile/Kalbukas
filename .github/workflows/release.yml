@@ -1,0 +1,121 @@
+name: Release APK
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      version_name:
+        description: "Release version (semver, e.g. 0.2.0 or v0.2.0)"
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Resolve version
+        id: version
+        shell: bash
+        env:
+          INPUT_VERSION: ${{ inputs.version_name }}
+        run: |
+          if [[ "${{ github.event_name }}" == "workflow_dispatch" ]]; then
+            RAW="$INPUT_VERSION"
+          else
+            RAW="${GITHUB_REF_NAME}"
+          fi
+          CLEAN="${RAW#v}"
+          CLEAN="${CLEAN#V}"
+          if [[ ! "$CLEAN" =~ ^([0-9]+)\.([0-9]+)\.([0-9]+)$ ]]; then
+            echo "Invalid semver version: '$RAW' (expected vMAJOR.MINOR.PATCH)" >&2
+            exit 1
+          fi
+          MAJOR="${BASH_REMATCH[1]}"
+          MINOR="${BASH_REMATCH[2]}"
+          PATCH="${BASH_REMATCH[3]}"
+          if (( MINOR >= 100 || PATCH >= 100 )); then
+            echo "MINOR and PATCH must be < 100 to compute versionCode safely" >&2
+            exit 1
+          fi
+          VERSION_CODE=$(( MAJOR * 10000 + MINOR * 100 + PATCH ))
+          echo "tag=v${CLEAN}" >> "$GITHUB_OUTPUT"
+          echo "name=${CLEAN}" >> "$GITHUB_OUTPUT"
+          echo "code=${VERSION_CODE}" >> "$GITHUB_OUTPUT"
+          echo "Building Kalbukas v${CLEAN} (versionCode=${VERSION_CODE})"
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Validate curriculum content
+        run: python3 tools/content/validate.py
+
+      - name: Run tests, spotlessCheck, and lint
+        run: ./gradlew :domain:test testDebugUnitTest spotlessCheck lint
+
+      - name: Decode release keystore
+        id: keystore
+        shell: bash
+        env:
+          KEYSTORE_B64: ${{ secrets.KALBUKAS_KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.KALBUKAS_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KALBUKAS_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KALBUKAS_KEY_PASSWORD }}
+        run: |
+          if [[ -z "$KEYSTORE_B64" || -z "$KEYSTORE_PASSWORD" || -z "$KEY_ALIAS" || -z "$KEY_PASSWORD" ]]; then
+            echo "Missing release signing secrets." >&2
+            echo "Run tools/release/setup_signing.sh --upload-secrets to configure:" >&2
+            echo "  KALBUKAS_KEYSTORE_BASE64, KALBUKAS_KEYSTORE_PASSWORD, KALBUKAS_KEY_ALIAS, KALBUKAS_KEY_PASSWORD" >&2
+            exit 1
+          fi
+          KEYSTORE_PATH="${RUNNER_TEMP}/release.keystore"
+          echo "$KEYSTORE_B64" | base64 --decode > "$KEYSTORE_PATH"
+          echo "path=${KEYSTORE_PATH}" >> "$GITHUB_OUTPUT"
+
+      - name: Build signed release APK
+        env:
+          KALBUKAS_KEYSTORE_PATH: ${{ steps.keystore.outputs.path }}
+          KALBUKAS_KEYSTORE_PASSWORD: ${{ secrets.KALBUKAS_KEYSTORE_PASSWORD }}
+          KALBUKAS_KEY_ALIAS: ${{ secrets.KALBUKAS_KEY_ALIAS }}
+          KALBUKAS_KEY_PASSWORD: ${{ secrets.KALBUKAS_KEY_PASSWORD }}
+        run: |
+          ./gradlew assembleRelease \
+            -Pkalbukas.versionCode=${{ steps.version.outputs.code }} \
+            -Pkalbukas.versionName=${{ steps.version.outputs.name }}
+
+      - name: Package APK and SHA-256 checksum
+        shell: bash
+        run: |
+          mkdir -p dist
+          APK_NAME="kalbukas-${{ steps.version.outputs.tag }}.apk"
+          cp app/build/outputs/apk/release/app-release.apk "dist/${APK_NAME}"
+          (cd dist && sha256sum "${APK_NAME}" > "${APK_NAME}.sha256")
+          ls -lh dist/
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.version.outputs.tag }}
+          name: Kalbukas ${{ steps.version.outputs.tag }}
+          generate_release_notes: true
+          files: |
+            dist/*.apk
+            dist/*.sha256
+
+      - name: Clean up temporary keystore
+        if: always()
+        shell: bash
+        run: rm -f "${RUNNER_TEMP}/release.keystore"

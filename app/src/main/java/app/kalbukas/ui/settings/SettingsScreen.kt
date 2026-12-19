@@ -23,6 +23,7 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
@@ -61,12 +62,18 @@ import app.kalbukas.R
 import app.kalbukas.domain.model.AnswerStrictness
 import app.kalbukas.domain.model.ThemeMode
 import app.kalbukas.domain.model.UserSettings
+import app.kalbukas.domain.update.ReleaseInfo
+import app.kalbukas.domain.update.UpdateState
 import app.kalbukas.platform.audio.SystemTtsStatus
 import app.kalbukas.ui.components.rememberKalbukasHaptics
 import app.kalbukas.ui.theme.KalbukasTheme
+import app.kalbukas.ui.update.formatMegabytes
+import app.kalbukas.ui.update.rememberApkInstallLauncher
+import app.kalbukas.ui.update.updateErrorMessage
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import java.io.File
 import java.util.Locale
 import kotlin.math.roundToInt
 
@@ -85,8 +92,21 @@ fun SettingsRoute(
     val msgImportOk = stringResource(R.string.settings_backup_import_ok)
     val msgInvalid = stringResource(R.string.settings_backup_invalid)
     val msgErrorFmt = stringResource(R.string.settings_backup_error)
+    val msgInstallErrFmt = stringResource(R.string.update_err_install)
 
     var pendingImportJson by remember { mutableStateOf<String?>(null) }
+    var autoInstallAfterDownload by remember { mutableStateOf(false) }
+
+    val installLauncher = rememberApkInstallLauncher { viewModel.notifyInstallError(it) }
+
+    LaunchedEffect(state.updateState, autoInstallAfterDownload) {
+        if (autoInstallAfterDownload && state.updateState is UpdateState.ReadyToInstall) {
+            autoInstallAfterDownload = false
+            installLauncher(File((state.updateState as UpdateState.ReadyToInstall).filePath))
+        } else if (state.updateState is UpdateState.Error) {
+            autoInstallAfterDownload = false
+        }
+    }
 
     LaunchedEffect(viewModel) {
         viewModel.effects.collect { effect ->
@@ -109,6 +129,11 @@ fun SettingsRoute(
                 is SettingsEffect.BackupError -> {
                     haptics.reject()
                     snackbar.showSnackbar(String.format(Locale.ROOT, msgErrorFmt, effect.message))
+                }
+
+                is SettingsEffect.UpdateInstallError -> {
+                    haptics.reject()
+                    snackbar.showSnackbar(String.format(Locale.ROOT, msgInstallErrFmt, effect.message))
                 }
             }
         }
@@ -172,6 +197,12 @@ fun SettingsRoute(
         },
         onExportBackup = { exportLauncher.launch(viewModel.suggestedBackupFileName()) },
         onImportBackup = { importLauncher.launch(arrayOf("application/json", "text/plain")) },
+        onCheckUpdates = viewModel::checkForUpdates,
+        onDownloadUpdate = { release ->
+            autoInstallAfterDownload = true
+            viewModel.downloadUpdate(release)
+        },
+        onInstallUpdate = installLauncher,
         onPlaySample = { slow -> viewModel.playSample(sample, slow) },
         onInstallVoice = {
             try {
@@ -218,6 +249,9 @@ fun SettingsScreen(
     onToggleNotifications: (Boolean) -> Unit,
     onExportBackup: () -> Unit,
     onImportBackup: () -> Unit,
+    onCheckUpdates: () -> Unit,
+    onDownloadUpdate: (ReleaseInfo) -> Unit,
+    onInstallUpdate: (File) -> Unit,
     onPlaySample: (slow: Boolean) -> Unit,
     onInstallVoice: () -> Unit,
     onBack: () -> Unit,
@@ -366,6 +400,20 @@ fun SettingsScreen(
                     }
                 }
             }
+
+            Section(stringResource(R.string.settings_section_updates))
+            SwitchRow(
+                stringResource(R.string.settings_updates_auto_title),
+                stringResource(R.string.settings_updates_auto_body),
+                s.autoCheckUpdates,
+            ) { v -> onUpdate { it.copy(autoCheckUpdates = v) } }
+            UpdatesCard(
+                currentVersion = state.currentVersion,
+                updateState = state.updateState,
+                onCheck = onCheckUpdates,
+                onDownload = onDownloadUpdate,
+                onInstall = onInstallUpdate,
+            )
         }
     }
 }
@@ -457,6 +505,130 @@ private fun VoiceCard(
     }
 }
 
+@Composable
+private fun UpdatesCard(
+    currentVersion: String,
+    updateState: UpdateState,
+    onCheck: () -> Unit,
+    onDownload: (ReleaseInfo) -> Unit,
+    onInstall: (File) -> Unit,
+) {
+    Card(Modifier.fillMaxWidth()) {
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            if (currentVersion.isNotBlank()) {
+                Text(
+                    stringResource(R.string.settings_updates_version, currentVersion),
+                    style = MaterialTheme.typography.titleMedium,
+                )
+            }
+            when (updateState) {
+                UpdateState.Idle -> {}
+
+                UpdateState.Checking -> {
+                    Text(
+                        stringResource(R.string.settings_updates_checking),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                    LinearProgressIndicator(Modifier.fillMaxWidth())
+                }
+
+                is UpdateState.UpToDate -> {
+                    Text(
+                        stringResource(R.string.settings_updates_up_to_date, updateState.currentVersion),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = KalbukasTheme.colors.success,
+                    )
+                }
+
+                is UpdateState.Available -> {
+                    Text(
+                        stringResource(R.string.settings_updates_available, updateState.release.versionName),
+                        style = MaterialTheme.typography.bodyMedium,
+                    )
+                    if (updateState.release.apkSizeBytes > 0L) {
+                        Text(
+                            stringResource(
+                                R.string.settings_updates_size,
+                                formatMegabytes(updateState.release.apkSizeBytes),
+                            ),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.outline,
+                        )
+                    }
+                    if (updateState.release.releaseNotes.isNotBlank()) {
+                        Text(
+                            updateState.release.releaseNotes,
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
+                }
+
+                is UpdateState.Downloading -> {
+                    val progress = updateState.progress
+                    Text(
+                        if (progress != null) {
+                            stringResource(R.string.settings_updates_downloading, (progress * 100f).toInt())
+                        } else {
+                            stringResource(R.string.settings_updates_downloading_unknown)
+                        },
+                        style = MaterialTheme.typography.bodyMedium,
+                    )
+                    if (progress != null) {
+                        LinearProgressIndicator(progress = { progress }, modifier = Modifier.fillMaxWidth())
+                    } else {
+                        LinearProgressIndicator(Modifier.fillMaxWidth())
+                    }
+                }
+
+                is UpdateState.ReadyToInstall -> {
+                    Text(
+                        stringResource(R.string.settings_updates_ready, updateState.release.versionName),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = KalbukasTheme.colors.success,
+                    )
+                }
+
+                is UpdateState.Error -> {
+                    Text(
+                        updateErrorMessage(updateState.reason, updateState.detail),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.error,
+                    )
+                }
+            }
+
+            Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                when (updateState) {
+                    is UpdateState.Available -> {
+                        FilledTonalButton(
+                            onClick = { onDownload(updateState.release) },
+                            modifier = Modifier.weight(1f).heightIn(min = 48.dp),
+                        ) { Text(stringResource(R.string.settings_updates_download), maxLines = 1) }
+                    }
+
+                    is UpdateState.ReadyToInstall -> {
+                        FilledTonalButton(
+                            onClick = { onInstall(File(updateState.filePath)) },
+                            modifier = Modifier.weight(1f).heightIn(min = 48.dp),
+                        ) { Text(stringResource(R.string.settings_updates_install), maxLines = 1) }
+                    }
+
+                    UpdateState.Checking, is UpdateState.Downloading -> {}
+
+                    else -> {
+                        FilledTonalButton(
+                            onClick = onCheck,
+                            modifier = Modifier.weight(1f).heightIn(min = 48.dp),
+                        ) { Text(stringResource(R.string.settings_updates_check), maxLines = 1) }
+                    }
+                }
+            }
+        }
+    }
+}
+
 private fun Float.format(): String = String.format(Locale.forLanguageTag("ru"), "%.2f", this)
 
 private fun formatMinute(minuteOfDay: Int): String =
@@ -472,8 +644,16 @@ private val SLOW_RANGE = 0.5f..0.9f
 private fun SettingsLightPreview() {
     KalbukasTheme(ThemeMode.LIGHT) {
         SettingsScreen(
-            SettingsUiState(clipCount = 616, ttsStatus = SystemTtsStatus.LANGUAGE_MISSING),
+            SettingsUiState(
+                clipCount = 616,
+                ttsStatus = SystemTtsStatus.LANGUAGE_MISSING,
+                currentVersion = "0.2.0",
+                updateState = UpdateState.UpToDate("0.2.0"),
+            ),
             SnackbarHostState(),
+            {},
+            {},
+            {},
             {},
             {},
             {},
@@ -490,8 +670,15 @@ private fun SettingsLightPreview() {
 private fun SettingsDarkPreview() {
     KalbukasTheme(ThemeMode.DARK) {
         SettingsScreen(
-            SettingsUiState(clipCount = 616, ttsStatus = SystemTtsStatus.READY),
+            SettingsUiState(
+                clipCount = 616,
+                ttsStatus = SystemTtsStatus.READY,
+                currentVersion = "0.2.0",
+            ),
             SnackbarHostState(),
+            {},
+            {},
+            {},
             {},
             {},
             {},

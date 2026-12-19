@@ -1,8 +1,12 @@
 package app.kalbukas.ui.navigation
 
+import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.tween
+import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
+import androidx.compose.animation.shrinkVertically
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Icon
@@ -13,8 +17,12 @@ import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -29,12 +37,20 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
 import app.kalbukas.R
+import app.kalbukas.domain.update.ReleaseInfo
+import app.kalbukas.domain.update.UpdateState
 import app.kalbukas.ui.league.LeagueScreenRoute
 import app.kalbukas.ui.placeholder.StubScreen
 import app.kalbukas.ui.profile.ProfileScreenRoute
 import app.kalbukas.ui.review.ReviewScreenRoute
 import app.kalbukas.ui.stories.StoriesScreenRoute
 import app.kalbukas.ui.theme.KalbukasMotion
+import app.kalbukas.ui.update.UpdateAvailableBanner
+import app.kalbukas.ui.update.UpdateDetailsDialog
+import app.kalbukas.ui.update.rememberApkInstallLauncher
+import kotlinx.coroutines.launch
+import java.io.File
+import java.util.Locale
 import app.kalbukas.ui.about.AboutRoute as AboutScreenRoute
 import app.kalbukas.ui.achievements.AchievementsRoute as AchievementsScreenRoute
 import app.kalbukas.ui.caselab.CaseRoute as CaseScreenRoute
@@ -48,11 +64,47 @@ import app.kalbukas.ui.shop.ShopRoute as ShopScreenRoute
 import app.kalbukas.ui.story.StoryRoute as StoryScreenRoute
 
 @Composable
-fun KalbukasApp(navController: NavHostController = rememberNavController()) {
+fun KalbukasApp(
+    updateState: UpdateState = UpdateState.Idle,
+    dismissedUpdateTag: String? = null,
+    onDownloadUpdate: (ReleaseInfo) -> Unit = {},
+    onRetryUpdateCheck: () -> Unit = {},
+    onDismissUpdateBanner: (String) -> Unit = {},
+    navController: NavHostController = rememberNavController(),
+) {
     val backStackEntry by navController.currentBackStackEntryAsState()
     val currentDestination = backStackEntry?.destination
     val showBottomBar = TopLevelDestination.entries.any { currentDestination.isOn(it) }
     val snackbarHostState = remember { SnackbarHostState() }
+    val scope = rememberCoroutineScope()
+    val installErrorFmt = stringResource(R.string.update_err_install)
+    var showUpdateDialog by remember { mutableStateOf(false) }
+    var autoInstallAfterDownload by remember { mutableStateOf(false) }
+    val installLauncher =
+        rememberApkInstallLauncher { reason ->
+            scope.launch {
+                snackbarHostState.showSnackbar(String.format(Locale.ROOT, installErrorFmt, reason))
+            }
+        }
+
+    LaunchedEffect(updateState, autoInstallAfterDownload) {
+        if (autoInstallAfterDownload && updateState is UpdateState.ReadyToInstall) {
+            autoInstallAfterDownload = false
+            showUpdateDialog = false
+            installLauncher(File(updateState.filePath))
+        } else if (updateState is UpdateState.Error) {
+            autoInstallAfterDownload = false
+        }
+    }
+
+    val bannerTag =
+        when (updateState) {
+            is UpdateState.Available -> updateState.release.tagName
+            is UpdateState.Downloading -> updateState.release.tagName
+            is UpdateState.ReadyToInstall -> updateState.release.tagName
+            else -> null
+        }
+    val showBanner = showBottomBar && bannerTag != null && bannerTag != dismissedUpdateTag
 
     Scaffold(
         snackbarHost = { SnackbarHost(snackbarHostState) },
@@ -71,62 +123,99 @@ fun KalbukasApp(navController: NavHostController = rememberNavController()) {
             }
         },
     ) { padding ->
-        NavHost(
-            navController = navController,
-            startDestination = LearnRoute,
-            enterTransition = { fadeIn(tween(KalbukasMotion.SHORT_MS)) },
-            exitTransition = { fadeOut(tween(KalbukasMotion.FAST_MS)) },
-            popEnterTransition = { fadeIn(tween(KalbukasMotion.SHORT_MS)) },
-            popExitTransition = { fadeOut(tween(KalbukasMotion.FAST_MS)) },
-            modifier = Modifier.padding(padding).consumeWindowInsets(padding),
-        ) {
-            composable<LearnRoute> {
-                LearnScreenRoute(
-                    snackbarHostState = snackbarHostState,
-                    onOpenLesson = { navController.navigate(LessonRoute(it)) },
-                    onOpenCheatSheet = { navController.navigate(CheatSheetRoute(it)) },
-                    onOpenMistakes = { navController.navigate(MistakesRoute) },
+        Column(Modifier.padding(padding).consumeWindowInsets(padding)) {
+            AnimatedVisibility(
+                visible = showBanner,
+                enter = expandVertically(tween(KalbukasMotion.SHORT_MS)) + fadeIn(tween(KalbukasMotion.SHORT_MS)),
+                exit = shrinkVertically(tween(KalbukasMotion.FAST_MS)) + fadeOut(tween(KalbukasMotion.FAST_MS)),
+            ) {
+                UpdateAvailableBanner(
+                    state = updateState,
+                    onActionClick = {
+                        if (updateState is UpdateState.ReadyToInstall) {
+                            installLauncher(File(updateState.filePath))
+                        } else {
+                            showUpdateDialog = true
+                        }
+                    },
+                    onDismiss = {
+                        if (bannerTag != null) onDismissUpdateBanner(bannerTag)
+                    },
                 )
             }
-            composable<ReviewRoute> {
-                ReviewScreenRoute(
-                    onStartReview = { navController.navigate(ReviewSessionRoute) },
-                    onOpenCase = { navController.navigate(CaseRoute(it)) },
-                    onMixedDrill = { navController.navigate(CaseDrillRoute(CaseDrillRoute.MIXED)) },
-                )
+            NavHost(
+                navController = navController,
+                startDestination = LearnRoute,
+                enterTransition = { fadeIn(tween(KalbukasMotion.SHORT_MS)) },
+                exitTransition = { fadeOut(tween(KalbukasMotion.FAST_MS)) },
+                popEnterTransition = { fadeIn(tween(KalbukasMotion.SHORT_MS)) },
+                popExitTransition = { fadeOut(tween(KalbukasMotion.FAST_MS)) },
+                modifier = Modifier.weight(1f),
+            ) {
+                composable<LearnRoute> {
+                    LearnScreenRoute(
+                        snackbarHostState = snackbarHostState,
+                        onOpenLesson = { navController.navigate(LessonRoute(it)) },
+                        onOpenCheatSheet = { navController.navigate(CheatSheetRoute(it)) },
+                        onOpenMistakes = { navController.navigate(MistakesRoute) },
+                    )
+                }
+                composable<ReviewRoute> {
+                    ReviewScreenRoute(
+                        onStartReview = { navController.navigate(ReviewSessionRoute) },
+                        onOpenCase = { navController.navigate(CaseRoute(it)) },
+                        onMixedDrill = { navController.navigate(CaseDrillRoute(CaseDrillRoute.MIXED)) },
+                    )
+                }
+                composable<StoriesRoute> {
+                    StoriesScreenRoute(onOpenStory = { navController.navigate(StoryRoute(it)) })
+                }
+                composable<LeagueRoute> {
+                    LeagueScreenRoute(onOpenDuel = { navController.navigate(DuelRoute) })
+                }
+                composable<ProfileRoute> {
+                    ProfileScreenRoute(
+                        onOpenAchievements = { navController.navigate(AchievementsRoute) },
+                        onOpenShop = { navController.navigate(ShopRoute) },
+                        onOpenSettings = { navController.navigate(SettingsRoute) },
+                        onOpenAbout = { navController.navigate(AboutRoute) },
+                    )
+                }
+                composable<LessonRoute> { LessonScreenRoute(onClose = { navController.popBackStack() }) }
+                composable<MistakesRoute> { LessonScreenRoute(onClose = { navController.popBackStack() }) }
+                composable<CheatSheetRoute> { CheatSheetScreenRoute(onBack = { navController.popBackStack() }) }
+                composable<StoryRoute> { StoryScreenRoute(onBack = { navController.popBackStack() }) }
+                composable<CaseRoute> {
+                    CaseScreenRoute(
+                        onBack = { navController.popBackStack() },
+                        onTrain = { navController.navigate(CaseDrillRoute(it)) },
+                    )
+                }
+                composable<CaseDrillRoute> { LessonScreenRoute(onClose = { navController.popBackStack() }) }
+                composable<ReviewSessionRoute> { ReviewSessionScreenRoute(onClose = { navController.popBackStack() }) }
+                composable<DuelRoute> { DuelScreenRoute(onBack = { navController.popBackStack() }) }
+                composable<AchievementsRoute> { AchievementsScreenRoute(onBack = { navController.popBackStack() }) }
+                composable<ShopRoute> { ShopScreenRoute(onBack = { navController.popBackStack() }) }
+                composable<SettingsRoute> { SettingsScreenRoute(onBack = { navController.popBackStack() }) }
+                composable<AboutRoute> { AboutScreenRoute(onBack = { navController.popBackStack() }) }
             }
-            composable<StoriesRoute> {
-                StoriesScreenRoute(onOpenStory = { navController.navigate(StoryRoute(it)) })
-            }
-            composable<LeagueRoute> {
-                LeagueScreenRoute(onOpenDuel = { navController.navigate(DuelRoute) })
-            }
-            composable<ProfileRoute> {
-                ProfileScreenRoute(
-                    onOpenAchievements = { navController.navigate(AchievementsRoute) },
-                    onOpenShop = { navController.navigate(ShopRoute) },
-                    onOpenSettings = { navController.navigate(SettingsRoute) },
-                    onOpenAbout = { navController.navigate(AboutRoute) },
-                )
-            }
-            composable<LessonRoute> { LessonScreenRoute(onClose = { navController.popBackStack() }) }
-            composable<MistakesRoute> { LessonScreenRoute(onClose = { navController.popBackStack() }) }
-            composable<CheatSheetRoute> { CheatSheetScreenRoute(onBack = { navController.popBackStack() }) }
-            composable<StoryRoute> { StoryScreenRoute(onBack = { navController.popBackStack() }) }
-            composable<CaseRoute> {
-                CaseScreenRoute(
-                    onBack = { navController.popBackStack() },
-                    onTrain = { navController.navigate(CaseDrillRoute(it)) },
-                )
-            }
-            composable<CaseDrillRoute> { LessonScreenRoute(onClose = { navController.popBackStack() }) }
-            composable<ReviewSessionRoute> { ReviewSessionScreenRoute(onClose = { navController.popBackStack() }) }
-            composable<DuelRoute> { DuelScreenRoute(onBack = { navController.popBackStack() }) }
-            composable<AchievementsRoute> { AchievementsScreenRoute(onBack = { navController.popBackStack() }) }
-            composable<ShopRoute> { ShopScreenRoute(onBack = { navController.popBackStack() }) }
-            composable<SettingsRoute> { SettingsScreenRoute(onBack = { navController.popBackStack() }) }
-            composable<AboutRoute> { AboutScreenRoute(onBack = { navController.popBackStack() }) }
         }
+    }
+
+    if (showUpdateDialog) {
+        UpdateDetailsDialog(
+            state = updateState,
+            onDownload = { release ->
+                autoInstallAfterDownload = true
+                onDownloadUpdate(release)
+            },
+            onInstall = { file ->
+                showUpdateDialog = false
+                installLauncher(file)
+            },
+            onRetry = onRetryUpdateCheck,
+            onDismiss = { showUpdateDialog = false },
+        )
     }
 }
 
