@@ -180,10 +180,10 @@ class LessonViewModelTest {
             val summary =
                 vm.state.value.finished!!
                     .summary
-            assertThat(summary.xp.total).isEqualTo(5) // 6 drills, 5 right the first time
+            assertThat(summary.xp.total).isEqualTo(9) // 10 drills, 9 right the first time
             assertThat(summary.gintarai).isEqualTo(0)
             awaitDb { db.mistakeDao().getOpen().map { it.exerciseId } == listOf(wrongId) }
-            awaitDb { db.xpDao().observeTotalXp().first() == 5 }
+            awaitDb { db.xpDao().observeTotalXp().first() == 9 }
         }
 
     @Test

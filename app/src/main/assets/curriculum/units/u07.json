@@ -1,0 +1,1972 @@
+{
+  "id": "u07",
+  "version": 1,
+  "order": 7,
+  "level": "A2",
+  "title": "Sveikata ir paslaugos",
+  "titleRu": "Здоровье, одежда, просьбы и звательный падеж",
+  "icon": "health",
+  "cheatSheet": {
+    "id": "u07.cs",
+    "pages": [
+      {
+        "title": "Liepiamoji nuosaka — повелительное наклонение",
+        "blocks": [
+          {
+            "type": "text",
+            "ru": "К основе инфинитива без -ti добавляется -k (ед. ч., «ты»), -kite (мн. ч. / «Вы») или -kime («давайте»)."
+          },
+          {
+            "type": "table",
+            "header": [
+              "Инфинитив",
+              "tu (-k)",
+              "jūs (-kite)",
+              "mes (-kime)"
+            ],
+            "rows": [
+              [
+                "eiti",
+                "eik",
+                "eikite",
+                "eikime"
+              ],
+              [
+                "ateiti",
+                "ateik",
+                "ateikite",
+                "ateikime"
+              ],
+              [
+                "padėti",
+                "padėk",
+                "padėkite",
+                "padėkime"
+              ],
+              [
+                "gerti",
+                "gerk",
+                "gerkite",
+                "gerkime"
+              ],
+              [
+                "palaukti",
+                "palauk",
+                "palaukite",
+                "palaukime"
+              ]
+            ]
+          },
+          {
+            "type": "example",
+            "lt": "Gerkite daug vandens ir ilsėkitės.",
+            "ru": "Пейте много воды и отдыхайте.",
+            "highlight": [
+              "Gerkite",
+              "ilsėkitės"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Tariamoji nuosaka и Šauksmininkas",
+        "blocks": [
+          {
+            "type": "text",
+            "ru": "Сослагательное наклонение (-čiau, -tum, -tų, -tume, -tumėte) делает просьбы вежливыми: Norėčiau… («Я хотел бы…»), Ar galėtumėte…? («Не могли бы Вы…?»)."
+          },
+          {
+            "type": "table",
+            "case": "VOC",
+            "header": [
+              "Обращение",
+              "Vardininkas",
+              "Šauksmininkas"
+            ],
+            "rows": [
+              [
+                "нарицат. -as",
+                "gydytojas",
+                "gydytojau / pone"
+              ],
+              [
+                "имя -as",
+                "Tomas / Jonas",
+                "Tomai / Jonai"
+              ],
+              [
+                "-is / -ys",
+                "brolis / mokytojas",
+                "broli / mokytojau"
+              ],
+              [
+                "-ė",
+                "sesė / vadovė",
+                "sese / vadove"
+              ],
+              [
+                "-a",
+                "mama / Rūta",
+                "mama / Rūta"
+              ]
+            ]
+          },
+          {
+            "type": "example",
+            "lt": "Ar galėtumėte man padėti, gydytoja?",
+            "ru": "Не могли бы Вы мне помочь, доктор?",
+            "highlight": [
+              "galėtumėte",
+              "gydytoja"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Степени сравнения прилагательных",
+        "blocks": [
+          {
+            "type": "text",
+            "ru": "Сравнительная степень: основа + -esnis / -esnė («более …»). Превосходная степень: основа + -iausias / -iausia («самый …»)."
+          },
+          {
+            "type": "table",
+            "header": [
+              "Базовая форма",
+              "Сравнительная",
+              "Превосходная"
+            ],
+            "rows": [
+              [
+                "geras (хороший)",
+                "geresnis",
+                "geriausias"
+              ],
+              [
+                "didelis (большой)",
+                "didesnis",
+                "didžiausias"
+              ],
+              [
+                "pigus (дешёвый)",
+                "pigesnis",
+                "pigiausias"
+              ],
+              [
+                "šiltas (тёплый)",
+                "šiltesnis",
+                "šilčiausias"
+              ],
+              [
+                "mažas (маленький)",
+                "mažesnis",
+                "mažiausias"
+              ]
+            ]
+          },
+          {
+            "type": "example",
+            "lt": "Ši striukė šiltesnė ir pigesnė.",
+            "ru": "Эта куртка теплее и дешевле.",
+            "highlight": [
+              "šiltesnė",
+              "pigesnė"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "vocabulary": [
+    {
+      "id": "v.sveikata",
+      "lt": "sveikata",
+      "ru": "здоровье",
+      "pos": "NOUN",
+      "gender": "F",
+      "forms": {
+        "GEN.SG": "sveikatos",
+        "DAT.SG": "sveikatai",
+        "ACC.SG": "sveikatą"
+      },
+      "example": {
+        "lt": "Sveikata yra svarbiausia.",
+        "ru": "Здоровье — самое важное.",
+        "highlight": [
+          "Sveikata"
+        ]
+      }
+    },
+    {
+      "id": "v.ligonine",
+      "lt": "ligoninė",
+      "ru": "больница",
+      "pos": "NOUN",
+      "gender": "F",
+      "forms": {
+        "GEN.SG": "ligoninės",
+        "ACC.SG": "ligoninę",
+        "LOC.SG": "ligoninėje"
+      },
+      "example": {
+        "lt": "Einu į ligoninę.",
+        "ru": "Иду в больницу.",
+        "highlight": [
+          "ligoninę"
+        ]
+      }
+    },
+    {
+      "id": "v.galva",
+      "lt": "galva",
+      "ru": "голова",
+      "pos": "NOUN",
+      "gender": "F",
+      "forms": {
+        "GEN.SG": "galvos",
+        "ACC.SG": "galvą"
+      },
+      "example": {
+        "lt": "Man skauda galvą.",
+        "ru": "У меня болит голова.",
+        "highlight": [
+          "galvą"
+        ]
+      }
+    },
+    {
+      "id": "v.gerkle",
+      "lt": "gerklė",
+      "ru": "горло",
+      "pos": "NOUN",
+      "gender": "F",
+      "forms": {
+        "GEN.SG": "gerklės",
+        "ACC.SG": "gerklę"
+      },
+      "example": {
+        "lt": "Jam skauda gerklę.",
+        "ru": "У него болит горло.",
+        "highlight": [
+          "gerklę"
+        ]
+      }
+    },
+    {
+      "id": "v.temperatura",
+      "lt": "temperatūra",
+      "ru": "температура",
+      "pos": "NOUN",
+      "gender": "F",
+      "forms": {
+        "GEN.SG": "temperatūros",
+        "ACC.SG": "temperatūrą"
+      },
+      "example": {
+        "lt": "Turiu aukštą temperatūrą.",
+        "ru": "У меня высокая температура.",
+        "highlight": [
+          "temperatūrą"
+        ]
+      }
+    },
+    {
+      "id": "v.skaudeti",
+      "lt": "skaudėti",
+      "ru": "болеть (о части тела)",
+      "pos": "VERB",
+      "forms": {
+        "PRES.3": "skauda",
+        "PAST.3": "skaudėjo"
+      },
+      "example": {
+        "lt": "Man skauda nugarą.",
+        "ru": "У меня болит спина.",
+        "highlight": [
+          "skauda"
+        ]
+      }
+    },
+    {
+      "id": "v.kosulys",
+      "lt": "kosulys",
+      "ru": "кашель",
+      "pos": "NOUN",
+      "gender": "M",
+      "forms": {
+        "GEN.SG": "kosulio",
+        "ACC.SG": "kosulį"
+      },
+      "example": {
+        "lt": "Turiu stiprų kosulį.",
+        "ru": "У меня сильный кашель.",
+        "highlight": [
+          "kosulį"
+        ]
+      }
+    },
+    {
+      "id": "v.sloga",
+      "lt": "sloga",
+      "ru": "насморк",
+      "pos": "NOUN",
+      "gender": "F",
+      "forms": {
+        "GEN.SG": "slogos",
+        "ACC.SG": "slogą"
+      },
+      "example": {
+        "lt": "Jaučiu slogą nuo vakar.",
+        "ru": "У меня насморк со вчерашнего дня.",
+        "highlight": [
+          "slogą"
+        ]
+      }
+    },
+    {
+      "id": "v.nugara",
+      "lt": "nugara",
+      "ru": "спина",
+      "pos": "NOUN",
+      "gender": "F",
+      "forms": {
+        "GEN.SG": "nugaros",
+        "ACC.SG": "nugarą"
+      },
+      "example": {
+        "lt": "Skauda nugarą po darbo.",
+        "ru": "Болит спина после работы.",
+        "highlight": [
+          "nugarą"
+        ]
+      }
+    },
+    {
+      "id": "v.ranka",
+      "lt": "ranka",
+      "ru": "рука",
+      "pos": "NOUN",
+      "gender": "F",
+      "forms": {
+        "ACC.SG": "ranką",
+        "ACC.PL": "rankas",
+        "INS.SG": "ranka"
+      },
+      "example": {
+        "lt": "Nusiplaukite rankas.",
+        "ru": "Вымойте руки.",
+        "highlight": [
+          "rankas"
+        ]
+      }
+    },
+    {
+      "id": "v.koja",
+      "lt": "koja",
+      "ru": "нога",
+      "pos": "NOUN",
+      "gender": "F",
+      "forms": {
+        "ACC.SG": "koją",
+        "NOM.PL": "kojos"
+      },
+      "example": {
+        "lt": "Pavargo kojos po kelionės.",
+        "ru": "Ноги устали после поездки.",
+        "highlight": [
+          "kojos"
+        ]
+      }
+    },
+    {
+      "id": "v.jaustis",
+      "lt": "jaustis",
+      "ru": "чувствовать себя",
+      "pos": "VERB",
+      "forms": {
+        "PRES.1": "jaučiuosi",
+        "PRES.2": "jautiesi",
+        "PRES.3": "jaučiasi"
+      },
+      "example": {
+        "lt": "Kaip tu jautiesi šiandien?",
+        "ru": "Как ты себя чувствуешь сегодня?",
+        "highlight": [
+          "jautiesi"
+        ]
+      }
+    },
+    {
+      "id": "v.vaistai",
+      "lt": "vaistai",
+      "ru": "лекарства",
+      "pos": "NOUN",
+      "gender": "M",
+      "forms": {
+        "GEN.PL": "vaistų",
+        "ACC.PL": "vaistus"
+      },
+      "example": {
+        "lt": "Nupirkau vaistų vaistinėje.",
+        "ru": "Купил лекарств в аптеке.",
+        "highlight": [
+          "vaistų"
+        ]
+      }
+    },
+    {
+      "id": "v.receptas",
+      "lt": "receptas",
+      "ru": "рецепт",
+      "pos": "NOUN",
+      "gender": "M",
+      "forms": {
+        "GEN.SG": "recepto",
+        "ACC.SG": "receptą"
+      },
+      "example": {
+        "lt": "Šiems vaistams reikia recepto.",
+        "ru": "Для этих лекарств нужен рецепт.",
+        "highlight": [
+          "recepto"
+        ]
+      }
+    },
+    {
+      "id": "v.tablete",
+      "lt": "tabletė",
+      "ru": "таблетка",
+      "pos": "NOUN",
+      "gender": "F",
+      "forms": {
+        "ACC.SG": "tabletę",
+        "NOM.PL": "tabletės"
+      },
+      "example": {
+        "lt": "Išgerkite vieną tabletę.",
+        "ru": "Выпейте одну таблетку.",
+        "highlight": [
+          "tabletę"
+        ]
+      }
+    },
+    {
+      "id": "v.arbata_zoleliu",
+      "lt": "žolelių arbata",
+      "ru": "травяной чай",
+      "pos": "NOUN",
+      "gender": "F",
+      "example": {
+        "lt": "Gerkite šiltą žolelių arbatą.",
+        "ru": "Пейте тёплый травяной чай.",
+        "highlight": [
+          "žolelių arbatą"
+        ]
+      }
+    },
+    {
+      "id": "v.pagalbos_nr",
+      "lt": "greitoji pagalba",
+      "ru": "скорая помощь",
+      "pos": "NOUN",
+      "gender": "F",
+      "example": {
+        "lt": "Iškvieskite greitąją pagalbą!",
+        "ru": "Вызовите скорую помощь!",
+        "highlight": [
+          "greitąją pagalbą"
+        ]
+      }
+    },
+    {
+      "id": "v.pastas",
+      "lt": "paštas",
+      "ru": "почта",
+      "pos": "NOUN",
+      "gender": "M",
+      "forms": {
+        "GEN.SG": "pašto",
+        "LOC.SG": "pašte"
+      },
+      "example": {
+        "lt": "Siuntinys yra pašte.",
+        "ru": "Посылка на почте.",
+        "highlight": [
+          "pašte"
+        ]
+      }
+    },
+    {
+      "id": "v.siuntinys",
+      "lt": "siuntinys",
+      "ru": "посылка",
+      "pos": "NOUN",
+      "gender": "M",
+      "forms": {
+        "GEN.SG": "siuntinio",
+        "ACC.SG": "siuntinį"
+      },
+      "example": {
+        "lt": "Atėjau atsiimti siuntinio.",
+        "ru": "Я пришёл забрать посылку.",
+        "highlight": [
+          "siuntinio"
+        ]
+      }
+    },
+    {
+      "id": "v.uzregistruoti",
+      "lt": "užregistruoti",
+      "ru": "записать, зарегистрировать",
+      "pos": "VERB",
+      "example": {
+        "lt": "Norėčiau užsiregistruoti pas gydytoją.",
+        "ru": "Хотел бы записаться к врачу.",
+        "highlight": [
+          "užsiregistruoti"
+        ]
+      }
+    },
+    {
+      "id": "v.paslauga",
+      "lt": "paslauga",
+      "ru": "услуга",
+      "pos": "NOUN",
+      "gender": "F",
+      "forms": {
+        "GEN.SG": "paslaugos",
+        "NOM.PL": "paslaugos"
+      },
+      "example": {
+        "lt": "Tai labai patogi paslauga.",
+        "ru": "Это очень удобная услуга.",
+        "highlight": [
+          "paslauga"
+        ]
+      }
+    },
+    {
+      "id": "v.svarbus",
+      "lt": "svarbus",
+      "ru": "важный",
+      "pos": "ADJ",
+      "gender": "M",
+      "forms": {
+        "F": "svarbi"
+      },
+      "example": {
+        "lt": "Tai svarbus dokumentas.",
+        "ru": "Это важный документ.",
+        "highlight": [
+          "svarbus"
+        ]
+      }
+    },
+    {
+      "id": "v.dokumentas",
+      "lt": "dokumentas",
+      "ru": "документ",
+      "pos": "NOUN",
+      "gender": "M",
+      "forms": {
+        "ACC.SG": "dokumentą",
+        "NOM.PL": "dokumentai"
+      },
+      "example": {
+        "lt": "Parodykite dokumentą, prašom.",
+        "ru": "Покажите документ, пожалуйста.",
+        "highlight": [
+          "dokumentą"
+        ]
+      }
+    },
+    {
+      "id": "v.parasas",
+      "lt": "parašas",
+      "ru": "подпись",
+      "pos": "NOUN",
+      "gender": "M",
+      "forms": {
+        "GEN.SG": "parašo",
+        "ACC.SG": "parašą"
+      },
+      "example": {
+        "lt": "Čia reikia jūsų parašo.",
+        "ru": "Здесь нужна ваша подпись.",
+        "highlight": [
+          "parašo"
+        ]
+      }
+    },
+    {
+      "id": "v.drabuziai",
+      "lt": "drabužiai",
+      "ru": "одежда",
+      "pos": "NOUN",
+      "gender": "M",
+      "forms": {
+        "GEN.PL": "drabužių",
+        "ACC.PL": "drabužius"
+      },
+      "example": {
+        "lt": "Man reikia šiltų drabužių.",
+        "ru": "Мне нужна тёплая одежда.",
+        "highlight": [
+          "drabužių"
+        ]
+      }
+    },
+    {
+      "id": "v.striuke",
+      "lt": "striukė",
+      "ru": "куртка",
+      "pos": "NOUN",
+      "gender": "F",
+      "forms": {
+        "GEN.SG": "striukės",
+        "ACC.SG": "striukę"
+      },
+      "example": {
+        "lt": "Ši striukė labai šilta.",
+        "ru": "Эта куртка очень тёплая.",
+        "highlight": [
+          "striukė"
+        ]
+      }
+    },
+    {
+      "id": "v.batai",
+      "lt": "batai",
+      "ru": "обувь, ботинки",
+      "pos": "NOUN",
+      "gender": "M",
+      "forms": {
+        "GEN.PL": "batų",
+        "ACC.PL": "batus"
+      },
+      "example": {
+        "lt": "Ar turite mažesnius batus?",
+        "ru": "У вас есть ботинки поменьше?",
+        "highlight": [
+          "batus"
+        ]
+      }
+    },
+    {
+      "id": "v.marskiniai",
+      "lt": "marškiniai",
+      "ru": "рубашка",
+      "pos": "NOUN",
+      "gender": "M",
+      "forms": {
+        "GEN.PL": "marškinių",
+        "ACC.PL": "marškinius"
+      },
+      "example": {
+        "lt": "Jis pirko baltus marškinius.",
+        "ru": "Он купил белую рубашку.",
+        "highlight": [
+          "marškinius"
+        ]
+      }
+    },
+    {
+      "id": "v.suknele",
+      "lt": "suknelė",
+      "ru": "платье",
+      "pos": "NOUN",
+      "gender": "F",
+      "forms": {
+        "ACC.SG": "suknelę"
+      },
+      "example": {
+        "lt": "Rūta vilki gražią suknelę.",
+        "ru": "Рута носит красивое платье.",
+        "highlight": [
+          "suknelę"
+        ]
+      }
+    },
+    {
+      "id": "v.dydis",
+      "lt": "dydis",
+      "ru": "размер",
+      "pos": "NOUN",
+      "gender": "M",
+      "forms": {
+        "GEN.SG": "dydžio",
+        "ACC.SG": "dydį"
+      },
+      "example": {
+        "lt": "Koks jūsų dydis?",
+        "ru": "Какой у вас размер?",
+        "highlight": [
+          "dydis"
+        ]
+      }
+    },
+    {
+      "id": "v.spalva",
+      "lt": "spalva",
+      "ru": "цвет",
+      "pos": "NOUN",
+      "gender": "F",
+      "forms": {
+        "GEN.SG": "spalvos",
+        "ACC.SG": "spalvą"
+      },
+      "example": {
+        "lt": "Man patinka ši spalva.",
+        "ru": "Мне нравится этот цвет.",
+        "highlight": [
+          "spalva"
+        ]
+      }
+    },
+    {
+      "id": "v.baltas",
+      "lt": "baltas",
+      "ru": "белый",
+      "pos": "ADJ",
+      "gender": "M",
+      "forms": {
+        "F": "balta"
+      },
+      "example": {
+        "lt": "Baltas sniegas ir šaltas vėjas.",
+        "ru": "Белый снег и холодный ветер.",
+        "highlight": [
+          "Baltas"
+        ]
+      }
+    },
+    {
+      "id": "v.juodas",
+      "lt": "juodas",
+      "ru": "чёрный",
+      "pos": "ADJ",
+      "gender": "M",
+      "forms": {
+        "F": "juoda"
+      },
+      "example": {
+        "lt": "Juodi batai labai patogūs.",
+        "ru": "Чёрные ботинки очень удобные.",
+        "highlight": [
+          "Juodi"
+        ]
+      }
+    },
+    {
+      "id": "v.melynas",
+      "lt": "mėlynas",
+      "ru": "синий",
+      "pos": "ADJ",
+      "gender": "M",
+      "forms": {
+        "F": "mėlyna"
+      },
+      "example": {
+        "lt": "Mėlyna striukė graži.",
+        "ru": "Синяя куртка красивая.",
+        "highlight": [
+          "Mėlyna"
+        ]
+      }
+    },
+    {
+      "id": "v.geresnis",
+      "lt": "geresnis",
+      "ru": "лучше, более хороший",
+      "pos": "ADJ",
+      "gender": "M",
+      "forms": {
+        "F": "geresnė"
+      },
+      "example": {
+        "lt": "Šis planas yra geresnis.",
+        "ru": "Этот план лучше.",
+        "highlight": [
+          "geresnis"
+        ]
+      }
+    },
+    {
+      "id": "v.didesnis",
+      "lt": "didesnis",
+      "ru": "больше, более крупный",
+      "pos": "ADJ",
+      "gender": "M",
+      "forms": {
+        "F": "didesnė"
+      },
+      "example": {
+        "lt": "Reikia didesnio dydžio.",
+        "ru": "Нужен размер побольше.",
+        "highlight": [
+          "didesnio"
+        ]
+      }
+    },
+    {
+      "id": "v.pigesnis",
+      "lt": "pigesnis",
+      "ru": "дешевле",
+      "pos": "ADJ",
+      "gender": "M",
+      "forms": {
+        "F": "pigesnė"
+      },
+      "example": {
+        "lt": "Šie batai pigesni.",
+        "ru": "Эта обувь дешевле.",
+        "highlight": [
+          "pigesni"
+        ]
+      }
+    },
+    {
+      "id": "p.ar_galetumete",
+      "lt": "Ar galėtumėte…?",
+      "ru": "Не могли бы Вы…?",
+      "pos": "INTJ",
+      "example": {
+        "lt": "Ar galėtumėte pakartoti?",
+        "ru": "Не могли бы Вы повторить?",
+        "highlight": [
+          "Ar galėtumėte"
+        ]
+      }
+    },
+    {
+      "id": "v.pakartoti",
+      "lt": "pakartoti",
+      "ru": "повторить",
+      "pos": "VERB",
+      "forms": {
+        "IMP.2": "pakartok",
+        "IMP.2.PL": "pakartokite"
+      },
+      "example": {
+        "lt": "Pakartokite lėčiau, prašom.",
+        "ru": "Повторите медленнее, пожалуйста.",
+        "highlight": [
+          "Pakartokite"
+        ]
+      }
+    },
+    {
+      "id": "v.paaiskinti",
+      "lt": "paaiškinti",
+      "ru": "объяснить",
+      "pos": "VERB",
+      "forms": {
+        "IMP.2": "paaiškink",
+        "IMP.2.PL": "paaiškinkite"
+      },
+      "example": {
+        "lt": "Ar galėtumėte tai paaiškinti?",
+        "ru": "Не могли бы Вы это объяснить?",
+        "highlight": [
+          "paaiškinti"
+        ]
+      }
+    },
+    {
+      "id": "v.palaukti",
+      "lt": "palaukti",
+      "ru": "подождать",
+      "pos": "VERB",
+      "forms": {
+        "IMP.2": "palauk",
+        "IMP.2.PL": "palaukite"
+      },
+      "example": {
+        "lt": "Palaukite minutę, prašom.",
+        "ru": "Подождите минуту, пожалуйста.",
+        "highlight": [
+          "Palaukite"
+        ]
+      }
+    },
+    {
+      "id": "v.parodyti",
+      "lt": "parodyti",
+      "ru": "показать",
+      "pos": "VERB",
+      "forms": {
+        "IMP.2": "parodyk",
+        "IMP.2.PL": "parodykite"
+      },
+      "example": {
+        "lt": "Parodykite žemėlapyje.",
+        "ru": "Покажите на карте.",
+        "highlight": [
+          "Parodykite"
+        ]
+      }
+    },
+    {
+      "id": "v.leciau",
+      "lt": "lėčiau",
+      "ru": "медленнее",
+      "pos": "ADV",
+      "example": {
+        "lt": "Kalbėkite lėčiau, prašom.",
+        "ru": "Говорите медленнее, пожалуйста.",
+        "highlight": [
+          "lėčiau"
+        ]
+      }
+    },
+    {
+      "id": "v.garsiau",
+      "lt": "garsiau",
+      "ru": "громче",
+      "pos": "ADV",
+      "example": {
+        "lt": "Galite kalbėti garsiau?",
+        "ru": "Можете говорить громче?",
+        "highlight": [
+          "garsiau"
+        ]
+      }
+    },
+    {
+      "id": "v.ponas",
+      "lt": "ponas",
+      "ru": "господин",
+      "pos": "NOUN",
+      "gender": "M",
+      "forms": {
+        "VOC.SG": "pone"
+      },
+      "example": {
+        "lt": "Laba diena, pone!",
+        "ru": "Добрый день, господин!",
+        "highlight": [
+          "pone"
+        ]
+      }
+    },
+    {
+      "id": "v.ponia",
+      "lt": "ponia",
+      "ru": "госпожа",
+      "pos": "NOUN",
+      "gender": "F",
+      "forms": {
+        "VOC.SG": "ponia"
+      },
+      "example": {
+        "lt": "Ačiū, ponia!",
+        "ru": "Спасибо, госпожа!",
+        "highlight": [
+          "ponia"
+        ]
+      }
+    },
+    {
+      "id": "v.sveikas",
+      "lt": "sveikas",
+      "ru": "здоровый; привет (м.)",
+      "pos": "ADJ",
+      "gender": "M",
+      "forms": {
+        "F": "sveika"
+      },
+      "example": {
+        "lt": "Sveikas, drauge!",
+        "ru": "Привет, друг!",
+        "highlight": [
+          "Sveikas"
+        ]
+      }
+    },
+    {
+      "id": "p.geros_sveikatos",
+      "lt": "Būkite sveiki!",
+      "ru": "Будьте здоровы!",
+      "pos": "INTJ",
+      "example": {
+        "lt": "Ačiū ir būkite sveiki!",
+        "ru": "Спасибо и будьте здоровы!",
+        "highlight": [
+          "būkite sveiki"
+        ]
+      }
+    }
+  ],
+  "lessons": [
+    {
+      "id": "u07.l01",
+      "order": 1,
+      "title": "Pas gydytoją",
+      "titleRu": "У врача",
+      "newVocab": [
+        "v.sveikata",
+        "v.ligonine",
+        "v.galva",
+        "v.gerkle",
+        "v.temperatura",
+        "v.skaudeti",
+        "v.kosulys",
+        "v.sloga",
+        "v.nugara",
+        "v.ranka",
+        "v.koja",
+        "v.jaustis"
+      ],
+      "exercises": [
+        {
+          "id": "u07.l01.e01",
+          "type": "match_pairs",
+          "kind": "LT_RU",
+          "pairs": [
+            [
+              "galva",
+              "голова"
+            ],
+            [
+              "gerklė",
+              "горло"
+            ],
+            [
+              "nugara",
+              "спина"
+            ],
+            [
+              "ranka",
+              "рука"
+            ],
+            [
+              "koja",
+              "нога"
+            ]
+          ],
+          "vocabRefs": [
+            "v.galva",
+            "v.gerkle",
+            "v.nugara",
+            "v.ranka",
+            "v.koja"
+          ]
+        },
+        {
+          "id": "u07.l01.e02",
+          "type": "match_pairs",
+          "kind": "LT_RU",
+          "pairs": [
+            [
+              "sveikata",
+              "здоровье"
+            ],
+            [
+              "ligoninė",
+              "больница"
+            ],
+            [
+              "temperatūra",
+              "температура"
+            ],
+            [
+              "kosulys",
+              "кашель"
+            ],
+            [
+              "sloga",
+              "насморк"
+            ]
+          ],
+          "vocabRefs": [
+            "v.sveikata",
+            "v.ligonine",
+            "v.temperatura",
+            "v.kosulys",
+            "v.sloga"
+          ]
+        },
+        {
+          "id": "u07.l01.e03",
+          "type": "cloze",
+          "lt": "Man skauda ___ ir gerklę.",
+          "ru": "У меня болит голова и горло.",
+          "accepted": [
+            "galvą"
+          ],
+          "vocabRefs": [
+            "v.skaudeti",
+            "v.galva",
+            "v.gerkle"
+          ],
+          "grammarTag": "ACC.SG",
+          "options": [
+            "galva",
+            "galvos",
+            "galvą"
+          ],
+          "hint": "skaudėti + ACC.SG"
+        },
+        {
+          "id": "u07.l01.e04",
+          "type": "cloze",
+          "lt": "Kaip tu ___ šiandien?",
+          "ru": "Как ты себя чувствуешь сегодня?",
+          "accepted": [
+            "jautiesi"
+          ],
+          "vocabRefs": [
+            "v.jaustis"
+          ],
+          "grammarTag": "VERB",
+          "options": [
+            "jaučiuosi",
+            "jautiesi",
+            "jaučiasi"
+          ],
+          "hint": "tu + jaustis"
+        },
+        {
+          "id": "u07.l01.e05",
+          "type": "word_bank",
+          "direction": "RU_LT",
+          "prompt": "У меня высокая температура и сильный кашель.",
+          "answer": [
+            "Turiu",
+            "aukštą",
+            "temperatūrą",
+            "ir",
+            "stiprų",
+            "kosulį"
+          ],
+          "distractors": [
+            "slogą",
+            "nugarą",
+            "ranką"
+          ],
+          "vocabRefs": [
+            "v.temperatura",
+            "v.kosulys"
+          ]
+        },
+        {
+          "id": "u07.l01.e06",
+          "type": "translate",
+          "direction": "RU_LT",
+          "prompt": "У него болит спина и нога.",
+          "accepted": [
+            "Jam skauda nugarą ir koją."
+          ],
+          "vocabRefs": [
+            "v.skaudeti",
+            "v.nugara",
+            "v.koja"
+          ]
+        },
+        {
+          "id": "u07.l01.e07",
+          "type": "listen",
+          "mode": "type",
+          "lt": "Einu į ligoninę, nes jaučiu slogą.",
+          "ru": "Иду в больницу, потому что у меня насморк.",
+          "accepted": [
+            "Einu į ligoninę, nes jaučiu slogą."
+          ],
+          "vocabRefs": [
+            "v.ligonine",
+            "v.sloga"
+          ]
+        },
+        {
+          "id": "u07.l01.e08",
+          "type": "dialogue_choice",
+          "situation": "DOCTOR",
+          "context": [
+            {
+              "speaker": "Gydytoja",
+              "lt": "Laba diena! Kas jums skauda?",
+              "ru": "Добрый день! Что у вас болит?"
+            }
+          ],
+          "options": [
+            {
+              "lt": "Man skauda gerklę ir turiu temperatūrą.",
+              "ru": "У меня болит горло и температура.",
+              "correct": true
+            },
+            {
+              "lt": "Mano ranka yra ant stalo.",
+              "ru": "Моя рука на столе.",
+              "correct": false,
+              "why": "Это не описание симптомов."
+            },
+            {
+              "lt": "Ligoninė yra šalia banko.",
+              "ru": "Больница рядом с банком.",
+              "correct": false,
+              "why": "Врач спрашивает о самочувствии, не об адресе."
+            }
+          ],
+          "vocabRefs": [
+            "v.gerkle",
+            "v.temperatura",
+            "v.ranka",
+            "v.sveikata"
+          ]
+        },
+        {
+          "id": "u07.l01.e09",
+          "type": "word_bank",
+          "direction": "LT_RU",
+          "prompt": "Sveikata yra svarbiausia, todėl šiandien jaučiuosi geriau.",
+          "answer": [
+            "Здоровье",
+            "самое",
+            "важное",
+            "поэтому",
+            "сегодня",
+            "чувствую",
+            "себя",
+            "лучше"
+          ],
+          "distractors": [
+            "кашель",
+            "насморк",
+            "нога"
+          ],
+          "vocabRefs": [
+            "v.sveikata",
+            "v.jaustis"
+          ]
+        },
+        {
+          "id": "u07.l01.e10",
+          "type": "shadowing",
+          "lt": "Nusiplaukite rankas prieš valgį.",
+          "ru": "Вымойте руки перед едой.",
+          "vocabRefs": [
+            "v.ranka"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u07.l02",
+      "order": 2,
+      "title": "Vaistinėje ir paslaugos",
+      "titleRu": "В аптеке и сервисах",
+      "newVocab": [
+        "v.vaistai",
+        "v.receptas",
+        "v.tablete",
+        "v.arbata_zoleliu",
+        "v.pagalbos_nr",
+        "v.pastas",
+        "v.siuntinys",
+        "v.uzregistruoti",
+        "v.paslauga",
+        "v.svarbus",
+        "v.dokumentas",
+        "v.parasas"
+      ],
+      "exercises": [
+        {
+          "id": "u07.l02.e01",
+          "type": "match_pairs",
+          "kind": "LT_RU",
+          "pairs": [
+            [
+              "vaistai",
+              "лекарства"
+            ],
+            [
+              "receptas",
+              "рецепт"
+            ],
+            [
+              "tabletė",
+              "таблетка"
+            ],
+            [
+              "paštas",
+              "почта"
+            ],
+            [
+              "siuntinys",
+              "посылка"
+            ]
+          ],
+          "vocabRefs": [
+            "v.vaistai",
+            "v.receptas",
+            "v.tablete",
+            "v.pastas",
+            "v.siuntinys"
+          ]
+        },
+        {
+          "id": "u07.l02.e02",
+          "type": "match_pairs",
+          "kind": "LT_RU",
+          "pairs": [
+            [
+              "paslauga",
+              "услуга"
+            ],
+            [
+              "svarbus",
+              "важный"
+            ],
+            [
+              "dokumentas",
+              "документ"
+            ],
+            [
+              "parašas",
+              "подпись"
+            ],
+            [
+              "žolelių arbata",
+              "травяной чай"
+            ]
+          ],
+          "vocabRefs": [
+            "v.paslauga",
+            "v.svarbus",
+            "v.dokumentas",
+            "v.parasas",
+            "v.arbata_zoleliu"
+          ]
+        },
+        {
+          "id": "u07.l02.e03",
+          "type": "cloze",
+          "lt": "Šiems vaistams reikia ___.",
+          "ru": "Для этих лекарств нужен рецепт.",
+          "accepted": [
+            "recepto"
+          ],
+          "vocabRefs": [
+            "v.vaistai",
+            "v.receptas"
+          ],
+          "grammarTag": "GEN.SG",
+          "options": [
+            "receptas",
+            "receptą",
+            "recepto"
+          ],
+          "hint": "reikėti + GEN.SG"
+        },
+        {
+          "id": "u07.l02.e04",
+          "type": "cloze",
+          "lt": "Atėjau atsiimti ___ pašte.",
+          "ru": "Я пришёл забрать посылку на почте.",
+          "accepted": [
+            "siuntinio"
+          ],
+          "vocabRefs": [
+            "v.siuntinys",
+            "v.pastas"
+          ],
+          "grammarTag": "GEN.SG",
+          "options": [
+            "siuntinys",
+            "siuntinio",
+            "siuntinyje"
+          ],
+          "hint": "atsiimti + GEN.SG"
+        },
+        {
+          "id": "u07.l02.e05",
+          "type": "word_bank",
+          "direction": "RU_LT",
+          "prompt": "Пейте тёплый травяной чай и одну таблетку.",
+          "answer": [
+            "Gerkite",
+            "šiltą",
+            "žolelių",
+            "arbatą",
+            "ir",
+            "vieną",
+            "tabletę"
+          ],
+          "distractors": [
+            "receptas",
+            "dokumentą",
+            "parašą"
+          ],
+          "vocabRefs": [
+            "v.arbata_zoleliu",
+            "v.tablete"
+          ]
+        },
+        {
+          "id": "u07.l02.e06",
+          "type": "translate",
+          "direction": "RU_LT",
+          "prompt": "Вызовите скорую помощь!",
+          "accepted": [
+            "Iškvieskite greitąją pagalbą!"
+          ],
+          "vocabRefs": [
+            "v.pagalbos_nr"
+          ]
+        },
+        {
+          "id": "u07.l02.e07",
+          "type": "listen",
+          "mode": "type",
+          "lt": "Norėčiau užsiregistruoti pas gydytoją.",
+          "ru": "Хотел бы записаться к врачу.",
+          "accepted": [
+            "Norėčiau užsiregistruoti pas gydytoją."
+          ],
+          "vocabRefs": [
+            "v.uzregistruoti"
+          ]
+        },
+        {
+          "id": "u07.l02.e08",
+          "type": "cloze",
+          "lt": "Čia reikia jūsų ___.",
+          "ru": "Здесь нужна ваша подпись.",
+          "accepted": [
+            "parašo"
+          ],
+          "vocabRefs": [
+            "v.parasas"
+          ],
+          "grammarTag": "GEN.SG",
+          "options": [
+            "parašas",
+            "parašą",
+            "parašo"
+          ],
+          "hint": "reikėti + GEN.SG"
+        },
+        {
+          "id": "u07.l02.e09",
+          "type": "dialogue_choice",
+          "situation": "SHOP",
+          "context": [
+            {
+              "speaker": "Pardavėja",
+              "lt": "Tai svarbus dokumentas. Ar turite pasą?",
+              "ru": "Это важный документ. У вас есть паспорт?"
+            }
+          ],
+          "options": [
+            {
+              "lt": "Taip, štai mano dokumentas ir parašas.",
+              "ru": "Да, вот мой документ и подпись.",
+              "correct": true
+            },
+            {
+              "lt": "Man reikia vaistų nuo kosulio.",
+              "ru": "Мне нужны лекарства от кашля.",
+              "correct": false,
+              "why": "Это не про паспорт и документ."
+            },
+            {
+              "lt": "Tai labai patogi paslauga.",
+              "ru": "Это очень удобная услуга.",
+              "correct": false,
+              "why": "Не отвечает на вопрос о паспорте."
+            }
+          ],
+          "vocabRefs": [
+            "v.svarbus",
+            "v.dokumentas",
+            "v.parasas",
+            "v.vaistai",
+            "v.paslauga"
+          ]
+        },
+        {
+          "id": "u07.l02.e10",
+          "type": "shadowing",
+          "lt": "Labai patogi paslauga: užsiregistruoti internetu, o jei blogai — greitoji pagalba.",
+          "ru": "Очень удобная услуга: записаться онлайн, а если плохо — скорая помощь.",
+          "vocabRefs": [
+            "v.paslauga",
+            "v.uzregistruoti",
+            "v.pagalbos_nr"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u07.l03",
+      "order": 3,
+      "title": "Drabužiai ir lyginimas",
+      "titleRu": "Одежда и сравнение",
+      "newVocab": [
+        "v.drabuziai",
+        "v.striuke",
+        "v.batai",
+        "v.marskiniai",
+        "v.suknele",
+        "v.dydis",
+        "v.spalva",
+        "v.baltas",
+        "v.juodas",
+        "v.melynas",
+        "v.geresnis",
+        "v.didesnis",
+        "v.pigesnis"
+      ],
+      "exercises": [
+        {
+          "id": "u07.l03.e01",
+          "type": "match_pairs",
+          "kind": "LT_RU",
+          "pairs": [
+            [
+              "drabužiai",
+              "одежда"
+            ],
+            [
+              "striukė",
+              "куртка"
+            ],
+            [
+              "batai",
+              "ботинки"
+            ],
+            [
+              "marškiniai",
+              "рубашка"
+            ],
+            [
+              "suknelė",
+              "платье"
+            ]
+          ],
+          "vocabRefs": [
+            "v.drabuziai",
+            "v.striuke",
+            "v.batai",
+            "v.marskiniai",
+            "v.suknele"
+          ]
+        },
+        {
+          "id": "u07.l03.e02",
+          "type": "match_pairs",
+          "kind": "LT_RU",
+          "pairs": [
+            [
+              "baltas",
+              "белый"
+            ],
+            [
+              "juodas",
+              "чёрный"
+            ],
+            [
+              "mėlynas",
+              "синий"
+            ],
+            [
+              "dydis",
+              "размер"
+            ],
+            [
+              "spalva",
+              "цвет"
+            ]
+          ],
+          "vocabRefs": [
+            "v.baltas",
+            "v.juodas",
+            "v.melynas",
+            "v.dydis",
+            "v.spalva"
+          ]
+        },
+        {
+          "id": "u07.l03.e03",
+          "type": "cloze",
+          "lt": "Reikia ___ dydžio.",
+          "ru": "Нужен размер побольше.",
+          "accepted": [
+            "didesnio"
+          ],
+          "vocabRefs": [
+            "v.didesnis",
+            "v.dydis"
+          ],
+          "grammarTag": "GEN.SG",
+          "options": [
+            "didelis",
+            "didesnio",
+            "pigesnio"
+          ],
+          "hint": "didesnis → GEN.SG"
+        },
+        {
+          "id": "u07.l03.e04",
+          "type": "cloze",
+          "lt": "Šie juodi batai yra ___.",
+          "ru": "Эти чёрные ботинки дешевле.",
+          "accepted": [
+            "pigesni"
+          ],
+          "vocabRefs": [
+            "v.pigesnis",
+            "v.juodas",
+            "v.batai"
+          ],
+          "grammarTag": "NOM.PL",
+          "options": [
+            "pigus",
+            "pigesni",
+            "geresni"
+          ],
+          "hint": "сравнит. степень во мн. ч."
+        },
+        {
+          "id": "u07.l03.e05",
+          "type": "word_bank",
+          "direction": "RU_LT",
+          "prompt": "Синяя куртка лучше и теплее.",
+          "answer": [
+            "Mėlyna",
+            "striukė",
+            "geresnė",
+            "ir",
+            "šiltesnė"
+          ],
+          "distractors": [
+            "didesnė",
+            "balta",
+            "suknelė"
+          ],
+          "vocabRefs": [
+            "v.melynas",
+            "v.striuke",
+            "v.geresnis"
+          ]
+        },
+        {
+          "id": "u07.l03.e06",
+          "type": "translate",
+          "direction": "RU_LT",
+          "prompt": "Он купил белую рубашку.",
+          "accepted": [
+            "Jis pirko baltus marškinius.",
+            "Jis nupirko baltus marškinius."
+          ],
+          "vocabRefs": [
+            "v.baltas",
+            "v.marskiniai"
+          ]
+        },
+        {
+          "id": "u07.l03.e07",
+          "type": "listen",
+          "mode": "assemble",
+          "lt": "Man reikia šiltų drabužių žiemai.",
+          "ru": "Мне нужна тёплая одежда на зиму.",
+          "accepted": [
+            "Man reikia šiltų drabužių žiemai."
+          ],
+          "vocabRefs": [
+            "v.drabuziai"
+          ]
+        },
+        {
+          "id": "u07.l03.e08",
+          "type": "cloze",
+          "lt": "Rūta vilki gražią mėlyną ___.",
+          "ru": "Рута носит красивое синее платье.",
+          "accepted": [
+            "suknelę"
+          ],
+          "vocabRefs": [
+            "v.suknele",
+            "v.melynas"
+          ],
+          "grammarTag": "ACC.SG",
+          "options": [
+            "suknelė",
+            "suknelės",
+            "suknelę"
+          ],
+          "hint": "vilkėti + ACC.SG"
+        },
+        {
+          "id": "u07.l03.e09",
+          "type": "word_bank",
+          "direction": "LT_RU",
+          "prompt": "Ši spalva geresnė, bet striukė ne pigesnė.",
+          "answer": [
+            "Этот",
+            "цвет",
+            "лучше",
+            "но",
+            "куртка",
+            "не",
+            "дешевле"
+          ],
+          "distractors": [
+            "больше",
+            "меньше",
+            "белее"
+          ],
+          "vocabRefs": [
+            "v.spalva",
+            "v.geresnis",
+            "v.pigesnis"
+          ]
+        },
+        {
+          "id": "u07.l03.e10",
+          "type": "shadowing",
+          "lt": "Ar turite didesnį dydį juodos spalvos?",
+          "ru": "У вас есть размер побольше чёрного цвета?",
+          "vocabRefs": [
+            "v.didesnis",
+            "v.dydis",
+            "v.juodas",
+            "v.spalva"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u07.l04",
+      "order": 4,
+      "title": "Mandagūs prašymai",
+      "titleRu": "Вежливые просьбы и обращения",
+      "newVocab": [
+        "p.ar_galetumete",
+        "v.pakartoti",
+        "v.paaiskinti",
+        "v.palaukti",
+        "v.parodyti",
+        "v.leciau",
+        "v.garsiau",
+        "v.ponas",
+        "v.ponia",
+        "v.sveikas",
+        "p.geros_sveikatos"
+      ],
+      "exercises": [
+        {
+          "id": "u07.l04.e01",
+          "type": "match_pairs",
+          "kind": "LT_RU",
+          "pairs": [
+            [
+              "pakartoti",
+              "повторить"
+            ],
+            [
+              "paaiškinti",
+              "объяснить"
+            ],
+            [
+              "palaukti",
+              "подождать"
+            ],
+            [
+              "parodyti",
+              "показать"
+            ],
+            [
+              "lėčiau",
+              "медленнее"
+            ]
+          ],
+          "vocabRefs": [
+            "v.pakartoti",
+            "v.paaiskinti",
+            "v.palaukti",
+            "v.parodyti",
+            "v.leciau"
+          ]
+        },
+        {
+          "id": "u07.l04.e02",
+          "type": "match_pairs",
+          "kind": "LT_RU",
+          "pairs": [
+            [
+              "garsiau",
+              "громче"
+            ],
+            [
+              "ponas",
+              "господин"
+            ],
+            [
+              "ponia",
+              "госпожа"
+            ],
+            [
+              "sveikas",
+              "здоровый / привет"
+            ],
+            [
+              "Ar galėtumėte…?",
+              "Не могли бы Вы…?"
+            ]
+          ],
+          "vocabRefs": [
+            "v.garsiau",
+            "v.ponas",
+            "v.ponia",
+            "v.sveikas",
+            "p.ar_galetumete"
+          ]
+        },
+        {
+          "id": "u07.l04.e03",
+          "type": "cloze",
+          "lt": "Laba diena, ___! Ko jums reikia?",
+          "ru": "Добрый день, господин! Что вам нужно?",
+          "accepted": [
+            "pone"
+          ],
+          "vocabRefs": [
+            "v.ponas"
+          ],
+          "grammarTag": "VOC.SG",
+          "options": [
+            "ponas",
+            "pone",
+            "ponu"
+          ],
+          "hint": "обращение → Šauksmininkas"
+        },
+        {
+          "id": "u07.l04.e04",
+          "type": "cloze",
+          "lt": "___ pakartoti lėčiau?",
+          "ru": "Не могли бы Вы повторить медленнее?",
+          "accepted": [
+            "Ar galėtumėte"
+          ],
+          "vocabRefs": [
+            "p.ar_galetumete",
+            "v.pakartoti",
+            "v.leciau"
+          ],
+          "grammarTag": "VERB",
+          "options": [
+            "Ar galėtumėte",
+            "Ar žinote",
+            "Prašom"
+          ],
+          "hint": "вежливая просьба"
+        },
+        {
+          "id": "u07.l04.e05",
+          "type": "word_bank",
+          "direction": "RU_LT",
+          "prompt": "Подождите минуту и покажите на карте.",
+          "answer": [
+            "Palaukite",
+            "minutę",
+            "ir",
+            "parodykite",
+            "žemėlapyje"
+          ],
+          "distractors": [
+            "pakartokite",
+            "paaiškinkite",
+            "garsiau"
+          ],
+          "vocabRefs": [
+            "v.palaukti",
+            "v.parodyti"
+          ]
+        },
+        {
+          "id": "u07.l04.e06",
+          "type": "translate",
+          "direction": "RU_LT",
+          "prompt": "Не могли бы Вы это объяснить?",
+          "accepted": [
+            "Ar galėtumėte tai paaiškinti?"
+          ],
+          "vocabRefs": [
+            "p.ar_galetumete",
+            "v.paaiskinti"
+          ]
+        },
+        {
+          "id": "u07.l04.e07",
+          "type": "listen",
+          "mode": "type",
+          "lt": "Ačiū, ponia! Būkite sveiki!",
+          "ru": "Спасибо, госпожа! Будьте здоровы!",
+          "accepted": [
+            "Ačiū, ponia! Būkite sveiki!"
+          ],
+          "vocabRefs": [
+            "v.ponia",
+            "p.geros_sveikatos"
+          ]
+        },
+        {
+          "id": "u07.l04.e08",
+          "type": "cloze",
+          "lt": "Galite kalbėti ___? Aš negirdžiu.",
+          "ru": "Можете говорить громче? Я не слышу.",
+          "accepted": [
+            "garsiau"
+          ],
+          "vocabRefs": [
+            "v.garsiau",
+            "v.leciau"
+          ],
+          "options": [
+            "lėčiau",
+            "garsiau",
+            "anksti"
+          ],
+          "hint": "чтобы лучше слышать"
+        },
+        {
+          "id": "u07.l04.e09",
+          "type": "word_bank",
+          "direction": "LT_RU",
+          "prompt": "Sveikas, drauge! Pakartok lėčiau ir parodyk žodį.",
+          "answer": [
+            "Привет",
+            "друг",
+            "Повтори",
+            "медленнее",
+            "и",
+            "покажи",
+            "слово"
+          ],
+          "distractors": [
+            "громче",
+            "подожди",
+            "объясни"
+          ],
+          "vocabRefs": [
+            "v.sveikas",
+            "v.pakartoti",
+            "v.leciau",
+            "v.parodyti"
+          ]
+        },
+        {
+          "id": "u07.l04.e10",
+          "type": "shadowing",
+          "lt": "Ačiū už pagalbą ir būkite sveiki!",
+          "ru": "Спасибо за помощь и будьте здоровы!",
+          "vocabRefs": [
+            "p.geros_sveikatos"
+          ]
+        }
+      ]
+    }
+  ]
+}

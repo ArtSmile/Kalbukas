@@ -63,8 +63,8 @@ object StoryVoices {
     fun voiceForSpeaker(speaker: String?): String =
         when (speaker?.trim()) {
             "Pasakotojas" -> NARRATOR
-            "Padavėja", "Pardavėja", "Praeivė" -> REGINUTE
-            "Turistas" -> MALE_YOUNG
+            "Padavėja", "Pardavėja", "Praeivė", "Mama", "Vadovė", "Gydytoja", "Mokytoja" -> REGINUTE
+            "Turistas", "Brolis", "Tomas" -> MALE_YOUNG
             else -> DEFAULT
         }
 }

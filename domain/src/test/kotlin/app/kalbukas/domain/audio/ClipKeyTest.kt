@@ -53,7 +53,13 @@ class ClipKeyTest {
         assertThat(StoryVoices.voiceForSpeaker("Padavėja")).isEqualTo(StoryVoices.REGINUTE)
         assertThat(StoryVoices.voiceForSpeaker("Pardavėja")).isEqualTo(StoryVoices.REGINUTE)
         assertThat(StoryVoices.voiceForSpeaker("Praeivė")).isEqualTo(StoryVoices.REGINUTE)
+        assertThat(StoryVoices.voiceForSpeaker("Mama")).isEqualTo(StoryVoices.REGINUTE)
+        assertThat(StoryVoices.voiceForSpeaker("Vadovė")).isEqualTo(StoryVoices.REGINUTE)
+        assertThat(StoryVoices.voiceForSpeaker("Gydytoja")).isEqualTo(StoryVoices.REGINUTE)
+        assertThat(StoryVoices.voiceForSpeaker("Mokytoja")).isEqualTo(StoryVoices.REGINUTE)
         assertThat(StoryVoices.voiceForSpeaker("Turistas")).isEqualTo(StoryVoices.MALE_YOUNG)
+        assertThat(StoryVoices.voiceForSpeaker("Brolis")).isEqualTo(StoryVoices.MALE_YOUNG)
+        assertThat(StoryVoices.voiceForSpeaker("Tomas")).isEqualTo(StoryVoices.MALE_YOUNG)
         assertThat(StoryVoices.voiceForSpeaker("Rūta")).isEqualTo(StoryVoices.DEFAULT)
     }
 }

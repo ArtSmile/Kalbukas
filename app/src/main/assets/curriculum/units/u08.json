@@ -1,0 +1,1877 @@
+{
+  "id": "u08",
+  "version": 1,
+  "order": 8,
+  "level": "A2",
+  "title": "Gyvenimas Lietuvoje",
+  "titleRu": "Общение, аргументы и все семь падежей (A2+)",
+  "icon": "compass",
+  "cheatSheet": {
+    "id": "u08.cs",
+    "pages": [
+      {
+        "title": "Būtasis dažninis laikas — «раньше я часто…»",
+        "blocks": [
+          {
+            "type": "text",
+            "ru": "Уникальное время литовского языка! К основе инфинитива добавляется суффикс -dav- (переводится как «бывало», «раньше часто», «имел обыкновение»)."
+          },
+          {
+            "type": "table",
+            "header": [
+              "Лицо",
+              "eiti",
+              "gyventi",
+              "skaityti"
+            ],
+            "rows": [
+              [
+                "aš",
+                "eidavau",
+                "gyvendavau",
+                "skaitydavau"
+              ],
+              [
+                "tu",
+                "eidavai",
+                "gyvendavai",
+                "skaitydavai"
+              ],
+              [
+                "jis / ji",
+                "eidavo",
+                "gyvendavo",
+                "skaitydavo"
+              ],
+              [
+                "mes",
+                "eidavome",
+                "gyvendavome",
+                "skaitydavome"
+              ],
+              [
+                "jūs",
+                "eidavote",
+                "gyvendavote",
+                "skaitydavote"
+              ]
+            ]
+          },
+          {
+            "type": "example",
+            "lt": "Anksčiau mes dažnai eidavome į parką.",
+            "ru": "Раньше мы часто ходили в парк.",
+            "highlight": [
+              "eidavome"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Особые склонения -uo и -ys",
+        "blocks": [
+          {
+            "type": "text",
+            "ru": "Слова на -uo (vanduo, akmuo, šuo, sesuo, ruduo) и -ys (kambarys, traukinys) меняют основу в косвенных падежах:"
+          },
+          {
+            "type": "table",
+            "case": "GEN",
+            "header": [
+              "NOM.SG",
+              "GEN.SG",
+              "DAT.SG",
+              "ACC.SG",
+              "INS.SG"
+            ],
+            "rows": [
+              [
+                "vanduo (вода)",
+                "vandens",
+                "vandeniui",
+                "vandenį",
+                "vandeniu"
+              ],
+              [
+                "sesuo (сестра)",
+                "sesers",
+                "seseriai",
+                "seserį",
+                "seserimi"
+              ],
+              [
+                "šuo (собака)",
+                "šuns",
+                "šuniui",
+                "šunį",
+                "šunimi"
+              ],
+              [
+                "kambarys",
+                "kambario",
+                "kambariui",
+                "kambarį",
+                "kambariu"
+              ]
+            ]
+          },
+          {
+            "type": "tip",
+            "ru": "В Vietininkas: vandenyje, seseryje, šunyje, kambaryje, traukinyje."
+          }
+        ]
+      },
+      {
+        "title": "Сложные предложения и мнение (A2+)",
+        "blocks": [
+          {
+            "type": "text",
+            "ru": "Связывайте мысли с помощью союзов kad («что/чтобы»), jeigu («если»), nors («хотя»), nes («потому что»), todėl («поэтому»)."
+          },
+          {
+            "type": "table",
+            "header": [
+              "Литовский",
+              "Перевод",
+              "Пример"
+            ],
+            "rows": [
+              [
+                "manau, kad",
+                "думаю, что",
+                "Manau, kad tai gera idėja."
+              ],
+              [
+                "jeigu",
+                "если",
+                "Jeigu lis, liksime namuose."
+              ],
+              [
+                "nors",
+                "хотя",
+                "Nors buvo šalta, ėjome."
+              ],
+              [
+                "sutinku",
+                "согласен",
+                "Aš visiškai sutinku."
+              ]
+            ]
+          },
+          {
+            "type": "example",
+            "lt": "Nors lietuvių kalba sunki, ji man labai patinka.",
+            "ru": "Хотя литовский язык трудный, он мне очень нравится.",
+            "highlight": [
+              "Nors"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "vocabulary": [
+    {
+      "id": "v.anksciau",
+      "lt": "anksčiau",
+      "ru": "раньше",
+      "pos": "ADV",
+      "example": {
+        "lt": "Anksčiau gyvenau mažame mieste.",
+        "ru": "Раньше я жил в маленьком городе.",
+        "highlight": [
+          "Anksčiau"
+        ]
+      }
+    },
+    {
+      "id": "v.kartais",
+      "lt": "kartais",
+      "ru": "иногда",
+      "pos": "ADV",
+      "example": {
+        "lt": "Kartais eidavau į kiną.",
+        "ru": "Иногда я ходил в кино.",
+        "highlight": [
+          "Kartais"
+        ]
+      }
+    },
+    {
+      "id": "v.visada",
+      "lt": "visada",
+      "ru": "всегда",
+      "pos": "ADV",
+      "example": {
+        "lt": "Ji visada ateidavo laiku.",
+        "ru": "Она всегда приходила вовремя.",
+        "highlight": [
+          "visada"
+        ]
+      }
+    },
+    {
+      "id": "v.niekada",
+      "lt": "niekada",
+      "ru": "никогда",
+      "pos": "ADV",
+      "example": {
+        "lt": "Niekada nevėluodavau.",
+        "ru": "Я никогда не опаздывал.",
+        "highlight": [
+          "Niekada"
+        ]
+      }
+    },
+    {
+      "id": "v.vaikyste",
+      "lt": "vaikystė",
+      "ru": "детство",
+      "pos": "NOUN",
+      "gender": "F",
+      "forms": {
+        "LOC.SG": "vaikystėje"
+      },
+      "example": {
+        "lt": "Vaikystėje dažnai žaisdavome kieme.",
+        "ru": "В детстве мы часто играли во дворе.",
+        "highlight": [
+          "Vaikystėje"
+        ]
+      }
+    },
+    {
+      "id": "v.zaisti",
+      "lt": "žaisti",
+      "ru": "играть",
+      "pos": "VERB",
+      "forms": {
+        "PRES.1": "žaidžiu",
+        "PAST_FREQ.1": "žaisdavau"
+      },
+      "example": {
+        "lt": "Vaikai žaisdavo parke.",
+        "ru": "Дети бывало играли в парке.",
+        "highlight": [
+          "žaisdavo"
+        ]
+      }
+    },
+    {
+      "id": "v.lankyti",
+      "lt": "lankyti",
+      "ru": "посещать",
+      "pos": "VERB",
+      "forms": {
+        "PAST_FREQ.1": "lankydavau"
+      },
+      "example": {
+        "lt": "Lankydavau biblioteką.",
+        "ru": "Я раньше ходил в библиотеку.",
+        "highlight": [
+          "Lankydavau"
+        ]
+      }
+    },
+    {
+      "id": "v.prisiminti",
+      "lt": "prisiminti",
+      "ru": "помнить, вспоминать",
+      "pos": "VERB",
+      "example": {
+        "lt": "Gerai prisimenu tą vasarą.",
+        "ru": "Хорошо помню то лето.",
+        "highlight": [
+          "prisimenu"
+        ]
+      }
+    },
+    {
+      "id": "v.paprastai",
+      "lt": "paprastai",
+      "ru": "обычно",
+      "pos": "ADV",
+      "example": {
+        "lt": "Paprastai pusryčiaudavau namuose.",
+        "ru": "Обычно я завтракал дома.",
+        "highlight": [
+          "Paprastai"
+        ]
+      }
+    },
+    {
+      "id": "v.veluoti",
+      "lt": "vėluoti",
+      "ru": "опаздывать",
+      "pos": "VERB",
+      "example": {
+        "lt": "Jis retai vėluodavo.",
+        "ru": "Он редко опаздывал.",
+        "highlight": [
+          "vėluodavo"
+        ]
+      }
+    },
+    {
+      "id": "v.retai",
+      "lt": "retai",
+      "ru": "редко",
+      "pos": "ADV",
+      "example": {
+        "lt": "Retai žiūrėdavau televizorių.",
+        "ru": "Редко смотрел телевизор.",
+        "highlight": [
+          "Retai"
+        ]
+      }
+    },
+    {
+      "id": "v.manyti",
+      "lt": "manyti",
+      "ru": "думать, считать",
+      "pos": "VERB",
+      "forms": {
+        "PRES.1": "manau",
+        "PRES.3": "mano"
+      },
+      "example": {
+        "lt": "Manau, kad tai gera idėja.",
+        "ru": "Думаю, что это хорошая идея.",
+        "highlight": [
+          "Manau"
+        ]
+      }
+    },
+    {
+      "id": "v.sutikti",
+      "lt": "sutikti",
+      "ru": "соглашаться",
+      "pos": "VERB",
+      "example": {
+        "lt": "Aš sutinku su tavimi.",
+        "ru": "Я согласен с тобой.",
+        "highlight": [
+          "sutinku"
+        ]
+      }
+    },
+    {
+      "id": "v.priezastis",
+      "lt": "priežastis",
+      "ru": "причина",
+      "pos": "NOUN",
+      "gender": "F",
+      "forms": {
+        "NOM.PL": "priežastys",
+        "GEN.SG": "priežasties"
+      },
+      "example": {
+        "lt": "Yra kelios priežastys.",
+        "ru": "Есть несколько причин.",
+        "highlight": [
+          "priežastys"
+        ]
+      }
+    },
+    {
+      "id": "v.ideja",
+      "lt": "idėja",
+      "ru": "идея",
+      "pos": "NOUN",
+      "gender": "F",
+      "forms": {
+        "ACC.SG": "idėją"
+      },
+      "example": {
+        "lt": "Tai puiki idėja!",
+        "ru": "Это отличная идея!",
+        "highlight": [
+          "idėja"
+        ]
+      }
+    },
+    {
+      "id": "v.nuomone",
+      "lt": "nuomonė",
+      "ru": "мнение",
+      "pos": "NOUN",
+      "gender": "F",
+      "forms": {
+        "INS.SG": "nuomone",
+        "ACC.SG": "nuomonę"
+      },
+      "example": {
+        "lt": "Mano nuomone, tai teisinga.",
+        "ru": "По моему мнению, это правильно.",
+        "highlight": [
+          "nuomone"
+        ]
+      }
+    },
+    {
+      "id": "v.kad",
+      "lt": "kad",
+      "ru": "что, чтобы",
+      "pos": "CONJ",
+      "example": {
+        "lt": "Žinau, kad tu stengiesi.",
+        "ru": "Знаю, что ты стараешься.",
+        "highlight": [
+          "kad"
+        ]
+      }
+    },
+    {
+      "id": "v.jeigu",
+      "lt": "jeigu",
+      "ru": "если",
+      "pos": "CONJ",
+      "example": {
+        "lt": "Jeigu turėsiu laiko, paskambinsiu.",
+        "ru": "Если будет время, позвоню.",
+        "highlight": [
+          "Jeigu"
+        ]
+      }
+    },
+    {
+      "id": "v.nors",
+      "lt": "nors",
+      "ru": "хотя",
+      "pos": "CONJ",
+      "example": {
+        "lt": "Nors lyja, mes einame.",
+        "ru": "Хотя идёт дождь, мы идём.",
+        "highlight": [
+          "Nors"
+        ]
+      }
+    },
+    {
+      "id": "v.taciau",
+      "lt": "tačiau",
+      "ru": "однако",
+      "pos": "CONJ",
+      "example": {
+        "lt": "Darbas sunkus, tačiau įdomus.",
+        "ru": "Работа трудная, однако интересная.",
+        "highlight": [
+          "tačiau"
+        ]
+      }
+    },
+    {
+      "id": "v.del",
+      "lt": "dėl",
+      "ru": "из-за, ради",
+      "pos": "PREP",
+      "example": {
+        "lt": "Pavėlavau dėl lietaus.",
+        "ru": "Я опоздал из-за дождя.",
+        "highlight": [
+          "dėl"
+        ]
+      }
+    },
+    {
+      "id": "v.apie",
+      "lt": "apie",
+      "ru": "о, об",
+      "pos": "PREP",
+      "example": {
+        "lt": "Kalbame apie Lietuvą.",
+        "ru": "Мы говорим о Литве.",
+        "highlight": [
+          "apie"
+        ]
+      }
+    },
+    {
+      "id": "v.pasak",
+      "lt": "pasak",
+      "ru": "по словам",
+      "pos": "PREP",
+      "example": {
+        "lt": "Pasak mokytojos, tai paprasta.",
+        "ru": "По словам учительницы, это просто.",
+        "highlight": [
+          "Pasak"
+        ]
+      }
+    },
+    {
+      "id": "v.suo",
+      "lt": "šuo",
+      "ru": "собака",
+      "pos": "NOUN",
+      "gender": "M",
+      "forms": {
+        "GEN.SG": "šuns",
+        "DAT.SG": "šuniui",
+        "ACC.SG": "šunį",
+        "INS.SG": "šunimi",
+        "NOM.PL": "šunys"
+      },
+      "example": {
+        "lt": "Mažas šuo bėga parke.",
+        "ru": "Маленькая собака бежит в парке.",
+        "highlight": [
+          "šuo"
+        ]
+      }
+    },
+    {
+      "id": "v.kate",
+      "lt": "katė",
+      "ru": "кошка",
+      "pos": "NOUN",
+      "gender": "F",
+      "forms": {
+        "GEN.SG": "katės",
+        "ACC.SG": "katę",
+        "NOM.PL": "katės"
+      },
+      "example": {
+        "lt": "Juoda katė miega ant kėdės.",
+        "ru": "Чёрная кошка спит на стуле.",
+        "highlight": [
+          "katė"
+        ]
+      }
+    },
+    {
+      "id": "v.akmuo",
+      "lt": "akmuo",
+      "ru": "камень",
+      "pos": "NOUN",
+      "gender": "M",
+      "forms": {
+        "GEN.SG": "akmens",
+        "INS.SG": "akmeniu",
+        "LOC.SG": "akmenyje"
+      },
+      "example": {
+        "lt": "Ant kranto yra didelis akmuo.",
+        "ru": "На берегу большой камень.",
+        "highlight": [
+          "akmuo"
+        ]
+      }
+    },
+    {
+      "id": "v.gintaras",
+      "lt": "gintaras",
+      "ru": "янтарь",
+      "pos": "NOUN",
+      "gender": "M",
+      "forms": {
+        "GEN.SG": "gintaro",
+        "INS.SG": "gintaru"
+      },
+      "example": {
+        "lt": "Baltijos gintaras labai garsus.",
+        "ru": "Балтийский янтарь очень знаменит.",
+        "highlight": [
+          "gintaras"
+        ]
+      }
+    },
+    {
+      "id": "v.kultura",
+      "lt": "kultūra",
+      "ru": "культура",
+      "pos": "NOUN",
+      "gender": "F",
+      "forms": {
+        "GEN.SG": "kultūros",
+        "INS.SG": "kultūra"
+      },
+      "example": {
+        "lt": "Domiuosi Lietuvos kultūra.",
+        "ru": "Интересуюсь культурой Литвы.",
+        "highlight": [
+          "kultūra"
+        ]
+      }
+    },
+    {
+      "id": "v.tradicija",
+      "lt": "tradicija",
+      "ru": "традиция",
+      "pos": "NOUN",
+      "gender": "F",
+      "forms": {
+        "NOM.PL": "tradicijos",
+        "ACC.SG": "tradiciją"
+      },
+      "example": {
+        "lt": "Tai graži šeimos tradicija.",
+        "ru": "Это красивая семейная традиция.",
+        "highlight": [
+          "tradicija"
+        ]
+      }
+    },
+    {
+      "id": "v.svente",
+      "lt": "šventė",
+      "ru": "праздник",
+      "pos": "NOUN",
+      "gender": "F",
+      "forms": {
+        "GEN.SG": "šventės",
+        "ACC.SG": "šventę",
+        "LOC.PL": "šventėse"
+      },
+      "example": {
+        "lt": "Joninės yra smagi šventė.",
+        "ru": "Йонинес — весёлый праздник.",
+        "highlight": [
+          "šventė"
+        ]
+      }
+    },
+    {
+      "id": "v.gamta",
+      "lt": "gamta",
+      "ru": "природа",
+      "pos": "NOUN",
+      "gender": "F",
+      "forms": {
+        "GEN.SG": "gamtos",
+        "LOC.SG": "gamtoje"
+      },
+      "example": {
+        "lt": "Lietuvos gamta labai žalia.",
+        "ru": "Природа Литвы очень зелёная.",
+        "highlight": [
+          "gamta"
+        ]
+      }
+    },
+    {
+      "id": "v.grazus",
+      "lt": "gražus",
+      "ru": "красивый",
+      "pos": "ADJ",
+      "gender": "M",
+      "forms": {
+        "F": "graži",
+        "ACC.SG.M": "gražų",
+        "INS.PL.F": "gražiomis"
+      },
+      "example": {
+        "lt": "Matau gražų senamiestį.",
+        "ru": "Вижу красивый Старый город.",
+        "highlight": [
+          "gražų"
+        ]
+      }
+    },
+    {
+      "id": "v.senas",
+      "lt": "senas",
+      "ru": "старый",
+      "pos": "ADJ",
+      "gender": "M",
+      "forms": {
+        "F": "sena",
+        "LOC.SG.M": "sename"
+      },
+      "example": {
+        "lt": "Gyvename sename name.",
+        "ru": "Живём в старом доме.",
+        "highlight": [
+          "sename"
+        ]
+      }
+    },
+    {
+      "id": "v.tikras",
+      "lt": "tikras",
+      "ru": "настоящий",
+      "pos": "ADJ",
+      "gender": "M",
+      "forms": {
+        "F": "tikra"
+      },
+      "example": {
+        "lt": "Jis tikras draugas.",
+        "ru": "Он настоящий друг.",
+        "highlight": [
+          "tikras"
+        ]
+      }
+    },
+    {
+      "id": "v.sviesus",
+      "lt": "šviesus",
+      "ru": "светлый",
+      "pos": "ADJ",
+      "gender": "M",
+      "forms": {
+        "F": "šviesi"
+      },
+      "example": {
+        "lt": "Šviesus ir jaukus kambarys.",
+        "ru": "Светлая и уютная комната.",
+        "highlight": [
+          "Šviesus"
+        ]
+      }
+    },
+    {
+      "id": "v.ramus",
+      "lt": "ramus",
+      "ru": "спокойный",
+      "pos": "ADJ",
+      "gender": "M",
+      "forms": {
+        "F": "rami"
+      },
+      "example": {
+        "lt": "Čia labai rami gatvė.",
+        "ru": "Здесь очень спокойная улица.",
+        "highlight": [
+          "rami"
+        ]
+      }
+    },
+    {
+      "id": "v.lietuviu",
+      "lt": "lietuvis draugas",
+      "ru": "литовский друг",
+      "pos": "NOUN",
+      "gender": "M",
+      "example": {
+        "lt": "Turiu gerą lietuvį draugą.",
+        "ru": "У меня есть хороший литовский друг.",
+        "highlight": [
+          "lietuvį draugą"
+        ]
+      }
+    },
+    {
+      "id": "v.patirtis",
+      "lt": "patirtis",
+      "ru": "опыт",
+      "pos": "NOUN",
+      "gender": "F",
+      "forms": {
+        "GEN.SG": "patirties",
+        "ACC.SG": "patirtį",
+        "INS.SG": "patirtimi"
+      },
+      "example": {
+        "lt": "Tai puiki patirtis.",
+        "ru": "Это отличный опыт.",
+        "highlight": [
+          "patirtis"
+        ]
+      }
+    },
+    {
+      "id": "v.tikslas",
+      "lt": "tikslas",
+      "ru": "цель",
+      "pos": "NOUN",
+      "gender": "M",
+      "forms": {
+        "GEN.SG": "tikslo",
+        "ACC.SG": "tikslą"
+      },
+      "example": {
+        "lt": "Mano tikslas — kalbėti laisvai.",
+        "ru": "Моя цель — говорить свободно.",
+        "highlight": [
+          "tikslas"
+        ]
+      }
+    },
+    {
+      "id": "v.pasiekti",
+      "lt": "pasiekti",
+      "ru": "достичь",
+      "pos": "VERB",
+      "example": {
+        "lt": "Tu pasieksi savo tikslą!",
+        "ru": "Ты достигнешь своей цели!",
+        "highlight": [
+          "pasieksi"
+        ]
+      }
+    },
+    {
+      "id": "v.pasakoti",
+      "lt": "pasakoti",
+      "ru": "рассказывать",
+      "pos": "VERB",
+      "example": {
+        "lt": "Jis pasakojo apie kelionę.",
+        "ru": "Он рассказывал о поездке.",
+        "highlight": [
+          "pasakojo"
+        ]
+      }
+    },
+    {
+      "id": "v.kviesti",
+      "lt": "kviesti",
+      "ru": "звать, приглашать",
+      "pos": "VERB",
+      "example": {
+        "lt": "Kviečiame jus į šventę!",
+        "ru": "Приглашаем вас на праздник!",
+        "highlight": [
+          "Kviečiame"
+        ]
+      }
+    },
+    {
+      "id": "v.palyginti",
+      "lt": "palyginti",
+      "ru": "сравнить",
+      "pos": "VERB",
+      "example": {
+        "lt": "Galime palyginti abu miestus.",
+        "ru": "Можем сравнить оба города.",
+        "highlight": [
+          "palyginti"
+        ]
+      }
+    },
+    {
+      "id": "v.pasaulis",
+      "lt": "pasaulis",
+      "ru": "мир",
+      "pos": "NOUN",
+      "gender": "M",
+      "forms": {
+        "GEN.SG": "pasaulio",
+        "LOC.SG": "pasaulyje"
+      },
+      "example": {
+        "lt": "Pasaulis pilnas idėjų.",
+        "ru": "Мир полон идей.",
+        "highlight": [
+          "Pasaulis"
+        ]
+      }
+    },
+    {
+      "id": "v.sekme",
+      "lt": "sėkmė",
+      "ru": "успех, удача",
+      "pos": "NOUN",
+      "gender": "F",
+      "forms": {
+        "GEN.SG": "sėkmės",
+        "DAT.SG": "sėkmei"
+      },
+      "example": {
+        "lt": "Linkiu tau daug sėkmės!",
+        "ru": "Желаю тебе много удачи!",
+        "highlight": [
+          "sėkmės"
+        ]
+      }
+    },
+    {
+      "id": "v.linketi",
+      "lt": "linkėti",
+      "ru": "желать",
+      "pos": "VERB",
+      "example": {
+        "lt": "Linkiu geros dienos!",
+        "ru": "Желаю хорошего дня!",
+        "highlight": [
+          "Linkiu"
+        ]
+      }
+    },
+    {
+      "id": "p.mano_nuomone",
+      "lt": "Mano nuomone,",
+      "ru": "По моему мнению,",
+      "pos": "INTJ",
+      "example": {
+        "lt": "Mano nuomone, tai labai svarbu.",
+        "ru": "По моему мнению, это очень важно.",
+        "highlight": [
+          "Mano nuomone"
+        ]
+      }
+    },
+    {
+      "id": "p.sekmes",
+      "lt": "Sėkmės!",
+      "ru": "Удачи!",
+      "pos": "INTJ",
+      "example": {
+        "lt": "Ačiū ir sėkmės!",
+        "ru": "Спасибо и удачи!",
+        "highlight": [
+          "sėkmės"
+        ]
+      }
+    }
+  ],
+  "lessons": [
+    {
+      "id": "u08.l01",
+      "order": 1,
+      "title": "Anksčiau aš dažnai…",
+      "titleRu": "Раньше я часто…",
+      "newVocab": [
+        "v.anksciau",
+        "v.kartais",
+        "v.visada",
+        "v.niekada",
+        "v.vaikyste",
+        "v.zaisti",
+        "v.lankyti",
+        "v.prisiminti",
+        "v.paprastai",
+        "v.veluoti",
+        "v.retai"
+      ],
+      "exercises": [
+        {
+          "id": "u08.l01.e01",
+          "type": "match_pairs",
+          "kind": "LT_RU",
+          "pairs": [
+            [
+              "anksčiau",
+              "раньше"
+            ],
+            [
+              "kartais",
+              "иногда"
+            ],
+            [
+              "visada",
+              "всегда"
+            ],
+            [
+              "niekada",
+              "никогда"
+            ],
+            [
+              "retai",
+              "редко"
+            ]
+          ],
+          "vocabRefs": [
+            "v.anksciau",
+            "v.kartais",
+            "v.visada",
+            "v.niekada",
+            "v.retai"
+          ]
+        },
+        {
+          "id": "u08.l01.e02",
+          "type": "match_pairs",
+          "kind": "LT_RU",
+          "pairs": [
+            [
+              "vaikystė",
+              "детство"
+            ],
+            [
+              "žaisti",
+              "играть"
+            ],
+            [
+              "lankyti",
+              "посещать"
+            ],
+            [
+              "prisiminti",
+              "помнить"
+            ],
+            [
+              "vėluoti",
+              "опаздывать"
+            ]
+          ],
+          "vocabRefs": [
+            "v.vaikyste",
+            "v.zaisti",
+            "v.lankyti",
+            "v.prisiminti",
+            "v.veluoti"
+          ]
+        },
+        {
+          "id": "u08.l01.e03",
+          "type": "cloze",
+          "lt": "___ vaikai dažnai žaisdavo parke.",
+          "ru": "В детстве дети часто играли в парке.",
+          "accepted": [
+            "Vaikystėje"
+          ],
+          "vocabRefs": [
+            "v.vaikyste",
+            "v.zaisti"
+          ],
+          "grammarTag": "LOC.SG",
+          "options": [
+            "Vaikystė",
+            "Vaikystę",
+            "Vaikystėje"
+          ],
+          "hint": "где/когда? → LOC.SG"
+        },
+        {
+          "id": "u08.l01.e04",
+          "type": "cloze",
+          "lt": "Anksčiau aš ___ biblioteką kas savaitę.",
+          "ru": "Раньше я каждую неделю ходил в библиотеку.",
+          "accepted": [
+            "lankydavau"
+          ],
+          "vocabRefs": [
+            "v.anksciau",
+            "v.lankyti"
+          ],
+          "grammarTag": "PAST_FREQ",
+          "options": [
+            "lankau",
+            "lankiau",
+            "lankydavau"
+          ],
+          "hint": "būtasis dažninis (-dav-)"
+        },
+        {
+          "id": "u08.l01.e05",
+          "type": "word_bank",
+          "direction": "RU_LT",
+          "prompt": "Она всегда приходила вовремя и никогда не опаздывала.",
+          "answer": [
+            "Ji",
+            "visada",
+            "ateidavo",
+            "laiku",
+            "ir",
+            "niekada",
+            "nevėluodavo"
+          ],
+          "distractors": [
+            "kartais",
+            "retai",
+            "paprastai"
+          ],
+          "vocabRefs": [
+            "v.visada",
+            "v.niekada",
+            "v.veluoti"
+          ]
+        },
+        {
+          "id": "u08.l01.e06",
+          "type": "translate",
+          "direction": "RU_LT",
+          "prompt": "Я хорошо помню то лето.",
+          "accepted": [
+            "Aš gerai prisimenu tą vasarą.",
+            "Gerai prisimenu tą vasarą."
+          ],
+          "vocabRefs": [
+            "v.prisiminti"
+          ]
+        },
+        {
+          "id": "u08.l01.e07",
+          "type": "listen",
+          "mode": "type",
+          "lt": "Paprastai pusryčiaudavau namuose, o kartais kavinėje.",
+          "ru": "Обычно я завтракал дома, а иногда в кафе.",
+          "accepted": [
+            "Paprastai pusryčiaudavau namuose, o kartais kavinėje."
+          ],
+          "vocabRefs": [
+            "v.paprastai",
+            "v.kartais"
+          ]
+        },
+        {
+          "id": "u08.l01.e08",
+          "type": "cloze",
+          "lt": "Mes ___ eidavome į kiną.",
+          "ru": "Мы редко ходили в кино.",
+          "accepted": [
+            "retai"
+          ],
+          "vocabRefs": [
+            "v.retai"
+          ],
+          "options": [
+            "retai",
+            "visada",
+            "paprastai"
+          ],
+          "hint": "нечасто"
+        },
+        {
+          "id": "u08.l01.e09",
+          "type": "word_bank",
+          "direction": "LT_RU",
+          "prompt": "Vaikystėje aš retai vėluodavau ir gerai prisimenu mokyklą.",
+          "answer": [
+            "В",
+            "детстве",
+            "я",
+            "редко",
+            "опаздывал",
+            "и",
+            "хорошо",
+            "помню",
+            "школу"
+          ],
+          "distractors": [
+            "часто",
+            "всегда",
+            "никогда"
+          ],
+          "vocabRefs": [
+            "v.vaikyste",
+            "v.retai",
+            "v.veluoti",
+            "v.prisiminti"
+          ]
+        },
+        {
+          "id": "u08.l01.e10",
+          "type": "shadowing",
+          "lt": "Paprastai anksčiau mes žaisdavome ir lankydavome senamiestį.",
+          "ru": "Обычно раньше мы играли и посещали Старый город.",
+          "vocabRefs": [
+            "v.paprastai",
+            "v.zaisti",
+            "v.lankyti"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u08.l02",
+      "order": 2,
+      "title": "Nuomonė ir argumentai",
+      "titleRu": "Мнение и аргументы",
+      "newVocab": [
+        "v.manyti",
+        "v.sutikti",
+        "v.priezastis",
+        "v.ideja",
+        "v.nuomone",
+        "v.kad",
+        "v.jeigu",
+        "v.nors",
+        "v.taciau",
+        "v.del",
+        "v.apie",
+        "v.pasak"
+      ],
+      "exercises": [
+        {
+          "id": "u08.l02.e01",
+          "type": "match_pairs",
+          "kind": "LT_RU",
+          "pairs": [
+            [
+              "manyti",
+              "думать"
+            ],
+            [
+              "sutikti",
+              "соглашаться"
+            ],
+            [
+              "priežastis",
+              "причина"
+            ],
+            [
+              "idėja",
+              "идея"
+            ],
+            [
+              "nuomonė",
+              "мнение"
+            ]
+          ],
+          "vocabRefs": [
+            "v.manyti",
+            "v.sutikti",
+            "v.priezastis",
+            "v.ideja",
+            "v.nuomone"
+          ]
+        },
+        {
+          "id": "u08.l02.e02",
+          "type": "match_pairs",
+          "kind": "LT_RU",
+          "pairs": [
+            [
+              "kad",
+              "что/чтобы"
+            ],
+            [
+              "jeigu",
+              "если"
+            ],
+            [
+              "nors",
+              "хотя"
+            ],
+            [
+              "tačiau",
+              "однако"
+            ],
+            [
+              "apie",
+              "о/об"
+            ]
+          ],
+          "vocabRefs": [
+            "v.kad",
+            "v.jeigu",
+            "v.nors",
+            "v.taciau",
+            "v.apie"
+          ]
+        },
+        {
+          "id": "u08.l02.e03",
+          "type": "cloze",
+          "lt": "Manau, ___ tai puiki idėja.",
+          "ru": "Думаю, что это отличная идея.",
+          "accepted": [
+            "kad"
+          ],
+          "vocabRefs": [
+            "v.manyti",
+            "v.kad",
+            "v.ideja"
+          ],
+          "options": [
+            "kad",
+            "jeigu",
+            "nors"
+          ],
+          "hint": "союз «что»"
+        },
+        {
+          "id": "u08.l02.e04",
+          "type": "cloze",
+          "lt": "Pavėlavau ___ lietaus.",
+          "ru": "Я опоздал из-за дождя.",
+          "accepted": [
+            "dėl"
+          ],
+          "vocabRefs": [
+            "v.del"
+          ],
+          "grammarTag": "GEN.SG",
+          "options": [
+            "dėl",
+            "apie",
+            "pasak"
+          ],
+          "hint": "dėl + GEN.SG («из-за»)"
+        },
+        {
+          "id": "u08.l02.e05",
+          "type": "word_bank",
+          "direction": "RU_LT",
+          "prompt": "Хотя погода холодная, мы идём гулять.",
+          "answer": [
+            "Nors",
+            "oras",
+            "šaltas",
+            "mes",
+            "einame",
+            "vaikščioti"
+          ],
+          "distractors": [
+            "jeigu",
+            "tačiau",
+            "kad"
+          ],
+          "vocabRefs": [
+            "v.nors"
+          ]
+        },
+        {
+          "id": "u08.l02.e06",
+          "type": "translate",
+          "direction": "RU_LT",
+          "prompt": "Я согласен, однако есть причина.",
+          "accepted": [
+            "Aš sutinku, tačiau yra priežastis.",
+            "Sutinku, tačiau yra priežastis."
+          ],
+          "vocabRefs": [
+            "v.sutikti",
+            "v.taciau",
+            "v.priezastis"
+          ]
+        },
+        {
+          "id": "u08.l02.e07",
+          "type": "listen",
+          "mode": "assemble",
+          "lt": "Jeigu turėsiu laiko, kalbėsime apie Lietuvą.",
+          "ru": "Если будет время, поговорим о Литве.",
+          "accepted": [
+            "Jeigu turėsiu laiko, kalbėsime apie Lietuvą."
+          ],
+          "vocabRefs": [
+            "v.jeigu",
+            "v.apie"
+          ]
+        },
+        {
+          "id": "u08.l02.e08",
+          "type": "cloze",
+          "lt": "___ mokytojos, tai paprasta.",
+          "ru": "По словам учительницы, это просто.",
+          "accepted": [
+            "Pasak"
+          ],
+          "vocabRefs": [
+            "v.pasak"
+          ],
+          "grammarTag": "GEN.SG",
+          "options": [
+            "Pasak",
+            "Dėl",
+            "Apie"
+          ],
+          "hint": "pasak + GEN.SG"
+        },
+        {
+          "id": "u08.l02.e09",
+          "type": "word_bank",
+          "direction": "LT_RU",
+          "prompt": "Pasak draugo, ši nuomonė gera, tačiau dėl kainos nesutinku.",
+          "answer": [
+            "По",
+            "словам",
+            "друга",
+            "это",
+            "мнение",
+            "хорошее",
+            "однако",
+            "из-за",
+            "цены",
+            "не",
+            "согласен"
+          ],
+          "distractors": [
+            "идея",
+            "если",
+            "хотя"
+          ],
+          "vocabRefs": [
+            "v.pasak",
+            "v.nuomone",
+            "v.del",
+            "v.sutikti"
+          ]
+        },
+        {
+          "id": "u08.l02.e10",
+          "type": "shadowing",
+          "lt": "Manau, kad tai gera idėja, ir sutinku su tavimi.",
+          "ru": "Думаю, что это хорошая идея, и согласен с тобой.",
+          "vocabRefs": [
+            "v.manyti",
+            "v.ideja",
+            "v.sutikti"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u08.l03",
+      "order": 3,
+      "title": "Būdvardžiai ir ypatingi žodžiai",
+      "titleRu": "Прилагательные и особые склонения",
+      "newVocab": [
+        "v.suo",
+        "v.kate",
+        "v.akmuo",
+        "v.gintaras",
+        "v.kultura",
+        "v.tradicija",
+        "v.svente",
+        "v.gamta",
+        "v.grazus",
+        "v.senas",
+        "v.tikras",
+        "v.sviesus",
+        "v.ramus"
+      ],
+      "exercises": [
+        {
+          "id": "u08.l03.e01",
+          "type": "match_pairs",
+          "kind": "LT_RU",
+          "pairs": [
+            [
+              "šuo",
+              "собака"
+            ],
+            [
+              "katė",
+              "кошка"
+            ],
+            [
+              "akmuo",
+              "камень"
+            ],
+            [
+              "gintaras",
+              "янтарь"
+            ],
+            [
+              "gamta",
+              "природа"
+            ]
+          ],
+          "vocabRefs": [
+            "v.suo",
+            "v.kate",
+            "v.akmuo",
+            "v.gintaras",
+            "v.gamta"
+          ]
+        },
+        {
+          "id": "u08.l03.e02",
+          "type": "match_pairs",
+          "kind": "LT_RU",
+          "pairs": [
+            [
+              "kultūra",
+              "культура"
+            ],
+            [
+              "tradicija",
+              "традиция"
+            ],
+            [
+              "šventė",
+              "праздник"
+            ],
+            [
+              "tikras",
+              "настоящий"
+            ],
+            [
+              "ramus",
+              "спокойный"
+            ]
+          ],
+          "vocabRefs": [
+            "v.kultura",
+            "v.tradicija",
+            "v.svente",
+            "v.tikras",
+            "v.ramus"
+          ]
+        },
+        {
+          "id": "u08.l03.e03",
+          "type": "cloze",
+          "lt": "Vaikštau su mažu ___.",
+          "ru": "Гуляю с маленькой собакой.",
+          "accepted": [
+            "šunimi"
+          ],
+          "vocabRefs": [
+            "v.suo"
+          ],
+          "grammarTag": "INS.SG",
+          "options": [
+            "šuo",
+            "šuns",
+            "šunimi"
+          ],
+          "hint": "šuo → INS.SG šunimi"
+        },
+        {
+          "id": "u08.l03.e04",
+          "type": "cloze",
+          "lt": "Ant kranto guli didelis ___.",
+          "ru": "На берегу лежит большой камень.",
+          "accepted": [
+            "akmuo"
+          ],
+          "vocabRefs": [
+            "v.akmuo"
+          ],
+          "grammarTag": "NOM.SG",
+          "options": [
+            "akmuo",
+            "akmens",
+            "akmenį"
+          ],
+          "hint": "подлежащее → NOM.SG"
+        },
+        {
+          "id": "u08.l03.e05",
+          "type": "word_bank",
+          "direction": "RU_LT",
+          "prompt": "Я интересуюсь литовской культурой и традициями.",
+          "answer": [
+            "Aš",
+            "domiuosi",
+            "lietuviška",
+            "kultūra",
+            "ir",
+            "tradicijomis"
+          ],
+          "distractors": [
+            "švente",
+            "gamtos",
+            "gintaru"
+          ],
+          "vocabRefs": [
+            "v.kultura",
+            "v.tradicija"
+          ]
+        },
+        {
+          "id": "u08.l03.e06",
+          "type": "translate",
+          "direction": "RU_LT",
+          "prompt": "Чёрная кошка спит в старом доме.",
+          "accepted": [
+            "Juoda katė miega sename name."
+          ],
+          "vocabRefs": [
+            "v.kate",
+            "v.senas"
+          ]
+        },
+        {
+          "id": "u08.l03.e07",
+          "type": "listen",
+          "mode": "type",
+          "lt": "Baltijos gintaras ir graži gamta.",
+          "ru": "Балтийский янтарь и красивая природа.",
+          "accepted": [
+            "Baltijos gintaras ir graži gamta."
+          ],
+          "vocabRefs": [
+            "v.gintaras",
+            "v.grazus",
+            "v.gamta"
+          ]
+        },
+        {
+          "id": "u08.l03.e08",
+          "type": "cloze",
+          "lt": "Šviesus ir ___ kambarys sename name.",
+          "ru": "Светлая и спокойная комната в старом доме.",
+          "accepted": [
+            "ramus"
+          ],
+          "vocabRefs": [
+            "v.sviesus",
+            "v.ramus",
+            "v.senas"
+          ],
+          "grammarTag": "NOM.SG",
+          "options": [
+            "ramus",
+            "šviesus",
+            "tikras"
+          ],
+          "hint": "м. р. NOM.SG"
+        },
+        {
+          "id": "u08.l03.e09",
+          "type": "word_bank",
+          "direction": "LT_RU",
+          "prompt": "Ši šventė — tikra tradicija, o vakaras labai ramus ir šviesus.",
+          "answer": [
+            "Этот",
+            "праздник",
+            "настоящая",
+            "традиция",
+            "а",
+            "вечер",
+            "очень",
+            "спокойный",
+            "и",
+            "светлый"
+          ],
+          "distractors": [
+            "красивый",
+            "старый",
+            "собака"
+          ],
+          "vocabRefs": [
+            "v.svente",
+            "v.tikras",
+            "v.tradicija",
+            "v.sviesus"
+          ]
+        },
+        {
+          "id": "u08.l03.e10",
+          "type": "shadowing",
+          "lt": "Gyvenu gražioje ir ramioje gatvėje.",
+          "ru": "Живу на красивой и спокойной улице.",
+          "vocabRefs": [
+            "v.grazus",
+            "v.ramus"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u08.l04",
+      "order": 4,
+      "title": "Visi septyni linksniai",
+      "titleRu": "Все семь падежей на практике",
+      "newVocab": [
+        "v.lietuviu",
+        "v.patirtis",
+        "v.tikslas",
+        "v.pasiekti",
+        "v.pasakoti",
+        "v.kviesti",
+        "v.palyginti",
+        "v.pasaulis",
+        "v.sekme",
+        "v.linketi",
+        "p.mano_nuomone",
+        "p.sekmes"
+      ],
+      "exercises": [
+        {
+          "id": "u08.l04.e01",
+          "type": "match_pairs",
+          "kind": "LT_RU",
+          "pairs": [
+            [
+              "patirtis",
+              "опыт"
+            ],
+            [
+              "tikslas",
+              "цель"
+            ],
+            [
+              "pasaulis",
+              "мир"
+            ],
+            [
+              "sėkmė",
+              "успех"
+            ],
+            [
+              "linkėti",
+              "желать"
+            ]
+          ],
+          "vocabRefs": [
+            "v.patirtis",
+            "v.tikslas",
+            "v.pasaulis",
+            "v.sekme",
+            "v.linketi"
+          ]
+        },
+        {
+          "id": "u08.l04.e02",
+          "type": "match_pairs",
+          "kind": "LT_RU",
+          "pairs": [
+            [
+              "pasiekti",
+              "достичь"
+            ],
+            [
+              "pasakoti",
+              "рассказывать"
+            ],
+            [
+              "kviesti",
+              "приглашать"
+            ],
+            [
+              "palyginti",
+              "сравнить"
+            ],
+            [
+              "Sėkmės!",
+              "Удачи!"
+            ]
+          ],
+          "vocabRefs": [
+            "v.pasiekti",
+            "v.pasakoti",
+            "v.kviesti",
+            "v.palyginti",
+            "p.sekmes"
+          ]
+        },
+        {
+          "id": "u08.l04.e03",
+          "type": "cloze",
+          "lt": "Linkiu tau daug ___!",
+          "ru": "Желаю тебе много удачи!",
+          "accepted": [
+            "sėkmės"
+          ],
+          "vocabRefs": [
+            "v.linketi",
+            "v.sekme",
+            "p.sekmes"
+          ],
+          "grammarTag": "GEN.SG",
+          "options": [
+            "sėkmė",
+            "sėkmės",
+            "sėkmei"
+          ],
+          "hint": "linkėti + daug + GEN.SG"
+        },
+        {
+          "id": "u08.l04.e04",
+          "type": "cloze",
+          "lt": "Turiu gerą ___.",
+          "ru": "У меня есть хороший литовский друг.",
+          "accepted": [
+            "lietuvį draugą"
+          ],
+          "vocabRefs": [
+            "v.lietuviu"
+          ],
+          "grammarTag": "ACC.SG",
+          "options": [
+            "lietuvis draugas",
+            "lietuvį draugą",
+            "lietuvio draugo"
+          ],
+          "hint": "ACC.SG прил. + сущ."
+        },
+        {
+          "id": "u08.l04.e05",
+          "type": "word_bank",
+          "direction": "RU_LT",
+          "prompt": "По моему мнению, это отличный опыт.",
+          "answer": [
+            "Mano",
+            "nuomone",
+            "tai",
+            "puiki",
+            "patirtis"
+          ],
+          "distractors": [
+            "tikslas",
+            "pasaulis",
+            "sėkmė"
+          ],
+          "vocabRefs": [
+            "p.mano_nuomone",
+            "v.patirtis"
+          ]
+        },
+        {
+          "id": "u08.l04.e06",
+          "type": "translate",
+          "direction": "RU_LT",
+          "prompt": "Ты достигнешь своей цели!",
+          "accepted": [
+            "Tu pasieksi savo tikslą!"
+          ],
+          "vocabRefs": [
+            "v.pasiekti",
+            "v.tikslas"
+          ]
+        },
+        {
+          "id": "u08.l04.e07",
+          "type": "listen",
+          "mode": "type",
+          "lt": "Kviečiame jus į šventę ir pasakojame apie pasaulį.",
+          "ru": "Приглашаем вас на праздник и рассказываем о мире.",
+          "accepted": [
+            "Kviečiame jus į šventę ir pasakojame apie pasaulį."
+          ],
+          "vocabRefs": [
+            "v.kviesti",
+            "v.pasakoti",
+            "v.pasaulis"
+          ]
+        },
+        {
+          "id": "u08.l04.e08",
+          "type": "cloze",
+          "lt": "Galime ___ abu miestus.",
+          "ru": "Можем сравнить оба города.",
+          "accepted": [
+            "palyginti"
+          ],
+          "vocabRefs": [
+            "v.palyginti"
+          ],
+          "grammarTag": "VERB",
+          "options": [
+            "palyginti",
+            "pasiekti",
+            "linkėti"
+          ],
+          "hint": "сравнить"
+        },
+        {
+          "id": "u08.l04.e09",
+          "type": "word_bank",
+          "direction": "LT_RU",
+          "prompt": "Jis pasakojo apie lietuvį draugą ir linkėjo sėkmės.",
+          "answer": [
+            "Он",
+            "рассказывал",
+            "о",
+            "литовском",
+            "друге",
+            "и",
+            "желал",
+            "удачи"
+          ],
+          "distractors": [
+            "цели",
+            "мира",
+            "опыта"
+          ],
+          "vocabRefs": [
+            "v.pasakoti",
+            "v.lietuviu",
+            "v.linketi",
+            "p.sekmes"
+          ]
+        },
+        {
+          "id": "u08.l04.e10",
+          "type": "shadowing",
+          "lt": "Mano nuomone, tikslas aiškus: laisvai kalbėti lietuviškai visame pasaulyje.",
+          "ru": "По моему мнению, цель ясна: свободно говорить по-литовски во всём мире.",
+          "vocabRefs": [
+            "p.mano_nuomone",
+            "v.tikslas",
+            "v.pasaulis",
+            "v.pasiekti"
+          ]
+        }
+      ]
+    }
+  ]
+}

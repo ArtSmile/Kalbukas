@@ -72,7 +72,7 @@ class LessonRepositoryTest {
     fun `every lesson decodes all of its exercises in order`() =
         runTest {
             val ids = lessonIds()
-            assertThat(ids).hasSize(12)
+            assertThat(ids).hasSize(32)
             val types = mutableSetOf<String>()
             ids.forEach { id ->
                 val lesson = repository.getLesson(id)!!
@@ -119,7 +119,7 @@ class LessonRepositoryTest {
     fun `cheat sheets decode every block type`() =
         runTest {
             val blocks =
-                listOf("u01", "u02", "u03").flatMap { unit ->
+                listOf("u01", "u02", "u03", "u04", "u05", "u06", "u07", "u08").flatMap { unit ->
                     val sheet = repository.getCheatSheet(unit)!!
                     assertThat(sheet.pages.size).isIn(2..3)
                     sheet.pages.flatMap { it.blocks }

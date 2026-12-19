@@ -1,0 +1,776 @@
+{
+  "id": "s05",
+  "version": 1,
+  "level": "A2",
+  "title": "Naujas darbas Vilniuje",
+  "titleRu": "Новая работа в Вильнюсе",
+  "requiresUnit": "u05",
+  "lines": [
+    {
+      "id": "s05.l01",
+      "speaker": "Pasakotojas",
+      "lt": "Tomas pradeda naują darbą biure.",
+      "ru": "Томас начинает новую работу в офисе.",
+      "tokens": [
+        {
+          "t": "Tomas",
+          "lemma": "Tomas",
+          "pos": "NOUN",
+          "ru": "Томас",
+          "case": "NOM",
+          "num": "SG",
+          "gender": "M"
+        },
+        {
+          "t": "pradeda",
+          "lemma": "pradėti",
+          "pos": "VERB",
+          "ru": "начинает",
+          "tense": "PRES",
+          "person": "3",
+          "vocabRef": "v.pradeti"
+        },
+        {
+          "t": "naują",
+          "lemma": "naujas",
+          "pos": "ADJ",
+          "ru": "новую",
+          "case": "ACC",
+          "num": "SG",
+          "gender": "M",
+          "vocabRef": "v.naujas"
+        },
+        {
+          "t": "darbą",
+          "lemma": "darbas",
+          "pos": "NOUN",
+          "ru": "работу",
+          "case": "ACC",
+          "num": "SG",
+          "gender": "M",
+          "vocabRef": "v.darbas"
+        },
+        {
+          "t": "biure",
+          "lemma": "biuras",
+          "pos": "NOUN",
+          "ru": "в офисе",
+          "case": "LOC",
+          "num": "SG",
+          "gender": "M",
+          "vocabRef": "v.biuras"
+        },
+        {
+          "t": ".",
+          "pos": "PUNCT"
+        }
+      ]
+    },
+    {
+      "id": "s05.l02",
+      "speaker": "Pasakotojas",
+      "lt": "Jis dirba programuotoju.",
+      "ru": "Он работает программистом.",
+      "tokens": [
+        {
+          "t": "Jis",
+          "lemma": "jis",
+          "pos": "PRON",
+          "ru": "он",
+          "case": "NOM",
+          "num": "SG",
+          "gender": "M",
+          "vocabRef": "v.jis"
+        },
+        {
+          "t": "dirba",
+          "lemma": "dirbti",
+          "pos": "VERB",
+          "ru": "работает",
+          "tense": "PRES",
+          "person": "3",
+          "vocabRef": "v.dirbti"
+        },
+        {
+          "t": "programuotoju",
+          "lemma": "programuotojas",
+          "pos": "NOUN",
+          "ru": "программистом",
+          "case": "INS",
+          "num": "SG",
+          "gender": "M",
+          "vocabRef": "v.programuotojas"
+        },
+        {
+          "t": ".",
+          "pos": "PUNCT"
+        }
+      ]
+    },
+    {
+      "id": "s05.l03",
+      "speaker": "Vadovė",
+      "lt": "Sveikas, Tomai! Ar tau patinka mūsų biuras?",
+      "ru": "Привет, Томас! Тебе нравится наш офис?",
+      "tokens": [
+        {
+          "t": "Sveikas",
+          "lemma": "sveikas",
+          "pos": "ADJ",
+          "ru": "привет",
+          "case": "NOM",
+          "num": "SG",
+          "gender": "M",
+          "vocabRef": "v.sveikas"
+        },
+        {
+          "t": ",",
+          "pos": "PUNCT"
+        },
+        {
+          "t": "Tomai",
+          "lemma": "Tomas",
+          "pos": "NOUN",
+          "ru": "Томас",
+          "case": "VOC",
+          "num": "SG",
+          "gender": "M"
+        },
+        {
+          "t": "!",
+          "pos": "PUNCT"
+        },
+        {
+          "t": "Ar",
+          "lemma": "ar",
+          "pos": "PART",
+          "ru": "ли",
+          "vocabRef": "v.ar"
+        },
+        {
+          "t": "tau",
+          "lemma": "tu",
+          "pos": "PRON",
+          "ru": "тебе",
+          "case": "DAT",
+          "vocabRef": "v.tu"
+        },
+        {
+          "t": "patinka",
+          "lemma": "patikti",
+          "pos": "VERB",
+          "ru": "нравится",
+          "tense": "PRES",
+          "person": "3",
+          "vocabRef": "v.patikti"
+        },
+        {
+          "t": "mūsų",
+          "lemma": "mūsų",
+          "pos": "PRON",
+          "ru": "наш",
+          "case": "GEN"
+        },
+        {
+          "t": "biuras",
+          "lemma": "biuras",
+          "pos": "NOUN",
+          "ru": "офис",
+          "case": "NOM",
+          "num": "SG",
+          "gender": "M",
+          "vocabRef": "v.biuras"
+        },
+        {
+          "t": "?",
+          "pos": "PUNCT"
+        }
+      ]
+    },
+    {
+      "id": "s05.l04",
+      "speaker": "Tomas",
+      "lt": "Taip, vadove! Mano kolegos labai draugiški.",
+      "ru": "Да, руководительница! Мои коллеги очень дружелюбные.",
+      "tokens": [
+        {
+          "t": "Taip",
+          "lemma": "taip",
+          "pos": "PART",
+          "ru": "да",
+          "vocabRef": "v.taip"
+        },
+        {
+          "t": ",",
+          "pos": "PUNCT"
+        },
+        {
+          "t": "vadove",
+          "lemma": "vadovė",
+          "pos": "NOUN",
+          "ru": "руководительница",
+          "case": "VOC",
+          "num": "SG",
+          "gender": "F",
+          "vocabRef": "v.vadove"
+        },
+        {
+          "t": "!",
+          "pos": "PUNCT"
+        },
+        {
+          "t": "Mano",
+          "lemma": "mano",
+          "pos": "PRON",
+          "ru": "мои",
+          "vocabRef": "v.mano"
+        },
+        {
+          "t": "kolegos",
+          "lemma": "kolega",
+          "pos": "NOUN",
+          "ru": "коллеги",
+          "case": "NOM",
+          "num": "PL",
+          "gender": "M",
+          "vocabRef": "v.kolega"
+        },
+        {
+          "t": "labai",
+          "lemma": "labai",
+          "pos": "ADV",
+          "ru": "очень",
+          "vocabRef": "v.labai"
+        },
+        {
+          "t": "draugiški",
+          "lemma": "draugiškas",
+          "pos": "ADJ",
+          "ru": "дружелюбные",
+          "case": "NOM",
+          "num": "PL",
+          "gender": "M"
+        },
+        {
+          "t": ".",
+          "pos": "PUNCT"
+        }
+      ]
+    },
+    {
+      "id": "s05.l05",
+      "speaker": "Vadovė",
+      "lt": "Šiandien turime susitikimą dėl naujo projekto.",
+      "ru": "Сегодня у нас встреча по поводу нового проекта.",
+      "tokens": [
+        {
+          "t": "Šiandien",
+          "lemma": "šiandien",
+          "pos": "ADV",
+          "ru": "сегодня",
+          "vocabRef": "v.siandien"
+        },
+        {
+          "t": "turime",
+          "lemma": "turėti",
+          "pos": "VERB",
+          "ru": "имеем",
+          "tense": "PRES",
+          "person": "1",
+          "vocabRef": "v.tureti"
+        },
+        {
+          "t": "susitikimą",
+          "lemma": "susitikimas",
+          "pos": "NOUN",
+          "ru": "встречу",
+          "case": "ACC",
+          "num": "SG",
+          "gender": "M",
+          "vocabRef": "v.susitikimas"
+        },
+        {
+          "t": "dėl",
+          "lemma": "dėl",
+          "pos": "PREP",
+          "ru": "из-за, по поводу",
+          "vocabRef": "v.del"
+        },
+        {
+          "t": "naujo",
+          "lemma": "naujas",
+          "pos": "ADJ",
+          "ru": "нового",
+          "case": "GEN",
+          "num": "SG",
+          "gender": "M",
+          "vocabRef": "v.naujas"
+        },
+        {
+          "t": "projekto",
+          "lemma": "projektas",
+          "pos": "NOUN",
+          "ru": "проекта",
+          "case": "GEN",
+          "num": "SG",
+          "gender": "M",
+          "vocabRef": "v.projektas"
+        },
+        {
+          "t": ".",
+          "pos": "PUNCT"
+        }
+      ]
+    },
+    {
+      "id": "s05.l06",
+      "speaker": "Tomas",
+      "lt": "Man reikia tik kompiuterio ir truputį laiko.",
+      "ru": "Мне нужен только компьютер и немного времени.",
+      "tokens": [
+        {
+          "t": "Man",
+          "lemma": "aš",
+          "pos": "PRON",
+          "ru": "мне",
+          "case": "DAT",
+          "vocabRef": "v.as"
+        },
+        {
+          "t": "reikia",
+          "lemma": "reikėti",
+          "pos": "VERB",
+          "ru": "нужно",
+          "tense": "PRES",
+          "person": "3",
+          "vocabRef": "v.reiketi"
+        },
+        {
+          "t": "tik",
+          "lemma": "tik",
+          "pos": "ADV",
+          "ru": "только",
+          "vocabRef": "v.tik"
+        },
+        {
+          "t": "kompiuterio",
+          "lemma": "kompiuteris",
+          "pos": "NOUN",
+          "ru": "компьютера",
+          "case": "GEN",
+          "num": "SG",
+          "gender": "M",
+          "vocabRef": "v.kompiuteris"
+        },
+        {
+          "t": "ir",
+          "lemma": "ir",
+          "pos": "CONJ",
+          "ru": "и",
+          "vocabRef": "v.ir"
+        },
+        {
+          "t": "truputį",
+          "lemma": "truputį",
+          "pos": "ADV",
+          "ru": "немного",
+          "vocabRef": "v.truputi"
+        },
+        {
+          "t": "laiko",
+          "lemma": "laikas",
+          "pos": "NOUN",
+          "ru": "времени",
+          "case": "GEN",
+          "num": "SG",
+          "gender": "M",
+          "vocabRef": "v.laikas"
+        },
+        {
+          "t": ".",
+          "pos": "PUNCT"
+        }
+      ]
+    },
+    {
+      "id": "s05.l07",
+      "speaker": "Vadovė",
+      "lt": "Aš padėsiu tau su klausimais.",
+      "ru": "Я помогу тебе с вопросами.",
+      "tokens": [
+        {
+          "t": "Aš",
+          "lemma": "aš",
+          "pos": "PRON",
+          "ru": "я",
+          "case": "NOM",
+          "vocabRef": "v.as"
+        },
+        {
+          "t": "padėsiu",
+          "lemma": "padėti",
+          "pos": "VERB",
+          "ru": "помогу",
+          "tense": "FUT",
+          "person": "1",
+          "vocabRef": "v.padeti"
+        },
+        {
+          "t": "tau",
+          "lemma": "tu",
+          "pos": "PRON",
+          "ru": "тебе",
+          "case": "DAT",
+          "vocabRef": "v.tu"
+        },
+        {
+          "t": "su",
+          "lemma": "su",
+          "pos": "PREP",
+          "ru": "с",
+          "vocabRef": "v.su"
+        },
+        {
+          "t": "klausimais",
+          "lemma": "klausimas",
+          "pos": "NOUN",
+          "ru": "вопросами",
+          "case": "INS",
+          "num": "PL",
+          "gender": "M",
+          "vocabRef": "v.klausimas"
+        },
+        {
+          "t": ".",
+          "pos": "PUNCT"
+        }
+      ]
+    },
+    {
+      "id": "s05.l08",
+      "speaker": "Tomas",
+      "lt": "Ačiū už pagalbą!",
+      "ru": "Спасибо за помощь!",
+      "tokens": [
+        {
+          "t": "Ačiū",
+          "lemma": "ačiū",
+          "pos": "INTJ",
+          "ru": "спасибо",
+          "vocabRef": "v.aciu"
+        },
+        {
+          "t": "už",
+          "lemma": "už",
+          "pos": "PREP",
+          "ru": "за"
+        },
+        {
+          "t": "pagalbą",
+          "lemma": "pagalba",
+          "pos": "NOUN",
+          "ru": "помощь",
+          "case": "ACC",
+          "num": "SG",
+          "gender": "F",
+          "vocabRef": "v.pagalba"
+        },
+        {
+          "t": "!",
+          "pos": "PUNCT"
+        }
+      ]
+    },
+    {
+      "id": "s05.l09",
+      "speaker": "Vadovė",
+      "lt": "Kuo tu domiesi laisvalaikiu?",
+      "ru": "Чем ты интересуешься в свободное время?",
+      "tokens": [
+        {
+          "t": "Kuo",
+          "lemma": "kas",
+          "pos": "PRON",
+          "ru": "чем",
+          "case": "INS"
+        },
+        {
+          "t": "tu",
+          "lemma": "tu",
+          "pos": "PRON",
+          "ru": "ты",
+          "case": "NOM",
+          "vocabRef": "v.tu"
+        },
+        {
+          "t": "domiesi",
+          "lemma": "domėtis",
+          "pos": "VERB",
+          "ru": "интересуешься",
+          "tense": "PRES",
+          "person": "2",
+          "vocabRef": "v.dometis"
+        },
+        {
+          "t": "laisvalaikiu",
+          "lemma": "laisvalaikis",
+          "pos": "NOUN",
+          "ru": "в свободное время",
+          "case": "INS",
+          "num": "SG",
+          "gender": "M",
+          "vocabRef": "v.laisvalaikis"
+        },
+        {
+          "t": "?",
+          "pos": "PUNCT"
+        }
+      ]
+    },
+    {
+      "id": "s05.l10",
+      "speaker": "Tomas",
+      "lt": "Domiuosi sportu, muzika ir mėgstu fotografuoti.",
+      "ru": "Интересуюсь спортом, музыкой и люблю фотографировать.",
+      "tokens": [
+        {
+          "t": "Domiuosi",
+          "lemma": "domėtis",
+          "pos": "VERB",
+          "ru": "интересуюсь",
+          "tense": "PRES",
+          "person": "1",
+          "vocabRef": "v.dometis"
+        },
+        {
+          "t": "sportu",
+          "lemma": "sportas",
+          "pos": "NOUN",
+          "ru": "спортом",
+          "case": "INS",
+          "num": "SG",
+          "gender": "M",
+          "vocabRef": "v.sportas"
+        },
+        {
+          "t": ",",
+          "pos": "PUNCT"
+        },
+        {
+          "t": "muzika",
+          "lemma": "muzika",
+          "pos": "NOUN",
+          "ru": "музыкой",
+          "case": "INS",
+          "num": "SG",
+          "gender": "F",
+          "vocabRef": "v.muzika"
+        },
+        {
+          "t": "ir",
+          "lemma": "ir",
+          "pos": "CONJ",
+          "ru": "и",
+          "vocabRef": "v.ir"
+        },
+        {
+          "t": "mėgstu",
+          "lemma": "mėgti",
+          "pos": "VERB",
+          "ru": "люблю",
+          "tense": "PRES",
+          "person": "1",
+          "vocabRef": "v.megti"
+        },
+        {
+          "t": "fotografuoti",
+          "lemma": "fotografuoti",
+          "pos": "VERB",
+          "ru": "фотографировать",
+          "vocabRef": "v.fotografuoti"
+        },
+        {
+          "t": ".",
+          "pos": "PUNCT"
+        }
+      ]
+    },
+    {
+      "id": "s05.l11",
+      "speaker": "Vadovė",
+      "lt": "Puiku! Mūsų žmonės irgi mėgsta bėgioti parke.",
+      "ru": "Отлично! Наши люди тоже любят бегать в парке.",
+      "tokens": [
+        {
+          "t": "Puiku",
+          "lemma": "puiku",
+          "pos": "ADV",
+          "ru": "отлично"
+        },
+        {
+          "t": "!",
+          "pos": "PUNCT"
+        },
+        {
+          "t": "Mūsų",
+          "lemma": "mūsų",
+          "pos": "PRON",
+          "ru": "наши",
+          "case": "GEN"
+        },
+        {
+          "t": "žmonės",
+          "lemma": "žmonės",
+          "pos": "NOUN",
+          "ru": "люди",
+          "case": "NOM",
+          "num": "PL",
+          "gender": "M",
+          "vocabRef": "v.zmones"
+        },
+        {
+          "t": "irgi",
+          "lemma": "irgi",
+          "pos": "ADV",
+          "ru": "тоже"
+        },
+        {
+          "t": "mėgsta",
+          "lemma": "mėgti",
+          "pos": "VERB",
+          "ru": "любят",
+          "tense": "PRES",
+          "person": "3",
+          "vocabRef": "v.megti"
+        },
+        {
+          "t": "bėgioti",
+          "lemma": "bėgioti",
+          "pos": "VERB",
+          "ru": "бегать",
+          "vocabRef": "v.begti"
+        },
+        {
+          "t": "parke",
+          "lemma": "parkas",
+          "pos": "NOUN",
+          "ru": "в парке",
+          "case": "LOC",
+          "num": "SG",
+          "gender": "M",
+          "vocabRef": "v.parkas"
+        },
+        {
+          "t": ".",
+          "pos": "PUNCT"
+        }
+      ]
+    },
+    {
+      "id": "s05.l12",
+      "speaker": "Pasakotojas",
+      "lt": "Tomas jaučiasi laisvas ir džiaugiasi nauja pradžia.",
+      "ru": "Томас чувствует себя свободно и радуется новому началу.",
+      "tokens": [
+        {
+          "t": "Tomas",
+          "lemma": "Tomas",
+          "pos": "NOUN",
+          "ru": "Томас",
+          "case": "NOM",
+          "num": "SG",
+          "gender": "M"
+        },
+        {
+          "t": "jaučiasi",
+          "lemma": "jaustis",
+          "pos": "VERB",
+          "ru": "чувствует себя",
+          "tense": "PRES",
+          "person": "3",
+          "vocabRef": "v.jaustis"
+        },
+        {
+          "t": "laisvas",
+          "lemma": "laisvas",
+          "pos": "ADJ",
+          "ru": "свободно",
+          "case": "NOM",
+          "num": "SG",
+          "gender": "M",
+          "vocabRef": "v.laisvas"
+        },
+        {
+          "t": "ir",
+          "lemma": "ir",
+          "pos": "CONJ",
+          "ru": "и",
+          "vocabRef": "v.ir"
+        },
+        {
+          "t": "džiaugiasi",
+          "lemma": "džiaugtis",
+          "pos": "VERB",
+          "ru": "радуется",
+          "tense": "PRES",
+          "person": "3"
+        },
+        {
+          "t": "nauja",
+          "lemma": "naujas",
+          "pos": "ADJ",
+          "ru": "новому",
+          "case": "INS",
+          "num": "SG",
+          "gender": "F",
+          "vocabRef": "v.naujas"
+        },
+        {
+          "t": "pradžia",
+          "lemma": "pradžia",
+          "pos": "NOUN",
+          "ru": "началу",
+          "case": "INS",
+          "num": "SG",
+          "gender": "F"
+        },
+        {
+          "t": ".",
+          "pos": "PUNCT"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "s05.q1",
+      "ru": "Кем работает Томас?",
+      "options": [
+        "Инженером",
+        "Программистом",
+        "Водителем"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "s05.q2",
+      "ru": "Что нужно Томасу для работы?",
+      "options": [
+        "Только компьютер и немного времени",
+        "Новый проект и машина",
+        "Помощь врача"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "s05.q3",
+      "ru": "Чем Томас интересуется в свободное время?",
+      "options": [
+        "Готовкой",
+        "Спортом, музыкой и фотографией",
+        "Только фильмами"
+      ],
+      "correctIndex": 1
+    }
+  ]
+}

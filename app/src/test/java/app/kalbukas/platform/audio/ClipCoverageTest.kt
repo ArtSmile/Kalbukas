@@ -82,19 +82,19 @@ class ClipCoverageTest {
                     }
                 }
             }
-            listOf("u01", "u02", "u03").forEach { unit ->
+            db.contentDao().observeUnits().first().forEach { unit ->
                 repository
-                    .getCheatSheet(unit)!!
+                    .getCheatSheet(unit.id)!!
                     .pages
                     .flatMap { it.blocks }
                     .filterIsInstance<CheatSheetBlock.Example>()
                     .forEach { phrases += it.lt }
             }
             val stories = StoryRepositoryImpl(db, Clock.systemUTC())
-            listOf("s01", "s02", "s03").forEach { id ->
-                stories.getStory(id)!!.lines.forEach { line ->
+            db.contentDao().observeStories().first().forEach { row ->
+                stories.getStory(row.id)!!.lines.forEach { line ->
                     val voice = StoryVoices.voiceForSpeaker(line.speaker)
-                    assertWithMessage("story $id ${line.id} voice=$voice clip for «${line.lt}»")
+                    assertWithMessage("story ${row.id} ${line.id} voice=$voice clip for «${line.lt}»")
                         .that(index.hasExactClip(line.lt, voice))
                         .isTrue()
                     phrases += line.tokens.filter { it.isWord }.map { it.text }

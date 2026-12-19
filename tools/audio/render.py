@@ -72,7 +72,13 @@ SPEAKER_VOICES: dict[str, str] = {
     "Padavėja": REGINUTE_VOICE,
     "Pardavėja": REGINUTE_VOICE,
     "Praeivė": REGINUTE_VOICE,
+    "Mama": REGINUTE_VOICE,
+    "Vadovė": REGINUTE_VOICE,
+    "Gydytoja": REGINUTE_VOICE,
+    "Mokytoja": REGINUTE_VOICE,
     "Turistas": MALE_YOUNG_VOICE,
+    "Brolis": MALE_YOUNG_VOICE,
+    "Tomas": MALE_YOUNG_VOICE,
 }
 
 # Ingutė (default voice)

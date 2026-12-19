@@ -154,7 +154,7 @@ class DeckAndStoryRepositoryTest {
     @Test
     fun `stories load with tokens that join back into every line`() =
         runTest {
-            listOf("s01", "s02", "s03").forEach { id ->
+            listOf("s01", "s02", "s03", "s04", "s05", "s06", "s07", "s08").forEach { id ->
                 val story = stories.getStory(id)!!
                 assertThat(story.questions).isNotEmpty()
                 story.lines.forEach { line ->

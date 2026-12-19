@@ -1,0 +1,2024 @@
+{
+  "id": "u05",
+  "version": 1,
+  "order": 5,
+  "level": "A2",
+  "title": "Darbas ir laisvalaikis",
+  "titleRu": "Работа, хобби, дательный и творительный падежи",
+  "icon": "briefcase",
+  "cheatSheet": {
+    "id": "u05.cs",
+    "pages": [
+      {
+        "title": "Naudininkas — «кому?» и конструкция «мне нравится»",
+        "blocks": [
+          {
+            "type": "text",
+            "ru": "Дательный падеж (Naudininkas) отвечает на вопрос kam? («кому?»). С глаголами patikti («нравиться»), reikėti («нужно»), padėti («помогать») и skambinti («звонить») лицо всегда ставится в Naudininkas."
+          },
+          {
+            "type": "table",
+            "case": "DAT",
+            "header": [
+              "Vardininkas",
+              "Naudininkas (ед.)",
+              "Naudininkas (мн.)"
+            ],
+            "rows": [
+              [
+                "aš / tu",
+                "man / tau",
+                "mums / jums"
+              ],
+              [
+                "jis / ji",
+                "jam / jai",
+                "jiems / joms"
+              ],
+              [
+                "draugas",
+                "draugui",
+                "draugams"
+              ],
+              [
+                "brolis",
+                "broliui",
+                "broliams"
+              ],
+              [
+                "mama",
+                "mamai",
+                "mamoms"
+              ],
+              [
+                "sesė",
+                "sesei",
+                "sesėms"
+              ]
+            ]
+          },
+          {
+            "type": "example",
+            "lt": "Man labai patinka muzika.",
+            "ru": "Мне очень нравится музыка.",
+            "highlight": [
+              "Man"
+            ]
+          },
+          {
+            "type": "example",
+            "lt": "Padedame draugams.",
+            "ru": "Мы помогаем друзьям.",
+            "highlight": [
+              "draugams"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Įnagininkas — «кем? чем? с кем?»",
+        "blocks": [
+          {
+            "type": "text",
+            "ru": "Творительный падеж (Įnagininkas) отвечает на вопрос kuo?. В литовском он используется для профессий с dirbti, транспорта (važiuoti autobusu), хобби (domėtis muzika) и с предлогом su."
+          },
+          {
+            "type": "table",
+            "case": "INS",
+            "header": [
+              "Vardininkas",
+              "Įnagininkas (ед.)",
+              "Įnagininkas (мн.)"
+            ],
+            "rows": [
+              [
+                "inžinierius",
+                "inžinieriumi",
+                "inžinieriais"
+              ],
+              [
+                "gydytojas",
+                "gydytoju",
+                "gydytojais"
+              ],
+              [
+                "programuotojas",
+                "programuotoju",
+                "programuotojais"
+              ],
+              [
+                "muzika",
+                "muzika",
+                "muzikomis"
+              ],
+              [
+                "žurnalistė",
+                "žurnaliste",
+                "žurnalistėmis"
+              ]
+            ]
+          },
+          {
+            "type": "example",
+            "lt": "Ji dirba gydytoja.",
+            "ru": "Она работает врачом.",
+            "highlight": [
+              "gydytoja"
+            ]
+          },
+          {
+            "type": "example",
+            "lt": "Aš domiuosi sportu ir kinu.",
+            "ru": "Я интересуюсь спортом и кино.",
+            "highlight": [
+              "sportu",
+              "kinu"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Множественное число (Daugiskaita)",
+        "blocks": [
+          {
+            "type": "text",
+            "ru": "Запомните главные окончания множественного числа для именительного (NOM.PL), родительного (GEN.PL) и винительного (ACC.PL) падежей:"
+          },
+          {
+            "type": "table",
+            "case": "NOM",
+            "header": [
+              "Род / тип",
+              "NOM.PL",
+              "ACC.PL",
+              "GEN.PL"
+            ],
+            "rows": [
+              [
+                "-as (draugas)",
+                "draugai",
+                "draugus",
+                "draugų"
+              ],
+              [
+                "-is (brolis)",
+                "broliai",
+                "brolius",
+                "brolių"
+              ],
+              [
+                "-us (turgus)",
+                "turgūs",
+                "turgus",
+                "turgų"
+              ],
+              [
+                "-a (knyga)",
+                "knygos",
+                "knygas",
+                "knygų"
+              ],
+              [
+                "-ė (kėdė)",
+                "kėdės",
+                "kėdes",
+                "kėdžių"
+              ]
+            ]
+          },
+          {
+            "type": "tip",
+            "ru": "У всех существительных в GEN.PL окончание -ų (или -ių)!"
+          }
+        ]
+      }
+    ]
+  },
+  "vocabulary": [
+    {
+      "id": "v.darbas",
+      "lt": "darbas",
+      "ru": "работа",
+      "pos": "NOUN",
+      "gender": "M",
+      "forms": {
+        "GEN.SG": "darbo",
+        "ACC.SG": "darbą",
+        "LOC.SG": "darbe"
+      },
+      "example": {
+        "lt": "Mano darbas labai įdomus.",
+        "ru": "Моя работа очень интересная.",
+        "highlight": [
+          "darbas"
+        ]
+      }
+    },
+    {
+      "id": "v.biuras",
+      "lt": "biuras",
+      "ru": "офис",
+      "pos": "NOUN",
+      "gender": "M",
+      "forms": {
+        "GEN.SG": "biuro",
+        "LOC.SG": "biure"
+      },
+      "example": {
+        "lt": "Jis dirba moderniame biure.",
+        "ru": "Он работает в современном офисе.",
+        "highlight": [
+          "biure"
+        ]
+      }
+    },
+    {
+      "id": "v.gydytojas",
+      "lt": "gydytojas",
+      "ru": "врач (м.)",
+      "pos": "NOUN",
+      "gender": "M",
+      "forms": {
+        "INS.SG": "gydytoju",
+        "DAT.SG": "gydytojui",
+        "ACC.SG": "gydytoją"
+      },
+      "example": {
+        "lt": "Gydytojas dirba ligoninėje.",
+        "ru": "Врач работает в больнице.",
+        "highlight": [
+          "Gydytojas"
+        ]
+      }
+    },
+    {
+      "id": "v.gydytoja",
+      "lt": "gydytoja",
+      "ru": "врач (ж.)",
+      "pos": "NOUN",
+      "gender": "F",
+      "forms": {
+        "INS.SG": "gydytoja",
+        "ACC.SG": "gydytoją"
+      },
+      "example": {
+        "lt": "Ji dirba gydytoja.",
+        "ru": "Она работает врачом.",
+        "highlight": [
+          "gydytoja"
+        ]
+      }
+    },
+    {
+      "id": "v.inzinierius",
+      "lt": "inžinierius",
+      "ru": "инженер",
+      "pos": "NOUN",
+      "gender": "M",
+      "forms": {
+        "INS.SG": "inžinieriumi",
+        "GEN.SG": "inžinieriaus"
+      },
+      "example": {
+        "lt": "Brolis dirba inžinieriumi.",
+        "ru": "Брат работает инженером.",
+        "highlight": [
+          "inžinieriumi"
+        ]
+      }
+    },
+    {
+      "id": "v.programuotojas",
+      "lt": "programuotojas",
+      "ru": "программист",
+      "pos": "NOUN",
+      "gender": "M",
+      "forms": {
+        "INS.SG": "programuotoju",
+        "NOM.PL": "programuotojai"
+      },
+      "example": {
+        "lt": "Tomas yra programuotojas.",
+        "ru": "Томас — программист.",
+        "highlight": [
+          "programuotojas"
+        ]
+      }
+    },
+    {
+      "id": "v.vairuotojas",
+      "lt": "vairuotojas",
+      "ru": "водитель",
+      "pos": "NOUN",
+      "gender": "M",
+      "forms": {
+        "INS.SG": "vairuotoju"
+      },
+      "example": {
+        "lt": "Vairuotojas gerai pažįsta miestą.",
+        "ru": "Водитель хорошо знает город.",
+        "highlight": [
+          "Vairuotojas"
+        ]
+      }
+    },
+    {
+      "id": "v.vadove",
+      "lt": "vadovė",
+      "ru": "руководительница",
+      "pos": "NOUN",
+      "gender": "F",
+      "forms": {
+        "DAT.SG": "vadovei",
+        "INS.SG": "vadove"
+      },
+      "example": {
+        "lt": "Vadovė paaiškina projektą.",
+        "ru": "Руководительница объясняет проект.",
+        "highlight": [
+          "Vadovė"
+        ]
+      }
+    },
+    {
+      "id": "v.kolega",
+      "lt": "kolega",
+      "ru": "коллега",
+      "pos": "NOUN",
+      "gender": "M",
+      "forms": {
+        "DAT.SG": "kolegai",
+        "NOM.PL": "kolegos",
+        "INS.PL": "kolegomis"
+      },
+      "example": {
+        "lt": "Mano kolega padeda man.",
+        "ru": "Мой коллега помогает мне.",
+        "highlight": [
+          "kolega"
+        ]
+      }
+    },
+    {
+      "id": "v.projektas",
+      "lt": "projektas",
+      "ru": "проект",
+      "pos": "NOUN",
+      "gender": "M",
+      "forms": {
+        "GEN.SG": "projekto",
+        "ACC.SG": "projektą",
+        "NOM.PL": "projektai"
+      },
+      "example": {
+        "lt": "Mes turime naują projektą.",
+        "ru": "У нас новый проект.",
+        "highlight": [
+          "projektą"
+        ]
+      }
+    },
+    {
+      "id": "v.susitikimas",
+      "lt": "susitikimas",
+      "ru": "встреча",
+      "pos": "NOUN",
+      "gender": "M",
+      "forms": {
+        "GEN.SG": "susitikimo",
+        "LOC.SG": "susitikime"
+      },
+      "example": {
+        "lt": "Susitikimas prasideda dešimtą.",
+        "ru": "Встреча начинается в десять.",
+        "highlight": [
+          "Susitikimas"
+        ]
+      }
+    },
+    {
+      "id": "v.kompiuteris",
+      "lt": "kompiuteris",
+      "ru": "компьютер",
+      "pos": "NOUN",
+      "gender": "M",
+      "forms": {
+        "GEN.SG": "kompiuterio",
+        "INS.SG": "kompiuteriu",
+        "NOM.PL": "kompiuteriai"
+      },
+      "example": {
+        "lt": "Dirbu su kompiuteriu.",
+        "ru": "Я работаю за компьютером.",
+        "highlight": [
+          "kompiuteriu"
+        ]
+      }
+    },
+    {
+      "id": "v.patikti",
+      "lt": "patikti",
+      "ru": "нравиться",
+      "pos": "VERB",
+      "forms": {
+        "PRES.3": "patinka",
+        "PAST.3": "patiko"
+      },
+      "example": {
+        "lt": "Man patinka Vilnius.",
+        "ru": "Мне нравится Вильнюс.",
+        "highlight": [
+          "patinka"
+        ]
+      }
+    },
+    {
+      "id": "v.reiketi",
+      "lt": "reikėti",
+      "ru": "быть нужным",
+      "pos": "VERB",
+      "forms": {
+        "PRES.3": "reikia",
+        "PAST.3": "reikėjo"
+      },
+      "example": {
+        "lt": "Tau reikia pagalbos?",
+        "ru": "Тебе нужна помощь?",
+        "highlight": [
+          "reikia"
+        ]
+      }
+    },
+    {
+      "id": "v.padeti",
+      "lt": "padėti",
+      "ru": "помогать",
+      "pos": "VERB",
+      "forms": {
+        "PRES.1": "padedu",
+        "PRES.2": "padedi",
+        "PRES.3": "padeda",
+        "PAST.1": "padėjau"
+      },
+      "example": {
+        "lt": "Aš padedu draugui.",
+        "ru": "Я помогаю другу.",
+        "highlight": [
+          "padedu"
+        ]
+      }
+    },
+    {
+      "id": "v.duoti",
+      "lt": "duoti",
+      "ru": "давать",
+      "pos": "VERB",
+      "forms": {
+        "PRES.1": "duodu",
+        "PRES.3": "duoda",
+        "IMP.2": "duok"
+      },
+      "example": {
+        "lt": "Duok man knygą.",
+        "ru": "Дай мне книгу.",
+        "highlight": [
+          "Duok"
+        ]
+      }
+    },
+    {
+      "id": "v.dovana",
+      "lt": "dovana",
+      "ru": "подарок",
+      "pos": "NOUN",
+      "gender": "F",
+      "forms": {
+        "ACC.SG": "dovaną",
+        "NOM.PL": "dovanos"
+      },
+      "example": {
+        "lt": "Tai dovana sesei.",
+        "ru": "Это подарок сестре.",
+        "highlight": [
+          "dovana"
+        ]
+      }
+    },
+    {
+      "id": "v.pagalba",
+      "lt": "pagalba",
+      "ru": "помощь",
+      "pos": "NOUN",
+      "gender": "F",
+      "forms": {
+        "GEN.SG": "pagalbos",
+        "ACC.SG": "pagalbą"
+      },
+      "example": {
+        "lt": "Ačiū už pagalbą!",
+        "ru": "Спасибо за помощь!",
+        "highlight": [
+          "pagalbą"
+        ]
+      }
+    },
+    {
+      "id": "v.laikas",
+      "lt": "laikas",
+      "ru": "время",
+      "pos": "NOUN",
+      "gender": "M",
+      "forms": {
+        "GEN.SG": "laiko",
+        "ACC.SG": "laiką"
+      },
+      "example": {
+        "lt": "Neturiu daug laiko.",
+        "ru": "У меня мало времени.",
+        "highlight": [
+          "laiko"
+        ]
+      }
+    },
+    {
+      "id": "v.idomi",
+      "lt": "įdomus",
+      "ru": "интересный",
+      "pos": "ADJ",
+      "gender": "M",
+      "forms": {
+        "F": "įdomi",
+        "NOM.PL.M": "įdomūs",
+        "ACC.SG.F": "įdomią"
+      },
+      "example": {
+        "lt": "Tai labai įdomus filmas.",
+        "ru": "Это очень интересный фильм.",
+        "highlight": [
+          "įdomus"
+        ]
+      }
+    },
+    {
+      "id": "v.lengvas",
+      "lt": "lengvas",
+      "ru": "лёгкий",
+      "pos": "ADJ",
+      "gender": "M",
+      "forms": {
+        "F": "lengva"
+      },
+      "example": {
+        "lt": "Lietuvių kalba nėra sunki, ji lengva.",
+        "ru": "Литовский не трудный, он лёгкий.",
+        "highlight": [
+          "lengva"
+        ]
+      }
+    },
+    {
+      "id": "v.sunkus",
+      "lt": "sunkus",
+      "ru": "трудный, тяжёлый",
+      "pos": "ADJ",
+      "gender": "M",
+      "forms": {
+        "F": "sunki"
+      },
+      "example": {
+        "lt": "Krepšys labai sunkus.",
+        "ru": "Сумка очень тяжёлая.",
+        "highlight": [
+          "sunkus"
+        ]
+      }
+    },
+    {
+      "id": "v.uzimtas",
+      "lt": "užimtas",
+      "ru": "занятый",
+      "pos": "ADJ",
+      "gender": "M",
+      "forms": {
+        "F": "užimta"
+      },
+      "example": {
+        "lt": "Šiandien aš labai užimtas.",
+        "ru": "Сегодня я очень занят.",
+        "highlight": [
+          "užimtas"
+        ]
+      }
+    },
+    {
+      "id": "v.laisvas",
+      "lt": "laisvas",
+      "ru": "свободный",
+      "pos": "ADJ",
+      "gender": "M",
+      "forms": {
+        "F": "laisva"
+      },
+      "example": {
+        "lt": "Rytoj vakare esu laisvas.",
+        "ru": "Завтра вечером я свободен.",
+        "highlight": [
+          "laisvas"
+        ]
+      }
+    },
+    {
+      "id": "v.laisvalaikis",
+      "lt": "laisvalaikis",
+      "ru": "свободное время",
+      "pos": "NOUN",
+      "gender": "M",
+      "forms": {
+        "INS.SG": "laisvalaikiu"
+      },
+      "example": {
+        "lt": "Laisvalaikiu mėgstu skaityti.",
+        "ru": "В свободное время люблю читать.",
+        "highlight": [
+          "Laisvalaikiu"
+        ]
+      }
+    },
+    {
+      "id": "v.dometis",
+      "lt": "domėtis",
+      "ru": "интересоваться",
+      "pos": "VERB",
+      "forms": {
+        "PRES.1": "domiuosi",
+        "PRES.2": "domiesi",
+        "PRES.3": "domisi"
+      },
+      "example": {
+        "lt": "Aš domiuosi istorija.",
+        "ru": "Я интересуюсь историей.",
+        "highlight": [
+          "domiuosi"
+        ]
+      }
+    },
+    {
+      "id": "v.muzika",
+      "lt": "muzika",
+      "ru": "музыка",
+      "pos": "NOUN",
+      "gender": "F",
+      "forms": {
+        "GEN.SG": "muzikos",
+        "ACC.SG": "muziką",
+        "INS.SG": "muzika"
+      },
+      "example": {
+        "lt": "Ji mėgsta domėtis klasikine muzika.",
+        "ru": "Ей нравится интересоваться классической музыкой.",
+        "highlight": [
+          "muzika"
+        ]
+      }
+    },
+    {
+      "id": "v.filmas",
+      "lt": "filmas",
+      "ru": "фильм",
+      "pos": "NOUN",
+      "gender": "M",
+      "forms": {
+        "GEN.SG": "filmo",
+        "ACC.SG": "filmą",
+        "NOM.PL": "filmai"
+      },
+      "example": {
+        "lt": "Vakare žiūrime gerą filmą.",
+        "ru": "Вечером смотрим хороший фильм.",
+        "highlight": [
+          "filmą"
+        ]
+      }
+    },
+    {
+      "id": "v.sportas",
+      "lt": "sportas",
+      "ru": "спорт",
+      "pos": "NOUN",
+      "gender": "M",
+      "forms": {
+        "GEN.SG": "sporto",
+        "INS.SG": "sportu"
+      },
+      "example": {
+        "lt": "Sportas geras sveikatai.",
+        "ru": "Спорт полезен для здоровья.",
+        "highlight": [
+          "Sportas"
+        ]
+      }
+    },
+    {
+      "id": "v.begti",
+      "lt": "bėgioti",
+      "ru": "бегать (для здоровья)",
+      "pos": "VERB",
+      "forms": {
+        "PRES.1": "bėgioju",
+        "PRES.3": "bėgioja"
+      },
+      "example": {
+        "lt": "Ryte aš bėgioju parke.",
+        "ru": "Утром я бегаю в парке.",
+        "highlight": [
+          "bėgioju"
+        ]
+      }
+    },
+    {
+      "id": "v.plaukioti",
+      "lt": "plaukioti",
+      "ru": "плавать",
+      "pos": "VERB",
+      "forms": {
+        "PRES.1": "plaukioju",
+        "PRES.3": "plaukioja"
+      },
+      "example": {
+        "lt": "Vasarą mėgstame plaukioti.",
+        "ru": "Летом мы любим плавать.",
+        "highlight": [
+          "plaukioti"
+        ]
+      }
+    },
+    {
+      "id": "v.ziureti",
+      "lt": "žiūrėti",
+      "ru": "смотреть",
+      "pos": "VERB",
+      "forms": {
+        "PRES.1": "žiūriu",
+        "PRES.2": "žiūri",
+        "PRES.3": "žiūri"
+      },
+      "example": {
+        "lt": "Jis žiūri naują filmą.",
+        "ru": "Он смотрит новый фильм.",
+        "highlight": [
+          "žiūri"
+        ]
+      }
+    },
+    {
+      "id": "v.klausytis",
+      "lt": "klausytis",
+      "ru": "слушать",
+      "pos": "VERB",
+      "forms": {
+        "PRES.1": "klausausi",
+        "PRES.3": "klausosi"
+      },
+      "example": {
+        "lt": "Klausausi lietuviškos muzikos.",
+        "ru": "Я слушаю литовскую музыку.",
+        "highlight": [
+          "Klausausi"
+        ]
+      }
+    },
+    {
+      "id": "v.gaminti",
+      "lt": "gaminti",
+      "ru": "готовить (еду)",
+      "pos": "VERB",
+      "forms": {
+        "PRES.1": "gaminu",
+        "PRES.3": "gamina"
+      },
+      "example": {
+        "lt": "Tėvas mėgsta gaminti sriubą.",
+        "ru": "Отец любит готовить суп.",
+        "highlight": [
+          "gaminti"
+        ]
+      }
+    },
+    {
+      "id": "v.fotografuoti",
+      "lt": "fotografuoti",
+      "ru": "фотографировать",
+      "pos": "VERB",
+      "forms": {
+        "PRES.1": "fotografuoju",
+        "PRES.3": "fotografuoja"
+      },
+      "example": {
+        "lt": "Rūta mėgsta fotografuoti miestą.",
+        "ru": "Рута любит фотографировать город.",
+        "highlight": [
+          "fotografuoti"
+        ]
+      }
+    },
+    {
+      "id": "v.kartu",
+      "lt": "kartu",
+      "ru": "вместе",
+      "pos": "ADV",
+      "example": {
+        "lt": "Mes einame į kiną kartu.",
+        "ru": "Мы идём в кино вместе.",
+        "highlight": [
+          "kartu"
+        ]
+      }
+    },
+    {
+      "id": "v.tik",
+      "lt": "tik",
+      "ru": "только",
+      "pos": "ADV",
+      "example": {
+        "lt": "Turiu tik dešimt minučių.",
+        "ru": "У меня только десять минут.",
+        "highlight": [
+          "tik"
+        ]
+      }
+    },
+    {
+      "id": "v.zmones",
+      "lt": "žmonės",
+      "ru": "люди",
+      "pos": "NOUN",
+      "gender": "M",
+      "forms": {
+        "GEN.PL": "žmonių",
+        "DAT.PL": "žmonėms",
+        "ACC.PL": "žmones",
+        "INS.PL": "žmonėmis"
+      },
+      "example": {
+        "lt": "Parke daug žmonių.",
+        "ru": "В парке много людей.",
+        "highlight": [
+          "žmonių"
+        ]
+      }
+    },
+    {
+      "id": "v.draugai",
+      "lt": "draugai",
+      "ru": "друзья",
+      "pos": "NOUN",
+      "gender": "M",
+      "forms": {
+        "GEN.PL": "draugų",
+        "DAT.PL": "draugams",
+        "ACC.PL": "draugus",
+        "INS.PL": "draugais"
+      },
+      "example": {
+        "lt": "Susitinku su draugais.",
+        "ru": "Я встречаюсь с друзьями.",
+        "highlight": [
+          "draugais"
+        ]
+      }
+    },
+    {
+      "id": "v.knygos",
+      "lt": "knygos",
+      "ru": "книги",
+      "pos": "NOUN",
+      "gender": "F",
+      "forms": {
+        "GEN.PL": "knygų",
+        "ACC.PL": "knygas",
+        "LOC.PL": "knygose"
+      },
+      "example": {
+        "lt": "Skaitau lietuviškas knygas.",
+        "ru": "Я читаю литовские книги.",
+        "highlight": [
+          "knygas"
+        ]
+      }
+    },
+    {
+      "id": "v.zodziai",
+      "lt": "žodžiai",
+      "ru": "слова",
+      "pos": "NOUN",
+      "gender": "M",
+      "forms": {
+        "GEN.PL": "žodžių",
+        "ACC.PL": "žodžius"
+      },
+      "example": {
+        "lt": "Mokausi naujų žodžių.",
+        "ru": "Я учу новые слова.",
+        "highlight": [
+          "žodžių"
+        ]
+      }
+    },
+    {
+      "id": "v.klausimas",
+      "lt": "klausimas",
+      "ru": "вопрос",
+      "pos": "NOUN",
+      "gender": "M",
+      "forms": {
+        "NOM.PL": "klausimai",
+        "ACC.PL": "klausimus",
+        "GEN.PL": "klausimų"
+      },
+      "example": {
+        "lt": "Turiu du klausimus.",
+        "ru": "У меня два вопроса.",
+        "highlight": [
+          "klausimus"
+        ]
+      }
+    },
+    {
+      "id": "v.atsakymas",
+      "lt": "atsakymas",
+      "ru": "ответ",
+      "pos": "NOUN",
+      "gender": "M",
+      "forms": {
+        "NOM.PL": "atsakymai",
+        "ACC.PL": "atsakymus"
+      },
+      "example": {
+        "lt": "Atsakymai yra teisingi.",
+        "ru": "Ответы правильные.",
+        "highlight": [
+          "Atsakymai"
+        ]
+      }
+    },
+    {
+      "id": "v.diena",
+      "lt": "diena",
+      "ru": "день",
+      "pos": "NOUN",
+      "gender": "F",
+      "forms": {
+        "NOM.PL": "dienos",
+        "GEN.PL": "dienų",
+        "ACC.PL": "dienas"
+      },
+      "example": {
+        "lt": "Praeina gražios dienos.",
+        "ru": "Проходят прекрасные дни.",
+        "highlight": [
+          "dienos"
+        ]
+      }
+    },
+    {
+      "id": "v.metai",
+      "lt": "metai",
+      "ru": "год, годы",
+      "pos": "NOUN",
+      "gender": "M",
+      "forms": {
+        "GEN.PL": "metų",
+        "ACC.PL": "metus",
+        "LOC.PL": "metuose"
+      },
+      "example": {
+        "lt": "Gyvenu Vilniuje dvejus metus.",
+        "ru": "Я живу в Вильнюсе два года.",
+        "highlight": [
+          "metus"
+        ]
+      }
+    },
+    {
+      "id": "v.mokytis",
+      "lt": "mokytis",
+      "ru": "учиться",
+      "pos": "VERB",
+      "forms": {
+        "PRES.1": "mokausi",
+        "PRES.2": "mokaisi",
+        "PRES.3": "mokosi"
+      },
+      "example": {
+        "lt": "Aš mokausi lietuvių kalbos.",
+        "ru": "Я учу литовский язык.",
+        "highlight": [
+          "mokausi"
+        ]
+      }
+    },
+    {
+      "id": "v.kalba",
+      "lt": "kalba",
+      "ru": "язык",
+      "pos": "NOUN",
+      "gender": "F",
+      "forms": {
+        "GEN.SG": "kalbos",
+        "ACC.SG": "kalbą",
+        "INS.SG": "kalba"
+      },
+      "example": {
+        "lt": "Lietuvių kalba labai graži.",
+        "ru": "Литовский язык очень красивый.",
+        "highlight": [
+          "kalba"
+        ]
+      }
+    },
+    {
+      "id": "v.naujas",
+      "lt": "naujas",
+      "ru": "новый",
+      "pos": "ADJ",
+      "gender": "M",
+      "forms": {
+        "F": "nauja",
+        "NOM.PL.M": "nauji",
+        "ACC.PL.M": "naujus"
+      },
+      "example": {
+        "lt": "Čia nauji projektai.",
+        "ru": "Здесь новые проекты.",
+        "highlight": [
+          "nauji"
+        ]
+      }
+    },
+    {
+      "id": "v.visas",
+      "lt": "visas",
+      "ru": "весь, все",
+      "pos": "ADJ",
+      "gender": "M",
+      "forms": {
+        "F": "visa",
+        "NOM.PL.M": "visi"
+      },
+      "example": {
+        "lt": "Visi draugai jau čia.",
+        "ru": "Все друзья уже здесь.",
+        "highlight": [
+          "Visi"
+        ]
+      }
+    }
+  ],
+  "lessons": [
+    {
+      "id": "u05.l01",
+      "order": 1,
+      "title": "Profesijos ir darbas",
+      "titleRu": "Профессии и работа",
+      "newVocab": [
+        "v.darbas",
+        "v.biuras",
+        "v.gydytojas",
+        "v.gydytoja",
+        "v.inzinierius",
+        "v.programuotojas",
+        "v.vairuotojas",
+        "v.vadove",
+        "v.kolega",
+        "v.projektas",
+        "v.susitikimas",
+        "v.kompiuteris"
+      ],
+      "exercises": [
+        {
+          "id": "u05.l01.e01",
+          "type": "match_pairs",
+          "kind": "LT_RU",
+          "pairs": [
+            [
+              "darbas",
+              "работа"
+            ],
+            [
+              "biuras",
+              "офис"
+            ],
+            [
+              "gydytojas",
+              "врач (м.)"
+            ],
+            [
+              "inžinierius",
+              "инженер"
+            ],
+            [
+              "programuotojas",
+              "программист"
+            ]
+          ],
+          "vocabRefs": [
+            "v.darbas",
+            "v.biuras",
+            "v.gydytojas",
+            "v.inzinierius",
+            "v.programuotojas"
+          ]
+        },
+        {
+          "id": "u05.l01.e02",
+          "type": "match_pairs",
+          "kind": "LT_RU",
+          "pairs": [
+            [
+              "vairuotojas",
+              "водитель"
+            ],
+            [
+              "vadovė",
+              "руководительница"
+            ],
+            [
+              "kolega",
+              "коллега"
+            ],
+            [
+              "projektas",
+              "проект"
+            ],
+            [
+              "susitikimas",
+              "встреча"
+            ]
+          ],
+          "vocabRefs": [
+            "v.vairuotojas",
+            "v.vadove",
+            "v.kolega",
+            "v.projektas",
+            "v.susitikimas"
+          ]
+        },
+        {
+          "id": "u05.l01.e03",
+          "type": "cloze",
+          "lt": "Brolis dirba ___.",
+          "ru": "Брат работает инженером.",
+          "accepted": [
+            "inžinieriumi"
+          ],
+          "grammarTag": "INS.SG",
+          "vocabRefs": [
+            "v.inzinierius"
+          ],
+          "options": [
+            "inžinierius",
+            "inžinieriumi",
+            "inžinieriaus"
+          ],
+          "hint": "профессия с dirbti → Įnagininkas"
+        },
+        {
+          "id": "u05.l01.e04",
+          "type": "cloze",
+          "lt": "Ji dirba ___.",
+          "ru": "Она работает врачом.",
+          "accepted": [
+            "gydytoja"
+          ],
+          "grammarTag": "INS.SG",
+          "vocabRefs": [
+            "v.gydytoja"
+          ],
+          "options": [
+            "gydytoja",
+            "gydytoją",
+            "gydytojai"
+          ],
+          "hint": "профессия с dirbti → Įnagininkas"
+        },
+        {
+          "id": "u05.l01.e05",
+          "type": "word_bank",
+          "direction": "RU_LT",
+          "prompt": "Я работаю за компьютером в офисе.",
+          "answer": [
+            "Aš",
+            "dirbu",
+            "su",
+            "kompiuteriu",
+            "biure"
+          ],
+          "distractors": [
+            "kompiuteris",
+            "biuras",
+            "projektas"
+          ],
+          "vocabRefs": [
+            "v.kompiuteris",
+            "v.biuras",
+            "v.darbas"
+          ]
+        },
+        {
+          "id": "u05.l01.e06",
+          "type": "listen",
+          "mode": "assemble",
+          "lt": "Vadovė ir kolega turi susitikimą.",
+          "ru": "Руководительница и коллега на встрече.",
+          "accepted": [
+            "Vadovė ir kolega turi susitikimą."
+          ],
+          "vocabRefs": [
+            "v.vadove",
+            "v.kolega",
+            "v.susitikimas"
+          ]
+        },
+        {
+          "id": "u05.l01.e07",
+          "type": "translate",
+          "direction": "RU_LT",
+          "prompt": "Томас работает программистом.",
+          "accepted": [
+            "Tomas dirba programuotoju."
+          ],
+          "vocabRefs": [
+            "v.programuotojas"
+          ]
+        },
+        {
+          "id": "u05.l01.e08",
+          "type": "cloze",
+          "lt": "Gydytojas ir ___ dirba kartu.",
+          "ru": "Врач и водитель работают вместе.",
+          "accepted": [
+            "vairuotojas"
+          ],
+          "grammarTag": "NOM.SG",
+          "vocabRefs": [
+            "v.gydytojas",
+            "v.vairuotojas"
+          ],
+          "options": [
+            "vairuotojas",
+            "vairuotojui",
+            "vairuotoju"
+          ],
+          "hint": "подлежащее → Vardininkas"
+        },
+        {
+          "id": "u05.l01.e09",
+          "type": "word_bank",
+          "direction": "LT_RU",
+          "prompt": "Aš dirbu su kompiuteriu prie naujo projekto.",
+          "answer": [
+            "Я",
+            "работаю",
+            "за",
+            "компьютером",
+            "над",
+            "новым",
+            "проектом"
+          ],
+          "distractors": [
+            "врачом",
+            "встреча",
+            "билет"
+          ],
+          "vocabRefs": [
+            "v.kompiuteris",
+            "v.projektas"
+          ]
+        },
+        {
+          "id": "u05.l01.e10",
+          "type": "shadowing",
+          "lt": "Mano darbas įdomus, o kolegė yra gydytoja.",
+          "ru": "Моя работа интересная, а коллега — врач.",
+          "vocabRefs": [
+            "v.darbas",
+            "v.gydytoja"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u05.l02",
+      "order": 2,
+      "title": "Kas tau patinka?",
+      "titleRu": "Что тебе нравится?",
+      "newVocab": [
+        "v.patikti",
+        "v.reiketi",
+        "v.padeti",
+        "v.duoti",
+        "v.dovana",
+        "v.pagalba",
+        "v.laikas",
+        "v.idomi",
+        "v.lengvas",
+        "v.sunkus",
+        "v.uzimtas",
+        "v.laisvas"
+      ],
+      "exercises": [
+        {
+          "id": "u05.l02.e01",
+          "type": "match_pairs",
+          "kind": "LT_RU",
+          "pairs": [
+            [
+              "patikti",
+              "нравиться"
+            ],
+            [
+              "reikėti",
+              "быть нужным"
+            ],
+            [
+              "padėti",
+              "помогать"
+            ],
+            [
+              "duoti",
+              "давать"
+            ],
+            [
+              "dovana",
+              "подарок"
+            ]
+          ],
+          "vocabRefs": [
+            "v.patikti",
+            "v.reiketi",
+            "v.padeti",
+            "v.duoti",
+            "v.dovana"
+          ]
+        },
+        {
+          "id": "u05.l02.e02",
+          "type": "match_pairs",
+          "kind": "LT_RU",
+          "pairs": [
+            [
+              "pagalba",
+              "помощь"
+            ],
+            [
+              "laikas",
+              "время"
+            ],
+            [
+              "lengvas",
+              "лёгкий"
+            ],
+            [
+              "sunkus",
+              "трудный"
+            ],
+            [
+              "laisvas",
+              "свободный"
+            ]
+          ],
+          "vocabRefs": [
+            "v.pagalba",
+            "v.laikas",
+            "v.lengvas",
+            "v.sunkus",
+            "v.laisvas"
+          ]
+        },
+        {
+          "id": "u05.l02.e03",
+          "type": "cloze",
+          "lt": "___ labai patinka Vilnius.",
+          "ru": "Мне очень нравится Вильнюс.",
+          "accepted": [
+            "Man"
+          ],
+          "grammarTag": "DAT.SG",
+          "vocabRefs": [
+            "v.patikti"
+          ],
+          "options": [
+            "Aš",
+            "Man",
+            "Mano"
+          ],
+          "hint": "кому? → Naudininkas"
+        },
+        {
+          "id": "u05.l02.e04",
+          "type": "cloze",
+          "lt": "Tau ___ pagalbos?",
+          "ru": "Тебе нужна помощь?",
+          "accepted": [
+            "reikia"
+          ],
+          "grammarTag": "GEN.SG",
+          "vocabRefs": [
+            "v.reiketi",
+            "v.pagalba"
+          ],
+          "options": [
+            "reikia",
+            "patinka",
+            "padeda"
+          ],
+          "hint": "reikėti + GEN"
+        },
+        {
+          "id": "u05.l02.e05",
+          "type": "word_bank",
+          "direction": "RU_LT",
+          "prompt": "Я помогаю другу, потому что он занят.",
+          "answer": [
+            "Aš",
+            "padedu",
+            "draugui",
+            "nes",
+            "jis",
+            "užimtas"
+          ],
+          "distractors": [
+            "draugas",
+            "laisvas",
+            "lengvas"
+          ],
+          "vocabRefs": [
+            "v.padeti",
+            "v.uzimtas"
+          ]
+        },
+        {
+          "id": "u05.l02.e06",
+          "type": "translate",
+          "direction": "RU_LT",
+          "prompt": "У меня мало времени, извини.",
+          "accepted": [
+            "Turiu mažai laiko, atsiprašau.",
+            "Neturiu daug laiko, atsiprašau."
+          ],
+          "vocabRefs": [
+            "v.laikas"
+          ]
+        },
+        {
+          "id": "u05.l02.e07",
+          "type": "listen",
+          "mode": "assemble",
+          "lt": "Tai įdomus ir lengvas darbas.",
+          "ru": "Это интересная и лёгкая работа.",
+          "accepted": [
+            "Tai įdomus ir lengvas darbas."
+          ],
+          "vocabRefs": [
+            "v.idomi",
+            "v.lengvas"
+          ]
+        },
+        {
+          "id": "u05.l02.e08",
+          "type": "cloze",
+          "lt": "Šiandien aš ___, o rytoj būsiu laisvas.",
+          "ru": "Сегодня я занят, а завтра буду свободен.",
+          "accepted": [
+            "užimtas"
+          ],
+          "grammarTag": "NOM.SG",
+          "vocabRefs": [
+            "v.uzimtas",
+            "v.laisvas"
+          ],
+          "options": [
+            "laisvas",
+            "užimtas",
+            "sunkus"
+          ],
+          "hint": "антоним laisvas"
+        },
+        {
+          "id": "u05.l02.e09",
+          "type": "dialogue_choice",
+          "situation": "MEETING",
+          "context": [
+            {
+              "speaker": "Rūta",
+              "lt": "Ar gali duoti man šią dovaną sesei?",
+              "ru": "Можешь дать мне этот подарок для сестры?"
+            }
+          ],
+          "options": [
+            {
+              "lt": "Žinoma, šis krepšys nelabai sunkus.",
+              "ru": "Конечно, эта сумка не очень тяжёлая.",
+              "correct": true
+            },
+            {
+              "lt": "Man patinka kava su pienu.",
+              "ru": "Мне нравится кофе с молоком.",
+              "correct": false,
+              "why": "Это про кофе, а не про подарок."
+            },
+            {
+              "lt": "Tai labai įdomus filmas.",
+              "ru": "Это очень интересный фильм.",
+              "correct": false,
+              "why": "Не отвечает на просьбу."
+            }
+          ],
+          "vocabRefs": [
+            "v.duoti",
+            "v.dovana",
+            "v.sunkus",
+            "v.idomi"
+          ]
+        },
+        {
+          "id": "u05.l02.e10",
+          "type": "shadowing",
+          "lt": "Ačiū už pagalbą! Tai gera dovana.",
+          "ru": "Спасибо за помощь! Это хороший подарок.",
+          "vocabRefs": [
+            "v.pagalba",
+            "v.dovana"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u05.l03",
+      "order": 3,
+      "title": "Laisvalaikis ir pomėgiai",
+      "titleRu": "Свободное время и хобби",
+      "newVocab": [
+        "v.laisvalaikis",
+        "v.dometis",
+        "v.muzika",
+        "v.filmas",
+        "v.sportas",
+        "v.begti",
+        "v.plaukioti",
+        "v.ziureti",
+        "v.klausytis",
+        "v.gaminti",
+        "v.fotografuoti",
+        "v.kartu",
+        "v.tik"
+      ],
+      "exercises": [
+        {
+          "id": "u05.l03.e01",
+          "type": "match_pairs",
+          "kind": "LT_RU",
+          "pairs": [
+            [
+              "muzika",
+              "музыка"
+            ],
+            [
+              "filmas",
+              "фильм"
+            ],
+            [
+              "sportas",
+              "спорт"
+            ],
+            [
+              "bėgioti",
+              "бегать"
+            ],
+            [
+              "plaukioti",
+              "плавать"
+            ]
+          ],
+          "vocabRefs": [
+            "v.muzika",
+            "v.filmas",
+            "v.sportas",
+            "v.begti",
+            "v.plaukioti"
+          ]
+        },
+        {
+          "id": "u05.l03.e02",
+          "type": "match_pairs",
+          "kind": "LT_RU",
+          "pairs": [
+            [
+              "žiūrėti",
+              "смотреть"
+            ],
+            [
+              "klausytis",
+              "слушать"
+            ],
+            [
+              "gaminti",
+              "готовить"
+            ],
+            [
+              "fotografuoti",
+              "фотографировать"
+            ],
+            [
+              "kartu",
+              "вместе"
+            ]
+          ],
+          "vocabRefs": [
+            "v.ziureti",
+            "v.klausytis",
+            "v.gaminti",
+            "v.fotografuoti",
+            "v.kartu"
+          ]
+        },
+        {
+          "id": "u05.l03.e03",
+          "type": "cloze",
+          "lt": "Aš domiuosi ___ ir kinu.",
+          "ru": "Я интересуюсь спортом и кино.",
+          "accepted": [
+            "sportu"
+          ],
+          "grammarTag": "INS.SG",
+          "vocabRefs": [
+            "v.dometis",
+            "v.sportas"
+          ],
+          "options": [
+            "sportas",
+            "sporto",
+            "sportu"
+          ],
+          "hint": "domėtis + Įnagininkas"
+        },
+        {
+          "id": "u05.l03.e04",
+          "type": "cloze",
+          "lt": "Mes ___ naują filmą.",
+          "ru": "Мы смотрим новый фильм.",
+          "accepted": [
+            "žiūrime"
+          ],
+          "grammarTag": "VERB",
+          "vocabRefs": [
+            "v.ziureti",
+            "v.filmas"
+          ],
+          "options": [
+            "žiūrime",
+            "klausomės",
+            "gaminame"
+          ],
+          "hint": "смотреть фильм"
+        },
+        {
+          "id": "u05.l03.e05",
+          "type": "word_bank",
+          "direction": "RU_LT",
+          "prompt": "В свободное время я слушаю музыку.",
+          "answer": [
+            "Laisvalaikiu",
+            "aš",
+            "klausausi",
+            "muzikos"
+          ],
+          "distractors": [
+            "muzika",
+            "sportu",
+            "tik"
+          ],
+          "vocabRefs": [
+            "v.laisvalaikis",
+            "v.klausytis",
+            "v.muzika"
+          ]
+        },
+        {
+          "id": "u05.l03.e06",
+          "type": "listen",
+          "mode": "type",
+          "lt": "Turiu tik dešimt minučių.",
+          "ru": "У меня только десять минут.",
+          "accepted": [
+            "Turiu tik dešimt minučių."
+          ],
+          "vocabRefs": [
+            "v.tik"
+          ]
+        },
+        {
+          "id": "u05.l03.e07",
+          "type": "translate",
+          "direction": "RU_LT",
+          "prompt": "Мы любим готовить вместе.",
+          "accepted": [
+            "Mes mėgstame gaminti kartu.",
+            "Mėgstame gaminti kartu."
+          ],
+          "vocabRefs": [
+            "v.gaminti",
+            "v.kartu"
+          ]
+        },
+        {
+          "id": "u05.l03.e08",
+          "type": "cloze",
+          "lt": "___ aš domiuosi fotografija.",
+          "ru": "В свободное время я интересуюсь фотографией.",
+          "accepted": [
+            "Laisvalaikiu"
+          ],
+          "grammarTag": "INS.SG",
+          "vocabRefs": [
+            "v.laisvalaikis",
+            "v.dometis"
+          ],
+          "options": [
+            "Laisvalaikis",
+            "Laisvalaikiu",
+            "Laisvalaikio"
+          ],
+          "hint": "когда? → Įnagininkas"
+        },
+        {
+          "id": "u05.l03.e09",
+          "type": "word_bank",
+          "direction": "LT_RU",
+          "prompt": "Ryte bėgioju, o vakare mėgstu fotografuoti miestą.",
+          "answer": [
+            "Утром",
+            "бегаю",
+            "а",
+            "вечером",
+            "люблю",
+            "фотографировать",
+            "город"
+          ],
+          "distractors": [
+            "плаваю",
+            "готовлю",
+            "только"
+          ],
+          "vocabRefs": [
+            "v.begti",
+            "v.fotografuoti"
+          ]
+        },
+        {
+          "id": "u05.l03.e10",
+          "type": "shadowing",
+          "lt": "Vasarą plaukioju, o rudenį tik bėgioju.",
+          "ru": "Летом плаваю, а осенью только бегаю.",
+          "vocabRefs": [
+            "v.plaukioti",
+            "v.tik"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u05.l04",
+      "order": 4,
+      "title": "Daugiskaita kasdien",
+      "titleRu": "Множественное число в речи",
+      "newVocab": [
+        "v.zmones",
+        "v.draugai",
+        "v.knygos",
+        "v.zodziai",
+        "v.klausimas",
+        "v.atsakymas",
+        "v.diena",
+        "v.metai",
+        "v.mokytis",
+        "v.kalba",
+        "v.naujas",
+        "v.visas"
+      ],
+      "exercises": [
+        {
+          "id": "u05.l04.e01",
+          "type": "match_pairs",
+          "kind": "LT_RU",
+          "pairs": [
+            [
+              "žmonės",
+              "люди"
+            ],
+            [
+              "draugai",
+              "друзья"
+            ],
+            [
+              "knygos",
+              "книги"
+            ],
+            [
+              "žodžiai",
+              "слова"
+            ],
+            [
+              "metai",
+              "годы"
+            ]
+          ],
+          "vocabRefs": [
+            "v.zmones",
+            "v.draugai",
+            "v.knygos",
+            "v.zodziai",
+            "v.metai"
+          ]
+        },
+        {
+          "id": "u05.l04.e02",
+          "type": "match_pairs",
+          "kind": "LT_RU",
+          "pairs": [
+            [
+              "klausimas",
+              "вопрос"
+            ],
+            [
+              "atsakymas",
+              "ответ"
+            ],
+            [
+              "diena",
+              "день"
+            ],
+            [
+              "kalba",
+              "язык"
+            ],
+            [
+              "mokytis",
+              "учиться"
+            ]
+          ],
+          "vocabRefs": [
+            "v.klausimas",
+            "v.atsakymas",
+            "v.diena",
+            "v.kalba",
+            "v.mokytis"
+          ]
+        },
+        {
+          "id": "u05.l04.e03",
+          "type": "cloze",
+          "lt": "Parke yra daug ___.",
+          "ru": "В парке много людей.",
+          "accepted": [
+            "žmonių"
+          ],
+          "grammarTag": "GEN.PL",
+          "vocabRefs": [
+            "v.zmones"
+          ],
+          "options": [
+            "žmonės",
+            "žmonių",
+            "žmones"
+          ],
+          "hint": "daug + GEN.PL"
+        },
+        {
+          "id": "u05.l04.e04",
+          "type": "cloze",
+          "lt": "Skaitau naujas lietuviškas ___.",
+          "ru": "Читаю новые литовские книги.",
+          "accepted": [
+            "knygas"
+          ],
+          "grammarTag": "ACC.PL",
+          "vocabRefs": [
+            "v.knygos",
+            "v.naujas"
+          ],
+          "options": [
+            "knygos",
+            "knygų",
+            "knygas"
+          ],
+          "hint": "ACC.PL жен. род (-a → -as)"
+        },
+        {
+          "id": "u05.l04.e05",
+          "type": "word_bank",
+          "direction": "RU_LT",
+          "prompt": "Я учу новые литовские слова.",
+          "answer": [
+            "Aš",
+            "mokausi",
+            "naujų",
+            "lietuviškų",
+            "žodžių"
+          ],
+          "distractors": [
+            "žodžiai",
+            "kalba",
+            "metai"
+          ],
+          "vocabRefs": [
+            "v.mokytis",
+            "v.naujas",
+            "v.zodziai"
+          ]
+        },
+        {
+          "id": "u05.l04.e06",
+          "type": "cloze",
+          "lt": "Susitinku su ___.",
+          "ru": "Я встречаюсь с друзьями.",
+          "accepted": [
+            "draugais"
+          ],
+          "grammarTag": "INS.PL",
+          "vocabRefs": [
+            "v.draugai"
+          ],
+          "options": [
+            "draugai",
+            "draugų",
+            "draugais"
+          ],
+          "hint": "su + INS.PL (-as → -ais)"
+        },
+        {
+          "id": "u05.l04.e07",
+          "type": "translate",
+          "direction": "RU_LT",
+          "prompt": "Все ответы правильные.",
+          "accepted": [
+            "Visi atsakymai teisingi.",
+            "Visi atsakymai yra teisingi."
+          ],
+          "vocabRefs": [
+            "v.visas",
+            "v.atsakymas"
+          ]
+        },
+        {
+          "id": "u05.l04.e08",
+          "type": "listen",
+          "mode": "assemble",
+          "lt": "Turiu du klausimus apie lietuvių kalbą.",
+          "ru": "У меня два вопроса о литовском языке.",
+          "accepted": [
+            "Turiu du klausimus apie lietuvių kalbą."
+          ],
+          "vocabRefs": [
+            "v.klausimas",
+            "v.kalba"
+          ]
+        },
+        {
+          "id": "u05.l04.e09",
+          "type": "word_bank",
+          "direction": "LT_RU",
+          "prompt": "Visos dienos ir visi metai eina greitai.",
+          "answer": [
+            "Все",
+            "дни",
+            "и",
+            "все",
+            "годы",
+            "идут",
+            "быстро"
+          ],
+          "distractors": [
+            "вопросы",
+            "ответы",
+            "слова"
+          ],
+          "vocabRefs": [
+            "v.visas",
+            "v.diena",
+            "v.metai"
+          ]
+        },
+        {
+          "id": "u05.l04.e10",
+          "type": "shadowing",
+          "lt": "Gyvenu Vilniuje dvejus metus.",
+          "ru": "Я живу в Вильнюсе два года.",
+          "vocabRefs": [
+            "v.metai"
+          ]
+        }
+      ]
+    }
+  ]
+}

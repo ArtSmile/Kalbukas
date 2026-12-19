@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "cases": [
     {
       "code": "NOM",
@@ -11,7 +11,8 @@
       "usageRu": [
         "Подлежащее: Rūta geria kavą. — Рута пьёт кофе.",
         "Именная часть после būti: Tai mano brolis. — Это мой брат.",
-        "Словарная (начальная) форма слова."
+        "Словарная (начальная) форма слова.",
+        "Прилагательное согласуется с существительным: šviesus kambarys, naujos knygos."
       ],
       "endings": [
         {
@@ -53,6 +54,16 @@
           "paradigm": "-is, ж. р. (stotis)",
           "sg": "-is (stotis)",
           "pl": "-ys (stotys)"
+        },
+        {
+          "paradigm": "-ys (kambarys)",
+          "sg": "-ys (kambarys)",
+          "pl": "-iai (kambariai)"
+        },
+        {
+          "paradigm": "-uo (vanduo / sesuo)",
+          "sg": "-uo (vanduo, sesuo)",
+          "pl": "-ys (vandenys, seserys)"
         }
       ]
     },
@@ -68,7 +79,8 @@
         "Принадлежность: Rūtos namas — дом Руты.",
         "После отрицания вместо винительного: Neturiu laiko. — У меня нет времени.",
         "Количество и меры: daug žmonių, kilogramas obuolių, dešimt eurų.",
-        "Глаголы norėti, laukti, ieškoti, reikėti и предлоги be, iš, prie, nuo, iki, po (через): be pieno, prie lango."
+        "Глаголы norėti, laukti, ieškoti, reikėti и предлоги be, iš, prie, nuo, iki, po (через): be pieno, prie lango.",
+        "Предлоги ant (на), po (после), dėl (из-за), pasak (по словам), už (за пределами): ant stalo, dėl lietaus."
       ],
       "endings": [
         {
@@ -110,6 +122,16 @@
           "paradigm": "-is, ж. р. (stotis)",
           "sg": "-ies (stoties)",
           "pl": "-ių (stočių)"
+        },
+        {
+          "paradigm": "-ys (kambarys)",
+          "sg": "-io (kambario)",
+          "pl": "-ių (kambarių)"
+        },
+        {
+          "paradigm": "-uo (vanduo / sesuo)",
+          "sg": "-ens / -ers (vandens, sesers)",
+          "pl": "-ų / -erų (vandenų, seserų)"
         }
       ]
     },
@@ -123,7 +145,8 @@
       "usageRu": [
         "Кому: Duodu mamai obuolį. — Даю маме яблоко.",
         "Нужда и вкусы: Man reikia kavos. Man patinka Vilnius.",
-        "Возраст: Tomui dvidešimt metų. — Томасу двадцать лет."
+        "Возраст: Tomui dvidešimt metų. — Томасу двадцать лет.",
+        "Глаголы padėti (помогать), skambinti (звонить), duoti (давать), linkėti (желать) и цель: planas savaitgaliui."
       ],
       "endings": [
         {
@@ -165,6 +188,16 @@
           "paradigm": "-is, ж. р. (stotis)",
           "sg": "-iai (stočiai)",
           "pl": "-ims (stotims)"
+        },
+        {
+          "paradigm": "-ys (kambarys)",
+          "sg": "-iui (kambariui)",
+          "pl": "-iams (kambariams)"
+        },
+        {
+          "paradigm": "-uo (vanduo / sesuo)",
+          "sg": "-eniui / -eriai (vandeniui, seseriai)",
+          "pl": "-enims / -erims (vandenims, seserims)"
         }
       ]
     },
@@ -179,7 +212,8 @@
         "Прямое дополнение: Geriu kavą. — Пью кофе.",
         "Направление с į: Einu į kavinę. — Иду в кафе.",
         "Время без предлога: šeštadienį, kiekvieną dieną.",
-        "Предлоги per, pro, apie, už (за что): Ačiū už pagalbą!"
+        "Предлоги per, pro, apie, už (за что): Ačiū už pagalbą!",
+        "Дни недели, времена года и части дня («когда?»): pirmadienį, vasarą, rudenį, ryte/rytą."
       ],
       "endings": [
         {
@@ -221,6 +255,16 @@
           "paradigm": "-is, ж. р. (stotis)",
           "sg": "-į (stotį)",
           "pl": "-is (stotis)"
+        },
+        {
+          "paradigm": "-ys (kambarys)",
+          "sg": "-į (kambarį)",
+          "pl": "-ius (kambarius)"
+        },
+        {
+          "paradigm": "-uo (vanduo / sesuo)",
+          "sg": "-enį / -erį (vandenį, seserį)",
+          "pl": "-enis / -eris (vandenis, seseris)"
         }
       ]
     },
@@ -235,7 +279,8 @@
       "usageRu": [
         "С кем / с чем — с предлогом su: kava su pienu, su draugu.",
         "Средство и транспорт без предлога: važiuoju autobusu, moku kortele.",
-        "Путь: eikite šia gatve. — Идите по этой улице."
+        "Путь: eikite šia gatve. — Идите по этой улице.",
+        "Профессии после dirbti (dirba gydytoja), хобби после domėtis (domiuosi sportu), согласие (sutinku su tavimi)."
       ],
       "endings": [
         {
@@ -277,6 +322,16 @@
           "paradigm": "-is, ж. р. (stotis)",
           "sg": "-imi (stotimi)",
           "pl": "-imis (stotimis)"
+        },
+        {
+          "paradigm": "-ys (kambarys)",
+          "sg": "-iu (kambariu)",
+          "pl": "-iais (kambariais)"
+        },
+        {
+          "paradigm": "-uo (vanduo / sesuo)",
+          "sg": "-eniu / -erimi (vandeniu, seserimi)",
+          "pl": "-enimis / -erimis (vandenimis, seserimis)"
         }
       ]
     },
@@ -290,7 +345,8 @@
       ],
       "usageRu": [
         "Где — без предлога: Gyvenu Vilniuje. Sėdime kavinėje.",
-        "Русское «в/на» + предложный обычно передаётся Vietininkas: stotyje — на вокзале, turguje — на рынке."
+        "Русское «в/на» + предложный обычно передаётся Vietininkas: stotyje — на вокзале, turguje — на рынке.",
+        "Абстрактное время и состояния: vaikystėje (в детстве), darbe (на работе), atostogose (в отпуске)."
       ],
       "endings": [
         {
@@ -332,6 +388,16 @@
           "paradigm": "-is, ж. р. (stotis)",
           "sg": "-yje (stotyje)",
           "pl": "-yse (stotyse)"
+        },
+        {
+          "paradigm": "-ys (kambarys)",
+          "sg": "-yje (kambaryje)",
+          "pl": "-iuose (kambariuose)"
+        },
+        {
+          "paradigm": "-uo (vanduo / sesuo)",
+          "sg": "-enyje / -eryje (vandenyje, seseryje)",
+          "pl": "-enyse / -eryse (vandenyse, seseryse)"
         }
       ]
     },
@@ -343,7 +409,8 @@
       "usageRu": [
         "Обращение: Labas, Jonai! Broli, ateik!",
         "Мужские имена на -as → -ai (Jonas → Jonai), нарицательные на -as → -e (ponas → pone).",
-        "Во множественном числе совпадает с именительным: Labas, draugai!"
+        "Во множественном числе совпадает с именительным: Labas, draugai!",
+        "Вежливые обращения в диалоге и письмах: Laba diena, pone! Ačiū, gydytoja! Sveikas, drauge!"
       ],
       "endings": [
         {
@@ -375,6 +442,16 @@
           "paradigm": "-ė (sesė)",
           "sg": "-e (sese)",
           "pl": "-ės (sesės)"
+        },
+        {
+          "paradigm": "-ys (kambarys)",
+          "sg": "-y (kambary)",
+          "pl": "-iai (kambariai)"
+        },
+        {
+          "paradigm": "-uo (vanduo / sesuo)",
+          "sg": "-enie / -erie (vandenie, seserie)",
+          "pl": "-ys (vandenys, seserys)"
         }
       ]
     }

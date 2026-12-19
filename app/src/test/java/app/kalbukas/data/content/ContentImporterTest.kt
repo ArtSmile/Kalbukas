@@ -55,15 +55,34 @@ class ContentImporterTest {
             assertThat(report.upToDateFiles).isEmpty()
             assertThat(
                 report.importedFiles,
-            ).containsAtLeast("u01", "u02", "u03", "s01", "s02", "s03", "cases", "case_drills")
+            ).containsAtLeast(
+                "u01",
+                "u02",
+                "u03",
+                "u04",
+                "u05",
+                "u06",
+                "u07",
+                "u08",
+                "s01",
+                "s02",
+                "s03",
+                "s04",
+                "s05",
+                "s06",
+                "s07",
+                "s08",
+                "cases",
+                "case_drills",
+            )
             val counts = db.contentDao().counts()
-            assertThat(counts.units).isEqualTo(3)
-            assertThat(counts.lessons).isEqualTo(12)
-            assertThat(counts.exercises).isAtLeast(12 * 8)
-            assertThat(counts.vocab).isAtLeast(40 + 45 + 45)
-            assertThat(counts.stories).isEqualTo(3)
+            assertThat(counts.units).isEqualTo(8)
+            assertThat(counts.lessons).isEqualTo(32)
+            assertThat(counts.exercises).isAtLeast(32 * 8)
+            assertThat(counts.vocab).isAtLeast(390)
+            assertThat(counts.stories).isEqualTo(8)
             assertThat(counts.cases).isEqualTo(7)
-            assertThat(counts.drills).isAtLeast(30)
+            assertThat(counts.drills).isAtLeast(140)
             assertThat(counts.leagues).isEqualTo(6)
             assertThat(counts.bots).isAtLeast(15)
             assertThat(counts.achievements).isAtLeast(12)
@@ -102,7 +121,7 @@ class ContentImporterTest {
 
             assertThat(report.importedFiles).isEmpty()
             assertThat(report.changed).isFalse()
-            assertThat(report.upToDateFiles).hasSize(13)
+            assertThat(report.upToDateFiles).hasSize(23)
             assertThat(db.contentDao().observeUnits().first()).isEqualTo(unitsBefore)
         }
 
@@ -125,7 +144,7 @@ class ContentImporterTest {
             ).isEqualTo(2)
             assertThat(db.contentDao().getExercises("u01.l01")).isEqualTo(exercisesBefore)
             assertThat(db.lessonProgressDao().get("u01.l01")?.completions).isEqualTo(1)
-            assertThat(db.contentDao().counts().units).isEqualTo(3)
+            assertThat(db.contentDao().counts().units).isEqualTo(8)
         }
 
     @Test

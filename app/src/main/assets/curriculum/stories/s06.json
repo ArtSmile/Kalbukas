@@ -1,0 +1,735 @@
+{
+  "id": "s06",
+  "version": 1,
+  "level": "A2",
+  "title": "Kelionė prie jūros",
+  "titleRu": "Поездка к морю",
+  "requiresUnit": "u06",
+  "lines": [
+    {
+      "id": "s06.l01",
+      "speaker": "Pasakotojas",
+      "lt": "Vasarą Rūta ir Tomas turėjo atostogas.",
+      "ru": "Летом у Руты и Томаса был отпуск.",
+      "tokens": [
+        {
+          "t": "Vasarą",
+          "lemma": "vasara",
+          "pos": "NOUN",
+          "ru": "летом",
+          "case": "ACC",
+          "num": "SG",
+          "gender": "F",
+          "vocabRef": "v.vasara"
+        },
+        {
+          "t": "Rūta",
+          "lemma": "Rūta",
+          "pos": "NOUN",
+          "ru": "Рута",
+          "case": "NOM",
+          "num": "SG",
+          "gender": "F"
+        },
+        {
+          "t": "ir",
+          "lemma": "ir",
+          "pos": "CONJ",
+          "ru": "и",
+          "vocabRef": "v.ir"
+        },
+        {
+          "t": "Tomas",
+          "lemma": "Tomas",
+          "pos": "NOUN",
+          "ru": "Томас",
+          "case": "NOM",
+          "num": "SG",
+          "gender": "M"
+        },
+        {
+          "t": "turėjo",
+          "lemma": "turėti",
+          "pos": "VERB",
+          "ru": "имели",
+          "tense": "PAST",
+          "person": "3",
+          "vocabRef": "v.tureti"
+        },
+        {
+          "t": "atostogas",
+          "lemma": "atostogos",
+          "pos": "NOUN",
+          "ru": "отпуск",
+          "case": "ACC",
+          "num": "PL",
+          "gender": "F",
+          "vocabRef": "v.atostogos"
+        },
+        {
+          "t": ".",
+          "pos": "PUNCT"
+        }
+      ]
+    },
+    {
+      "id": "s06.l02",
+      "speaker": "Rūta",
+      "lt": "Koks šiandien oras? Ar šviečia saulė?",
+      "ru": "Какая сегодня погода? Светит солнце?",
+      "tokens": [
+        {
+          "t": "Koks",
+          "lemma": "koks",
+          "pos": "PRON",
+          "ru": "какая",
+          "case": "NOM",
+          "num": "SG",
+          "gender": "M"
+        },
+        {
+          "t": "šiandien",
+          "lemma": "šiandien",
+          "pos": "ADV",
+          "ru": "сегодня",
+          "vocabRef": "v.siandien"
+        },
+        {
+          "t": "oras",
+          "lemma": "oras",
+          "pos": "NOUN",
+          "ru": "погода",
+          "case": "NOM",
+          "num": "SG",
+          "gender": "M",
+          "vocabRef": "v.oras"
+        },
+        {
+          "t": "?",
+          "pos": "PUNCT"
+        },
+        {
+          "t": "Ar",
+          "lemma": "ar",
+          "pos": "PART",
+          "ru": "ли",
+          "vocabRef": "v.ar"
+        },
+        {
+          "t": "šviečia",
+          "lemma": "šviesti",
+          "pos": "VERB",
+          "ru": "светит",
+          "tense": "PRES",
+          "person": "3"
+        },
+        {
+          "t": "saulė",
+          "lemma": "saulė",
+          "pos": "NOUN",
+          "ru": "солнце",
+          "case": "NOM",
+          "num": "SG",
+          "gender": "F",
+          "vocabRef": "v.saule"
+        },
+        {
+          "t": "?",
+          "pos": "PUNCT"
+        }
+      ]
+    },
+    {
+      "id": "s06.l03",
+      "speaker": "Tomas",
+      "lt": "Labai šilta, bet prie jūros pučia vėjas.",
+      "ru": "Очень тепло, но у моря дует ветер.",
+      "tokens": [
+        {
+          "t": "Labai",
+          "lemma": "labai",
+          "pos": "ADV",
+          "ru": "очень",
+          "vocabRef": "v.labai"
+        },
+        {
+          "t": "šilta",
+          "lemma": "šilta",
+          "pos": "ADV",
+          "ru": "тепло",
+          "vocabRef": "v.silta"
+        },
+        {
+          "t": ",",
+          "pos": "PUNCT"
+        },
+        {
+          "t": "bet",
+          "lemma": "bet",
+          "pos": "CONJ",
+          "ru": "но"
+        },
+        {
+          "t": "prie",
+          "lemma": "prie",
+          "pos": "PREP",
+          "ru": "у",
+          "vocabRef": "v.prie"
+        },
+        {
+          "t": "jūros",
+          "lemma": "jūra",
+          "pos": "NOUN",
+          "ru": "моря",
+          "case": "GEN",
+          "num": "SG",
+          "gender": "F",
+          "vocabRef": "v.jura"
+        },
+        {
+          "t": "pučia",
+          "lemma": "pūsti",
+          "pos": "VERB",
+          "ru": "дует",
+          "tense": "PRES",
+          "person": "3"
+        },
+        {
+          "t": "vėjas",
+          "lemma": "vėjas",
+          "pos": "NOUN",
+          "ru": "ветер",
+          "case": "NOM",
+          "num": "SG",
+          "gender": "M",
+          "vocabRef": "v.vejas"
+        },
+        {
+          "t": ".",
+          "pos": "PUNCT"
+        }
+      ]
+    },
+    {
+      "id": "s06.l04",
+      "speaker": "Rūta",
+      "lt": "Vakar lijo, todėl likome viešbutyje.",
+      "ru": "Вчера шёл дождь, поэтому мы остались в отеле.",
+      "tokens": [
+        {
+          "t": "Vakar",
+          "lemma": "vakar",
+          "pos": "ADV",
+          "ru": "вчера",
+          "vocabRef": "v.vakar"
+        },
+        {
+          "t": "lijo",
+          "lemma": "lyti",
+          "pos": "VERB",
+          "ru": "шёл дождь",
+          "tense": "PAST",
+          "person": "3"
+        },
+        {
+          "t": ",",
+          "pos": "PUNCT"
+        },
+        {
+          "t": "todėl",
+          "lemma": "todėl",
+          "pos": "CONJ",
+          "ru": "поэтому",
+          "vocabRef": "v.todel"
+        },
+        {
+          "t": "likome",
+          "lemma": "likti",
+          "pos": "VERB",
+          "ru": "остались",
+          "tense": "PAST",
+          "person": "1",
+          "vocabRef": "v.likti"
+        },
+        {
+          "t": "viešbutyje",
+          "lemma": "viešbutis",
+          "pos": "NOUN",
+          "ru": "в отеле",
+          "case": "LOC",
+          "num": "SG",
+          "gender": "M",
+          "vocabRef": "v.viesbutis"
+        },
+        {
+          "t": ".",
+          "pos": "PUNCT"
+        }
+      ]
+    },
+    {
+      "id": "s06.l05",
+      "speaker": "Tomas",
+      "lt": "Šiandien paimsiu tik mažą krepšį.",
+      "ru": "Сегодня возьму только маленькую сумку.",
+      "tokens": [
+        {
+          "t": "Šiandien",
+          "lemma": "šiandien",
+          "pos": "ADV",
+          "ru": "сегодня",
+          "vocabRef": "v.siandien"
+        },
+        {
+          "t": "paimsiu",
+          "lemma": "paimti",
+          "pos": "VERB",
+          "ru": "возьму",
+          "tense": "FUT",
+          "person": "1",
+          "vocabRef": "v.paimti"
+        },
+        {
+          "t": "tik",
+          "lemma": "tik",
+          "pos": "ADV",
+          "ru": "только",
+          "vocabRef": "v.tik"
+        },
+        {
+          "t": "mažą",
+          "lemma": "mažas",
+          "pos": "ADJ",
+          "ru": "маленькую",
+          "case": "ACC",
+          "num": "SG",
+          "gender": "M",
+          "vocabRef": "v.mazas"
+        },
+        {
+          "t": "krepšį",
+          "lemma": "krepšys",
+          "pos": "NOUN",
+          "ru": "сумку",
+          "case": "ACC",
+          "num": "SG",
+          "gender": "M"
+        },
+        {
+          "t": ".",
+          "pos": "PUNCT"
+        }
+      ]
+    },
+    {
+      "id": "s06.l06",
+      "speaker": "Rūta",
+      "lt": "Puikus planas! Pirmiausia eisime į paplūdimį.",
+      "ru": "Отличный план! Сначала пойдём на пляж.",
+      "tokens": [
+        {
+          "t": "Puikus",
+          "lemma": "puikus",
+          "pos": "ADJ",
+          "ru": "отличный",
+          "case": "NOM",
+          "num": "SG",
+          "gender": "M"
+        },
+        {
+          "t": "planas",
+          "lemma": "planas",
+          "pos": "NOUN",
+          "ru": "план",
+          "case": "NOM",
+          "num": "SG",
+          "gender": "M",
+          "vocabRef": "v.planas"
+        },
+        {
+          "t": "!",
+          "pos": "PUNCT"
+        },
+        {
+          "t": "Pirmiausia",
+          "lemma": "pirmiausia",
+          "pos": "ADV",
+          "ru": "сначала"
+        },
+        {
+          "t": "eisime",
+          "lemma": "eiti",
+          "pos": "VERB",
+          "ru": "пойдём",
+          "tense": "FUT",
+          "person": "1",
+          "vocabRef": "v.eiti"
+        },
+        {
+          "t": "į",
+          "lemma": "į",
+          "pos": "PREP",
+          "ru": "на"
+        },
+        {
+          "t": "paplūdimį",
+          "lemma": "paplūdimys",
+          "pos": "NOUN",
+          "ru": "пляж",
+          "case": "ACC",
+          "num": "SG",
+          "gender": "M",
+          "vocabRef": "v.papludimys"
+        },
+        {
+          "t": ".",
+          "pos": "PUNCT"
+        }
+      ]
+    },
+    {
+      "id": "s06.l07",
+      "speaker": "Tomas",
+      "lt": "O paskui vaikščiosime miške.",
+      "ru": "А потом погуляем в лесу.",
+      "tokens": [
+        {
+          "t": "O",
+          "lemma": "o",
+          "pos": "CONJ",
+          "ru": "а"
+        },
+        {
+          "t": "paskui",
+          "lemma": "paskui",
+          "pos": "ADV",
+          "ru": "потом",
+          "vocabRef": "v.paskui"
+        },
+        {
+          "t": "vaikščiosime",
+          "lemma": "vaikščioti",
+          "pos": "VERB",
+          "ru": "погуляем",
+          "tense": "FUT",
+          "person": "1",
+          "vocabRef": "v.vaikscioti"
+        },
+        {
+          "t": "miške",
+          "lemma": "miškas",
+          "pos": "NOUN",
+          "ru": "в лесу",
+          "case": "LOC",
+          "num": "SG",
+          "gender": "M",
+          "vocabRef": "v.miskas"
+        },
+        {
+          "t": ".",
+          "pos": "PUNCT"
+        }
+      ]
+    },
+    {
+      "id": "s06.l08",
+      "speaker": "Rūta",
+      "lt": "Aš padariau nuostabią nuotrauką!",
+      "ru": "Я сделала чудесную фотографию!",
+      "tokens": [
+        {
+          "t": "Aš",
+          "lemma": "aš",
+          "pos": "PRON",
+          "ru": "я",
+          "case": "NOM",
+          "vocabRef": "v.as"
+        },
+        {
+          "t": "padariau",
+          "lemma": "padaryti",
+          "pos": "VERB",
+          "ru": "сделала",
+          "tense": "PAST",
+          "person": "1"
+        },
+        {
+          "t": "nuostabią",
+          "lemma": "nuostabus",
+          "pos": "ADJ",
+          "ru": "чудесную",
+          "case": "ACC",
+          "num": "SG",
+          "gender": "F",
+          "vocabRef": "v.nuostabus"
+        },
+        {
+          "t": "nuotrauką",
+          "lemma": "nuotrauka",
+          "pos": "NOUN",
+          "ru": "фотографию",
+          "case": "ACC",
+          "num": "SG",
+          "gender": "F",
+          "vocabRef": "v.nuotrauka"
+        },
+        {
+          "t": "!",
+          "pos": "PUNCT"
+        }
+      ]
+    },
+    {
+      "id": "s06.l09",
+      "speaker": "Tomas",
+      "lt": "Tikrai labai graži gamta!",
+      "ru": "Действительно очень красивая природа!",
+      "tokens": [
+        {
+          "t": "Tikrai",
+          "lemma": "tikrai",
+          "pos": "ADV",
+          "ru": "действительно",
+          "vocabRef": "v.tikrai"
+        },
+        {
+          "t": "labai",
+          "lemma": "labai",
+          "pos": "ADV",
+          "ru": "очень",
+          "vocabRef": "v.labai"
+        },
+        {
+          "t": "graži",
+          "lemma": "gražus",
+          "pos": "ADJ",
+          "ru": "красивая",
+          "case": "NOM",
+          "num": "SG",
+          "gender": "F",
+          "vocabRef": "v.grazus"
+        },
+        {
+          "t": "gamta",
+          "lemma": "gamta",
+          "pos": "NOUN",
+          "ru": "природа",
+          "case": "NOM",
+          "num": "SG",
+          "gender": "F",
+          "vocabRef": "v.gamta"
+        },
+        {
+          "t": "!",
+          "pos": "PUNCT"
+        }
+      ]
+    },
+    {
+      "id": "s06.l10",
+      "speaker": "Rūta",
+      "lt": "Poryt jau grįšime į Vilnių.",
+      "ru": "Послезавтра уже вернёмся в Вильнюс.",
+      "tokens": [
+        {
+          "t": "Poryt",
+          "lemma": "poryt",
+          "pos": "ADV",
+          "ru": "послезавтра",
+          "vocabRef": "v.porytoj"
+        },
+        {
+          "t": "jau",
+          "lemma": "jau",
+          "pos": "ADV",
+          "ru": "уже"
+        },
+        {
+          "t": "grįšime",
+          "lemma": "grįžti",
+          "pos": "VERB",
+          "ru": "вернёмся",
+          "tense": "FUT",
+          "person": "1",
+          "vocabRef": "v.grizti"
+        },
+        {
+          "t": "į",
+          "lemma": "į",
+          "pos": "PREP",
+          "ru": "в"
+        },
+        {
+          "t": "Vilnių",
+          "lemma": "Vilnius",
+          "pos": "NOUN",
+          "ru": "Вильнюс",
+          "case": "ACC",
+          "num": "SG",
+          "gender": "M",
+          "vocabRef": "v.vilnius"
+        },
+        {
+          "t": ".",
+          "pos": "PUNCT"
+        }
+      ]
+    },
+    {
+      "id": "s06.l11",
+      "speaker": "Tomas",
+      "lt": "Kai grįšime, pakviesime draugus vakarienei.",
+      "ru": "Когда вернёмся, пригласим друзей на ужин.",
+      "tokens": [
+        {
+          "t": "Kai",
+          "lemma": "kai",
+          "pos": "CONJ",
+          "ru": "когда",
+          "vocabRef": "v.kai"
+        },
+        {
+          "t": "grįšime",
+          "lemma": "grįžti",
+          "pos": "VERB",
+          "ru": "вернёмся",
+          "tense": "FUT",
+          "person": "1",
+          "vocabRef": "v.grizti"
+        },
+        {
+          "t": ",",
+          "pos": "PUNCT"
+        },
+        {
+          "t": "pakviesime",
+          "lemma": "pakviesti",
+          "pos": "VERB",
+          "ru": "пригласим",
+          "tense": "FUT",
+          "person": "1",
+          "vocabRef": "v.pakviesti"
+        },
+        {
+          "t": "draugus",
+          "lemma": "draugas",
+          "pos": "NOUN",
+          "ru": "друзей",
+          "case": "ACC",
+          "num": "PL",
+          "gender": "M",
+          "vocabRef": "v.draugas"
+        },
+        {
+          "t": "vakarienei",
+          "lemma": "vakarienė",
+          "pos": "NOUN",
+          "ru": "на ужин",
+          "case": "DAT",
+          "num": "SG",
+          "gender": "F"
+        },
+        {
+          "t": ".",
+          "pos": "PUNCT"
+        }
+      ]
+    },
+    {
+      "id": "s06.l12",
+      "speaker": "Pasakotojas",
+      "lt": "Tai buvo nuostabus savaitgalis prie jūros.",
+      "ru": "Это были чудесные выходные у моря.",
+      "tokens": [
+        {
+          "t": "Tai",
+          "lemma": "tai",
+          "pos": "PRON",
+          "ru": "это"
+        },
+        {
+          "t": "buvo",
+          "lemma": "būti",
+          "pos": "VERB",
+          "ru": "были",
+          "tense": "PAST",
+          "person": "3",
+          "vocabRef": "v.buti"
+        },
+        {
+          "t": "nuostabus",
+          "lemma": "nuostabus",
+          "pos": "ADJ",
+          "ru": "чудесный",
+          "case": "NOM",
+          "num": "SG",
+          "gender": "M",
+          "vocabRef": "v.nuostabus"
+        },
+        {
+          "t": "savaitgalis",
+          "lemma": "savaitgalis",
+          "pos": "NOUN",
+          "ru": "выходные",
+          "case": "NOM",
+          "num": "SG",
+          "gender": "M",
+          "vocabRef": "v.savaitgalis"
+        },
+        {
+          "t": "prie",
+          "lemma": "prie",
+          "pos": "PREP",
+          "ru": "у",
+          "vocabRef": "v.prie"
+        },
+        {
+          "t": "jūros",
+          "lemma": "jūra",
+          "pos": "NOUN",
+          "ru": "моря",
+          "case": "GEN",
+          "num": "SG",
+          "gender": "F",
+          "vocabRef": "v.jura"
+        },
+        {
+          "t": ".",
+          "pos": "PUNCT"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "s06.q1",
+      "ru": "Почему они остались в отеле вчера?",
+      "options": [
+        "Было слишком жарко",
+        "Шёл дождь",
+        "Они устали"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "s06.q2",
+      "ru": "Куда они пойдут после пляжа?",
+      "options": [
+        "В музей",
+        "В лес",
+        "В кафе"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "s06.q3",
+      "ru": "Что они сделают, когда вернутся в Вильнюс?",
+      "options": [
+        "Поедут в Каунас",
+        "Пригласят друзей на ужин",
+        "Купят чемодан"
+      ],
+      "correctIndex": 1
+    }
+  ]
+}

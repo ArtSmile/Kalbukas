@@ -1,0 +1,668 @@
+{
+  "id": "s04",
+  "version": 1,
+  "level": "A1",
+  "title": "Sekmadienis su šeima",
+  "titleRu": "Воскресенье с семьёй",
+  "requiresUnit": "u04",
+  "lines": [
+    {
+      "id": "s04.l01",
+      "speaker": "Pasakotojas",
+      "lt": "Šiandien sekmadienis.",
+      "ru": "Сегодня воскресенье.",
+      "tokens": [
+        {
+          "t": "Šiandien",
+          "lemma": "šiandien",
+          "pos": "ADV",
+          "ru": "сегодня",
+          "vocabRef": "v.siandien"
+        },
+        {
+          "t": "sekmadienis",
+          "lemma": "sekmadienis",
+          "pos": "NOUN",
+          "ru": "воскресенье",
+          "case": "NOM",
+          "num": "SG",
+          "gender": "M",
+          "vocabRef": "v.sekmadienis"
+        },
+        {
+          "t": ".",
+          "pos": "PUNCT"
+        }
+      ]
+    },
+    {
+      "id": "s04.l02",
+      "speaker": "Pasakotojas",
+      "lt": "Rūta aplanko savo šeimą.",
+      "ru": "Рута навещает свою семью.",
+      "tokens": [
+        {
+          "t": "Rūta",
+          "lemma": "Rūta",
+          "pos": "NOUN",
+          "ru": "Рута",
+          "case": "NOM",
+          "num": "SG",
+          "gender": "F"
+        },
+        {
+          "t": "aplanko",
+          "lemma": "aplankyti",
+          "pos": "VERB",
+          "ru": "навещает",
+          "tense": "PRES",
+          "person": "3",
+          "vocabRef": "v.aplankyti"
+        },
+        {
+          "t": "savo",
+          "lemma": "savo",
+          "pos": "PRON",
+          "ru": "свою"
+        },
+        {
+          "t": "šeimą",
+          "lemma": "šeima",
+          "pos": "NOUN",
+          "ru": "семью",
+          "case": "ACC",
+          "num": "SG",
+          "gender": "F",
+          "vocabRef": "v.seima"
+        },
+        {
+          "t": ".",
+          "pos": "PUNCT"
+        }
+      ]
+    },
+    {
+      "id": "s04.l03",
+      "speaker": "Mama",
+      "lt": "Labas, Rūta! Ateik į virtuvę.",
+      "ru": "Привет, Рута! Иди на кухню.",
+      "tokens": [
+        {
+          "t": "Labas",
+          "lemma": "labas",
+          "pos": "INTJ",
+          "ru": "привет"
+        },
+        {
+          "t": ",",
+          "pos": "PUNCT"
+        },
+        {
+          "t": "Rūta",
+          "lemma": "Rūta",
+          "pos": "NOUN",
+          "ru": "Рута",
+          "case": "VOC",
+          "num": "SG",
+          "gender": "F"
+        },
+        {
+          "t": "!",
+          "pos": "PUNCT"
+        },
+        {
+          "t": "Ateik",
+          "lemma": "ateiti",
+          "pos": "VERB",
+          "ru": "иди сюда",
+          "vocabRef": "v.ateiti"
+        },
+        {
+          "t": "į",
+          "lemma": "į",
+          "pos": "PREP",
+          "ru": "в, на"
+        },
+        {
+          "t": "virtuvę",
+          "lemma": "virtuvė",
+          "pos": "NOUN",
+          "ru": "кухню",
+          "case": "ACC",
+          "num": "SG",
+          "gender": "F",
+          "vocabRef": "v.virtuve"
+        },
+        {
+          "t": ".",
+          "pos": "PUNCT"
+        }
+      ]
+    },
+    {
+      "id": "s04.l04",
+      "speaker": "Rūta",
+      "lt": "Labas, mama! Kur brolis?",
+      "ru": "Привет, мама! Где брат?",
+      "tokens": [
+        {
+          "t": "Labas",
+          "lemma": "labas",
+          "pos": "INTJ",
+          "ru": "привет"
+        },
+        {
+          "t": ",",
+          "pos": "PUNCT"
+        },
+        {
+          "t": "mama",
+          "lemma": "mama",
+          "pos": "NOUN",
+          "ru": "мама",
+          "case": "VOC",
+          "num": "SG",
+          "gender": "F",
+          "vocabRef": "v.mama"
+        },
+        {
+          "t": "!",
+          "pos": "PUNCT"
+        },
+        {
+          "t": "Kur",
+          "lemma": "kur",
+          "pos": "ADV",
+          "ru": "где",
+          "vocabRef": "v.kur"
+        },
+        {
+          "t": "brolis",
+          "lemma": "brolis",
+          "pos": "NOUN",
+          "ru": "брат",
+          "case": "NOM",
+          "num": "SG",
+          "gender": "M",
+          "vocabRef": "v.brolis"
+        },
+        {
+          "t": "?",
+          "pos": "PUNCT"
+        }
+      ]
+    },
+    {
+      "id": "s04.l05",
+      "speaker": "Mama",
+      "lt": "Jis dar miega savo kambaryje.",
+      "ru": "Он ещё спит в своей комнате.",
+      "tokens": [
+        {
+          "t": "Jis",
+          "lemma": "jis",
+          "pos": "PRON",
+          "ru": "он",
+          "case": "NOM",
+          "num": "SG",
+          "gender": "M",
+          "vocabRef": "v.jis"
+        },
+        {
+          "t": "dar",
+          "lemma": "dar",
+          "pos": "ADV",
+          "ru": "ещё",
+          "vocabRef": "v.dar"
+        },
+        {
+          "t": "miega",
+          "lemma": "miegoti",
+          "pos": "VERB",
+          "ru": "спит",
+          "tense": "PRES",
+          "person": "3",
+          "vocabRef": "v.miegoti"
+        },
+        {
+          "t": "savo",
+          "lemma": "savo",
+          "pos": "PRON",
+          "ru": "своей"
+        },
+        {
+          "t": "kambaryje",
+          "lemma": "kambarys",
+          "pos": "NOUN",
+          "ru": "в комнате",
+          "case": "LOC",
+          "num": "SG",
+          "gender": "M",
+          "vocabRef": "v.kambarys"
+        },
+        {
+          "t": ".",
+          "pos": "PUNCT"
+        }
+      ]
+    },
+    {
+      "id": "s04.l06",
+      "speaker": "Brolis",
+      "lt": "Labas rytas! Kiek dabar valandų?",
+      "ru": "Доброе утро! Который сейчас час?",
+      "tokens": [
+        {
+          "t": "Labas",
+          "lemma": "labas",
+          "pos": "INTJ",
+          "ru": "доброе"
+        },
+        {
+          "t": "rytas",
+          "lemma": "rytas",
+          "pos": "NOUN",
+          "ru": "утро",
+          "case": "NOM",
+          "num": "SG",
+          "gender": "M"
+        },
+        {
+          "t": "!",
+          "pos": "PUNCT"
+        },
+        {
+          "t": "Kiek",
+          "lemma": "kiek",
+          "pos": "ADV",
+          "ru": "сколько",
+          "vocabRef": "v.kiek"
+        },
+        {
+          "t": "dabar",
+          "lemma": "dabar",
+          "pos": "ADV",
+          "ru": "сейчас"
+        },
+        {
+          "t": "valandų",
+          "lemma": "valanda",
+          "pos": "NOUN",
+          "ru": "часов",
+          "case": "GEN",
+          "num": "PL",
+          "gender": "F",
+          "vocabRef": "v.valanda"
+        },
+        {
+          "t": "?",
+          "pos": "PUNCT"
+        }
+      ]
+    },
+    {
+      "id": "s04.l07",
+      "speaker": "Rūta",
+      "lt": "Jau dešimta valanda! Kelkis!",
+      "ru": "Уже десять часов! Вставай!",
+      "tokens": [
+        {
+          "t": "Jau",
+          "lemma": "jau",
+          "pos": "ADV",
+          "ru": "уже"
+        },
+        {
+          "t": "dešimta",
+          "lemma": "dešimtas",
+          "pos": "NUM",
+          "ru": "десятый",
+          "case": "NOM",
+          "num": "SG",
+          "gender": "F"
+        },
+        {
+          "t": "valanda",
+          "lemma": "valanda",
+          "pos": "NOUN",
+          "ru": "час",
+          "case": "NOM",
+          "num": "SG",
+          "gender": "F",
+          "vocabRef": "v.valanda"
+        },
+        {
+          "t": "!",
+          "pos": "PUNCT"
+        },
+        {
+          "t": "Kelkis",
+          "lemma": "keltis",
+          "pos": "VERB",
+          "ru": "вставай",
+          "vocabRef": "v.keltis"
+        },
+        {
+          "t": "!",
+          "pos": "PUNCT"
+        }
+      ]
+    },
+    {
+      "id": "s04.l08",
+      "speaker": "Brolis",
+      "lt": "Gerai, einu pusryčiauti prie stalo.",
+      "ru": "Хорошо, иду завтракать за стол.",
+      "tokens": [
+        {
+          "t": "Gerai",
+          "lemma": "gerai",
+          "pos": "ADV",
+          "ru": "хорошо",
+          "vocabRef": "v.gerai"
+        },
+        {
+          "t": ",",
+          "pos": "PUNCT"
+        },
+        {
+          "t": "einu",
+          "lemma": "eiti",
+          "pos": "VERB",
+          "ru": "иду",
+          "tense": "PRES",
+          "person": "1",
+          "vocabRef": "v.eiti"
+        },
+        {
+          "t": "pusryčiauti",
+          "lemma": "pusryčiauti",
+          "pos": "VERB",
+          "ru": "завтракать",
+          "vocabRef": "v.pusryciauti"
+        },
+        {
+          "t": "prie",
+          "lemma": "prie",
+          "pos": "PREP",
+          "ru": "у, за",
+          "vocabRef": "v.prie"
+        },
+        {
+          "t": "stalo",
+          "lemma": "stalas",
+          "pos": "NOUN",
+          "ru": "стола",
+          "case": "GEN",
+          "num": "SG",
+          "gender": "M",
+          "vocabRef": "v.stalas"
+        },
+        {
+          "t": ".",
+          "pos": "PUNCT"
+        }
+      ]
+    },
+    {
+      "id": "s04.l09",
+      "speaker": "Mama",
+      "lt": "Tėvas jau sėdi prie lango su kava.",
+      "ru": "Отец уже сидит у окна с кофе.",
+      "tokens": [
+        {
+          "t": "Tėvas",
+          "lemma": "tėvas",
+          "pos": "NOUN",
+          "ru": "отец",
+          "case": "NOM",
+          "num": "SG",
+          "gender": "M",
+          "vocabRef": "v.tevas"
+        },
+        {
+          "t": "jau",
+          "lemma": "jau",
+          "pos": "ADV",
+          "ru": "уже"
+        },
+        {
+          "t": "sėdi",
+          "lemma": "sėdėti",
+          "pos": "VERB",
+          "ru": "сидит",
+          "tense": "PRES",
+          "person": "3"
+        },
+        {
+          "t": "prie",
+          "lemma": "prie",
+          "pos": "PREP",
+          "ru": "у",
+          "vocabRef": "v.prie"
+        },
+        {
+          "t": "lango",
+          "lemma": "langas",
+          "pos": "NOUN",
+          "ru": "окна",
+          "case": "GEN",
+          "num": "SG",
+          "gender": "M",
+          "vocabRef": "v.langas"
+        },
+        {
+          "t": "su",
+          "lemma": "su",
+          "pos": "PREP",
+          "ru": "с",
+          "vocabRef": "v.su"
+        },
+        {
+          "t": "kava",
+          "lemma": "kava",
+          "pos": "NOUN",
+          "ru": "кофе",
+          "case": "INS",
+          "num": "SG",
+          "gender": "F",
+          "vocabRef": "v.kava"
+        },
+        {
+          "t": ".",
+          "pos": "PUNCT"
+        }
+      ]
+    },
+    {
+      "id": "s04.l10",
+      "speaker": "Rūta",
+      "lt": "Mūsų butas labai jaukus.",
+      "ru": "Наша квартира очень уютная.",
+      "tokens": [
+        {
+          "t": "Mūsų",
+          "lemma": "mūsų",
+          "pos": "PRON",
+          "ru": "наша",
+          "case": "GEN"
+        },
+        {
+          "t": "butas",
+          "lemma": "butas",
+          "pos": "NOUN",
+          "ru": "квартира",
+          "case": "NOM",
+          "num": "SG",
+          "gender": "M",
+          "vocabRef": "v.butas"
+        },
+        {
+          "t": "labai",
+          "lemma": "labai",
+          "pos": "ADV",
+          "ru": "очень",
+          "vocabRef": "v.labai"
+        },
+        {
+          "t": "jaukus",
+          "lemma": "jaukus",
+          "pos": "ADJ",
+          "ru": "уютная",
+          "case": "NOM",
+          "num": "SG",
+          "gender": "M",
+          "vocabRef": "v.jaukus"
+        },
+        {
+          "t": ".",
+          "pos": "PUNCT"
+        }
+      ]
+    },
+    {
+      "id": "s04.l11",
+      "speaker": "Brolis",
+      "lt": "Paskui skaitysiu knygą ir skambinsiu draugui.",
+      "ru": "Потом почитаю книгу и позвоню другу.",
+      "tokens": [
+        {
+          "t": "Paskui",
+          "lemma": "paskui",
+          "pos": "ADV",
+          "ru": "потом",
+          "vocabRef": "v.paskui"
+        },
+        {
+          "t": "skaitysiu",
+          "lemma": "skaityti",
+          "pos": "VERB",
+          "ru": "буду читать",
+          "tense": "FUT",
+          "person": "1",
+          "vocabRef": "v.skaityti"
+        },
+        {
+          "t": "knygą",
+          "lemma": "knyga",
+          "pos": "NOUN",
+          "ru": "книгу",
+          "case": "ACC",
+          "num": "SG",
+          "gender": "F",
+          "vocabRef": "v.knyga"
+        },
+        {
+          "t": "ir",
+          "lemma": "ir",
+          "pos": "CONJ",
+          "ru": "и",
+          "vocabRef": "v.ir"
+        },
+        {
+          "t": "skambinsiu",
+          "lemma": "skambinti",
+          "pos": "VERB",
+          "ru": "позвоню",
+          "tense": "FUT",
+          "person": "1",
+          "vocabRef": "v.skambinti"
+        },
+        {
+          "t": "draugui",
+          "lemma": "draugas",
+          "pos": "NOUN",
+          "ru": "другу",
+          "case": "DAT",
+          "num": "SG",
+          "gender": "M",
+          "vocabRef": "v.draugas"
+        },
+        {
+          "t": ".",
+          "pos": "PUNCT"
+        }
+      ]
+    },
+    {
+      "id": "s04.l12",
+      "speaker": "Pasakotojas",
+      "lt": "Visa šeima pusryčiauja kartu.",
+      "ru": "Вся семья завтракает вместе.",
+      "tokens": [
+        {
+          "t": "Visa",
+          "lemma": "visas",
+          "pos": "ADJ",
+          "ru": "вся",
+          "case": "NOM",
+          "num": "SG",
+          "gender": "F",
+          "vocabRef": "v.visas"
+        },
+        {
+          "t": "šeima",
+          "lemma": "šeima",
+          "pos": "NOUN",
+          "ru": "семья",
+          "case": "NOM",
+          "num": "SG",
+          "gender": "F",
+          "vocabRef": "v.seima"
+        },
+        {
+          "t": "pusryčiauja",
+          "lemma": "pusryčiauti",
+          "pos": "VERB",
+          "ru": "завтракает",
+          "tense": "PRES",
+          "person": "3",
+          "vocabRef": "v.pusryciauti"
+        },
+        {
+          "t": "kartu",
+          "lemma": "kartu",
+          "pos": "ADV",
+          "ru": "вместе",
+          "vocabRef": "v.kartu"
+        },
+        {
+          "t": ".",
+          "pos": "PUNCT"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "s04.q1",
+      "ru": "Что делает брат, когда приходит Рута?",
+      "options": [
+        "Работает в офисе",
+        "Спит в комнате",
+        "Гуляет в парке"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "s04.q2",
+      "ru": "Который час, когда брат проснулся?",
+      "options": [
+        "Восемь утра",
+        "Десять часов",
+        "Полдень"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "s04.q3",
+      "ru": "Где сидит отец?",
+      "options": [
+        "У окна с кофе",
+        "На кровати",
+        "В ванной комнате"
+      ],
+      "correctIndex": 0
+    }
+  ]
+}

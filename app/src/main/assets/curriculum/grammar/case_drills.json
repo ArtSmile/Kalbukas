@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "drills": [
     {
       "id": "cd.001",
@@ -630,6 +630,1740 @@
         "Sūnų"
       ],
       "level": "A2"
+    },
+    {
+      "id": "cd.039",
+      "case": "NOM",
+      "lemma": "kambarys",
+      "lt": "Šis ___ labai šviesus.",
+      "ru": "Эта комната очень светлая.",
+      "accepted": [
+        "kambarys"
+      ],
+      "options": [
+        "kambarys",
+        "kambario",
+        "kambarį"
+      ],
+      "level": "A1",
+      "noteRu": "Подлежащее (-ys) — NOM.SG."
+    },
+    {
+      "id": "cd.040",
+      "case": "NOM",
+      "lemma": "draugas",
+      "lt": "Visi ___ jau atėjo.",
+      "ru": "Все друзья уже пришли.",
+      "accepted": [
+        "draugai"
+      ],
+      "options": [
+        "draugai",
+        "draugus",
+        "draugų"
+      ],
+      "level": "A2",
+      "noteRu": "Мн. ч. -as → -ai."
+    },
+    {
+      "id": "cd.041",
+      "case": "NOM",
+      "lemma": "knyga",
+      "lt": "Ant stalo guli įdomios ___.",
+      "ru": "На столе лежат интересные книги.",
+      "accepted": [
+        "knygos"
+      ],
+      "options": [
+        "knygos",
+        "knygas",
+        "knygų"
+      ],
+      "level": "A2",
+      "noteRu": "Мн. ч. -a → -os."
+    },
+    {
+      "id": "cd.042",
+      "case": "NOM",
+      "lemma": "gatvė",
+      "lt": "Šios ___ labai ramios.",
+      "ru": "Эти улицы очень спокойные.",
+      "accepted": [
+        "gatvės"
+      ],
+      "options": [
+        "gatvės",
+        "gatves",
+        "gatvių"
+      ],
+      "level": "A2",
+      "noteRu": "Мн. ч. -ė → -ės."
+    },
+    {
+      "id": "cd.043",
+      "case": "NOM",
+      "lemma": "brolis",
+      "lt": "Mano ___ gyvena Kaune.",
+      "ru": "Мои братья живут в Каунасе.",
+      "accepted": [
+        "broliai"
+      ],
+      "options": [
+        "broliai",
+        "brolius",
+        "brolių"
+      ],
+      "level": "A2",
+      "noteRu": "Мн. ч. -is → -iai."
+    },
+    {
+      "id": "cd.044",
+      "case": "NOM",
+      "lemma": "stotis",
+      "lt": "Visos ___ yra šalia centro.",
+      "ru": "Все вокзалы рядом с центром.",
+      "accepted": [
+        "stotys"
+      ],
+      "options": [
+        "stotys",
+        "stotis",
+        "stočių"
+      ],
+      "level": "A2",
+      "noteRu": "Мн. ч. ж. р. -is → -ys."
+    },
+    {
+      "id": "cd.045",
+      "case": "NOM",
+      "lemma": "vanduo",
+      "lt": "Šaltas ___ labai gaivus.",
+      "ru": "Холодная вода очень свежая.",
+      "accepted": [
+        "vanduo"
+      ],
+      "options": [
+        "vanduo",
+        "vandens",
+        "vandenį"
+      ],
+      "level": "A2",
+      "noteRu": "Слово на -uo в NOM.SG."
+    },
+    {
+      "id": "cd.046",
+      "case": "NOM",
+      "lemma": "sesuo",
+      "lt": "Mano ___ dirba ligoninėje.",
+      "ru": "Моя сестра работает в больнице.",
+      "accepted": [
+        "sesuo"
+      ],
+      "options": [
+        "sesuo",
+        "sesers",
+        "seserį"
+      ],
+      "level": "A2",
+      "noteRu": "Слово на -uo (ж. р.) в NOM.SG."
+    },
+    {
+      "id": "cd.047",
+      "case": "NOM",
+      "lemma": "šuo",
+      "lt": "Mažas ___ bėga parke.",
+      "ru": "Маленькая собака бежит в парке.",
+      "accepted": [
+        "šuo"
+      ],
+      "options": [
+        "šuo",
+        "šuns",
+        "šunį"
+      ],
+      "level": "A2",
+      "noteRu": "Особое склонение šuo в NOM.SG."
+    },
+    {
+      "id": "cd.048",
+      "case": "NOM",
+      "lemma": "turgus",
+      "lt": "Šie ___ dirba šeštadienį.",
+      "ru": "Эти рынки работают в субботу.",
+      "accepted": [
+        "turgūs"
+      ],
+      "options": [
+        "turgūs",
+        "turgus",
+        "turgų"
+      ],
+      "level": "B1",
+      "noteRu": "Мн. ч. -us → -ūs."
+    },
+    {
+      "id": "cd.049",
+      "case": "NOM",
+      "lemma": "klausimas",
+      "lt": "Tavo ___ labai svarbūs.",
+      "ru": "Твои вопросы очень важны.",
+      "accepted": [
+        "klausimai"
+      ],
+      "options": [
+        "klausimai",
+        "klausimus",
+        "klausimų"
+      ],
+      "level": "A2",
+      "noteRu": "Мн. ч. -as → -ai."
+    },
+    {
+      "id": "cd.050",
+      "case": "NOM",
+      "lemma": "projektas",
+      "lt": "Nauji ___ prasideda rytoj.",
+      "ru": "Новые проекты начинаются завтра.",
+      "accepted": [
+        "projektai"
+      ],
+      "options": [
+        "projektai",
+        "projektus",
+        "projektų"
+      ],
+      "level": "A2",
+      "noteRu": "Согласование NOM.PL."
+    },
+    {
+      "id": "cd.051",
+      "case": "NOM",
+      "lemma": "vaikas",
+      "lt": "___ žaidžia parke.",
+      "ru": "Дети играют в парке.",
+      "accepted": [
+        "Vaikai"
+      ],
+      "options": [
+        "Vaikai",
+        "Vaikus",
+        "Vaikų"
+      ],
+      "level": "A1",
+      "noteRu": "Подлежащее во мн. ч."
+    },
+    {
+      "id": "cd.052",
+      "case": "NOM",
+      "lemma": "nuotrauka",
+      "lt": "Gražios ___ yra albume.",
+      "ru": "Красивые фотографии в альбоме.",
+      "accepted": [
+        "nuotraukos"
+      ],
+      "options": [
+        "nuotraukos",
+        "nuotraukas",
+        "nuotraukų"
+      ],
+      "level": "A2",
+      "noteRu": "Согласование ж. р. NOM.PL."
+    },
+    {
+      "id": "cd.053",
+      "case": "NOM",
+      "lemma": "miestas",
+      "lt": "Seni Lietuvos ___ labai gražūs.",
+      "ru": "Старые города Литвы очень красивы.",
+      "accepted": [
+        "miestai"
+      ],
+      "options": [
+        "miestai",
+        "miestus",
+        "miestų"
+      ],
+      "level": "B1",
+      "noteRu": "NOM.PL с определением в GEN."
+    },
+    {
+      "id": "cd.054",
+      "case": "GEN",
+      "lemma": "vanduo",
+      "lt": "Aš noriu stiklinės ___.",
+      "ru": "Я хочу стакан воды.",
+      "accepted": [
+        "vandens"
+      ],
+      "options": [
+        "vanduo",
+        "vandens",
+        "vandenį"
+      ],
+      "level": "A2",
+      "noteRu": "vanduo → GEN.SG vandens."
+    },
+    {
+      "id": "cd.055",
+      "case": "GEN",
+      "lemma": "sesuo",
+      "lt": "Tai mano ___ knyga.",
+      "ru": "Это книга моей сестры.",
+      "accepted": [
+        "sesers"
+      ],
+      "options": [
+        "sesuo",
+        "sesers",
+        "seserį"
+      ],
+      "level": "A2",
+      "noteRu": "sesuo → GEN.SG sesers."
+    },
+    {
+      "id": "cd.056",
+      "case": "GEN",
+      "lemma": "šuo",
+      "lt": "Mes bijome didelio ___.",
+      "ru": "Мы боимся большой собаки.",
+      "accepted": [
+        "šuns"
+      ],
+      "options": [
+        "šuo",
+        "šuns",
+        "šunį"
+      ],
+      "level": "B1",
+      "noteRu": "šuo → GEN.SG šuns."
+    },
+    {
+      "id": "cd.057",
+      "case": "GEN",
+      "lemma": "lietus",
+      "lt": "Pavėlavau dėl ___.",
+      "ru": "Я опоздал из-за дождя.",
+      "accepted": [
+        "lietaus"
+      ],
+      "options": [
+        "lietus",
+        "lietaus",
+        "lietų"
+      ],
+      "level": "A2",
+      "noteRu": "dėl + GEN.SG (-us → -aus)."
+    },
+    {
+      "id": "cd.058",
+      "case": "GEN",
+      "lemma": "kambarys",
+      "lt": "Raktas yra ant ___ stalo.",
+      "ru": "Ключ на столе комнаты.",
+      "accepted": [
+        "kambario"
+      ],
+      "options": [
+        "kambarys",
+        "kambario",
+        "kambarį"
+      ],
+      "level": "A2",
+      "noteRu": "kambarys → GEN.SG kambario."
+    },
+    {
+      "id": "cd.059",
+      "case": "GEN",
+      "lemma": "žodis",
+      "lt": "Mokausi naujų lietuviškų ___.",
+      "ru": "Я учу новые литовские слова.",
+      "accepted": [
+        "žodžių"
+      ],
+      "options": [
+        "žodžiai",
+        "žodžių",
+        "žodžius"
+      ],
+      "level": "A2",
+      "noteRu": "mokytis + GEN.PL (-ių)."
+    },
+    {
+      "id": "cd.060",
+      "case": "GEN",
+      "lemma": "draugas",
+      "lt": "Neturiu daug ___.",
+      "ru": "У меня немного друзей.",
+      "accepted": [
+        "draugų"
+      ],
+      "options": [
+        "draugai",
+        "draugų",
+        "draugus"
+      ],
+      "level": "A2",
+      "noteRu": "daug + GEN.PL (-ų)."
+    },
+    {
+      "id": "cd.061",
+      "case": "GEN",
+      "lemma": "knyga",
+      "lt": "Bibliotekoje daug ___.",
+      "ru": "В библиотеке много книг.",
+      "accepted": [
+        "knygų"
+      ],
+      "options": [
+        "knygos",
+        "knygų",
+        "knygas"
+      ],
+      "level": "A2",
+      "noteRu": "daug + GEN.PL (-ų)."
+    },
+    {
+      "id": "cd.062",
+      "case": "GEN",
+      "lemma": "stalas",
+      "lt": "Kava yra ant ___.",
+      "ru": "Кофе на столе.",
+      "accepted": [
+        "stalo"
+      ],
+      "options": [
+        "stalas",
+        "stalo",
+        "stalą"
+      ],
+      "level": "A1",
+      "noteRu": "ant + GEN.SG."
+    },
+    {
+      "id": "cd.063",
+      "case": "GEN",
+      "lemma": "brolis",
+      "lt": "Tai mano ___ automobilis.",
+      "ru": "Это машина моего брата.",
+      "accepted": [
+        "brolio"
+      ],
+      "options": [
+        "brolis",
+        "brolio",
+        "brolį"
+      ],
+      "level": "A1",
+      "noteRu": "Принадлежность: GEN.SG."
+    },
+    {
+      "id": "cd.064",
+      "case": "GEN",
+      "lemma": "laikas",
+      "lt": "Šiandien neturiu ___.",
+      "ru": "Сегодня у меня нет времени.",
+      "accepted": [
+        "laiko"
+      ],
+      "options": [
+        "laikas",
+        "laiko",
+        "laiką"
+      ],
+      "level": "A1",
+      "noteRu": "После отрицания neturiu → GEN.SG."
+    },
+    {
+      "id": "cd.065",
+      "case": "GEN",
+      "lemma": "receptas",
+      "lt": "Vaistams reikia ___.",
+      "ru": "Для лекарств нужен рецепт.",
+      "accepted": [
+        "recepto"
+      ],
+      "options": [
+        "receptas",
+        "recepto",
+        "receptą"
+      ],
+      "level": "A2",
+      "noteRu": "reikėti + GEN.SG."
+    },
+    {
+      "id": "cd.066",
+      "case": "GEN",
+      "lemma": "mokytoja",
+      "lt": "Pasak ___, tai nesunku.",
+      "ru": "По словам учительницы, это нетрудно.",
+      "accepted": [
+        "mokytojos"
+      ],
+      "options": [
+        "mokytoja",
+        "mokytojos",
+        "mokytoją"
+      ],
+      "level": "B1",
+      "noteRu": "pasak + GEN.SG."
+    },
+    {
+      "id": "cd.067",
+      "case": "DAT",
+      "lemma": "draugas",
+      "lt": "Aš padedu geram ___.",
+      "ru": "Я помогаю хорошему другу.",
+      "accepted": [
+        "draugui"
+      ],
+      "options": [
+        "draugas",
+        "draugui",
+        "draugą"
+      ],
+      "level": "A2",
+      "noteRu": "padėti + DAT.SG (-as → -ui)."
+    },
+    {
+      "id": "cd.068",
+      "case": "DAT",
+      "lemma": "brolis",
+      "lt": "Parašiau žinutę ___.",
+      "ru": "Я написал сообщение брату.",
+      "accepted": [
+        "broliui"
+      ],
+      "options": [
+        "brolis",
+        "broliui",
+        "brolio"
+      ],
+      "level": "A2",
+      "noteRu": "кому? → DAT.SG (-is → -iui)."
+    },
+    {
+      "id": "cd.069",
+      "case": "DAT",
+      "lemma": "sesuo",
+      "lt": "Nupirkau dovaną ___.",
+      "ru": "Я купил подарок сестре.",
+      "accepted": [
+        "seseriai"
+      ],
+      "options": [
+        "sesuo",
+        "seseriai",
+        "sesers"
+      ],
+      "level": "B1",
+      "noteRu": "sesuo → DAT.SG seseriai."
+    },
+    {
+      "id": "cd.070",
+      "case": "DAT",
+      "lemma": "vaikas",
+      "lt": "Duodu obuolių ___.",
+      "ru": "Я даю яблок детям.",
+      "accepted": [
+        "vaikams"
+      ],
+      "options": [
+        "vaikai",
+        "vaikams",
+        "vaikų"
+      ],
+      "level": "A2",
+      "noteRu": "DAT.PL -as → -ams."
+    },
+    {
+      "id": "cd.071",
+      "case": "DAT",
+      "lemma": "mama",
+      "lt": "Skambinu ___ kiekvieną dieną.",
+      "ru": "Звоню маме каждый день.",
+      "accepted": [
+        "mamai"
+      ],
+      "options": [
+        "mama",
+        "mamai",
+        "mamos"
+      ],
+      "level": "A1",
+      "noteRu": "skambinti + DAT.SG."
+    },
+    {
+      "id": "cd.072",
+      "case": "DAT",
+      "lemma": "tėvas",
+      "lt": "___ patinka keliauti.",
+      "ru": "Отцу нравится путешествовать.",
+      "accepted": [
+        "Tėvui"
+      ],
+      "options": [
+        "Tėvas",
+        "Tėvui",
+        "Tėvo"
+      ],
+      "level": "A2",
+      "noteRu": "patikti + DAT.SG."
+    },
+    {
+      "id": "cd.073",
+      "case": "DAT",
+      "lemma": "draugas",
+      "lt": "Mes padedame ___.",
+      "ru": "Мы помогаем друзьям.",
+      "accepted": [
+        "draugams"
+      ],
+      "options": [
+        "draugai",
+        "draugams",
+        "draugais"
+      ],
+      "level": "A2",
+      "noteRu": "DAT.PL -as → -ams."
+    },
+    {
+      "id": "cd.074",
+      "case": "DAT",
+      "lemma": "vadovė",
+      "lt": "Nusiunčiau projektą ___.",
+      "ru": "Я отправил проект руководительнице.",
+      "accepted": [
+        "vadovei"
+      ],
+      "options": [
+        "vadovė",
+        "vadovei",
+        "vadovę"
+      ],
+      "level": "A2",
+      "noteRu": "-ė → -ei."
+    },
+    {
+      "id": "cd.075",
+      "case": "DAT",
+      "lemma": "gydytojas",
+      "lt": "Ačiū ___ už pagalbą.",
+      "ru": "Спасибо врачу за помощь.",
+      "accepted": [
+        "gydytojui"
+      ],
+      "options": [
+        "gydytojas",
+        "gydytojui",
+        "gydytoju"
+      ],
+      "level": "A2",
+      "noteRu": "кому? → DAT.SG."
+    },
+    {
+      "id": "cd.076",
+      "case": "DAT",
+      "lemma": "sūnus",
+      "lt": "Nupirkau striukę ___.",
+      "ru": "Я купил куртку сыну.",
+      "accepted": [
+        "sūnui"
+      ],
+      "options": [
+        "sūnus",
+        "sūnui",
+        "sūnaus"
+      ],
+      "level": "A2",
+      "noteRu": "-us → -ui."
+    },
+    {
+      "id": "cd.077",
+      "case": "DAT",
+      "lemma": "šuo",
+      "lt": "Duok vandens ___.",
+      "ru": "Дай воды собаке.",
+      "accepted": [
+        "šuniui"
+      ],
+      "options": [
+        "šuo",
+        "šuniui",
+        "šuns"
+      ],
+      "level": "B1",
+      "noteRu": "šuo → DAT.SG šuniui."
+    },
+    {
+      "id": "cd.078",
+      "case": "DAT",
+      "lemma": "žmonės",
+      "lt": "Ši paslauga patogi ___.",
+      "ru": "Эта услуга удобна людям.",
+      "accepted": [
+        "žmonėms"
+      ],
+      "options": [
+        "žmonės",
+        "žmonėms",
+        "žmonių"
+      ],
+      "level": "B1",
+      "noteRu": "žmonės → DAT.PL žmonėms."
+    },
+    {
+      "id": "cd.079",
+      "case": "DAT",
+      "lemma": "savaitgalis",
+      "lt": "Turime planą ___.",
+      "ru": "У нас есть план на выходные.",
+      "accepted": [
+        "savaitgaliui"
+      ],
+      "options": [
+        "savaitgalis",
+        "savaitgaliui",
+        "savaitgalį"
+      ],
+      "level": "A2",
+      "noteRu": "цель/предназначение: DAT.SG."
+    },
+    {
+      "id": "cd.080",
+      "case": "DAT",
+      "lemma": "studentė",
+      "lt": "Dėstytoja padeda ___.",
+      "ru": "Преподавательница помогает студенткам.",
+      "accepted": [
+        "studentėms"
+      ],
+      "options": [
+        "studentės",
+        "studentėms",
+        "studenčių"
+      ],
+      "level": "B1",
+      "noteRu": "DAT.PL -ė → -ėms."
+    },
+    {
+      "id": "cd.081",
+      "case": "DAT",
+      "lemma": "žmona",
+      "lt": "Vyras nupirko gėlių ___.",
+      "ru": "Муж купил цветов жене.",
+      "accepted": [
+        "žmonai"
+      ],
+      "options": [
+        "žmona",
+        "žmonai",
+        "žmoną"
+      ],
+      "level": "A2",
+      "noteRu": "DAT.SG -a → -ai."
+    },
+    {
+      "id": "cd.082",
+      "case": "ACC",
+      "lemma": "kambarys",
+      "lt": "Mes matome šviesų ___.",
+      "ru": "Мы видим светлую комнату.",
+      "accepted": [
+        "kambarį"
+      ],
+      "options": [
+        "kambarys",
+        "kambario",
+        "kambarį"
+      ],
+      "level": "A2",
+      "noteRu": "-ys → -į."
+    },
+    {
+      "id": "cd.083",
+      "case": "ACC",
+      "lemma": "vanduo",
+      "lt": "Gerkite šaltą ___.",
+      "ru": "Пейте холодную воду.",
+      "accepted": [
+        "vandenį"
+      ],
+      "options": [
+        "vanduo",
+        "vandens",
+        "vandenį"
+      ],
+      "level": "A2",
+      "noteRu": "vanduo → ACC.SG vandenį."
+    },
+    {
+      "id": "cd.084",
+      "case": "ACC",
+      "lemma": "sesuo",
+      "lt": "Aplankysiu ___ sekmadienį.",
+      "ru": "Навещу сестру в воскресенье.",
+      "accepted": [
+        "seserį"
+      ],
+      "options": [
+        "sesuo",
+        "sesers",
+        "seserį"
+      ],
+      "level": "A2",
+      "noteRu": "sesuo → ACC.SG seserį."
+    },
+    {
+      "id": "cd.085",
+      "case": "ACC",
+      "lemma": "šuo",
+      "lt": "Rūta turi mažą ___.",
+      "ru": "У Руты есть маленькая собака.",
+      "accepted": [
+        "šunį"
+      ],
+      "options": [
+        "šuo",
+        "šuns",
+        "šunį"
+      ],
+      "level": "A2",
+      "noteRu": "šuo → ACC.SG šunį."
+    },
+    {
+      "id": "cd.086",
+      "case": "ACC",
+      "lemma": "knyga",
+      "lt": "Skaitau įdomias ___.",
+      "ru": "Читаю интересные книги.",
+      "accepted": [
+        "knygas"
+      ],
+      "options": [
+        "knygos",
+        "knygų",
+        "knygas"
+      ],
+      "level": "A2",
+      "noteRu": "ACC.PL ж. р. -a → -as."
+    },
+    {
+      "id": "cd.087",
+      "case": "ACC",
+      "lemma": "draugas",
+      "lt": "Pakviesiu senus ___.",
+      "ru": "Приглашу старых друзей.",
+      "accepted": [
+        "draugus"
+      ],
+      "options": [
+        "draugai",
+        "draugų",
+        "draugus"
+      ],
+      "level": "A2",
+      "noteRu": "ACC.PL м. р. -as → -us."
+    },
+    {
+      "id": "cd.088",
+      "case": "ACC",
+      "lemma": "gatvė",
+      "lt": "Matau senas Vilniaus ___.",
+      "ru": "Вижу старые улицы Вильнюса.",
+      "accepted": [
+        "gatves"
+      ],
+      "options": [
+        "gatvės",
+        "gatvių",
+        "gatves"
+      ],
+      "level": "B1",
+      "noteRu": "ACC.PL ж. р. -ė → -es."
+    },
+    {
+      "id": "cd.089",
+      "case": "ACC",
+      "lemma": "pirmadienis",
+      "lt": "___ einu į biurą.",
+      "ru": "В понедельник иду в офис.",
+      "accepted": [
+        "Pirmadienį"
+      ],
+      "options": [
+        "Pirmadienis",
+        "Pirmadienį",
+        "Pirmadienio"
+      ],
+      "level": "A1",
+      "noteRu": "день недели: ACC.SG."
+    },
+    {
+      "id": "cd.090",
+      "case": "ACC",
+      "lemma": "vasara",
+      "lt": "___ važiuojame prie jūros.",
+      "ru": "Летом едем к морю.",
+      "accepted": [
+        "Vasarą"
+      ],
+      "options": [
+        "Vasara",
+        "Vasaros",
+        "Vasarą"
+      ],
+      "level": "A2",
+      "noteRu": "время года: ACC.SG."
+    },
+    {
+      "id": "cd.091",
+      "case": "ACC",
+      "lemma": "ruduo",
+      "lt": "___ dažnai lyja.",
+      "ru": "Осенью часто идёт дождь.",
+      "accepted": [
+        "Rudenį"
+      ],
+      "options": [
+        "Ruduo",
+        "Rudens",
+        "Rudenį"
+      ],
+      "level": "A2",
+      "noteRu": "ruduo → ACC.SG rudenį."
+    },
+    {
+      "id": "cd.092",
+      "case": "ACC",
+      "lemma": "galva",
+      "lt": "Man skauda ___.",
+      "ru": "У меня болит голова.",
+      "accepted": [
+        "galvą"
+      ],
+      "options": [
+        "galva",
+        "galvos",
+        "galvą"
+      ],
+      "level": "A2",
+      "noteRu": "skaudėti + ACC.SG."
+    },
+    {
+      "id": "cd.093",
+      "case": "ACC",
+      "lemma": "suknelė",
+      "lt": "Ji pirko mėlyną ___.",
+      "ru": "Она купила синее платье.",
+      "accepted": [
+        "suknelę"
+      ],
+      "options": [
+        "suknelė",
+        "suknelės",
+        "suknelę"
+      ],
+      "level": "A2",
+      "noteRu": "-ė → -ę."
+    },
+    {
+      "id": "cd.094",
+      "case": "ACC",
+      "lemma": "tikslas",
+      "lt": "Tu pasieksi savo ___.",
+      "ru": "Ты достигнешь своей цели.",
+      "accepted": [
+        "tikslą"
+      ],
+      "options": [
+        "tikslas",
+        "tikslo",
+        "tikslą"
+      ],
+      "level": "B1",
+      "noteRu": "pasiekti + ACC.SG."
+    },
+    {
+      "id": "cd.095",
+      "case": "ACC",
+      "lemma": "žodis",
+      "lt": "Užrašyk naujus ___.",
+      "ru": "Запиши новые слова.",
+      "accepted": [
+        "žodžius"
+      ],
+      "options": [
+        "žodžiai",
+        "žodžių",
+        "žodžius"
+      ],
+      "level": "A2",
+      "noteRu": "ACC.PL -is → -ius."
+    },
+    {
+      "id": "cd.096",
+      "case": "INS",
+      "lemma": "gydytoja",
+      "lt": "Ji dirba ___.",
+      "ru": "Она работает врачом.",
+      "accepted": [
+        "gydytoja"
+      ],
+      "options": [
+        "gydytoja",
+        "gydytoją",
+        "gydytojos"
+      ],
+      "level": "A2",
+      "noteRu": "профессия с dirbti → INS.SG."
+    },
+    {
+      "id": "cd.097",
+      "case": "INS",
+      "lemma": "inžinierius",
+      "lt": "Tomas dirba ___.",
+      "ru": "Томас работает инженером.",
+      "accepted": [
+        "inžinieriumi"
+      ],
+      "options": [
+        "inžinierius",
+        "inžinieriumi",
+        "inžinieriaus"
+      ],
+      "level": "A2",
+      "noteRu": "-ius → -iumi."
+    },
+    {
+      "id": "cd.098",
+      "case": "INS",
+      "lemma": "programuotojas",
+      "lt": "Brolis dirba ___.",
+      "ru": "Брат работает программистом.",
+      "accepted": [
+        "programuotoju"
+      ],
+      "options": [
+        "programuotojas",
+        "programuotojui",
+        "programuotoju"
+      ],
+      "level": "A2",
+      "noteRu": "-as → -u."
+    },
+    {
+      "id": "cd.099",
+      "case": "INS",
+      "lemma": "sportas",
+      "lt": "Domiuosi ___.",
+      "ru": "Я интересуюсь спортом.",
+      "accepted": [
+        "sportu"
+      ],
+      "options": [
+        "sportas",
+        "sporto",
+        "sportu"
+      ],
+      "level": "A2",
+      "noteRu": "domėtis + INS.SG."
+    },
+    {
+      "id": "cd.100",
+      "case": "INS",
+      "lemma": "kultūra",
+      "lt": "Jie domisi lietuvių ___.",
+      "ru": "Они интересуются литовской культурой.",
+      "accepted": [
+        "kultūra"
+      ],
+      "options": [
+        "kultūra",
+        "kultūros",
+        "kultūrą"
+      ],
+      "level": "A2",
+      "noteRu": "domėtis + INS.SG."
+    },
+    {
+      "id": "cd.101",
+      "case": "INS",
+      "lemma": "draugas",
+      "lt": "Važiuoju su ___.",
+      "ru": "Еду с друзьями.",
+      "accepted": [
+        "draugais"
+      ],
+      "options": [
+        "draugai",
+        "draugų",
+        "draugais"
+      ],
+      "level": "A2",
+      "noteRu": "su + INS.PL (-as → -ais)."
+    },
+    {
+      "id": "cd.102",
+      "case": "INS",
+      "lemma": "šuo",
+      "lt": "Rūta vaikšto su ___.",
+      "ru": "Рута гуляет с собакой.",
+      "accepted": [
+        "šunimi"
+      ],
+      "options": [
+        "šuo",
+        "šuns",
+        "šunimi"
+      ],
+      "level": "B1",
+      "noteRu": "šuo → INS.SG šunimi."
+    },
+    {
+      "id": "cd.103",
+      "case": "INS",
+      "lemma": "sesuo",
+      "lt": "Kalbėjausi su ___.",
+      "ru": "Я разговаривал с сестрой.",
+      "accepted": [
+        "seserimi"
+      ],
+      "options": [
+        "sesuo",
+        "sesers",
+        "seserimi"
+      ],
+      "level": "B1",
+      "noteRu": "sesuo → INS.SG seserimi."
+    },
+    {
+      "id": "cd.104",
+      "case": "INS",
+      "lemma": "vanduo",
+      "lt": "Gėrėme kavą su šaltu ___.",
+      "ru": "Пили кофе с холодной водой.",
+      "accepted": [
+        "vandeniu"
+      ],
+      "options": [
+        "vanduo",
+        "vandens",
+        "vandeniu"
+      ],
+      "level": "B1",
+      "noteRu": "vanduo → INS.SG vandeniu."
+    },
+    {
+      "id": "cd.105",
+      "case": "INS",
+      "lemma": "traukinys",
+      "lt": "Į Kauną vykome ___.",
+      "ru": "В Каунас мы ехали поездом.",
+      "accepted": [
+        "traukiniu"
+      ],
+      "options": [
+        "traukinys",
+        "traukinio",
+        "traukiniu"
+      ],
+      "level": "A2",
+      "noteRu": "транспорт: INS.SG (-ys → -iu)."
+    },
+    {
+      "id": "cd.106",
+      "case": "INS",
+      "lemma": "kompiuteris",
+      "lt": "Jis dirba su nauju ___.",
+      "ru": "Он работает за новым компьютером.",
+      "accepted": [
+        "kompiuteriu"
+      ],
+      "options": [
+        "kompiuteris",
+        "kompiuterio",
+        "kompiuteriu"
+      ],
+      "level": "A2",
+      "noteRu": "su + INS.SG."
+    },
+    {
+      "id": "cd.107",
+      "case": "INS",
+      "lemma": "kambarys",
+      "lt": "Mes patenkinti šiuo ___.",
+      "ru": "Мы довольны этой комнатой.",
+      "accepted": [
+        "kambariu"
+      ],
+      "options": [
+        "kambarys",
+        "kambario",
+        "kambariu"
+      ],
+      "level": "B1",
+      "noteRu": "kambarys → INS.SG kambariu."
+    },
+    {
+      "id": "cd.108",
+      "case": "INS",
+      "lemma": "tradicija",
+      "lt": "Domimės senomis ___.",
+      "ru": "Интересуемся старыми традициями.",
+      "accepted": [
+        "tradicijomis"
+      ],
+      "options": [
+        "tradicijos",
+        "tradicijų",
+        "tradicijomis"
+      ],
+      "level": "B1",
+      "noteRu": "INS.PL -a → -omis."
+    },
+    {
+      "id": "cd.109",
+      "case": "INS",
+      "lemma": "nuotrauka",
+      "lt": "Grįžau su gražiomis ___.",
+      "ru": "Я вернулся с красивыми фотографиями.",
+      "accepted": [
+        "nuotraukomis"
+      ],
+      "options": [
+        "nuotraukos",
+        "nuotraukų",
+        "nuotraukomis"
+      ],
+      "level": "B1",
+      "noteRu": "INS.PL -a → -omis."
+    },
+    {
+      "id": "cd.110",
+      "case": "INS",
+      "lemma": "nuomonė",
+      "lt": "Sutinku su tavo ___.",
+      "ru": "Согласен с твоим мнением.",
+      "accepted": [
+        "nuomone"
+      ],
+      "options": [
+        "nuomonė",
+        "nuomonės",
+        "nuomone"
+      ],
+      "level": "B1",
+      "noteRu": "su + INS.SG (-ė → -e)."
+    },
+    {
+      "id": "cd.111",
+      "case": "LOC",
+      "lemma": "kambarys",
+      "lt": "Vaikas žaidžia savo ___.",
+      "ru": "Ребёнок играет в своей комнате.",
+      "accepted": [
+        "kambaryje"
+      ],
+      "options": [
+        "kambarys",
+        "kambario",
+        "kambaryje"
+      ],
+      "level": "A1",
+      "noteRu": "-ys → -yje."
+    },
+    {
+      "id": "cd.112",
+      "case": "LOC",
+      "lemma": "virtuvė",
+      "lt": "Mama verda sriubą ___.",
+      "ru": "Мама варит суп на кухне.",
+      "accepted": [
+        "virtuvėje"
+      ],
+      "options": [
+        "virtuvė",
+        "virtuvę",
+        "virtuvėje"
+      ],
+      "level": "A1",
+      "noteRu": "-ė → -ėje."
+    },
+    {
+      "id": "cd.113",
+      "case": "LOC",
+      "lemma": "butas",
+      "lt": "Mes gyvename jaukiame ___.",
+      "ru": "Мы живём в уютной квартире.",
+      "accepted": [
+        "bute"
+      ],
+      "options": [
+        "butas",
+        "butą",
+        "bute"
+      ],
+      "level": "A2",
+      "noteRu": "-as → -e."
+    },
+    {
+      "id": "cd.114",
+      "case": "LOC",
+      "lemma": "biuras",
+      "lt": "Šiandien dirbu ___.",
+      "ru": "Сегодня работаю в офисе.",
+      "accepted": [
+        "biure"
+      ],
+      "options": [
+        "biuras",
+        "biuro",
+        "biure"
+      ],
+      "level": "A2",
+      "noteRu": "-as → -e."
+    },
+    {
+      "id": "cd.115",
+      "case": "LOC",
+      "lemma": "ligoninė",
+      "lt": "Gydytoja dirba ___.",
+      "ru": "Врач работает в больнице.",
+      "accepted": [
+        "ligoninėje"
+      ],
+      "options": [
+        "ligoninė",
+        "ligoninę",
+        "ligoninėje"
+      ],
+      "level": "A2",
+      "noteRu": "-ė → -ėje."
+    },
+    {
+      "id": "cd.116",
+      "case": "LOC",
+      "lemma": "miškas",
+      "lt": "Rudenį vaikštome ___.",
+      "ru": "Осенью гуляем в лесу.",
+      "accepted": [
+        "miške"
+      ],
+      "options": [
+        "miškas",
+        "miško",
+        "miške"
+      ],
+      "level": "A2",
+      "noteRu": "-as → -e."
+    },
+    {
+      "id": "cd.117",
+      "case": "LOC",
+      "lemma": "paplūdimys",
+      "lt": "Vasarą daug žmonių ___.",
+      "ru": "Летом много людей на пляже.",
+      "accepted": [
+        "paplūdimyje"
+      ],
+      "options": [
+        "paplūdimys",
+        "paplūdimį",
+        "paplūdimyje"
+      ],
+      "level": "A2",
+      "noteRu": "-ys → -yje."
+    },
+    {
+      "id": "cd.118",
+      "case": "LOC",
+      "lemma": "vanduo",
+      "lt": "Žuvis gyvena ___.",
+      "ru": "Рыба живёт в воде.",
+      "accepted": [
+        "vandenyje"
+      ],
+      "options": [
+        "vanduo",
+        "vandens",
+        "vandenyje"
+      ],
+      "level": "B1",
+      "noteRu": "vanduo → LOC.SG vandenyje."
+    },
+    {
+      "id": "cd.119",
+      "case": "LOC",
+      "lemma": "vaikystė",
+      "lt": "___ gyvenau prie ežero.",
+      "ru": "В детстве я жил у озера.",
+      "accepted": [
+        "Vaikystėje"
+      ],
+      "options": [
+        "Vaikystė",
+        "Vaikystę",
+        "Vaikystėje"
+      ],
+      "level": "A2",
+      "noteRu": "абстрактное время: LOC.SG."
+    },
+    {
+      "id": "cd.120",
+      "case": "LOC",
+      "lemma": "paštas",
+      "lt": "Siuntinys laukia ___.",
+      "ru": "Посылка ждёт на почте.",
+      "accepted": [
+        "pašte"
+      ],
+      "options": [
+        "paštas",
+        "pašto",
+        "pašte"
+      ],
+      "level": "A2",
+      "noteRu": "-as → -e."
+    },
+    {
+      "id": "cd.121",
+      "case": "LOC",
+      "lemma": "miestas",
+      "lt": "Gyvenau skirtinguose ___.",
+      "ru": "Я жил в разных городах.",
+      "accepted": [
+        "miestuose"
+      ],
+      "options": [
+        "miestai",
+        "miestų",
+        "miestuose"
+      ],
+      "level": "B1",
+      "noteRu": "LOC.PL -as → -uose."
+    },
+    {
+      "id": "cd.122",
+      "case": "LOC",
+      "lemma": "knyga",
+      "lt": "___ yra daug naujų žodžių.",
+      "ru": "В книгах много новых слов.",
+      "accepted": [
+        "Knygose"
+      ],
+      "options": [
+        "Knygos",
+        "Knygų",
+        "Knygose"
+      ],
+      "level": "B1",
+      "noteRu": "LOC.PL -a → -ose."
+    },
+    {
+      "id": "cd.123",
+      "case": "LOC",
+      "lemma": "gatvė",
+      "lt": "Senose ___ ramu.",
+      "ru": "На старых улицах спокойно.",
+      "accepted": [
+        "gatvėse"
+      ],
+      "options": [
+        "gatvės",
+        "gatves",
+        "gatvėse"
+      ],
+      "level": "B1",
+      "noteRu": "LOC.PL -ė → -ėse."
+    },
+    {
+      "id": "cd.124",
+      "case": "LOC",
+      "lemma": "jūra",
+      "lt": "Vasarą maudomės ___.",
+      "ru": "Летом купаемся в море.",
+      "accepted": [
+        "jūroje"
+      ],
+      "options": [
+        "jūra",
+        "jūros",
+        "jūroje"
+      ],
+      "level": "A2",
+      "noteRu": "-a → -oje."
+    },
+    {
+      "id": "cd.125",
+      "case": "VOC",
+      "lemma": "Tomas",
+      "lt": "Labas, ___! Kaip sekasi?",
+      "ru": "Привет, Томас! Как дела?",
+      "accepted": [
+        "Tomai"
+      ],
+      "options": [
+        "Tomas",
+        "Tomai",
+        "Tomu"
+      ],
+      "level": "A1",
+      "noteRu": "имя -as → -ai."
+    },
+    {
+      "id": "cd.126",
+      "case": "VOC",
+      "lemma": "ponas",
+      "lt": "Laba diena, ___!",
+      "ru": "Добрый день, господин!",
+      "accepted": [
+        "pone"
+      ],
+      "options": [
+        "ponas",
+        "pone",
+        "ponui"
+      ],
+      "level": "A2",
+      "noteRu": "нарицат. -as → -e."
+    },
+    {
+      "id": "cd.127",
+      "case": "VOC",
+      "lemma": "draugas",
+      "lt": "Ateik čia, ___!",
+      "ru": "Иди сюда, друг!",
+      "accepted": [
+        "drauge"
+      ],
+      "options": [
+        "draugas",
+        "drauge",
+        "draugai"
+      ],
+      "level": "A2",
+      "noteRu": "нарицат. -as → -e."
+    },
+    {
+      "id": "cd.128",
+      "case": "VOC",
+      "lemma": "sesuo",
+      "lt": "Ačiū už dovaną, ___!",
+      "ru": "Спасибо за подарок, сестра!",
+      "accepted": [
+        "seserie"
+      ],
+      "options": [
+        "sesuo",
+        "seserie",
+        "seserį"
+      ],
+      "level": "B1",
+      "noteRu": "sesuo → VOC.SG seserie."
+    },
+    {
+      "id": "cd.129",
+      "case": "VOC",
+      "lemma": "gydytojas",
+      "lt": "Ačiū jums, ___!",
+      "ru": "Спасибо вам, доктор!",
+      "accepted": [
+        "gydytojau"
+      ],
+      "options": [
+        "gydytojas",
+        "gydytojau",
+        "gydytoju"
+      ],
+      "level": "A2",
+      "noteRu": "-tojas → -tojau."
+    },
+    {
+      "id": "cd.130",
+      "case": "VOC",
+      "lemma": "mokytojas",
+      "lt": "Ar galite paaiškinti, ___?",
+      "ru": "Можете объяснить, учитель?",
+      "accepted": [
+        "mokytojau"
+      ],
+      "options": [
+        "mokytojas",
+        "mokytojau",
+        "mokytoju"
+      ],
+      "level": "A2",
+      "noteRu": "-tojas → -tojau."
+    },
+    {
+      "id": "cd.131",
+      "case": "VOC",
+      "lemma": "vadovė",
+      "lt": "Laba diena, ___!",
+      "ru": "Добрый день, руководительница!",
+      "accepted": [
+        "vadove"
+      ],
+      "options": [
+        "vadovė",
+        "vadove",
+        "vadovę"
+      ],
+      "level": "A2",
+      "noteRu": "-ė → -e."
+    },
+    {
+      "id": "cd.132",
+      "case": "VOC",
+      "lemma": "Rūta",
+      "lt": "___, ar eisi su mumis?",
+      "ru": "Рута, пойдёшь с нами?",
+      "accepted": [
+        "Rūta"
+      ],
+      "options": [
+        "Rūta",
+        "Rūtos",
+        "Rūtą"
+      ],
+      "level": "A1",
+      "noteRu": "имя на -a сохраняется."
+    },
+    {
+      "id": "cd.133",
+      "case": "VOC",
+      "lemma": "brolis",
+      "lt": "Labas rytas, ___!",
+      "ru": "Доброе утро, брат!",
+      "accepted": [
+        "broli"
+      ],
+      "options": [
+        "brolis",
+        "broli",
+        "brolio"
+      ],
+      "level": "A1",
+      "noteRu": "-is → -i."
+    },
+    {
+      "id": "cd.134",
+      "case": "VOC",
+      "lemma": "sūnus",
+      "lt": "Kur tu buvai, ___?",
+      "ru": "Где ты был, сын?",
+      "accepted": [
+        "sūnau"
+      ],
+      "options": [
+        "sūnus",
+        "sūnau",
+        "sūnaus"
+      ],
+      "level": "A2",
+      "noteRu": "-us → -au."
+    },
+    {
+      "id": "cd.135",
+      "case": "VOC",
+      "lemma": "draugas",
+      "lt": "Sveiki, ___!",
+      "ru": "Здравствуйте, друзья!",
+      "accepted": [
+        "draugai"
+      ],
+      "options": [
+        "draugai",
+        "drauge",
+        "draugų"
+      ],
+      "level": "A1",
+      "noteRu": "во мн. ч. совпадает с NOM.PL."
+    },
+    {
+      "id": "cd.136",
+      "case": "VOC",
+      "lemma": "vaikas",
+      "lt": "___, eikite vakarieniauti!",
+      "ru": "Дети, идите ужинать!",
+      "accepted": [
+        "Vaikai"
+      ],
+      "options": [
+        "Vaikai",
+        "Vaike",
+        "Vaikus"
+      ],
+      "level": "A2",
+      "noteRu": "VOC.PL = NOM.PL."
+    },
+    {
+      "id": "cd.137",
+      "case": "VOC",
+      "lemma": "studentė",
+      "lt": "Klausykite, ___!",
+      "ru": "Слушайте, студентка!",
+      "accepted": [
+        "studente"
+      ],
+      "options": [
+        "studentė",
+        "studente",
+        "studentę"
+      ],
+      "level": "A2",
+      "noteRu": "-ė → -e."
+    },
+    {
+      "id": "cd.138",
+      "case": "VOC",
+      "lemma": "kolega",
+      "lt": "Ačiū už pagalbą, ___!",
+      "ru": "Спасибо за помощь, коллега!",
+      "accepted": [
+        "kolega"
+      ],
+      "options": [
+        "kolega",
+        "kolegos",
+        "kolegą"
+      ],
+      "level": "A2",
+      "noteRu": "на -a не меняется."
+    },
+    {
+      "id": "cd.139",
+      "case": "VOC",
+      "lemma": "gydytoja",
+      "lt": "Ar tai svarbu, ___?",
+      "ru": "Это важно, доктор (ж.)?",
+      "accepted": [
+        "gydytoja"
+      ],
+      "options": [
+        "gydytoja",
+        "gydytojos",
+        "gydytoją"
+      ],
+      "level": "A2",
+      "noteRu": "на -a сохраняется."
+    },
+    {
+      "id": "cd.140",
+      "case": "VOC",
+      "lemma": "vyras",
+      "lt": "Palauk minutę, ___!",
+      "ru": "Подожди минуту, мужчина!",
+      "accepted": [
+        "vyre"
+      ],
+      "options": [
+        "vyras",
+        "vyre",
+        "vyrui"
+      ],
+      "level": "A2",
+      "noteRu": "нарицат. -as → -e."
     }
   ]
 }

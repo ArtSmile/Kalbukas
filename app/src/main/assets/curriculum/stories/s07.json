@@ -1,0 +1,735 @@
+{
+  "id": "s07",
+  "version": 1,
+  "level": "A2",
+  "title": "Pas gydytoją",
+  "titleRu": "У врача",
+  "requiresUnit": "u07",
+  "lines": [
+    {
+      "id": "s07.l01",
+      "speaker": "Pasakotojas",
+      "lt": "Tomas jaučiasi blogai nuo vakar.",
+      "ru": "Томас плохо себя чувствует со вчерашнего дня.",
+      "tokens": [
+        {
+          "t": "Tomas",
+          "lemma": "Tomas",
+          "pos": "NOUN",
+          "ru": "Томас",
+          "case": "NOM",
+          "num": "SG",
+          "gender": "M"
+        },
+        {
+          "t": "jaučiasi",
+          "lemma": "jaustis",
+          "pos": "VERB",
+          "ru": "чувствует себя",
+          "tense": "PRES",
+          "person": "3",
+          "vocabRef": "v.jaustis"
+        },
+        {
+          "t": "blogai",
+          "lemma": "blogai",
+          "pos": "ADV",
+          "ru": "плохо",
+          "vocabRef": "v.blogai"
+        },
+        {
+          "t": "nuo",
+          "lemma": "nuo",
+          "pos": "PREP",
+          "ru": "с, от"
+        },
+        {
+          "t": "vakar",
+          "lemma": "vakar",
+          "pos": "ADV",
+          "ru": "вчера",
+          "vocabRef": "v.vakar"
+        },
+        {
+          "t": ".",
+          "pos": "PUNCT"
+        }
+      ]
+    },
+    {
+      "id": "s07.l02",
+      "speaker": "Gydytoja",
+      "lt": "Laba diena, Tomai! Kas jums skauda?",
+      "ru": "Добрый день, Томас! Что у вас болит?",
+      "tokens": [
+        {
+          "t": "Laba",
+          "lemma": "labas",
+          "pos": "ADJ",
+          "ru": "добрый",
+          "case": "NOM",
+          "num": "SG",
+          "gender": "F"
+        },
+        {
+          "t": "diena",
+          "lemma": "diena",
+          "pos": "NOUN",
+          "ru": "день",
+          "case": "NOM",
+          "num": "SG",
+          "gender": "F",
+          "vocabRef": "v.diena"
+        },
+        {
+          "t": ",",
+          "pos": "PUNCT"
+        },
+        {
+          "t": "Tomai",
+          "lemma": "Tomas",
+          "pos": "NOUN",
+          "ru": "Томас",
+          "case": "VOC",
+          "num": "SG",
+          "gender": "M"
+        },
+        {
+          "t": "!",
+          "pos": "PUNCT"
+        },
+        {
+          "t": "Kas",
+          "lemma": "kas",
+          "pos": "PRON",
+          "ru": "что",
+          "case": "NOM"
+        },
+        {
+          "t": "jums",
+          "lemma": "jūs",
+          "pos": "PRON",
+          "ru": "у вас",
+          "case": "DAT",
+          "vocabRef": "v.jus"
+        },
+        {
+          "t": "skauda",
+          "lemma": "skaudėti",
+          "pos": "VERB",
+          "ru": "болит",
+          "tense": "PRES",
+          "person": "3",
+          "vocabRef": "v.skaudeti"
+        },
+        {
+          "t": "?",
+          "pos": "PUNCT"
+        }
+      ]
+    },
+    {
+      "id": "s07.l03",
+      "speaker": "Tomas",
+      "lt": "Man skauda galvą ir gerklę.",
+      "ru": "У меня болит голова и горло.",
+      "tokens": [
+        {
+          "t": "Man",
+          "lemma": "aš",
+          "pos": "PRON",
+          "ru": "у меня",
+          "case": "DAT",
+          "vocabRef": "v.as"
+        },
+        {
+          "t": "skauda",
+          "lemma": "skaudėti",
+          "pos": "VERB",
+          "ru": "болит",
+          "tense": "PRES",
+          "person": "3",
+          "vocabRef": "v.skaudeti"
+        },
+        {
+          "t": "galvą",
+          "lemma": "galva",
+          "pos": "NOUN",
+          "ru": "голова",
+          "case": "ACC",
+          "num": "SG",
+          "gender": "F",
+          "vocabRef": "v.galva"
+        },
+        {
+          "t": "ir",
+          "lemma": "ir",
+          "pos": "CONJ",
+          "ru": "и",
+          "vocabRef": "v.ir"
+        },
+        {
+          "t": "gerklę",
+          "lemma": "gerklė",
+          "pos": "NOUN",
+          "ru": "горло",
+          "case": "ACC",
+          "num": "SG",
+          "gender": "F",
+          "vocabRef": "v.gerkle"
+        },
+        {
+          "t": ".",
+          "pos": "PUNCT"
+        }
+      ]
+    },
+    {
+      "id": "s07.l04",
+      "speaker": "Gydytoja",
+      "lt": "Ar turite temperatūrą ir kosulį?",
+      "ru": "У вас есть температура и кашель?",
+      "tokens": [
+        {
+          "t": "Ar",
+          "lemma": "ar",
+          "pos": "PART",
+          "ru": "ли",
+          "vocabRef": "v.ar"
+        },
+        {
+          "t": "turite",
+          "lemma": "turėti",
+          "pos": "VERB",
+          "ru": "имеете",
+          "tense": "PRES",
+          "person": "2",
+          "vocabRef": "v.tureti"
+        },
+        {
+          "t": "temperatūrą",
+          "lemma": "temperatūra",
+          "pos": "NOUN",
+          "ru": "температуру",
+          "case": "ACC",
+          "num": "SG",
+          "gender": "F",
+          "vocabRef": "v.temperatura"
+        },
+        {
+          "t": "ir",
+          "lemma": "ir",
+          "pos": "CONJ",
+          "ru": "и",
+          "vocabRef": "v.ir"
+        },
+        {
+          "t": "kosulį",
+          "lemma": "kosulys",
+          "pos": "NOUN",
+          "ru": "кашель",
+          "case": "ACC",
+          "num": "SG",
+          "gender": "M",
+          "vocabRef": "v.kosulys"
+        },
+        {
+          "t": "?",
+          "pos": "PUNCT"
+        }
+      ]
+    },
+    {
+      "id": "s07.l05",
+      "speaker": "Tomas",
+      "lt": "Taip, turiu kosulį ir slogą.",
+      "ru": "Да, у меня кашель и насморк.",
+      "tokens": [
+        {
+          "t": "Taip",
+          "lemma": "taip",
+          "pos": "PART",
+          "ru": "да",
+          "vocabRef": "v.taip"
+        },
+        {
+          "t": ",",
+          "pos": "PUNCT"
+        },
+        {
+          "t": "turiu",
+          "lemma": "turėti",
+          "pos": "VERB",
+          "ru": "имею",
+          "tense": "PRES",
+          "person": "1",
+          "vocabRef": "v.tureti"
+        },
+        {
+          "t": "kosulį",
+          "lemma": "kosulys",
+          "pos": "NOUN",
+          "ru": "кашель",
+          "case": "ACC",
+          "num": "SG",
+          "gender": "M",
+          "vocabRef": "v.kosulys"
+        },
+        {
+          "t": "ir",
+          "lemma": "ir",
+          "pos": "CONJ",
+          "ru": "и",
+          "vocabRef": "v.ir"
+        },
+        {
+          "t": "slogą",
+          "lemma": "sloga",
+          "pos": "NOUN",
+          "ru": "насморк",
+          "case": "ACC",
+          "num": "SG",
+          "gender": "F",
+          "vocabRef": "v.sloga"
+        },
+        {
+          "t": ".",
+          "pos": "PUNCT"
+        }
+      ]
+    },
+    {
+      "id": "s07.l06",
+      "speaker": "Gydytoja",
+      "lt": "Štai receptas vaistams. Išgerkite vieną tabletę vakare.",
+      "ru": "Вот рецепт на лекарства. Выпейте одну таблетку вечером.",
+      "tokens": [
+        {
+          "t": "Štai",
+          "lemma": "štai",
+          "pos": "PART",
+          "ru": "вот"
+        },
+        {
+          "t": "receptas",
+          "lemma": "receptas",
+          "pos": "NOUN",
+          "ru": "рецепт",
+          "case": "NOM",
+          "num": "SG",
+          "gender": "M",
+          "vocabRef": "v.receptas"
+        },
+        {
+          "t": "vaistams",
+          "lemma": "vaistai",
+          "pos": "NOUN",
+          "ru": "на лекарства",
+          "case": "DAT",
+          "num": "PL",
+          "gender": "M",
+          "vocabRef": "v.vaistai"
+        },
+        {
+          "t": ".",
+          "pos": "PUNCT"
+        },
+        {
+          "t": "Išgerkite",
+          "lemma": "išgerti",
+          "pos": "VERB",
+          "ru": "выпейте"
+        },
+        {
+          "t": "vieną",
+          "lemma": "vienas",
+          "pos": "NUM",
+          "ru": "одну",
+          "case": "ACC",
+          "num": "SG",
+          "gender": "F",
+          "vocabRef": "v.vienas"
+        },
+        {
+          "t": "tabletę",
+          "lemma": "tabletė",
+          "pos": "NOUN",
+          "ru": "таблетку",
+          "case": "ACC",
+          "num": "SG",
+          "gender": "F",
+          "vocabRef": "v.tablete"
+        },
+        {
+          "t": "vakare",
+          "lemma": "vakaras",
+          "pos": "NOUN",
+          "ru": "вечером",
+          "case": "LOC",
+          "num": "SG",
+          "gender": "M"
+        },
+        {
+          "t": ".",
+          "pos": "PUNCT"
+        }
+      ]
+    },
+    {
+      "id": "s07.l07",
+      "speaker": "Tomas",
+      "lt": "Ar galėtumėte pakartoti lėčiau?",
+      "ru": "Не могли бы Вы повторить медленнее?",
+      "tokens": [
+        {
+          "t": "Ar",
+          "lemma": "ar",
+          "pos": "PART",
+          "ru": "ли",
+          "vocabRef": "v.ar"
+        },
+        {
+          "t": "galėtumėte",
+          "lemma": "galėti",
+          "pos": "VERB",
+          "ru": "могли бы Вы"
+        },
+        {
+          "t": "pakartoti",
+          "lemma": "pakartoti",
+          "pos": "VERB",
+          "ru": "повторить",
+          "vocabRef": "v.pakartoti"
+        },
+        {
+          "t": "lėčiau",
+          "lemma": "lėčiau",
+          "pos": "ADV",
+          "ru": "медленнее",
+          "vocabRef": "v.leciau"
+        },
+        {
+          "t": "?",
+          "pos": "PUNCT"
+        }
+      ]
+    },
+    {
+      "id": "s07.l08",
+      "speaker": "Gydytoja",
+      "lt": "Žinoma! Gerkite šiltą žolelių arbatą ir ilsėkitės.",
+      "ru": "Конечно! Пейте тёплый травяной чай и отдыхайте.",
+      "tokens": [
+        {
+          "t": "Žinoma",
+          "lemma": "žinoma",
+          "pos": "PART",
+          "ru": "конечно"
+        },
+        {
+          "t": "!",
+          "pos": "PUNCT"
+        },
+        {
+          "t": "Gerkite",
+          "lemma": "gerti",
+          "pos": "VERB",
+          "ru": "пейте",
+          "vocabRef": "v.gerti"
+        },
+        {
+          "t": "šiltą",
+          "lemma": "šiltas",
+          "pos": "ADJ",
+          "ru": "тёплый",
+          "case": "ACC",
+          "num": "SG",
+          "gender": "F"
+        },
+        {
+          "t": "žolelių",
+          "lemma": "žolelės",
+          "pos": "NOUN",
+          "ru": "травяной",
+          "case": "GEN",
+          "num": "PL",
+          "gender": "F"
+        },
+        {
+          "t": "arbatą",
+          "lemma": "arbata",
+          "pos": "NOUN",
+          "ru": "чай",
+          "case": "ACC",
+          "num": "SG",
+          "gender": "F",
+          "vocabRef": "v.arbata"
+        },
+        {
+          "t": "ir",
+          "lemma": "ir",
+          "pos": "CONJ",
+          "ru": "и",
+          "vocabRef": "v.ir"
+        },
+        {
+          "t": "ilsėkitės",
+          "lemma": "ilsėtis",
+          "pos": "VERB",
+          "ru": "отдыхайте",
+          "vocabRef": "v.ilsetis"
+        },
+        {
+          "t": ".",
+          "pos": "PUNCT"
+        }
+      ]
+    },
+    {
+      "id": "s07.l09",
+      "speaker": "Tomas",
+      "lt": "Ar reikia ateiti dar kartą?",
+      "ru": "Нужно прийти ещё раз?",
+      "tokens": [
+        {
+          "t": "Ar",
+          "lemma": "ar",
+          "pos": "PART",
+          "ru": "ли",
+          "vocabRef": "v.ar"
+        },
+        {
+          "t": "reikia",
+          "lemma": "reikėti",
+          "pos": "VERB",
+          "ru": "нужно",
+          "tense": "PRES",
+          "person": "3",
+          "vocabRef": "v.reiketi"
+        },
+        {
+          "t": "ateiti",
+          "lemma": "ateiti",
+          "pos": "VERB",
+          "ru": "прийти",
+          "vocabRef": "v.ateiti"
+        },
+        {
+          "t": "dar",
+          "lemma": "dar",
+          "pos": "ADV",
+          "ru": "ещё",
+          "vocabRef": "v.dar"
+        },
+        {
+          "t": "kartą",
+          "lemma": "kartas",
+          "pos": "NOUN",
+          "ru": "раз",
+          "case": "ACC",
+          "num": "SG",
+          "gender": "M"
+        },
+        {
+          "t": "?",
+          "pos": "PUNCT"
+        }
+      ]
+    },
+    {
+      "id": "s07.l10",
+      "speaker": "Gydytoja",
+      "lt": "Taip, jeigu po trijų dienų nebus geresnė savijauta.",
+      "ru": "Да, если через три дня самочувствие не станет лучше.",
+      "tokens": [
+        {
+          "t": "Taip",
+          "lemma": "taip",
+          "pos": "PART",
+          "ru": "да",
+          "vocabRef": "v.taip"
+        },
+        {
+          "t": ",",
+          "pos": "PUNCT"
+        },
+        {
+          "t": "jeigu",
+          "lemma": "jeigu",
+          "pos": "CONJ",
+          "ru": "если",
+          "vocabRef": "v.jeigu"
+        },
+        {
+          "t": "po",
+          "lemma": "po",
+          "pos": "PREP",
+          "ru": "через"
+        },
+        {
+          "t": "trijų",
+          "lemma": "trys",
+          "pos": "NUM",
+          "ru": "трёх",
+          "case": "GEN",
+          "vocabRef": "v.trys"
+        },
+        {
+          "t": "dienų",
+          "lemma": "diena",
+          "pos": "NOUN",
+          "ru": "дней",
+          "case": "GEN",
+          "num": "PL",
+          "gender": "F",
+          "vocabRef": "v.diena"
+        },
+        {
+          "t": "nebus",
+          "lemma": "nebūti",
+          "pos": "VERB",
+          "ru": "не будет",
+          "tense": "FUT",
+          "person": "3"
+        },
+        {
+          "t": "geresnė",
+          "lemma": "geresnis",
+          "pos": "ADJ",
+          "ru": "лучше",
+          "case": "NOM",
+          "num": "SG",
+          "gender": "F",
+          "vocabRef": "v.geresnis"
+        },
+        {
+          "t": "savijauta",
+          "lemma": "savijauta",
+          "pos": "NOUN",
+          "ru": "самочувствие",
+          "case": "NOM",
+          "num": "SG",
+          "gender": "F"
+        },
+        {
+          "t": ".",
+          "pos": "PUNCT"
+        }
+      ]
+    },
+    {
+      "id": "s07.l11",
+      "speaker": "Tomas",
+      "lt": "Ačiū labai, gydytoja!",
+      "ru": "Большое спасибо, доктор!",
+      "tokens": [
+        {
+          "t": "Ačiū",
+          "lemma": "ačiū",
+          "pos": "INTJ",
+          "ru": "спасибо",
+          "vocabRef": "v.aciu"
+        },
+        {
+          "t": "labai",
+          "lemma": "labai",
+          "pos": "ADV",
+          "ru": "очень",
+          "vocabRef": "v.labai"
+        },
+        {
+          "t": ",",
+          "pos": "PUNCT"
+        },
+        {
+          "t": "gydytoja",
+          "lemma": "gydytoja",
+          "pos": "NOUN",
+          "ru": "доктор",
+          "case": "VOC",
+          "num": "SG",
+          "gender": "F",
+          "vocabRef": "v.gydytoja"
+        },
+        {
+          "t": "!",
+          "pos": "PUNCT"
+        }
+      ]
+    },
+    {
+      "id": "s07.l12",
+      "speaker": "Gydytoja",
+      "lt": "Prašom ir būkite sveiki!",
+      "ru": "Пожалуйста и будьте здоровы!",
+      "tokens": [
+        {
+          "t": "Prašom",
+          "lemma": "prašom",
+          "pos": "INTJ",
+          "ru": "пожалуйста"
+        },
+        {
+          "t": "ir",
+          "lemma": "ir",
+          "pos": "CONJ",
+          "ru": "и",
+          "vocabRef": "v.ir"
+        },
+        {
+          "t": "būkite",
+          "lemma": "būti",
+          "pos": "VERB",
+          "ru": "будьте",
+          "vocabRef": "v.buti"
+        },
+        {
+          "t": "sveiki",
+          "lemma": "sveikas",
+          "pos": "ADJ",
+          "ru": "здоровы",
+          "case": "NOM",
+          "num": "PL",
+          "gender": "M",
+          "vocabRef": "v.sveikas"
+        },
+        {
+          "t": "!",
+          "pos": "PUNCT"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "s07.q1",
+      "ru": "Что болит у Томаса?",
+      "options": [
+        "Спина и нога",
+        "Голова и горло",
+        "Рука"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "s07.q2",
+      "ru": "Что советует пить врач?",
+      "options": [
+        "Кофе с молоком",
+        "Холодную воду",
+        "Тёплый травяной чай"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "s07.q3",
+      "ru": "Когда Томасу нужно прийти снова?",
+      "options": [
+        "Завтра утром",
+        "Через три дня, если не станет лучше",
+        "Через неделю"
+      ],
+      "correctIndex": 1
+    }
+  ]
+}

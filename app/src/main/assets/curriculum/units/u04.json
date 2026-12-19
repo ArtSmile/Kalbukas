@@ -1,0 +1,2096 @@
+{
+  "id": "u04",
+  "version": 1,
+  "order": 4,
+  "level": "A1",
+  "title": "Šeima ir diena",
+  "titleRu": "Семья, дом и распорядок дня",
+  "icon": "home",
+  "cheatSheet": {
+    "id": "u04.cs",
+    "pages": [
+      {
+        "title": "Kilmininkas — принадлежность и «нет кого/чего»",
+        "blocks": [
+          {
+            "type": "text",
+            "ru": "В литовском владелец всегда стоит в родительном падеже (Kilmininkas) ПЕРЕД предметом: mamos namas — «дом мамы», brolio kambarys — «комната брата»."
+          },
+          {
+            "type": "table",
+            "case": "GEN",
+            "header": [
+              "Vardininkas",
+              "Kilmininkas",
+              "Окончание"
+            ],
+            "rows": [
+              [
+                "mama",
+                "mamos",
+                "-a → -os"
+              ],
+              [
+                "tėvas",
+                "tėvo",
+                "-as → -o"
+              ],
+              [
+                "brolis",
+                "brolio",
+                "-is → -io"
+              ],
+              [
+                "sesė",
+                "sesės",
+                "-ė → -ės"
+              ],
+              [
+                "sūnus",
+                "sūnaus",
+                "-us → -aus"
+              ],
+              [
+                "sesuo",
+                "sesers",
+                "-uo → -ers"
+              ],
+              [
+                "duktė",
+                "dukters",
+                "-ė → -ers"
+              ]
+            ]
+          },
+          {
+            "type": "example",
+            "lt": "Tai mano brolio kambarys.",
+            "ru": "Это комната моего брата.",
+            "highlight": [
+              "brolio"
+            ]
+          },
+          {
+            "type": "example",
+            "lt": "Aš neturiu laiko.",
+            "ru": "У меня нет времени.",
+            "highlight": [
+              "laiko"
+            ]
+          },
+          {
+            "type": "tip",
+            "ru": "После отрицания (neturiu, nematau, nėra) всегда ставьте Kilmininkas вместо Galininkas!"
+          }
+        ]
+      },
+      {
+        "title": "Три спряжения глаголов и возвратные глаголы",
+        "blocks": [
+          {
+            "type": "text",
+            "ru": "В настоящем времени литовские глаголы делятся на три группы по окончанию 3-го лица: -a, -i, -o."
+          },
+          {
+            "type": "table",
+            "header": [
+              "Лицо",
+              "dirbti (-a)",
+              "mylėti (-i)",
+              "miegoti (-o)"
+            ],
+            "rows": [
+              [
+                "aš",
+                "dirbu",
+                "myliu",
+                "miegu"
+              ],
+              [
+                "tu",
+                "dirbi",
+                "myli",
+                "miegi"
+              ],
+              [
+                "jis / ji",
+                "dirba",
+                "myli",
+                "miega"
+              ],
+              [
+                "mes",
+                "dirbame",
+                "mylime",
+                "miegome"
+              ],
+              [
+                "jūs",
+                "dirbate",
+                "mylite",
+                "miegote"
+              ]
+            ]
+          },
+          {
+            "type": "example",
+            "lt": "Aš keliuosi septintą valandą.",
+            "ru": "Я встаю в семь часов.",
+            "highlight": [
+              "keliuosi"
+            ]
+          },
+          {
+            "type": "tip",
+            "ru": "Возвратные глаголы имеют -si на конце (keltis → aš keliuosi, tu keliesi, jis keliasi). В отрицании частица -si прыгает внутрь: nesikeliu!"
+          }
+        ]
+      },
+      {
+        "title": "Дни недели и время",
+        "blocks": [
+          {
+            "type": "text",
+            "ru": "Чтобы сказать «в понедельник», «в субботу», ставьте день недели в винительный падеж (Galininkas): pirmadienis → pirmadienį, šeštadienis → šeštadienį."
+          },
+          {
+            "type": "table",
+            "case": "ACC",
+            "header": [
+              "День",
+              "Когда?",
+              "Часть дня"
+            ],
+            "rows": [
+              [
+                "pirmadienis",
+                "pirmadienį",
+                "rytą (утром)"
+              ],
+              [
+                "antradienis",
+                "antradienį",
+                "dieną (днём)"
+              ],
+              [
+                "trečiadienis",
+                "trečiadienį",
+                "vakarą (вечером)"
+              ],
+              [
+                "ketvirtadienis",
+                "ketvirtadienį",
+                "naktį (ночью)"
+              ],
+              [
+                "penktadienis",
+                "penktadienį",
+                "rytoj (завтра)"
+              ],
+              [
+                "šeštadienis",
+                "šeštadienį",
+                "vakar (вчера)"
+              ],
+              [
+                "sekmadienis",
+                "sekmadienį",
+                "šiandien (сегодня)"
+              ]
+            ]
+          },
+          {
+            "type": "example",
+            "lt": "Sekmadienį mes aplankome mamą.",
+            "ru": "В воскресенье мы навещаем маму.",
+            "highlight": [
+              "Sekmadienį",
+              "mamą"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "vocabulary": [
+    {
+      "id": "v.seima",
+      "lt": "šeima",
+      "ru": "семья",
+      "pos": "NOUN",
+      "gender": "F",
+      "forms": {
+        "GEN.SG": "šeimos",
+        "ACC.SG": "šeimą",
+        "INS.SG": "šeima",
+        "LOC.SG": "šeimoje"
+      },
+      "example": {
+        "lt": "Mano šeima didelė.",
+        "ru": "Моя семья большая.",
+        "highlight": [
+          "šeima"
+        ]
+      }
+    },
+    {
+      "id": "v.mama",
+      "lt": "mama",
+      "ru": "мама",
+      "pos": "NOUN",
+      "gender": "F",
+      "forms": {
+        "GEN.SG": "mamos",
+        "DAT.SG": "mamai",
+        "ACC.SG": "mamą",
+        "INS.SG": "mama",
+        "VOC.SG": "mama"
+      },
+      "example": {
+        "lt": "Tai mano mama.",
+        "ru": "Это моя мама.",
+        "highlight": [
+          "mama"
+        ]
+      }
+    },
+    {
+      "id": "v.tevas",
+      "lt": "tėvas",
+      "ru": "отец, папа",
+      "pos": "NOUN",
+      "gender": "M",
+      "forms": {
+        "GEN.SG": "tėvo",
+        "DAT.SG": "tėvui",
+        "ACC.SG": "tėvą",
+        "NOM.PL": "tėvai"
+      },
+      "example": {
+        "lt": "Mano tėvas dirba banke.",
+        "ru": "Мой отец работает в банке.",
+        "highlight": [
+          "tėvas"
+        ]
+      }
+    },
+    {
+      "id": "v.brolis",
+      "lt": "brolis",
+      "ru": "брат",
+      "pos": "NOUN",
+      "gender": "M",
+      "forms": {
+        "GEN.SG": "brolio",
+        "DAT.SG": "broliui",
+        "ACC.SG": "brolį",
+        "VOC.SG": "broli"
+      },
+      "example": {
+        "lt": "Mano brolis gyvena Kaune.",
+        "ru": "Мой брат живёт в Каунасе.",
+        "highlight": [
+          "brolis"
+        ]
+      }
+    },
+    {
+      "id": "v.sesuo",
+      "lt": "sesuo",
+      "ru": "сестра",
+      "pos": "NOUN",
+      "gender": "F",
+      "forms": {
+        "GEN.SG": "sesers",
+        "DAT.SG": "seseriai",
+        "ACC.SG": "seserį",
+        "INS.SG": "seserimi",
+        "VOC.SG": "seserie"
+      },
+      "example": {
+        "lt": "Mano sesuo yra studentė.",
+        "ru": "Моя сестра — студентка.",
+        "highlight": [
+          "sesuo"
+        ]
+      }
+    },
+    {
+      "id": "v.sunus",
+      "lt": "sūnus",
+      "ru": "сын",
+      "pos": "NOUN",
+      "gender": "M",
+      "forms": {
+        "GEN.SG": "sūnaus",
+        "DAT.SG": "sūnui",
+        "ACC.SG": "sūnų",
+        "VOC.SG": "sūnau"
+      },
+      "example": {
+        "lt": "Jų sūnus jau didelis.",
+        "ru": "Их сын уже большой.",
+        "highlight": [
+          "sūnus"
+        ]
+      }
+    },
+    {
+      "id": "v.dukte",
+      "lt": "duktė",
+      "ru": "дочь",
+      "pos": "NOUN",
+      "gender": "F",
+      "forms": {
+        "GEN.SG": "dukters",
+        "DAT.SG": "dukteriai",
+        "ACC.SG": "dukterį"
+      },
+      "example": {
+        "lt": "Jų duktė eina į mokyklą.",
+        "ru": "Их дочь ходит в школу.",
+        "highlight": [
+          "duktė"
+        ]
+      }
+    },
+    {
+      "id": "v.vyras",
+      "lt": "vyras",
+      "ru": "муж; мужчина",
+      "pos": "NOUN",
+      "gender": "M",
+      "forms": {
+        "GEN.SG": "vyro",
+        "DAT.SG": "vyrui",
+        "ACC.SG": "vyrą",
+        "INS.SG": "vyru"
+      },
+      "example": {
+        "lt": "Mano vyras labai geras.",
+        "ru": "Мой муж очень добрый.",
+        "highlight": [
+          "vyras"
+        ]
+      }
+    },
+    {
+      "id": "v.zmona",
+      "lt": "žmona",
+      "ru": "жена",
+      "pos": "NOUN",
+      "gender": "F",
+      "forms": {
+        "GEN.SG": "žmonos",
+        "DAT.SG": "žmonai",
+        "ACC.SG": "žmoną",
+        "INS.SG": "žmona"
+      },
+      "example": {
+        "lt": "Čia mano žmona.",
+        "ru": "Здесь моя жена.",
+        "highlight": [
+          "žmona"
+        ]
+      }
+    },
+    {
+      "id": "v.vaikas",
+      "lt": "vaikas",
+      "ru": "ребёнок",
+      "pos": "NOUN",
+      "gender": "M",
+      "forms": {
+        "GEN.SG": "vaiko",
+        "NOM.PL": "vaikai",
+        "GEN.PL": "vaikų",
+        "DAT.PL": "vaikams"
+      },
+      "example": {
+        "lt": "Vaikas žaidžia parke.",
+        "ru": "Ребёнок играет в парке.",
+        "highlight": [
+          "Vaikas"
+        ]
+      }
+    },
+    {
+      "id": "v.draugas",
+      "lt": "draugas",
+      "ru": "друг",
+      "pos": "NOUN",
+      "gender": "M",
+      "forms": {
+        "GEN.SG": "draugo",
+        "DAT.SG": "draugui",
+        "ACC.SG": "draugą",
+        "NOM.PL": "draugai"
+      },
+      "example": {
+        "lt": "Aš einu pas draugą.",
+        "ru": "Я иду к другу.",
+        "highlight": [
+          "draugą"
+        ]
+      }
+    },
+    {
+      "id": "v.tureti",
+      "lt": "turėti",
+      "ru": "иметь",
+      "pos": "VERB",
+      "forms": {
+        "PRES.1": "turiu",
+        "PRES.2": "turi",
+        "PRES.3": "turi",
+        "PAST.1": "turėjau"
+      },
+      "example": {
+        "lt": "Aš turiu brolį ir seserį.",
+        "ru": "У меня есть брат и сестра.",
+        "highlight": [
+          "turiu"
+        ]
+      }
+    },
+    {
+      "id": "v.butas",
+      "lt": "butas",
+      "ru": "квартира",
+      "pos": "NOUN",
+      "gender": "M",
+      "forms": {
+        "GEN.SG": "buto",
+        "ACC.SG": "butą",
+        "LOC.SG": "bute"
+      },
+      "example": {
+        "lt": "Mes gyvename naujame bute.",
+        "ru": "Мы живём в новой квартире.",
+        "highlight": [
+          "bute"
+        ]
+      }
+    },
+    {
+      "id": "v.kambarys",
+      "lt": "kambarys",
+      "ru": "комната",
+      "pos": "NOUN",
+      "gender": "M",
+      "forms": {
+        "GEN.SG": "kambario",
+        "ACC.SG": "kambarį",
+        "LOC.SG": "kambaryje",
+        "NOM.PL": "kambariai"
+      },
+      "example": {
+        "lt": "Šis kambarys šviesus.",
+        "ru": "Эта комната светлая.",
+        "highlight": [
+          "kambarys"
+        ]
+      }
+    },
+    {
+      "id": "v.virtuve",
+      "lt": "virtuvė",
+      "ru": "кухня",
+      "pos": "NOUN",
+      "gender": "F",
+      "forms": {
+        "GEN.SG": "virtuvės",
+        "ACC.SG": "virtuvę",
+        "LOC.SG": "virtuvėje"
+      },
+      "example": {
+        "lt": "Mama yra virtuvėje.",
+        "ru": "Мама на кухне.",
+        "highlight": [
+          "virtuvėje"
+        ]
+      }
+    },
+    {
+      "id": "v.vonios_kambarys",
+      "lt": "vonios kambarys",
+      "ru": "ванная комната",
+      "pos": "NOUN",
+      "gender": "M",
+      "forms": {
+        "LOC.SG": "vonios kambaryje"
+      },
+      "example": {
+        "lt": "Vonios kambarys yra dešinėje.",
+        "ru": "Ванная комната справа.",
+        "highlight": [
+          "Vonios kambarys"
+        ]
+      }
+    },
+    {
+      "id": "v.stalas",
+      "lt": "stalas",
+      "ru": "стол",
+      "pos": "NOUN",
+      "gender": "M",
+      "forms": {
+        "GEN.SG": "stalo",
+        "ACC.SG": "stalą",
+        "LOC.SG": "stale"
+      },
+      "example": {
+        "lt": "Knyga yra ant stalo.",
+        "ru": "Книга на столе.",
+        "highlight": [
+          "stalo"
+        ]
+      }
+    },
+    {
+      "id": "v.kede",
+      "lt": "kėdė",
+      "ru": "стул",
+      "pos": "NOUN",
+      "gender": "F",
+      "forms": {
+        "GEN.SG": "kėdės",
+        "ACC.SG": "kėdę",
+        "NOM.PL": "kėdės"
+      },
+      "example": {
+        "lt": "Prašom sėsti ant kėdės.",
+        "ru": "Садитесь, пожалуйста, на стул.",
+        "highlight": [
+          "kėdės"
+        ]
+      }
+    },
+    {
+      "id": "v.lova",
+      "lt": "lova",
+      "ru": "кровать",
+      "pos": "NOUN",
+      "gender": "F",
+      "forms": {
+        "GEN.SG": "lovos",
+        "ACC.SG": "lovą",
+        "LOC.SG": "lovoje"
+      },
+      "example": {
+        "lt": "Mano lova labai patogi.",
+        "ru": "Моя кровать очень удобная.",
+        "highlight": [
+          "lova"
+        ]
+      }
+    },
+    {
+      "id": "v.langas",
+      "lt": "langas",
+      "ru": "окно",
+      "pos": "NOUN",
+      "gender": "M",
+      "forms": {
+        "GEN.SG": "lango",
+        "ACC.SG": "langą",
+        "NOM.PL": "langai"
+      },
+      "example": {
+        "lt": "Sėdžiu prie lango.",
+        "ru": "Я сижу у окна.",
+        "highlight": [
+          "lango"
+        ]
+      }
+    },
+    {
+      "id": "v.durys",
+      "lt": "durys",
+      "ru": "дверь, двери",
+      "pos": "NOUN",
+      "gender": "F",
+      "forms": {
+        "GEN.PL": "durų",
+        "ACC.PL": "duris",
+        "LOC.PL": "duryse"
+      },
+      "example": {
+        "lt": "Uždarykite duris, prašom.",
+        "ru": "Закройте дверь, пожалуйста.",
+        "highlight": [
+          "duris"
+        ]
+      }
+    },
+    {
+      "id": "v.didelis",
+      "lt": "didelis",
+      "ru": "большой",
+      "pos": "ADJ",
+      "gender": "M",
+      "forms": {
+        "F": "didelė",
+        "GEN.SG.M": "didelio",
+        "ACC.SG.M": "didelį",
+        "ACC.SG.F": "didelę"
+      },
+      "example": {
+        "lt": "Čia didelis kambarys.",
+        "ru": "Здесь большая комната.",
+        "highlight": [
+          "didelis"
+        ]
+      }
+    },
+    {
+      "id": "v.mazas",
+      "lt": "mažas",
+      "ru": "маленький",
+      "pos": "ADJ",
+      "gender": "M",
+      "forms": {
+        "F": "maža",
+        "ACC.SG.M": "mažą",
+        "ACC.SG.F": "mažą"
+      },
+      "example": {
+        "lt": "Tai mažas butas.",
+        "ru": "Это маленькая квартира.",
+        "highlight": [
+          "mažas"
+        ]
+      }
+    },
+    {
+      "id": "v.jaukus",
+      "lt": "jaukus",
+      "ru": "уютный",
+      "pos": "ADJ",
+      "gender": "M",
+      "forms": {
+        "F": "jauki",
+        "NOM.PL.M": "jaukūs"
+      },
+      "example": {
+        "lt": "Mūsų namai labai jaukūs.",
+        "ru": "Наш дом очень уютный.",
+        "highlight": [
+          "jaukūs"
+        ]
+      }
+    },
+    {
+      "id": "v.keltis",
+      "lt": "keltis",
+      "ru": "вставать, просыпаться",
+      "pos": "VERB",
+      "forms": {
+        "PRES.1": "keliuosi",
+        "PRES.2": "keliesi",
+        "PRES.3": "keliasi"
+      },
+      "example": {
+        "lt": "Aš keliuosi anksti ryte.",
+        "ru": "Я встаю рано утром.",
+        "highlight": [
+          "keliuosi"
+        ]
+      }
+    },
+    {
+      "id": "v.pusryciauti",
+      "lt": "pusryčiauti",
+      "ru": "завтракать",
+      "pos": "VERB",
+      "forms": {
+        "PRES.1": "pusryčiauju",
+        "PRES.2": "pusryčiauji",
+        "PRES.3": "pusryčiauja"
+      },
+      "example": {
+        "lt": "Mes pusryčiaujame virtuvėje.",
+        "ru": "Мы завтракаем на кухне.",
+        "highlight": [
+          "pusryčiaujame"
+        ]
+      }
+    },
+    {
+      "id": "v.dirbti",
+      "lt": "dirbti",
+      "ru": "работать",
+      "pos": "VERB",
+      "forms": {
+        "PRES.1": "dirbu",
+        "PRES.2": "dirbi",
+        "PRES.3": "dirba",
+        "PAST.1": "dirbau"
+      },
+      "example": {
+        "lt": "Aš dirbu biure.",
+        "ru": "Я работаю в офисе.",
+        "highlight": [
+          "dirbu"
+        ]
+      }
+    },
+    {
+      "id": "v.pietauti",
+      "lt": "pietauti",
+      "ru": "обедать",
+      "pos": "VERB",
+      "forms": {
+        "PRES.1": "pietauju",
+        "PRES.2": "pietauji",
+        "PRES.3": "pietauja"
+      },
+      "example": {
+        "lt": "Kur tu pietauji?",
+        "ru": "Где ты обедаешь?",
+        "highlight": [
+          "pietauji"
+        ]
+      }
+    },
+    {
+      "id": "v.vakarieniauti",
+      "lt": "vakarieniauti",
+      "ru": "ужинать",
+      "pos": "VERB",
+      "forms": {
+        "PRES.1": "vakarieniauju",
+        "PRES.2": "vakarieniauji",
+        "PRES.3": "vakarieniauja"
+      },
+      "example": {
+        "lt": "Šeima vakarieniauja kartu.",
+        "ru": "Семья ужинает вместе.",
+        "highlight": [
+          "vakarieniauja"
+        ]
+      }
+    },
+    {
+      "id": "v.miegoti",
+      "lt": "miegoti",
+      "ru": "спать",
+      "pos": "VERB",
+      "forms": {
+        "PRES.1": "miegu",
+        "PRES.2": "miegi",
+        "PRES.3": "miega"
+      },
+      "example": {
+        "lt": "Vaikas jau miega.",
+        "ru": "Ребёнок уже спит.",
+        "highlight": [
+          "miega"
+        ]
+      }
+    },
+    {
+      "id": "v.skambinti",
+      "lt": "skambinti",
+      "ru": "звонить",
+      "pos": "VERB",
+      "forms": {
+        "PRES.1": "skambinu",
+        "PRES.3": "skambina"
+      },
+      "example": {
+        "lt": "Aš skambinu mamai.",
+        "ru": "Я звоню маме.",
+        "highlight": [
+          "skambinu"
+        ]
+      }
+    },
+    {
+      "id": "v.rasyti",
+      "lt": "rašyti",
+      "ru": "писать",
+      "pos": "VERB",
+      "forms": {
+        "PRES.1": "rašau",
+        "PRES.2": "rašai",
+        "PRES.3": "rašo",
+        "PAST.1": "rašiau"
+      },
+      "example": {
+        "lt": "Ji rašo laišką.",
+        "ru": "Она пишет письмо.",
+        "highlight": [
+          "rašo"
+        ]
+      }
+    },
+    {
+      "id": "v.skaityti",
+      "lt": "skaityti",
+      "ru": "читать",
+      "pos": "VERB",
+      "forms": {
+        "PRES.1": "skaitau",
+        "PRES.2": "skaitai",
+        "PRES.3": "skaito",
+        "PAST.1": "skaičiau"
+      },
+      "example": {
+        "lt": "Brolis skaito knygą.",
+        "ru": "Брат читает книгу.",
+        "highlight": [
+          "skaito"
+        ]
+      }
+    },
+    {
+      "id": "v.knyga",
+      "lt": "knyga",
+      "ru": "книга",
+      "pos": "NOUN",
+      "gender": "F",
+      "forms": {
+        "GEN.SG": "knygos",
+        "ACC.SG": "knygą",
+        "NOM.PL": "knygos"
+      },
+      "example": {
+        "lt": "Skaitau įdomią knygą.",
+        "ru": "Я читаю интересную книгу.",
+        "highlight": [
+          "knygą"
+        ]
+      }
+    },
+    {
+      "id": "v.anksti",
+      "lt": "anksti",
+      "ru": "рано",
+      "pos": "ADV",
+      "example": {
+        "lt": "Šiandien kėliausi anksti.",
+        "ru": "Сегодня я встал рано.",
+        "highlight": [
+          "anksti"
+        ]
+      }
+    },
+    {
+      "id": "v.velai",
+      "lt": "vėlai",
+      "ru": "поздно",
+      "pos": "ADV",
+      "example": {
+        "lt": "Nenoriu eiti miegoti vėlai.",
+        "ru": "Не хочу ложиться спать поздно.",
+        "highlight": [
+          "vėlai"
+        ]
+      }
+    },
+    {
+      "id": "v.daznai",
+      "lt": "dažnai",
+      "ru": "часто",
+      "pos": "ADV",
+      "example": {
+        "lt": "Mes dažnai susitinkame.",
+        "ru": "Мы часто встречаемся.",
+        "highlight": [
+          "dažnai"
+        ]
+      }
+    },
+    {
+      "id": "v.pirmadienis",
+      "lt": "pirmadienis",
+      "ru": "понедельник",
+      "pos": "NOUN",
+      "gender": "M",
+      "forms": {
+        "GEN.SG": "pirmadienio",
+        "ACC.SG": "pirmadienį"
+      },
+      "example": {
+        "lt": "Pirmadienį dirbu namuose.",
+        "ru": "В понедельник работаю дома.",
+        "highlight": [
+          "Pirmadienį"
+        ]
+      }
+    },
+    {
+      "id": "v.antradienis",
+      "lt": "antradienis",
+      "ru": "вторник",
+      "pos": "NOUN",
+      "gender": "M",
+      "forms": {
+        "ACC.SG": "antradienį"
+      },
+      "example": {
+        "lt": "Antradienį einu į paskaitą.",
+        "ru": "Во вторник иду на лекцию.",
+        "highlight": [
+          "Antradienį"
+        ]
+      }
+    },
+    {
+      "id": "v.treciadienis",
+      "lt": "trečiadienis",
+      "ru": "среда",
+      "pos": "NOUN",
+      "gender": "M",
+      "forms": {
+        "ACC.SG": "trečiadienį"
+      },
+      "example": {
+        "lt": "Trečiadienį turime susitikimą.",
+        "ru": "В среду у нас встреча.",
+        "highlight": [
+          "Trečiadienį"
+        ]
+      }
+    },
+    {
+      "id": "v.ketvirtadienis",
+      "lt": "ketvirtadienis",
+      "ru": "четверг",
+      "pos": "NOUN",
+      "gender": "M",
+      "forms": {
+        "ACC.SG": "ketvirtadienį"
+      },
+      "example": {
+        "lt": "Ketvirtadienį lankau sporto salę.",
+        "ru": "В четверг хожу в спортзал.",
+        "highlight": [
+          "Ketvirtadienį"
+        ]
+      }
+    },
+    {
+      "id": "v.penktadienis",
+      "lt": "penktadienis",
+      "ru": "пятница",
+      "pos": "NOUN",
+      "gender": "M",
+      "forms": {
+        "ACC.SG": "penktadienį"
+      },
+      "example": {
+        "lt": "Penktadienį einame į kavinę.",
+        "ru": "В пятницу идём в кафе.",
+        "highlight": [
+          "Penktadienį"
+        ]
+      }
+    },
+    {
+      "id": "v.sestadienis",
+      "lt": "šeštadienis",
+      "ru": "суббота",
+      "pos": "NOUN",
+      "gender": "M",
+      "forms": {
+        "ACC.SG": "šeštadienį"
+      },
+      "example": {
+        "lt": "Šeštadienį einu į turgų.",
+        "ru": "В субботу иду на рынок.",
+        "highlight": [
+          "Šeštadienį"
+        ]
+      }
+    },
+    {
+      "id": "v.sekmadienis",
+      "lt": "sekmadienis",
+      "ru": "воскресенье",
+      "pos": "NOUN",
+      "gender": "M",
+      "forms": {
+        "ACC.SG": "sekmadienį"
+      },
+      "example": {
+        "lt": "Sekmadienį ilsiuosi namuose.",
+        "ru": "В воскресенье отдыхаю дома.",
+        "highlight": [
+          "Sekmadienį"
+        ]
+      }
+    },
+    {
+      "id": "v.savaite",
+      "lt": "savaitė",
+      "ru": "неделя",
+      "pos": "NOUN",
+      "gender": "F",
+      "forms": {
+        "GEN.SG": "savaitės",
+        "ACC.SG": "savaitę"
+      },
+      "example": {
+        "lt": "Savaitė turi septynias dienas.",
+        "ru": "В неделе семь дней.",
+        "highlight": [
+          "Savaitė"
+        ]
+      }
+    },
+    {
+      "id": "v.siandien",
+      "lt": "šiandien",
+      "ru": "сегодня",
+      "pos": "ADV",
+      "example": {
+        "lt": "Šiandien gera diena.",
+        "ru": "Сегодня хороший день.",
+        "highlight": [
+          "Šiandien"
+        ]
+      }
+    },
+    {
+      "id": "v.rytoj",
+      "lt": "rytoj",
+      "ru": "завтра",
+      "pos": "ADV",
+      "example": {
+        "lt": "Rytoj eisiu į darbą.",
+        "ru": "Завтра я пойду на работу.",
+        "highlight": [
+          "Rytoj"
+        ]
+      }
+    },
+    {
+      "id": "v.vakar",
+      "lt": "vakar",
+      "ru": "вчера",
+      "pos": "ADV",
+      "example": {
+        "lt": "Vakar buvau pas mamą.",
+        "ru": "Вчера я был у мамы.",
+        "highlight": [
+          "Vakar"
+        ]
+      }
+    },
+    {
+      "id": "v.valanda",
+      "lt": "valanda",
+      "ru": "час",
+      "pos": "NOUN",
+      "gender": "F",
+      "forms": {
+        "GEN.SG": "valandos",
+        "ACC.SG": "valandą",
+        "GEN.PL": "valandų"
+      },
+      "example": {
+        "lt": "Susitinkame aštuntą valandą.",
+        "ru": "Встречаемся в восемь часов.",
+        "highlight": [
+          "valandą"
+        ]
+      }
+    },
+    {
+      "id": "p.kiek_valandu",
+      "lt": "Kiek dabar valandų?",
+      "ru": "Который сейчас час?",
+      "pos": "INTJ",
+      "example": {
+        "lt": "Atsiprašau, kiek dabar valandų?",
+        "ru": "Извините, который сейчас час?",
+        "highlight": [
+          "kiek dabar valandų"
+        ]
+      }
+    }
+  ],
+  "lessons": [
+    {
+      "id": "u04.l01",
+      "order": 1,
+      "title": "Mano šeima",
+      "titleRu": "Моя семья",
+      "newVocab": [
+        "v.seima",
+        "v.mama",
+        "v.tevas",
+        "v.brolis",
+        "v.sesuo",
+        "v.sunus",
+        "v.dukte",
+        "v.vyras",
+        "v.zmona",
+        "v.vaikas",
+        "v.draugas",
+        "v.tureti"
+      ],
+      "exercises": [
+        {
+          "id": "u04.l01.e01",
+          "type": "match_pairs",
+          "kind": "LT_RU",
+          "pairs": [
+            [
+              "šeima",
+              "семья"
+            ],
+            [
+              "mama",
+              "мама"
+            ],
+            [
+              "tėvas",
+              "отец"
+            ],
+            [
+              "brolis",
+              "брат"
+            ],
+            [
+              "sesuo",
+              "сестра"
+            ]
+          ],
+          "vocabRefs": [
+            "v.seima",
+            "v.mama",
+            "v.tevas",
+            "v.brolis",
+            "v.sesuo"
+          ]
+        },
+        {
+          "id": "u04.l01.e02",
+          "type": "match_pairs",
+          "kind": "LT_RU",
+          "pairs": [
+            [
+              "sūnus",
+              "сын"
+            ],
+            [
+              "duktė",
+              "дочь"
+            ],
+            [
+              "vyras",
+              "муж"
+            ],
+            [
+              "žmona",
+              "жена"
+            ],
+            [
+              "vaikas",
+              "ребёнок"
+            ]
+          ],
+          "vocabRefs": [
+            "v.sunus",
+            "v.dukte",
+            "v.vyras",
+            "v.zmona",
+            "v.vaikas"
+          ]
+        },
+        {
+          "id": "u04.l01.e03",
+          "type": "word_bank",
+          "direction": "RU_LT",
+          "prompt": "У меня есть брат и сестра.",
+          "answer": [
+            "Aš",
+            "turiu",
+            "brolį",
+            "ir",
+            "seserį"
+          ],
+          "distractors": [
+            "brolis",
+            "sesuo",
+            "namas"
+          ],
+          "vocabRefs": [
+            "v.tureti",
+            "v.brolis",
+            "v.sesuo"
+          ]
+        },
+        {
+          "id": "u04.l01.e04",
+          "type": "cloze",
+          "lt": "Tai mano ___ namas.",
+          "ru": "Это дом моей мамы.",
+          "accepted": [
+            "mamos"
+          ],
+          "grammarTag": "GEN.SG",
+          "vocabRefs": [
+            "v.mama"
+          ],
+          "options": [
+            "mama",
+            "mamos",
+            "mamą"
+          ],
+          "hint": "владелец → Kilmininkas (-a → -os)"
+        },
+        {
+          "id": "u04.l01.e05",
+          "type": "cloze",
+          "lt": "Aš neturiu ___.",
+          "ru": "У меня нет брата.",
+          "accepted": [
+            "brolio"
+          ],
+          "grammarTag": "GEN.SG",
+          "vocabRefs": [
+            "v.brolis",
+            "v.tureti"
+          ],
+          "options": [
+            "brolis",
+            "brolį",
+            "brolio"
+          ],
+          "hint": "после отрицания → Kilmininkas"
+        },
+        {
+          "id": "u04.l01.e06",
+          "type": "translate",
+          "direction": "RU_LT",
+          "prompt": "Моя семья большая.",
+          "accepted": [
+            "Mano šeima didelė.",
+            "Mano šeima yra didelė."
+          ],
+          "vocabRefs": [
+            "v.seima"
+          ]
+        },
+        {
+          "id": "u04.l01.e07",
+          "type": "listen",
+          "mode": "assemble",
+          "lt": "Jų sūnus ir duktė yra čia.",
+          "ru": "Их сын и дочь здесь.",
+          "accepted": [
+            "Jų sūnus ir duktė yra čia."
+          ],
+          "vocabRefs": [
+            "v.sunus",
+            "v.dukte"
+          ]
+        },
+        {
+          "id": "u04.l01.e08",
+          "type": "word_bank",
+          "direction": "LT_RU",
+          "prompt": "Mano tėvas ir draugas eina į parką.",
+          "answer": [
+            "Мой",
+            "отец",
+            "и",
+            "друг",
+            "идут",
+            "в",
+            "парк"
+          ],
+          "distractors": [
+            "сын",
+            "ребёнок",
+            "жена"
+          ],
+          "vocabRefs": [
+            "v.tevas",
+            "v.draugas"
+          ]
+        },
+        {
+          "id": "u04.l01.e09",
+          "type": "dialogue_choice",
+          "situation": "MEETING",
+          "context": [
+            {
+              "speaker": "Rūta",
+              "lt": "Kas šis vaikas ir ši moteris?",
+              "ru": "Кто этот ребёнок и эта женщина?"
+            }
+          ],
+          "options": [
+            {
+              "lt": "Tai mano vyras, žmona ir vaikas.",
+              "ru": "Это мой муж, жена и ребёнок.",
+              "correct": false,
+              "why": "Нельзя представить сразу мужа и жену об одном человеке."
+            },
+            {
+              "lt": "Tai mano žmona ir mūsų vaikas.",
+              "ru": "Это моя жена и наш ребёнок.",
+              "correct": true
+            },
+            {
+              "lt": "Tai mano draugas, jis sėdi kavinėje.",
+              "ru": "Это мой друг, он сидит в кафе.",
+              "correct": false,
+              "why": "На вопрос о женщине и ребёнке это не отвечает."
+            }
+          ],
+          "vocabRefs": [
+            "v.zmona",
+            "v.vaikas",
+            "v.vyras",
+            "v.draugas"
+          ]
+        },
+        {
+          "id": "u04.l01.e10",
+          "type": "shadowing",
+          "lt": "Aš myliu savo šeimą.",
+          "ru": "Я люблю свою семью.",
+          "vocabRefs": [
+            "v.seima",
+            "v.tureti"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u04.l02",
+      "order": 2,
+      "title": "Namai ir kambariai",
+      "titleRu": "Дом и комнаты",
+      "newVocab": [
+        "v.butas",
+        "v.kambarys",
+        "v.virtuve",
+        "v.vonios_kambarys",
+        "v.stalas",
+        "v.kede",
+        "v.lova",
+        "v.langas",
+        "v.durys",
+        "v.didelis",
+        "v.mazas",
+        "v.jaukus"
+      ],
+      "exercises": [
+        {
+          "id": "u04.l02.e01",
+          "type": "match_pairs",
+          "kind": "LT_RU",
+          "pairs": [
+            [
+              "butas",
+              "квартира"
+            ],
+            [
+              "kambarys",
+              "комната"
+            ],
+            [
+              "virtuvė",
+              "кухня"
+            ],
+            [
+              "stalas",
+              "стол"
+            ],
+            [
+              "kėdė",
+              "стул"
+            ]
+          ],
+          "vocabRefs": [
+            "v.butas",
+            "v.kambarys",
+            "v.virtuve",
+            "v.stalas",
+            "v.kede"
+          ]
+        },
+        {
+          "id": "u04.l02.e02",
+          "type": "match_pairs",
+          "kind": "LT_RU",
+          "pairs": [
+            [
+              "lova",
+              "кровать"
+            ],
+            [
+              "langas",
+              "окно"
+            ],
+            [
+              "durys",
+              "дверь"
+            ],
+            [
+              "didelis",
+              "большой"
+            ],
+            [
+              "mažas",
+              "маленький"
+            ]
+          ],
+          "vocabRefs": [
+            "v.lova",
+            "v.langas",
+            "v.durys",
+            "v.didelis",
+            "v.mazas"
+          ]
+        },
+        {
+          "id": "u04.l02.e03",
+          "type": "cloze",
+          "lt": "Mama yra ___.",
+          "ru": "Мама на кухне.",
+          "accepted": [
+            "virtuvėje"
+          ],
+          "grammarTag": "LOC.SG",
+          "vocabRefs": [
+            "v.virtuve"
+          ],
+          "options": [
+            "virtuvė",
+            "virtuvę",
+            "virtuvėje"
+          ],
+          "hint": "где? → Vietininkas (-ė → -ėje)"
+        },
+        {
+          "id": "u04.l02.e04",
+          "type": "cloze",
+          "lt": "Kava yra ant ___.",
+          "ru": "Кофе на столе.",
+          "accepted": [
+            "stalo"
+          ],
+          "grammarTag": "GEN.SG",
+          "vocabRefs": [
+            "v.stalas"
+          ],
+          "options": [
+            "stalas",
+            "stalo",
+            "stalą"
+          ],
+          "hint": "после предлога ant → Kilmininkas"
+        },
+        {
+          "id": "u04.l02.e05",
+          "type": "word_bank",
+          "direction": "RU_LT",
+          "prompt": "Это большая и уютная квартира.",
+          "answer": [
+            "Tai",
+            "didelis",
+            "ir",
+            "jaukus",
+            "butas"
+          ],
+          "distractors": [
+            "mažas",
+            "kambarys",
+            "lova"
+          ],
+          "vocabRefs": [
+            "v.didelis",
+            "v.jaukus",
+            "v.butas"
+          ]
+        },
+        {
+          "id": "u04.l02.e06",
+          "type": "listen",
+          "mode": "type",
+          "lt": "Vonios kambarys yra dešinėje.",
+          "ru": "Ванная комната справа.",
+          "accepted": [
+            "Vonios kambarys yra dešinėje."
+          ],
+          "vocabRefs": [
+            "v.vonios_kambarys",
+            "v.kambarys"
+          ]
+        },
+        {
+          "id": "u04.l02.e07",
+          "type": "translate",
+          "direction": "RU_LT",
+          "prompt": "Маленький дом очень уютный.",
+          "accepted": [
+            "Mažas namas labai jaukus.",
+            "Mažas namas yra labai jaukus."
+          ],
+          "vocabRefs": [
+            "v.mazas",
+            "v.jaukus"
+          ]
+        },
+        {
+          "id": "u04.l02.e08",
+          "type": "cloze",
+          "lt": "Mes gyvename naujame ___.",
+          "ru": "Мы живём в новой квартире.",
+          "accepted": [
+            "bute"
+          ],
+          "grammarTag": "LOC.SG",
+          "vocabRefs": [
+            "v.butas"
+          ],
+          "options": [
+            "butas",
+            "butą",
+            "bute"
+          ],
+          "hint": "где? → Vietininkas (-as → -e)"
+        },
+        {
+          "id": "u04.l02.e09",
+          "type": "dialogue_choice",
+          "situation": "HOME",
+          "context": [
+            {
+              "speaker": "Mama",
+              "lt": "Kur yra lova ir nauja kėdė?",
+              "ru": "Где кровать и новый стул?"
+            }
+          ],
+          "options": [
+            {
+              "lt": "Lova yra prie lango, o kėdė prie durų.",
+              "ru": "Кровать у окна, а стул у двери.",
+              "correct": true
+            },
+            {
+              "lt": "Aš geriu kavą virtuvėje.",
+              "ru": "Я пью кофе на кухне.",
+              "correct": false,
+              "why": "Не отвечает на вопрос о мебели."
+            },
+            {
+              "lt": "Vonios kambarys yra mažas.",
+              "ru": "Ванная маленькая.",
+              "correct": false,
+              "why": "Не сказано, где кровать и стул."
+            }
+          ],
+          "vocabRefs": [
+            "v.lova",
+            "v.kede",
+            "v.langas",
+            "v.durys",
+            "v.vonios_kambarys"
+          ]
+        },
+        {
+          "id": "u04.l02.e10",
+          "type": "shadowing",
+          "lt": "Uždarykite duris, prašom.",
+          "ru": "Закройте дверь, пожалуйста.",
+          "vocabRefs": [
+            "v.durys",
+            "v.langas"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u04.l03",
+      "order": 3,
+      "title": "Mano diena",
+      "titleRu": "Мой день",
+      "newVocab": [
+        "v.keltis",
+        "v.pusryciauti",
+        "v.dirbti",
+        "v.pietauti",
+        "v.vakarieniauti",
+        "v.miegoti",
+        "v.skambinti",
+        "v.rasyti",
+        "v.skaityti",
+        "v.knyga",
+        "v.anksti",
+        "v.velai",
+        "v.daznai"
+      ],
+      "exercises": [
+        {
+          "id": "u04.l03.e01",
+          "type": "match_pairs",
+          "kind": "LT_RU",
+          "pairs": [
+            [
+              "keltis",
+              "вставать"
+            ],
+            [
+              "pusryčiauti",
+              "завтракать"
+            ],
+            [
+              "dirbti",
+              "работать"
+            ],
+            [
+              "pietauti",
+              "обедать"
+            ],
+            [
+              "miegoti",
+              "спать"
+            ]
+          ],
+          "vocabRefs": [
+            "v.keltis",
+            "v.pusryciauti",
+            "v.dirbti",
+            "v.pietauti",
+            "v.miegoti"
+          ]
+        },
+        {
+          "id": "u04.l03.e02",
+          "type": "match_pairs",
+          "kind": "LT_RU",
+          "pairs": [
+            [
+              "vakarieniauti",
+              "ужинать"
+            ],
+            [
+              "skambinti",
+              "звонить"
+            ],
+            [
+              "rašyti",
+              "писать"
+            ],
+            [
+              "skaityti",
+              "читать"
+            ],
+            [
+              "knyga",
+              "книга"
+            ]
+          ],
+          "vocabRefs": [
+            "v.vakarieniauti",
+            "v.skambinti",
+            "v.rasyti",
+            "v.skaityti",
+            "v.knyga"
+          ]
+        },
+        {
+          "id": "u04.l03.e03",
+          "type": "cloze",
+          "lt": "Aš ___ anksti ryte.",
+          "ru": "Я встаю рано утром.",
+          "accepted": [
+            "keliuosi"
+          ],
+          "grammarTag": "VERB",
+          "vocabRefs": [
+            "v.keltis",
+            "v.anksti"
+          ],
+          "options": [
+            "keliuosi",
+            "keliasi",
+            "keltis"
+          ],
+          "hint": "aš + keltis (-si на конце)"
+        },
+        {
+          "id": "u04.l03.e04",
+          "type": "cloze",
+          "lt": "Brolis skaito įdomią ___.",
+          "ru": "Брат читает интересную книгу.",
+          "accepted": [
+            "knygą"
+          ],
+          "grammarTag": "ACC.SG",
+          "vocabRefs": [
+            "v.knyga",
+            "v.skaityti"
+          ],
+          "options": [
+            "knyga",
+            "knygos",
+            "knygą"
+          ],
+          "hint": "что? → Galininkas (-a → -ą)"
+        },
+        {
+          "id": "u04.l03.e05",
+          "type": "word_bank",
+          "direction": "RU_LT",
+          "prompt": "Я часто звоню маме.",
+          "answer": [
+            "Aš",
+            "dažnai",
+            "skambinu",
+            "mamai"
+          ],
+          "distractors": [
+            "mama",
+            "vėlai",
+            "rašau"
+          ],
+          "vocabRefs": [
+            "v.daznai",
+            "v.skambinti"
+          ]
+        },
+        {
+          "id": "u04.l03.e06",
+          "type": "translate",
+          "direction": "RU_LT",
+          "prompt": "Мы работаем и обедаем вместе.",
+          "accepted": [
+            "Mes dirbame ir pietaujame kartu."
+          ],
+          "vocabRefs": [
+            "v.dirbti",
+            "v.pietauti"
+          ]
+        },
+        {
+          "id": "u04.l03.e07",
+          "type": "listen",
+          "mode": "assemble",
+          "lt": "Šeima pusryčiauja virtuvėje.",
+          "ru": "Семья завтракает на кухне.",
+          "accepted": [
+            "Šeima pusryčiauja virtuvėje."
+          ],
+          "vocabRefs": [
+            "v.pusryciauti"
+          ]
+        },
+        {
+          "id": "u04.l03.e08",
+          "type": "cloze",
+          "lt": "Nenoriu eiti miegoti ___.",
+          "ru": "Не хочу ложиться спать поздно.",
+          "accepted": [
+            "vėlai"
+          ],
+          "grammarTag": "VERB",
+          "vocabRefs": [
+            "v.miegoti",
+            "v.velai",
+            "v.anksti"
+          ],
+          "options": [
+            "anksti",
+            "vėlai",
+            "dažnai"
+          ],
+          "hint": "антоним anksti"
+        },
+        {
+          "id": "u04.l03.e09",
+          "type": "word_bank",
+          "direction": "LT_RU",
+          "prompt": "Vakare mes vakarieniaujame ir ji rašo laišką.",
+          "answer": [
+            "Вечером",
+            "мы",
+            "ужинаем",
+            "и",
+            "она",
+            "пишет",
+            "письмо"
+          ],
+          "distractors": [
+            "читает",
+            "звонит",
+            "часто"
+          ],
+          "vocabRefs": [
+            "v.vakarieniauti",
+            "v.rasyti"
+          ]
+        },
+        {
+          "id": "u04.l03.e10",
+          "type": "shadowing",
+          "lt": "Aš dažnai keliuosi anksti ir skaitau knygą.",
+          "ru": "Я часто встаю рано и читаю книгу.",
+          "vocabRefs": [
+            "v.daznai",
+            "v.keltis",
+            "v.anksti",
+            "v.velai"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u04.l04",
+      "order": 4,
+      "title": "Savaitės dienos ir laikas",
+      "titleRu": "Дни недели и время",
+      "newVocab": [
+        "v.pirmadienis",
+        "v.antradienis",
+        "v.treciadienis",
+        "v.ketvirtadienis",
+        "v.penktadienis",
+        "v.sestadienis",
+        "v.sekmadienis",
+        "v.savaite",
+        "v.siandien",
+        "v.rytoj",
+        "v.vakar",
+        "v.valanda",
+        "p.kiek_valandu"
+      ],
+      "exercises": [
+        {
+          "id": "u04.l04.e01",
+          "type": "match_pairs",
+          "kind": "LT_RU",
+          "pairs": [
+            [
+              "pirmadienis",
+              "понедельник"
+            ],
+            [
+              "antradienis",
+              "вторник"
+            ],
+            [
+              "trečiadienis",
+              "среда"
+            ],
+            [
+              "ketvirtadienis",
+              "четверг"
+            ],
+            [
+              "penktadienis",
+              "пятница"
+            ]
+          ],
+          "vocabRefs": [
+            "v.pirmadienis",
+            "v.antradienis",
+            "v.treciadienis",
+            "v.ketvirtadienis",
+            "v.penktadienis"
+          ]
+        },
+        {
+          "id": "u04.l04.e02",
+          "type": "match_pairs",
+          "kind": "LT_RU",
+          "pairs": [
+            [
+              "šeštadienis",
+              "суббота"
+            ],
+            [
+              "sekmadienis",
+              "воскресенье"
+            ],
+            [
+              "šiandien",
+              "сегодня"
+            ],
+            [
+              "rytoj",
+              "завтра"
+            ],
+            [
+              "vakar",
+              "вчера"
+            ]
+          ],
+          "vocabRefs": [
+            "v.sestadienis",
+            "v.sekmadienis",
+            "v.siandien",
+            "v.rytoj",
+            "v.vakar"
+          ]
+        },
+        {
+          "id": "u04.l04.e03",
+          "type": "cloze",
+          "lt": "___ einame į kavinę.",
+          "ru": "В пятницу идём в кафе.",
+          "accepted": [
+            "Penktadienį"
+          ],
+          "grammarTag": "ACC.SG",
+          "vocabRefs": [
+            "v.penktadienis"
+          ],
+          "options": [
+            "Penktadienis",
+            "Penktadienį",
+            "Penktadienio"
+          ],
+          "hint": "когда? → Galininkas (-is → -į)"
+        },
+        {
+          "id": "u04.l04.e04",
+          "type": "cloze",
+          "lt": "___ buvau pas mamą.",
+          "ru": "Вчера я был у мамы.",
+          "accepted": [
+            "Vakar"
+          ],
+          "grammarTag": "VERB",
+          "vocabRefs": [
+            "v.vakar",
+            "v.siandien",
+            "v.rytoj"
+          ],
+          "options": [
+            "Rytoj",
+            "Vakar",
+            "Šiandien"
+          ],
+          "hint": "прошедшее время buvau"
+        },
+        {
+          "id": "u04.l04.e05",
+          "type": "word_bank",
+          "direction": "RU_LT",
+          "prompt": "В неделе семь дней.",
+          "answer": [
+            "Savaitė",
+            "turi",
+            "septynias",
+            "dienas"
+          ],
+          "distractors": [
+            "valandą",
+            "šeštadienis",
+            "vakar"
+          ],
+          "vocabRefs": [
+            "v.savaite"
+          ]
+        },
+        {
+          "id": "u04.l04.e06",
+          "type": "listen",
+          "mode": "type",
+          "lt": "Kiek dabar valandų?",
+          "ru": "Который сейчас час?",
+          "accepted": [
+            "Kiek dabar valandų?"
+          ],
+          "vocabRefs": [
+            "p.kiek_valandu",
+            "v.valanda"
+          ]
+        },
+        {
+          "id": "u04.l04.e07",
+          "type": "translate",
+          "direction": "RU_LT",
+          "prompt": "Встречаемся в восемь часов.",
+          "accepted": [
+            "Susitinkame aštuntą valandą."
+          ],
+          "vocabRefs": [
+            "v.valanda"
+          ]
+        },
+        {
+          "id": "u04.l04.e08",
+          "type": "word_bank",
+          "direction": "LT_RU",
+          "prompt": "Šeštadienį ir sekmadienį aš nedirbu.",
+          "answer": [
+            "В",
+            "субботу",
+            "и",
+            "воскресенье",
+            "я",
+            "не",
+            "работаю"
+          ],
+          "distractors": [
+            "понедельник",
+            "вторник",
+            "среду"
+          ],
+          "vocabRefs": [
+            "v.sestadienis",
+            "v.sekmadienis"
+          ]
+        },
+        {
+          "id": "u04.l04.e09",
+          "type": "dialogue_choice",
+          "situation": "MEETING",
+          "context": [
+            {
+              "speaker": "Tomas",
+              "lt": "Atsiprašau, kiek dabar valandų?",
+              "ru": "Извините, который сейчас час?"
+            }
+          ],
+          "options": [
+            {
+              "lt": "Dabar devinta valanda ryto.",
+              "ru": "Сейчас девять часов утра.",
+              "correct": true
+            },
+            {
+              "lt": "Pirmadienį ir antradienį dirbu.",
+              "ru": "В понедельник и вторник работаю.",
+              "correct": false,
+              "why": "Спрашивают текущее время, а не график на неделю."
+            },
+            {
+              "lt": "Savaitė turi septynias dienas.",
+              "ru": "В неделе семь дней.",
+              "correct": false,
+              "why": "Это общий факт, не ответ на вопрос."
+            }
+          ],
+          "vocabRefs": [
+            "p.kiek_valandu",
+            "v.pirmadienis",
+            "v.antradienis",
+            "v.savaite"
+          ]
+        },
+        {
+          "id": "u04.l04.e10",
+          "type": "shadowing",
+          "lt": "Trečiadienį ir ketvirtadienį dirbu namuose.",
+          "ru": "В среду и четверг работаю дома.",
+          "vocabRefs": [
+            "v.treciadienis",
+            "v.ketvirtadienis"
+          ]
+        }
+      ]
+    }
+  ]
+}

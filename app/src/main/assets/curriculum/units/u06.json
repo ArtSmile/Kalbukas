@@ -1,0 +1,1940 @@
+{
+  "id": "u06",
+  "version": 1,
+  "order": 6,
+  "level": "A2",
+  "title": "Vakar ir rytoj",
+  "titleRu": "Прошедшее и будущее время, погода и планы",
+  "icon": "calendar",
+  "cheatSheet": {
+    "id": "u06.cs",
+    "pages": [
+      {
+        "title": "Būtasis kartinis laikas — прошедшее время",
+        "blocks": [
+          {
+            "type": "text",
+            "ru": "Простое прошедшее время образуется от основы с суффиксом -o или -ė. В 1-м лице -au/-iau, во 2-м -ai/-ei."
+          },
+          {
+            "type": "table",
+            "header": [
+              "Лицо",
+              "dirbti (-o)",
+              "skaityti (-ė)",
+              "būti (irreg.)"
+            ],
+            "rows": [
+              [
+                "aš",
+                "dirbau",
+                "skaičiau",
+                "buvau"
+              ],
+              [
+                "tu",
+                "dirbai",
+                "skaitei",
+                "buvai"
+              ],
+              [
+                "jis / ji",
+                "dirbo",
+                "skaitė",
+                "buvo"
+              ],
+              [
+                "mes",
+                "dirbome",
+                "skaitėme",
+                "buvome"
+              ],
+              [
+                "jūs",
+                "dirbote",
+                "skaitėte",
+                "buvote"
+              ]
+            ]
+          },
+          {
+            "type": "example",
+            "lt": "Vakar aš dirbau ir skaičiau knygą.",
+            "ru": "Вчера я работал и читал книгу.",
+            "highlight": [
+              "dirbau",
+              "skaičiau"
+            ]
+          },
+          {
+            "type": "tip",
+            "ru": "Запомните исключения: eiti → ėjau, ėjo; valgyti → valgiau, valgė; matyti → mačiau, matė."
+          }
+        ]
+      },
+      {
+        "title": "Būsimasis laikas — будущее время (-s-)",
+        "blocks": [
+          {
+            "type": "text",
+            "ru": "Будущее время образуется очень просто: к основе инфинитива добавляется -s- и личные окончания (-iu, -i, -s, -ime, -ite)."
+          },
+          {
+            "type": "table",
+            "header": [
+              "Лицо",
+              "būti",
+              "eiti",
+              "dirbti"
+            ],
+            "rows": [
+              [
+                "aš",
+                "būsiu",
+                "eisiu",
+                "dirbsiu"
+              ],
+              [
+                "tu",
+                "būsi",
+                "eisi",
+                "dirbsi"
+              ],
+              [
+                "jis / ji",
+                "bus",
+                "eis",
+                "dirbs"
+              ],
+              [
+                "mes",
+                "būsime",
+                "eisime",
+                "dirbsime"
+              ],
+              [
+                "jūs",
+                "būsite",
+                "eisite",
+                "dirbsite"
+              ]
+            ]
+          },
+          {
+            "type": "example",
+            "lt": "Rytoj mes važiuosime prie jūros.",
+            "ru": "Завтра мы поедем к морю.",
+            "highlight": [
+              "važiuosime"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Погода, времена года и союзы nes / todėl / kai",
+        "blocks": [
+          {
+            "type": "text",
+            "ru": "Времена года в значении «когда?» ставятся в Galininkas (винительный падеж): pavasarį, vasarą, rudenį, žiemą."
+          },
+          {
+            "type": "table",
+            "header": [
+              "Время года",
+              "Когда?",
+              "Погода"
+            ],
+            "rows": [
+              [
+                "pavasaris",
+                "pavasarį",
+                "šilta (тепло)"
+              ],
+              [
+                "vasara",
+                "vasarą",
+                "karšta (жарко)"
+              ],
+              [
+                "ruduo",
+                "rudenį",
+                "lyja (идёт дождь)"
+              ],
+              [
+                "žiema",
+                "žiemą",
+                "šalta, sninga (холодно, снег)"
+              ]
+            ]
+          },
+          {
+            "type": "example",
+            "lt": "Likome namuose, nes lijo.",
+            "ru": "Мы остались дома, потому что шёл дождь.",
+            "highlight": [
+              "nes"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "vocabulary": [
+    {
+      "id": "v.matyti",
+      "lt": "matyti",
+      "ru": "видеть",
+      "pos": "VERB",
+      "forms": {
+        "PRES.1": "matau",
+        "PAST.1": "mačiau",
+        "PAST.3": "matė"
+      },
+      "example": {
+        "lt": "Vakar mačiau seną draugą.",
+        "ru": "Вчера я видел старого друга.",
+        "highlight": [
+          "mačiau"
+        ]
+      }
+    },
+    {
+      "id": "v.girdeti",
+      "lt": "girdėti",
+      "ru": "слышать",
+      "pos": "VERB",
+      "forms": {
+        "PRES.1": "girdžiu",
+        "PAST.1": "girdėjau",
+        "PAST.3": "girdėjo"
+      },
+      "example": {
+        "lt": "Aš girdėjau šią žinią.",
+        "ru": "Я слышал эту новость.",
+        "highlight": [
+          "girdėjau"
+        ]
+      }
+    },
+    {
+      "id": "v.zinoti",
+      "lt": "žinoti",
+      "ru": "знать",
+      "pos": "VERB",
+      "forms": {
+        "PRES.1": "žinau",
+        "PAST.1": "žinojau",
+        "PAST.3": "žinojo"
+      },
+      "example": {
+        "lt": "Jis žinojo teisingą atsakymą.",
+        "ru": "Он знал правильный ответ.",
+        "highlight": [
+          "žinojo"
+        ]
+      }
+    },
+    {
+      "id": "v.susitikti",
+      "lt": "susitikti",
+      "ru": "встретиться",
+      "pos": "VERB",
+      "forms": {
+        "PRES.1": "susitinku",
+        "PAST.1": "susitikau",
+        "PAST.3": "susitiko"
+      },
+      "example": {
+        "lt": "Vakar susitikome kavinėje.",
+        "ru": "Вчера мы встретились в кафе.",
+        "highlight": [
+          "susitikome"
+        ]
+      }
+    },
+    {
+      "id": "v.iseiti",
+      "lt": "išeiti",
+      "ru": "выйти, уйти",
+      "pos": "VERB",
+      "forms": {
+        "PRES.1": "išeinu",
+        "PAST.1": "išėjau",
+        "PAST.3": "išėjo"
+      },
+      "example": {
+        "lt": "Ji išėjo iš namų anksti.",
+        "ru": "Она вышла из дома рано.",
+        "highlight": [
+          "išėjo"
+        ]
+      }
+    },
+    {
+      "id": "v.ateiti",
+      "lt": "ateiti",
+      "ru": "прийти",
+      "pos": "VERB",
+      "forms": {
+        "PRES.1": "ateinu",
+        "PAST.1": "atėjau",
+        "PAST.3": "atėjo"
+      },
+      "example": {
+        "lt": "Tomas atėjo laiku.",
+        "ru": "Томас пришёл вовремя.",
+        "highlight": [
+          "atėjo"
+        ]
+      }
+    },
+    {
+      "id": "v.pasakyti",
+      "lt": "pasakyti",
+      "ru": "сказать",
+      "pos": "VERB",
+      "forms": {
+        "PRES.1": "pasakau",
+        "PAST.1": "pasakiau",
+        "PAST.3": "pasakė"
+      },
+      "example": {
+        "lt": "Ji pasakė tiesą.",
+        "ru": "Она сказала правду.",
+        "highlight": [
+          "pasakė"
+        ]
+      }
+    },
+    {
+      "id": "v.likti",
+      "lt": "likti",
+      "ru": "остаться",
+      "pos": "VERB",
+      "forms": {
+        "PRES.1": "lieku",
+        "PAST.1": "likau",
+        "PAST.3": "liko"
+      },
+      "example": {
+        "lt": "Mes likome namuose.",
+        "ru": "Мы остались дома.",
+        "highlight": [
+          "likome"
+        ]
+      }
+    },
+    {
+      "id": "v.pradeti",
+      "lt": "pradėti",
+      "ru": "начать",
+      "pos": "VERB",
+      "forms": {
+        "PRES.1": "pradedu",
+        "PAST.1": "pradėjau",
+        "PAST.3": "pradėjo"
+      },
+      "example": {
+        "lt": "Vakar pradėjau naują kursą.",
+        "ru": "Вчера я начал новый курс.",
+        "highlight": [
+          "pradėjau"
+        ]
+      }
+    },
+    {
+      "id": "v.baigti",
+      "lt": "baigti",
+      "ru": "закончить",
+      "pos": "VERB",
+      "forms": {
+        "PRES.1": "baigiu",
+        "PAST.1": "baigiau",
+        "PAST.3": "baigė"
+      },
+      "example": {
+        "lt": "Aš baigiau darbą penktą.",
+        "ru": "Я закончил работу в пять.",
+        "highlight": [
+          "baigiau"
+        ]
+      }
+    },
+    {
+      "id": "v.laiku",
+      "lt": "laiku",
+      "ru": "вовремя",
+      "pos": "ADV",
+      "example": {
+        "lt": "Traukinys atvyko laiku.",
+        "ru": "Поезд прибыл вовремя.",
+        "highlight": [
+          "laiku"
+        ]
+      }
+    },
+    {
+      "id": "v.uzvakar",
+      "lt": "užvakar",
+      "ru": "позавчера",
+      "pos": "ADV",
+      "example": {
+        "lt": "Užvakar lijo visą dieną.",
+        "ru": "Позавчера дождь шёл весь день.",
+        "highlight": [
+          "Užvakar"
+        ]
+      }
+    },
+    {
+      "id": "v.oras",
+      "lt": "oras",
+      "ru": "погода",
+      "pos": "NOUN",
+      "gender": "M",
+      "forms": {
+        "GEN.SG": "oro",
+        "ACC.SG": "orą"
+      },
+      "example": {
+        "lt": "Šiandien labai geras oras.",
+        "ru": "Сегодня очень хорошая погода.",
+        "highlight": [
+          "oras"
+        ]
+      }
+    },
+    {
+      "id": "v.saule",
+      "lt": "saulė",
+      "ru": "солнце",
+      "pos": "NOUN",
+      "gender": "F",
+      "forms": {
+        "GEN.SG": "saulės",
+        "ACC.SG": "saulę"
+      },
+      "example": {
+        "lt": "Šviečia šilta saulė.",
+        "ru": "Светит тёплое солнце.",
+        "highlight": [
+          "saulė"
+        ]
+      }
+    },
+    {
+      "id": "v.lietus",
+      "lt": "lietus",
+      "ru": "дождь",
+      "pos": "NOUN",
+      "gender": "M",
+      "forms": {
+        "GEN.SG": "lietaus",
+        "ACC.SG": "lietų"
+      },
+      "example": {
+        "lt": "Lauke smarkus lietus.",
+        "ru": "На улице сильный дождь.",
+        "highlight": [
+          "lietus"
+        ]
+      }
+    },
+    {
+      "id": "v.sniegas",
+      "lt": "sniegas",
+      "ru": "снег",
+      "pos": "NOUN",
+      "gender": "M",
+      "forms": {
+        "GEN.SG": "sniego",
+        "ACC.SG": "sniegą"
+      },
+      "example": {
+        "lt": "Žiemą būna daug sniego.",
+        "ru": "Зимой бывает много снега.",
+        "highlight": [
+          "sniego"
+        ]
+      }
+    },
+    {
+      "id": "v.vejas",
+      "lt": "vėjas",
+      "ru": "ветер",
+      "pos": "NOUN",
+      "gender": "M",
+      "forms": {
+        "GEN.SG": "vėjo",
+        "ACC.SG": "vėją"
+      },
+      "example": {
+        "lt": "Prie jūros pučia vėjas.",
+        "ru": "У моря дует ветер.",
+        "highlight": [
+          "vėjas"
+        ]
+      }
+    },
+    {
+      "id": "v.pavasaris",
+      "lt": "pavasaris",
+      "ru": "весна",
+      "pos": "NOUN",
+      "gender": "M",
+      "forms": {
+        "ACC.SG": "pavasarį",
+        "GEN.SG": "pavasario"
+      },
+      "example": {
+        "lt": "Pavasarį dienos ilgesnės.",
+        "ru": "Весной дни длиннее.",
+        "highlight": [
+          "Pavasarį"
+        ]
+      }
+    },
+    {
+      "id": "v.vasara",
+      "lt": "vasara",
+      "ru": "лето",
+      "pos": "NOUN",
+      "gender": "F",
+      "forms": {
+        "ACC.SG": "vasarą",
+        "GEN.SG": "vasaros"
+      },
+      "example": {
+        "lt": "Vasarą mėgstu šiltą orą.",
+        "ru": "Летом люблю тёплую погоду.",
+        "highlight": [
+          "Vasarą"
+        ]
+      }
+    },
+    {
+      "id": "v.ruduo",
+      "lt": "ruduo",
+      "ru": "осень",
+      "pos": "NOUN",
+      "gender": "M",
+      "forms": {
+        "GEN.SG": "rudens",
+        "ACC.SG": "rudenį"
+      },
+      "example": {
+        "lt": "Rudenį dažnai lyja.",
+        "ru": "Осенью часто идёт дождь.",
+        "highlight": [
+          "Rudenį"
+        ]
+      }
+    },
+    {
+      "id": "v.ziema",
+      "lt": "žiema",
+      "ru": "зима",
+      "pos": "NOUN",
+      "gender": "F",
+      "forms": {
+        "ACC.SG": "žiemą",
+        "GEN.SG": "žiemos"
+      },
+      "example": {
+        "lt": "Žiemą būna labai šalta.",
+        "ru": "Зимой бывает очень холодно.",
+        "highlight": [
+          "Žiemą"
+        ]
+      }
+    },
+    {
+      "id": "v.silta",
+      "lt": "šilta",
+      "ru": "тепло",
+      "pos": "ADV",
+      "example": {
+        "lt": "Šiandien lauke šilta.",
+        "ru": "Сегодня на улице тепло.",
+        "highlight": [
+          "šilta"
+        ]
+      }
+    },
+    {
+      "id": "v.salta",
+      "lt": "šalta",
+      "ru": "холодно",
+      "pos": "ADV",
+      "example": {
+        "lt": "Ryte buvo šalta.",
+        "ru": "Утром было холодно.",
+        "highlight": [
+          "šalta"
+        ]
+      }
+    },
+    {
+      "id": "v.karsta",
+      "lt": "karšta",
+      "ru": "жарко",
+      "pos": "ADV",
+      "example": {
+        "lt": "Vasarą kartais karšta.",
+        "ru": "Летом иногда жарко.",
+        "highlight": [
+          "karšta"
+        ]
+      }
+    },
+    {
+      "id": "v.planas",
+      "lt": "planas",
+      "ru": "план",
+      "pos": "NOUN",
+      "gender": "M",
+      "forms": {
+        "GEN.SG": "plano",
+        "NOM.PL": "planai"
+      },
+      "example": {
+        "lt": "Turime gerą planą savaitgaliui.",
+        "ru": "У нас хороший план на выходные.",
+        "highlight": [
+          "planą"
+        ]
+      }
+    },
+    {
+      "id": "v.aplankyti",
+      "lt": "aplankyti",
+      "ru": "навестить, посетить",
+      "pos": "VERB",
+      "forms": {
+        "PRES.1": "aplankau",
+        "FUT.1": "aplankysiu",
+        "FUT.3": "aplankys"
+      },
+      "example": {
+        "lt": "Rytoj aplankysime muziejų.",
+        "ru": "Завтра посетим музей.",
+        "highlight": [
+          "aplankysime"
+        ]
+      }
+    },
+    {
+      "id": "v.pakviesti",
+      "lt": "pakviesti",
+      "ru": "пригласить",
+      "pos": "VERB",
+      "forms": {
+        "FUT.1": "pakviesiu",
+        "FUT.3": "pakvies"
+      },
+      "example": {
+        "lt": "Pakviesiu draugus vakarienei.",
+        "ru": "Приглашу друзей на ужин.",
+        "highlight": [
+          "Pakviesiu"
+        ]
+      }
+    },
+    {
+      "id": "v.paimti",
+      "lt": "paimti",
+      "ru": "взять",
+      "pos": "VERB",
+      "forms": {
+        "FUT.1": "paimsiu",
+        "FUT.3": "paims"
+      },
+      "example": {
+        "lt": "Paimsiu skėtį, nes lyja.",
+        "ru": "Возьму зонт, потому что идёт дождь.",
+        "highlight": [
+          "Paimsiu"
+        ]
+      }
+    },
+    {
+      "id": "v.issirinkti",
+      "lt": "išsirinkti",
+      "ru": "выбрать",
+      "pos": "VERB",
+      "forms": {
+        "FUT.1": "išsirinksiu",
+        "FUT.3": "išsirinks"
+      },
+      "example": {
+        "lt": "Parduotuvėje išsirinksiu dovaną.",
+        "ru": "В магазине выберу подарок.",
+        "highlight": [
+          "išsirinksiu"
+        ]
+      }
+    },
+    {
+      "id": "v.grizti",
+      "lt": "grįžti",
+      "ru": "вернуться",
+      "pos": "VERB",
+      "forms": {
+        "PRES.1": "grįžtu",
+        "PAST.1": "grįžau",
+        "FUT.1": "grįšiu"
+      },
+      "example": {
+        "lt": "Grįšiu namo septintą valandą.",
+        "ru": "Вернусь домой в семь часов.",
+        "highlight": [
+          "Grįšiu"
+        ]
+      }
+    },
+    {
+      "id": "v.laukti",
+      "lt": "laukti",
+      "ru": "ждать",
+      "pos": "VERB",
+      "forms": {
+        "PRES.1": "laukiu",
+        "FUT.1": "lauksiu",
+        "FUT.3": "lauks"
+      },
+      "example": {
+        "lt": "Lauksiu tavęs prie stoties.",
+        "ru": "Буду ждать тебя у вокзала.",
+        "highlight": [
+          "Lauksiu"
+        ]
+      }
+    },
+    {
+      "id": "v.tikrai",
+      "lt": "tikrai",
+      "ru": "точно, наверняка",
+      "pos": "ADV",
+      "example": {
+        "lt": "Tikrai ateisiu į susitikimą.",
+        "ru": "Точно приду на встречу.",
+        "highlight": [
+          "Tikrai"
+        ]
+      }
+    },
+    {
+      "id": "v.galbut",
+      "lt": "galbūt",
+      "ru": "может быть",
+      "pos": "ADV",
+      "example": {
+        "lt": "Galbūt važiuosime į Kauną.",
+        "ru": "Может быть, поедем в Каунас.",
+        "highlight": [
+          "Galbūt"
+        ]
+      }
+    },
+    {
+      "id": "v.nes",
+      "lt": "nes",
+      "ru": "потому что",
+      "pos": "CONJ",
+      "example": {
+        "lt": "Likau namuose, nes lijo.",
+        "ru": "Я остался дома, потому что шёл дождь.",
+        "highlight": [
+          "nes"
+        ]
+      }
+    },
+    {
+      "id": "v.todel",
+      "lt": "todėl",
+      "ru": "поэтому",
+      "pos": "CONJ",
+      "example": {
+        "lt": "Buvo šalta, todėl paėmiau paltą.",
+        "ru": "Было холодно, поэтому я взял пальто.",
+        "highlight": [
+          "todėl"
+        ]
+      }
+    },
+    {
+      "id": "v.kai",
+      "lt": "kai",
+      "ru": "когда",
+      "pos": "CONJ",
+      "example": {
+        "lt": "Kai šviečia saulė, einu į parką.",
+        "ru": "Когда светит солнце, я иду в парк.",
+        "highlight": [
+          "Kai"
+        ]
+      }
+    },
+    {
+      "id": "v.savaitgalis",
+      "lt": "savaitgalis",
+      "ru": "выходные",
+      "pos": "NOUN",
+      "gender": "M",
+      "forms": {
+        "GEN.SG": "savaitgalio",
+        "ACC.SG": "savaitgalį"
+      },
+      "example": {
+        "lt": "Savaitgalį važiuojame prie jūros.",
+        "ru": "На выходных едем к морю.",
+        "highlight": [
+          "Savaitgalį"
+        ]
+      }
+    },
+    {
+      "id": "v.atostogos",
+      "lt": "atostogos",
+      "ru": "отпуск, каникулы",
+      "pos": "NOUN",
+      "gender": "F",
+      "forms": {
+        "GEN.PL": "atostogų",
+        "ACC.PL": "atostogas",
+        "LOC.PL": "atostogose"
+      },
+      "example": {
+        "lt": "Atostogos prasideda liepą.",
+        "ru": "Отпуск начинается в июле.",
+        "highlight": [
+          "Atostogos"
+        ]
+      }
+    },
+    {
+      "id": "v.jura",
+      "lt": "jūra",
+      "ru": "море",
+      "pos": "NOUN",
+      "gender": "F",
+      "forms": {
+        "GEN.SG": "jūros",
+        "ACC.SG": "jūrą",
+        "LOC.SG": "jūroje"
+      },
+      "example": {
+        "lt": "Baltijos jūra labai graži.",
+        "ru": "Балтийское море очень красивое.",
+        "highlight": [
+          "jūra"
+        ]
+      }
+    },
+    {
+      "id": "v.ezera",
+      "lt": "ežeras",
+      "ru": "озеро",
+      "pos": "NOUN",
+      "gender": "M",
+      "forms": {
+        "GEN.SG": "ežero",
+        "NOM.PL": "ežerai",
+        "LOC.PL": "ežeruose"
+      },
+      "example": {
+        "lt": "Trakuose yra gražūs ežerai.",
+        "ru": "В Тракае красивые озёра.",
+        "highlight": [
+          "ežerai"
+        ]
+      }
+    },
+    {
+      "id": "v.miskas",
+      "lt": "miškas",
+      "ru": "лес",
+      "pos": "NOUN",
+      "gender": "M",
+      "forms": {
+        "GEN.SG": "miško",
+        "LOC.SG": "miške"
+      },
+      "example": {
+        "lt": "Mėgstame vaikščioti miške.",
+        "ru": "Любим гулять в лесу.",
+        "highlight": [
+          "miške"
+        ]
+      }
+    },
+    {
+      "id": "v.papludimys",
+      "lt": "paplūdimys",
+      "ru": "пляж",
+      "pos": "NOUN",
+      "gender": "M",
+      "forms": {
+        "GEN.SG": "paplūdimio",
+        "LOC.SG": "paplūdimyje"
+      },
+      "example": {
+        "lt": "Paplūdimyje daug saulės.",
+        "ru": "На пляже много солнца.",
+        "highlight": [
+          "Paplūdimyje"
+        ]
+      }
+    },
+    {
+      "id": "v.ilsetis",
+      "lt": "ilsėtis",
+      "ru": "отдыхать",
+      "pos": "VERB",
+      "forms": {
+        "PRES.1": "ilsiuosi",
+        "PAST.1": "ilsėjausi",
+        "FUT.1": "ilsėsiuosi"
+      },
+      "example": {
+        "lt": "Atostogų metu ilsiuosi prie jūros.",
+        "ru": "Во время отпуска отдыхаю у моря.",
+        "highlight": [
+          "ilsiuosi"
+        ]
+      }
+    },
+    {
+      "id": "v.vaikscioti",
+      "lt": "vaikščioti",
+      "ru": "гулять",
+      "pos": "VERB",
+      "forms": {
+        "PRES.1": "vaikštau",
+        "PAST.1": "vaikščiojau"
+      },
+      "example": {
+        "lt": "Mes vaikščiojome senamiestyje.",
+        "ru": "Мы гуляли в Старом городе.",
+        "highlight": [
+          "vaikščiojome"
+        ]
+      }
+    },
+    {
+      "id": "v.lagaminas",
+      "lt": "lagaminas",
+      "ru": "чемодан",
+      "pos": "NOUN",
+      "gender": "M",
+      "forms": {
+        "GEN.SG": "lagamino",
+        "ACC.SG": "lagaminą"
+      },
+      "example": {
+        "lt": "Paimsiu tik mažą lagaminą.",
+        "ru": "Возьму только маленький чемодан.",
+        "highlight": [
+          "lagaminą"
+        ]
+      }
+    },
+    {
+      "id": "v.nuotrauka",
+      "lt": "nuotrauka",
+      "ru": "фотография",
+      "pos": "NOUN",
+      "gender": "F",
+      "forms": {
+        "GEN.SG": "nuotraukos",
+        "ACC.SG": "nuotrauką",
+        "NOM.PL": "nuotraukos"
+      },
+      "example": {
+        "lt": "Padariau gražią nuotrauką.",
+        "ru": "Я сделал красивую фотографию.",
+        "highlight": [
+          "nuotrauką"
+        ]
+      }
+    },
+    {
+      "id": "v.nuostabus",
+      "lt": "nuostabus",
+      "ru": "чудесный, прекрасный",
+      "pos": "ADJ",
+      "gender": "M",
+      "forms": {
+        "F": "nuostabi",
+        "ACC.SG.F": "nuostabią"
+      },
+      "example": {
+        "lt": "Tai buvo nuostabi kelionė!",
+        "ru": "Это была чудесная поездка!",
+        "highlight": [
+          "nuostabi"
+        ]
+      }
+    },
+    {
+      "id": "v.porytoj",
+      "lt": "poryt",
+      "ru": "послезавтра",
+      "pos": "ADV",
+      "example": {
+        "lt": "Poryt grįšime į Vilnių.",
+        "ru": "Послезавтра вернёмся в Вильнюс.",
+        "highlight": [
+          "Poryt"
+        ]
+      }
+    }
+  ],
+  "lessons": [
+    {
+      "id": "u06.l01",
+      "order": 1,
+      "title": "Ką veikei vakar?",
+      "titleRu": "Что ты делал вчера?",
+      "newVocab": [
+        "v.matyti",
+        "v.girdeti",
+        "v.zinoti",
+        "v.susitikti",
+        "v.iseiti",
+        "v.ateiti",
+        "v.pasakyti",
+        "v.likti",
+        "v.pradeti",
+        "v.baigti",
+        "v.laiku",
+        "v.uzvakar"
+      ],
+      "exercises": [
+        {
+          "id": "u06.l01.e01",
+          "type": "match_pairs",
+          "kind": "LT_RU",
+          "pairs": [
+            [
+              "matyti",
+              "видеть"
+            ],
+            [
+              "girdėti",
+              "слышать"
+            ],
+            [
+              "žinoti",
+              "знать"
+            ],
+            [
+              "susitikti",
+              "встретиться"
+            ],
+            [
+              "likti",
+              "остаться"
+            ]
+          ],
+          "vocabRefs": [
+            "v.matyti",
+            "v.girdeti",
+            "v.zinoti",
+            "v.susitikti",
+            "v.likti"
+          ]
+        },
+        {
+          "id": "u06.l01.e02",
+          "type": "match_pairs",
+          "kind": "LT_RU",
+          "pairs": [
+            [
+              "išeiti",
+              "выйти"
+            ],
+            [
+              "ateiti",
+              "прийти"
+            ],
+            [
+              "pasakyti",
+              "сказать"
+            ],
+            [
+              "pradėti",
+              "начать"
+            ],
+            [
+              "baigti",
+              "закончить"
+            ]
+          ],
+          "vocabRefs": [
+            "v.iseiti",
+            "v.ateiti",
+            "v.pasakyti",
+            "v.pradeti",
+            "v.baigti"
+          ]
+        },
+        {
+          "id": "u06.l01.e03",
+          "type": "cloze",
+          "lt": "Vakar aš ___ seną draugą.",
+          "ru": "Вчера я видел старого друга.",
+          "accepted": [
+            "mačiau"
+          ],
+          "vocabRefs": [
+            "v.matyti"
+          ],
+          "grammarTag": "PAST",
+          "options": [
+            "matau",
+            "mačiau",
+            "matysiu"
+          ],
+          "hint": "matyti → PAST.1"
+        },
+        {
+          "id": "u06.l01.e04",
+          "type": "cloze",
+          "lt": "Ji ___ iš namų anksti ir atėjo laiku.",
+          "ru": "Она вышла из дома рано и пришла вовремя.",
+          "accepted": [
+            "išėjo"
+          ],
+          "vocabRefs": [
+            "v.iseiti",
+            "v.ateiti",
+            "v.laiku"
+          ],
+          "grammarTag": "PAST",
+          "options": [
+            "išeina",
+            "išėjo",
+            "išeis"
+          ],
+          "hint": "išeiti → PAST.3"
+        },
+        {
+          "id": "u06.l01.e05",
+          "type": "word_bank",
+          "direction": "RU_LT",
+          "prompt": "Мы остались дома и начали новый проект.",
+          "answer": [
+            "Mes",
+            "likome",
+            "namuose",
+            "ir",
+            "pradėjome",
+            "naują",
+            "projektą"
+          ],
+          "distractors": [
+            "baigėme",
+            "atėjome",
+            "išėjome"
+          ],
+          "vocabRefs": [
+            "v.likti",
+            "v.pradeti"
+          ]
+        },
+        {
+          "id": "u06.l01.e06",
+          "type": "translate",
+          "direction": "RU_LT",
+          "prompt": "Я закончил работу вовремя.",
+          "accepted": [
+            "Aš baigiau darbą laiku.",
+            "Baigiau darbą laiku."
+          ],
+          "vocabRefs": [
+            "v.baigti",
+            "v.laiku"
+          ]
+        },
+        {
+          "id": "u06.l01.e07",
+          "type": "listen",
+          "mode": "type",
+          "lt": "Užvakar susitikome ir ji pasakė tiesą.",
+          "ru": "Позавчера мы встретились, и она сказала правду.",
+          "accepted": [
+            "Užvakar susitikome ir ji pasakė tiesą."
+          ],
+          "vocabRefs": [
+            "v.uzvakar",
+            "v.susitikti",
+            "v.pasakyti"
+          ]
+        },
+        {
+          "id": "u06.l01.e08",
+          "type": "cloze",
+          "lt": "Aš ___ šią naujieną jau užvakar.",
+          "ru": "Я слышал эту новость ещё позавчера.",
+          "accepted": [
+            "girdėjau"
+          ],
+          "vocabRefs": [
+            "v.girdeti",
+            "v.uzvakar"
+          ],
+          "grammarTag": "PAST",
+          "options": [
+            "girdžiu",
+            "girdėjau",
+            "girdėsiu"
+          ],
+          "hint": "girdėti → PAST.1"
+        },
+        {
+          "id": "u06.l01.e09",
+          "type": "word_bank",
+          "direction": "LT_RU",
+          "prompt": "Jis žinojo, kad Tomas atėjo laiku.",
+          "answer": [
+            "Он",
+            "знал",
+            "что",
+            "Томас",
+            "пришёл",
+            "вовремя"
+          ],
+          "distractors": [
+            "вышел",
+            "слышал",
+            "остался"
+          ],
+          "vocabRefs": [
+            "v.zinoti",
+            "v.ateiti"
+          ]
+        },
+        {
+          "id": "u06.l01.e10",
+          "type": "shadowing",
+          "lt": "Vakar aš viską girdėjau ir žinojau.",
+          "ru": "Вчера я всё слышал и знал.",
+          "vocabRefs": [
+            "v.girdeti",
+            "v.zinoti"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u06.l02",
+      "order": 2,
+      "title": "Orai ir metų laikai",
+      "titleRu": "Погода и времена года",
+      "newVocab": [
+        "v.oras",
+        "v.saule",
+        "v.lietus",
+        "v.sniegas",
+        "v.vejas",
+        "v.pavasaris",
+        "v.vasara",
+        "v.ruduo",
+        "v.ziema",
+        "v.silta",
+        "v.salta",
+        "v.karsta"
+      ],
+      "exercises": [
+        {
+          "id": "u06.l02.e01",
+          "type": "match_pairs",
+          "kind": "LT_RU",
+          "pairs": [
+            [
+              "pavasaris",
+              "весна"
+            ],
+            [
+              "vasara",
+              "лето"
+            ],
+            [
+              "ruduo",
+              "осень"
+            ],
+            [
+              "žiema",
+              "зима"
+            ],
+            [
+              "oras",
+              "погода"
+            ]
+          ],
+          "vocabRefs": [
+            "v.pavasaris",
+            "v.vasara",
+            "v.ruduo",
+            "v.ziema",
+            "v.oras"
+          ]
+        },
+        {
+          "id": "u06.l02.e02",
+          "type": "match_pairs",
+          "kind": "LT_RU",
+          "pairs": [
+            [
+              "saulė",
+              "солнце"
+            ],
+            [
+              "lietus",
+              "дождь"
+            ],
+            [
+              "sniegas",
+              "снег"
+            ],
+            [
+              "vėjas",
+              "ветер"
+            ],
+            [
+              "šalta",
+              "холодно"
+            ]
+          ],
+          "vocabRefs": [
+            "v.saule",
+            "v.lietus",
+            "v.sniegas",
+            "v.vejas",
+            "v.salta"
+          ]
+        },
+        {
+          "id": "u06.l02.e03",
+          "type": "cloze",
+          "lt": "___ būna daug sniego.",
+          "ru": "Зимой бывает много снега.",
+          "accepted": [
+            "Žiemą"
+          ],
+          "vocabRefs": [
+            "v.ziema",
+            "v.sniegas"
+          ],
+          "grammarTag": "ACC.SG",
+          "options": [
+            "Žiema",
+            "Žiemą",
+            "Žiemos"
+          ],
+          "hint": "когда? → ACC.SG"
+        },
+        {
+          "id": "u06.l02.e04",
+          "type": "cloze",
+          "lt": "___ dažnai lyja ir pučia vėjas.",
+          "ru": "Осенью часто идёт дождь и дует ветер.",
+          "accepted": [
+            "Rudenį"
+          ],
+          "vocabRefs": [
+            "v.ruduo",
+            "v.vejas"
+          ],
+          "grammarTag": "ACC.SG",
+          "options": [
+            "Ruduo",
+            "Rudens",
+            "Rudenį"
+          ],
+          "hint": "ruduo → ACC.SG rudenį"
+        },
+        {
+          "id": "u06.l02.e05",
+          "type": "word_bank",
+          "direction": "RU_LT",
+          "prompt": "Летом жарко, а весной тепло.",
+          "answer": [
+            "Vasarą",
+            "karšta",
+            "o",
+            "pavasarį",
+            "šilta"
+          ],
+          "distractors": [
+            "šalta",
+            "lietus",
+            "sniegas"
+          ],
+          "vocabRefs": [
+            "v.vasara",
+            "v.karsta",
+            "v.pavasaris",
+            "v.silta"
+          ]
+        },
+        {
+          "id": "u06.l02.e06",
+          "type": "translate",
+          "direction": "RU_LT",
+          "prompt": "Сегодня хорошая погода, светит солнце.",
+          "accepted": [
+            "Šiandien geras oras, šviečia saulė.",
+            "Šiandien yra geras oras, šviečia saulė."
+          ],
+          "vocabRefs": [
+            "v.oras",
+            "v.saule"
+          ]
+        },
+        {
+          "id": "u06.l02.e07",
+          "type": "listen",
+          "mode": "assemble",
+          "lt": "Lauke šalta ir smarkus lietus.",
+          "ru": "На улице холодно и сильный дождь.",
+          "accepted": [
+            "Lauke šalta ir smarkus lietus."
+          ],
+          "vocabRefs": [
+            "v.salta",
+            "v.lietus"
+          ]
+        },
+        {
+          "id": "u06.l02.e08",
+          "type": "cloze",
+          "lt": "Šiandien ne šalta, lauke ___.",
+          "ru": "Сегодня не холодно, на улице тепло.",
+          "accepted": [
+            "šilta"
+          ],
+          "vocabRefs": [
+            "v.silta",
+            "v.karsta"
+          ],
+          "grammarTag": "NOM.SG",
+          "options": [
+            "šilta",
+            "karšta",
+            "sniegas"
+          ],
+          "hint": "умеренно тепло"
+        },
+        {
+          "id": "u06.l02.e09",
+          "type": "word_bank",
+          "direction": "LT_RU",
+          "prompt": "Pavasarį dienos šiltos, o vasarą būna karšta.",
+          "answer": [
+            "Весной",
+            "дни",
+            "тёплые",
+            "а",
+            "летом",
+            "бывает",
+            "жарко"
+          ],
+          "distractors": [
+            "зимой",
+            "осенью",
+            "дождь"
+          ],
+          "vocabRefs": [
+            "v.pavasaris",
+            "v.vasara",
+            "v.karsta"
+          ]
+        },
+        {
+          "id": "u06.l02.e10",
+          "type": "shadowing",
+          "lt": "Žiemą sninga, o rudenį lyja.",
+          "ru": "Зимой идёт снег, а осенью идёт дождь.",
+          "vocabRefs": [
+            "v.ziema",
+            "v.ruduo",
+            "v.sniegas"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u06.l03",
+      "order": 3,
+      "title": "Planai rytojui",
+      "titleRu": "Планы на завтра",
+      "newVocab": [
+        "v.planas",
+        "v.aplankyti",
+        "v.pakviesti",
+        "v.paimti",
+        "v.issirinkti",
+        "v.grizti",
+        "v.laukti",
+        "v.tikrai",
+        "v.galbut",
+        "v.nes",
+        "v.todel",
+        "v.kai"
+      ],
+      "exercises": [
+        {
+          "id": "u06.l03.e01",
+          "type": "match_pairs",
+          "kind": "LT_RU",
+          "pairs": [
+            [
+              "aplankyti",
+              "навестить"
+            ],
+            [
+              "pakviesti",
+              "пригласить"
+            ],
+            [
+              "paimti",
+              "взять"
+            ],
+            [
+              "grįžti",
+              "вернуться"
+            ],
+            [
+              "laukti",
+              "ждать"
+            ]
+          ],
+          "vocabRefs": [
+            "v.aplankyti",
+            "v.pakviesti",
+            "v.paimti",
+            "v.grizti",
+            "v.laukti"
+          ]
+        },
+        {
+          "id": "u06.l03.e02",
+          "type": "match_pairs",
+          "kind": "LT_RU",
+          "pairs": [
+            [
+              "planas",
+              "план"
+            ],
+            [
+              "tikrai",
+              "точно"
+            ],
+            [
+              "galbūt",
+              "может быть"
+            ],
+            [
+              "nes",
+              "потому что"
+            ],
+            [
+              "todėl",
+              "поэтому"
+            ]
+          ],
+          "vocabRefs": [
+            "v.planas",
+            "v.tikrai",
+            "v.galbut",
+            "v.nes",
+            "v.todel"
+          ]
+        },
+        {
+          "id": "u06.l03.e03",
+          "type": "cloze",
+          "lt": "Rytoj mes ___ muziejų.",
+          "ru": "Завтра мы посетим музей.",
+          "accepted": [
+            "aplankysime"
+          ],
+          "vocabRefs": [
+            "v.aplankyti"
+          ],
+          "grammarTag": "FUT",
+          "options": [
+            "aplankome",
+            "aplankėme",
+            "aplankysime"
+          ],
+          "hint": "будущее время (-s-)"
+        },
+        {
+          "id": "u06.l03.e04",
+          "type": "cloze",
+          "lt": "Likau namuose, ___ lijo.",
+          "ru": "Я остался дома, потому что шёл дождь.",
+          "accepted": [
+            "nes"
+          ],
+          "vocabRefs": [
+            "v.nes",
+            "v.todel"
+          ],
+          "options": [
+            "nes",
+            "todėl",
+            "kai"
+          ],
+          "hint": "причина"
+        },
+        {
+          "id": "u06.l03.e05",
+          "type": "word_bank",
+          "direction": "RU_LT",
+          "prompt": "Я точно приду и буду ждать тебя.",
+          "answer": [
+            "Aš",
+            "tikrai",
+            "ateisiu",
+            "ir",
+            "lauksiu",
+            "tavęs"
+          ],
+          "distractors": [
+            "galbūt",
+            "paimsiu",
+            "planas"
+          ],
+          "vocabRefs": [
+            "v.tikrai",
+            "v.laukti"
+          ]
+        },
+        {
+          "id": "u06.l03.e06",
+          "type": "translate",
+          "direction": "RU_LT",
+          "prompt": "Вернусь домой в семь часов.",
+          "accepted": [
+            "Grįšiu namo septintą valandą.",
+            "Aš grįšiu namo septintą valandą."
+          ],
+          "vocabRefs": [
+            "v.grizti"
+          ]
+        },
+        {
+          "id": "u06.l03.e07",
+          "type": "listen",
+          "mode": "type",
+          "lt": "Galbūt pakviesiu draugus ir išsirinksiu dovaną.",
+          "ru": "Может быть, приглашу друзей и выберу подарок.",
+          "accepted": [
+            "Galbūt pakviesiu draugus ir išsirinksiu dovaną."
+          ],
+          "vocabRefs": [
+            "v.galbut",
+            "v.pakviesti",
+            "v.issirinkti"
+          ]
+        },
+        {
+          "id": "u06.l03.e08",
+          "type": "cloze",
+          "lt": "___ šviečia saulė, einu į parką.",
+          "ru": "Когда светит солнце, иду в парк.",
+          "accepted": [
+            "Kai"
+          ],
+          "vocabRefs": [
+            "v.kai"
+          ],
+          "options": [
+            "Kai",
+            "Nes",
+            "Todėl"
+          ],
+          "hint": "время действия"
+        },
+        {
+          "id": "u06.l03.e09",
+          "type": "word_bank",
+          "direction": "LT_RU",
+          "prompt": "Turime gerą planą, todėl paimsiu skėtį ir išsirinksiu knygą.",
+          "answer": [
+            "У",
+            "нас",
+            "хороший",
+            "план",
+            "поэтому",
+            "возьму",
+            "зонт",
+            "и",
+            "выберу",
+            "книгу"
+          ],
+          "distractors": [
+            "вернусь",
+            "потому",
+            "когда"
+          ],
+          "vocabRefs": [
+            "v.planas",
+            "v.paimti",
+            "v.issirinkti",
+            "v.todel"
+          ]
+        },
+        {
+          "id": "u06.l03.e10",
+          "type": "shadowing",
+          "lt": "Kai grįšiu, pakviesiu tave kavos.",
+          "ru": "Когда вернусь, приглашу тебя на кофе.",
+          "vocabRefs": [
+            "v.kai",
+            "v.grizti",
+            "v.pakviesti"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u06.l04",
+      "order": 4,
+      "title": "Savaitgalis ir atostogos",
+      "titleRu": "Выходные и отпуск",
+      "newVocab": [
+        "v.savaitgalis",
+        "v.atostogos",
+        "v.jura",
+        "v.ezera",
+        "v.miskas",
+        "v.papludimys",
+        "v.ilsetis",
+        "v.vaikscioti",
+        "v.lagaminas",
+        "v.nuotrauka",
+        "v.nuostabus",
+        "v.porytoj"
+      ],
+      "exercises": [
+        {
+          "id": "u06.l04.e01",
+          "type": "match_pairs",
+          "kind": "LT_RU",
+          "pairs": [
+            [
+              "savaitgalis",
+              "выходные"
+            ],
+            [
+              "atostogos",
+              "отпуск"
+            ],
+            [
+              "jūra",
+              "море"
+            ],
+            [
+              "ežeras",
+              "озеро"
+            ],
+            [
+              "miškas",
+              "лес"
+            ]
+          ],
+          "vocabRefs": [
+            "v.savaitgalis",
+            "v.atostogos",
+            "v.jura",
+            "v.ezera",
+            "v.miskas"
+          ]
+        },
+        {
+          "id": "u06.l04.e02",
+          "type": "match_pairs",
+          "kind": "LT_RU",
+          "pairs": [
+            [
+              "paplūdimys",
+              "пляж"
+            ],
+            [
+              "ilsėtis",
+              "отдыхать"
+            ],
+            [
+              "vaikščioti",
+              "гулять"
+            ],
+            [
+              "lagaminas",
+              "чемодан"
+            ],
+            [
+              "nuotrauka",
+              "фотография"
+            ]
+          ],
+          "vocabRefs": [
+            "v.papludimys",
+            "v.ilsetis",
+            "v.vaikscioti",
+            "v.lagaminas",
+            "v.nuotrauka"
+          ]
+        },
+        {
+          "id": "u06.l04.e03",
+          "type": "cloze",
+          "lt": "Mėgstame vaikščioti ___.",
+          "ru": "Любим гулять в лесу.",
+          "accepted": [
+            "miške"
+          ],
+          "vocabRefs": [
+            "v.miskas",
+            "v.vaikscioti"
+          ],
+          "grammarTag": "LOC.SG",
+          "options": [
+            "miškas",
+            "miško",
+            "miške"
+          ],
+          "hint": "где? → LOC.SG (-as → -e)"
+        },
+        {
+          "id": "u06.l04.e04",
+          "type": "cloze",
+          "lt": "___ daug saulės ir šilta.",
+          "ru": "На пляже много солнца и тепло.",
+          "accepted": [
+            "Paplūdimyje"
+          ],
+          "vocabRefs": [
+            "v.papludimys"
+          ],
+          "grammarTag": "LOC.SG",
+          "options": [
+            "Paplūdimys",
+            "Paplūdimį",
+            "Paplūdimyje"
+          ],
+          "hint": "где? → LOC.SG (-ys → -yje)"
+        },
+        {
+          "id": "u06.l04.e05",
+          "type": "word_bank",
+          "direction": "RU_LT",
+          "prompt": "На выходных мы едем к морю.",
+          "answer": [
+            "Savaitgalį",
+            "mes",
+            "važiuojame",
+            "prie",
+            "jūros"
+          ],
+          "distractors": [
+            "jūra",
+            "ežeras",
+            "atostogos"
+          ],
+          "vocabRefs": [
+            "v.savaitgalis",
+            "v.jura"
+          ]
+        },
+        {
+          "id": "u06.l04.e06",
+          "type": "translate",
+          "direction": "RU_LT",
+          "prompt": "Это была чудесная поездка!",
+          "accepted": [
+            "Tai buvo nuostabi kelionė!"
+          ],
+          "vocabRefs": [
+            "v.nuostabus"
+          ]
+        },
+        {
+          "id": "u06.l04.e07",
+          "type": "listen",
+          "mode": "assemble",
+          "lt": "Poryt imsime mažą lagaminą ir ilsėsimės prie ežero.",
+          "ru": "Послезавтра возьмём маленький чемодан и отдохнём у озера.",
+          "accepted": [
+            "Poryt imsime mažą lagaminą ir ilsėsimės prie ežero."
+          ],
+          "vocabRefs": [
+            "v.porytoj",
+            "v.lagaminas",
+            "v.ilsetis",
+            "v.ezera"
+          ]
+        },
+        {
+          "id": "u06.l04.e08",
+          "type": "cloze",
+          "lt": "___ prasideda liepą.",
+          "ru": "Отпуск начинается в июле.",
+          "accepted": [
+            "Atostogos"
+          ],
+          "vocabRefs": [
+            "v.atostogos"
+          ],
+          "grammarTag": "NOM.PL",
+          "options": [
+            "Atostogos",
+            "Atostogų",
+            "Atostogas"
+          ],
+          "hint": "только мн. ч. NOM.PL"
+        },
+        {
+          "id": "u06.l04.e09",
+          "type": "word_bank",
+          "direction": "LT_RU",
+          "prompt": "Padariau nuostabią nuotrauką prie ežero ir pailsėjau.",
+          "answer": [
+            "Сделал",
+            "чудесную",
+            "фотографию",
+            "у",
+            "озера",
+            "и",
+            "отдохнул"
+          ],
+          "distractors": [
+            "моря",
+            "леса",
+            "послезавтра"
+          ],
+          "vocabRefs": [
+            "v.nuotrauka",
+            "v.nuostabus",
+            "v.ezera"
+          ]
+        },
+        {
+          "id": "u06.l04.e10",
+          "type": "shadowing",
+          "lt": "Poryt grįšiu iš atostogų su naujomis nuotraukomis.",
+          "ru": "Послезавтра вернусь из отпуска с новыми фотографиями.",
+          "vocabRefs": [
+            "v.porytoj",
+            "v.atostogos",
+            "v.nuotrauka"
+          ]
+        }
+      ]
+    }
+  ]
+}
