@@ -1,38 +1,58 @@
 package app.kalbukas.ui.story
 
+import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.RepeatMode
+import androidx.compose.animation.core.animateDpAsState
+import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.rememberInfiniteTransition
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.expandVertically
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.shrinkVertically
+import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
-import androidx.compose.material3.AssistChip
-import androidx.compose.material3.AssistChipDefaults
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilledTonalButton
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -42,7 +62,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.draw.scale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -53,7 +73,9 @@ import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.TextLinkStyles
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontStyle
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextDecoration
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.withLink
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -68,9 +90,12 @@ import app.kalbukas.domain.model.StoryQuestion
 import app.kalbukas.domain.model.StoryToken
 import app.kalbukas.domain.model.ThemeMode
 import app.kalbukas.ui.components.AudioButton
+import app.kalbukas.ui.components.CaseTagPill
 import app.kalbukas.ui.components.LevelChip
 import app.kalbukas.ui.components.PlaceholderContent
+import app.kalbukas.ui.components.TintedPill
 import app.kalbukas.ui.components.rememberKalbukasHaptics
+import app.kalbukas.ui.theme.KalbukasMotion
 import app.kalbukas.ui.theme.KalbukasTheme
 
 @Composable
@@ -118,6 +143,7 @@ class StoryActions(
     val onFinish: () -> Unit = {},
 )
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun StoryScreen(
     state: StoryUiState,
@@ -126,13 +152,27 @@ fun StoryScreen(
     modifier: Modifier = Modifier,
 ) {
     val story = state.story
+    val haptics = rememberKalbukasHaptics()
+    val scheme = MaterialTheme.colorScheme
     Scaffold(
         modifier = modifier,
+        containerColor = scheme.background,
         topBar = {
             TopAppBar(
-                title = { Text(story?.titleRu.orEmpty()) },
+                title = {
+                    Text(
+                        story?.titleRu.orEmpty(),
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                },
                 navigationIcon = {
-                    IconButton(onClick = actions.onBack) {
+                    IconButton(
+                        onClick = {
+                            haptics.tap()
+                            actions.onBack()
+                        },
+                    ) {
                         Icon(
                             painterResource(R.drawable.ic_back),
                             contentDescription = stringResource(R.string.action_back),
@@ -141,28 +181,76 @@ fun StoryScreen(
                 },
                 actions = {
                     if (story != null) {
-                        IconButton(onClick = actions.onToggleAllTranslations) {
-                            Icon(
-                                painterResource(R.drawable.ic_translate),
-                                contentDescription =
-                                    stringResource(
+                        IconButton(
+                            onClick = {
+                                haptics.tap()
+                                actions.onToggleAllTranslations()
+                            },
+                        ) {
+                            Box(
+                                contentAlignment = Alignment.Center,
+                                modifier =
+                                    Modifier
+                                        .size(36.dp)
+                                        .background(
+                                            if (state.showAllTranslations) {
+                                                scheme.primaryContainer
+                                            } else {
+                                                scheme.surface.copy(alpha = 0f)
+                                            },
+                                            CircleShape,
+                                        ),
+                            ) {
+                                Icon(
+                                    painterResource(R.drawable.ic_translate),
+                                    contentDescription =
+                                        stringResource(
+                                            if (state.showAllTranslations) {
+                                                R.string.story_hide_translation
+                                            } else {
+                                                R.string.story_show_translation
+                                            },
+                                        ),
+                                    tint =
                                         if (state.showAllTranslations) {
-                                            R.string.story_hide_translation
+                                            scheme.onPrimaryContainer
                                         } else {
-                                            R.string.story_show_translation
+                                            scheme.onSurface
                                         },
-                                    ),
-                                tint = translationTint(state.showAllTranslations),
-                            )
+                                )
+                            }
                         }
-                        IconButton(onClick = if (state.playingAll) actions.onStop else actions.onPlayAll) {
-                            Icon(
-                                painterResource(if (state.playingAll) R.drawable.ic_stop else R.drawable.ic_play),
-                                contentDescription =
-                                    stringResource(
-                                        if (state.playingAll) R.string.story_stop else R.string.story_play_all,
-                                    ),
-                            )
+                        IconButton(
+                            onClick = {
+                                haptics.tap()
+                                if (state.playingAll) actions.onStop() else actions.onPlayAll()
+                            },
+                        ) {
+                            Box(
+                                contentAlignment = Alignment.Center,
+                                modifier =
+                                    Modifier
+                                        .size(36.dp)
+                                        .background(
+                                            if (state.playingAll) {
+                                                scheme.primaryContainer
+                                            } else {
+                                                scheme.surface.copy(
+                                                    alpha = 0f,
+                                                )
+                                            },
+                                            CircleShape,
+                                        ),
+                            ) {
+                                Icon(
+                                    painterResource(if (state.playingAll) R.drawable.ic_stop else R.drawable.ic_play),
+                                    contentDescription =
+                                        stringResource(
+                                            if (state.playingAll) R.string.story_stop else R.string.story_play_all,
+                                        ),
+                                    tint = if (state.playingAll) scheme.primary else scheme.onSurface,
+                                )
+                            }
                         }
                     }
                 },
@@ -187,8 +275,10 @@ fun StoryScreen(
     }
     val token = state.selectedToken
     if (token != null) {
+        val displayWord = if (state.showStress) state.stressMarks[token.text] ?: token.text else token.text
         WordSheet(
             token = token,
+            displayWord = displayWord,
             caseName = token.case?.let { state.cases[it] }?.let { it.name to it.nameRu },
             inDeck = token.cardId in state.deckIds,
             speaking = speaking == token.text,
@@ -198,10 +288,6 @@ fun StoryScreen(
         )
     }
 }
-
-@Composable
-private fun translationTint(active: Boolean): Color =
-    if (active) MaterialTheme.colorScheme.primary else LocalContentColor.current
 
 @Composable
 private fun StoryContent(
@@ -220,26 +306,11 @@ private fun StoryContent(
     LazyColumn(
         modifier = modifier.fillMaxSize(),
         state = listState,
-        contentPadding = PaddingValues(16.dp),
+        contentPadding = PaddingValues(horizontal = 16.dp, vertical = 14.dp),
         verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
-        item {
-            Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text(
-                        story.title,
-                        style = MaterialTheme.typography.headlineSmall,
-                        fontStyle = FontStyle.Italic,
-                        modifier = Modifier.weight(1f).semantics { heading() },
-                    )
-                    LevelChip(story.level)
-                }
-                Text(
-                    stringResource(R.string.story_tap_hint),
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-            }
+        item(key = "story-header") {
+            StoryHeaderCard(story = story, state = state, actions = actions)
         }
         itemsIndexed(story.lines, key = { _, line -> line.id }) { index, line ->
             val previousSpeaker = story.lines.getOrNull(index - 1)?.speaker
@@ -254,17 +325,149 @@ private fun StoryContent(
             )
         }
         if (story.questions.isNotEmpty()) {
-            item {
+            item(key = "questions-header") {
                 Text(
                     stringResource(R.string.story_questions),
                     style = MaterialTheme.typography.titleLarge,
-                    modifier = Modifier.padding(top = 16.dp).semantics { heading() },
+                    modifier = Modifier.padding(start = 4.dp, top = 16.dp, bottom = 2.dp).semantics { heading() },
                 )
             }
             itemsIndexed(story.questions, key = { _, q -> q.id }) { _, question ->
                 QuestionCard(question, state.answers[question.id], state.checked, actions.onAnswer)
             }
-            item { QuestionsFooter(state, story.questions.size, actions) }
+            item(key = "questions-footer") { QuestionsFooter(state, story.questions.size, actions) }
+        }
+    }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun StoryHeaderCard(
+    story: Story,
+    state: StoryUiState,
+    actions: StoryActions,
+) {
+    val scheme = MaterialTheme.colorScheme
+    val haptics = rememberKalbukasHaptics()
+    Surface(
+        shape = MaterialTheme.shapes.large,
+        color = scheme.surface,
+        border = BorderStroke(1.dp, scheme.outlineVariant),
+        shadowElevation = 1.dp,
+        modifier = Modifier.fillMaxWidth().padding(bottom = 4.dp),
+    ) {
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                Text(
+                    story.title,
+                    style = MaterialTheme.typography.headlineSmall,
+                    fontStyle = FontStyle.Italic,
+                    modifier = Modifier.weight(1f).semantics { heading() },
+                )
+                LevelChip(story.level)
+            }
+            Text(
+                stringResource(R.string.story_tap_hint),
+                style = MaterialTheme.typography.bodyMedium,
+                color = scheme.onSurfaceVariant,
+            )
+            FlowRow(
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                FilledTonalButton(
+                    onClick = {
+                        haptics.tap()
+                        if (state.playingAll) actions.onStop() else actions.onPlayAll()
+                    },
+                    colors =
+                        if (state.playingAll) {
+                            ButtonDefaults.filledTonalButtonColors(
+                                containerColor = scheme.primaryContainer,
+                                contentColor = scheme.onPrimaryContainer,
+                            )
+                        } else {
+                            ButtonDefaults.filledTonalButtonColors(
+                                containerColor = scheme.secondaryContainer,
+                                contentColor = scheme.onSecondaryContainer,
+                            )
+                        },
+                    modifier = Modifier.heightIn(min = 48.dp),
+                ) {
+                    Icon(
+                        painterResource(if (state.playingAll) R.drawable.ic_stop else R.drawable.ic_play),
+                        contentDescription = null,
+                        modifier = Modifier.size(18.dp),
+                    )
+                    Spacer(Modifier.width(6.dp))
+                    Text(stringResource(if (state.playingAll) R.string.story_stop else R.string.story_play_all))
+                }
+                OutlinedButton(
+                    onClick = {
+                        haptics.tap()
+                        actions.onToggleAllTranslations()
+                    },
+                    border =
+                        BorderStroke(
+                            1.dp,
+                            if (state.showAllTranslations) scheme.primary else scheme.outlineVariant,
+                        ),
+                    modifier = Modifier.heightIn(min = 48.dp),
+                ) {
+                    Icon(
+                        painterResource(R.drawable.ic_translate),
+                        contentDescription = null,
+                        tint = if (state.showAllTranslations) scheme.primary else scheme.onSurfaceVariant,
+                        modifier = Modifier.size(18.dp),
+                    )
+                    Spacer(Modifier.width(6.dp))
+                    Text(
+                        stringResource(R.string.story_translations_short),
+                        color = if (state.showAllTranslations) scheme.primary else scheme.onSurface,
+                    )
+                }
+            }
+            AnimatedVisibility(
+                visible = state.playingAll,
+                enter = expandVertically() + fadeIn(),
+                exit = shrinkVertically() + fadeOut(),
+            ) {
+                PlayingBanner()
+            }
+        }
+    }
+}
+
+@Composable
+private fun PlayingBanner() {
+    val transition = rememberInfiniteTransition(label = "story-playing")
+    val pulse by transition.animateFloat(
+        initialValue = 0.7f,
+        targetValue = 1.25f,
+        animationSpec = infiniteRepeatable(tween(KalbukasMotion.LONG_MS), RepeatMode.Reverse),
+        label = "story-playing-dot",
+    )
+    Surface(
+        shape = MaterialTheme.shapes.small,
+        color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.65f),
+        modifier = Modifier.fillMaxWidth(),
+    ) {
+        Row(
+            modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(10.dp),
+        ) {
+            Box(
+                Modifier
+                    .size(9.dp)
+                    .scale(pulse)
+                    .background(MaterialTheme.colorScheme.primary, CircleShape),
+            )
+            Text(
+                stringResource(R.string.story_playing_now),
+                style = MaterialTheme.typography.labelMedium,
+                color = MaterialTheme.colorScheme.onPrimaryContainer,
+            )
         }
     }
 }
@@ -280,53 +483,135 @@ private fun LineCard(
     actions: StoryActions,
 ) {
     val scheme = MaterialTheme.colorScheme
-    val container = if (playing) scheme.primaryContainer else scheme.surface
-    val borderColor = if (playing) scheme.primary else scheme.outlineVariant
-    val translationColor = if (showTranslation) scheme.primary else scheme.onSurfaceVariant
+    val haptics = rememberKalbukasHaptics()
+    val isNarrator = line.speaker == NARRATOR_SPEAKER
+    val container by animateColorAsState(
+        targetValue = if (playing) scheme.primaryContainer.copy(alpha = 0.55f) else scheme.surface,
+        animationSpec = tween(KalbukasMotion.MEDIUM_MS),
+        label = "line-bg-${line.id}",
+    )
+    val borderColor by animateColorAsState(
+        targetValue = if (playing) scheme.primary else scheme.outlineVariant,
+        animationSpec = tween(KalbukasMotion.MEDIUM_MS),
+        label = "line-border-${line.id}",
+    )
+    val accentWidth by animateDpAsState(
+        targetValue = if (playing) 4.dp else 0.dp,
+        animationSpec = KalbukasMotion.snappySpring(),
+        label = "line-stripe-${line.id}",
+    )
+    val audioPulseTransition = rememberInfiniteTransition(label = "line-audio-pulse")
+    val audioScale by audioPulseTransition.animateFloat(
+        initialValue = 1f,
+        targetValue = 1.14f,
+        animationSpec = infiniteRepeatable(tween(KalbukasMotion.LONG_MS), RepeatMode.Reverse),
+        label = "line-audio-scale",
+    )
+
     Surface(
         color = container,
         shape = MaterialTheme.shapes.medium,
-        border = BorderStroke(1.dp, borderColor),
+        border = BorderStroke(if (playing) 1.5.dp else 1.dp, borderColor),
+        shadowElevation = if (playing) 2.dp else 0.5.dp,
         modifier = Modifier.fillMaxWidth(),
     ) {
-        Column(Modifier.padding(start = 14.dp, top = 10.dp, bottom = 10.dp, end = 4.dp)) {
-            if (showSpeaker) {
-                Text(
-                    line.speaker,
-                    style = MaterialTheme.typography.labelLarge,
-                    color = MaterialTheme.colorScheme.secondary,
-                )
+        Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min)) {
+            if (accentWidth > 0.dp) {
+                Box(Modifier.width(accentWidth).fillMaxHeight().background(scheme.primary))
             }
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                InteractiveLine(line, lineIndex, state, actions.onSelectWord, Modifier.weight(1f))
-                IconButton(onClick = { actions.onPlayLine(line) }) {
-                    Icon(
-                        painterResource(R.drawable.ic_volume),
-                        contentDescription = stringResource(R.string.audio_play),
-                    )
+            Column(Modifier.weight(1f).padding(start = 14.dp, top = 12.dp, bottom = 10.dp, end = 4.dp)) {
+                if (showSpeaker) {
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(6.dp),
+                        modifier = Modifier.padding(bottom = 2.dp),
+                    ) {
+                        if (!isNarrator) {
+                            Box(Modifier.size(7.dp).background(scheme.secondary, CircleShape))
+                        }
+                        Text(
+                            text = line.speaker,
+                            style = MaterialTheme.typography.labelMedium,
+                            fontStyle = if (isNarrator) FontStyle.Italic else FontStyle.Normal,
+                            fontWeight = if (isNarrator) FontWeight.Medium else FontWeight.SemiBold,
+                            color = if (isNarrator) scheme.onSurfaceVariant else scheme.secondary,
+                        )
+                    }
                 }
-                IconButton(onClick = { actions.onToggleTranslation(line.id) }) {
-                    Icon(
-                        painterResource(R.drawable.ic_translate),
-                        contentDescription = stringResource(R.string.story_line_translation),
-                        tint = translationColor,
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    InteractiveLine(
+                        line = line,
+                        lineIndex = lineIndex,
+                        state = state,
+                        onSelectWord = { lIdx, tIdx ->
+                            haptics.tap()
+                            actions.onSelectWord(lIdx, tIdx)
+                        },
+                        modifier = Modifier.weight(1f),
                     )
+                    IconButton(
+                        onClick = {
+                            haptics.tap()
+                            actions.onPlayLine(line)
+                        },
+                    ) {
+                        Box(
+                            contentAlignment = Alignment.Center,
+                            modifier =
+                                Modifier
+                                    .size(34.dp)
+                                    .scale(if (playing) audioScale else 1f)
+                                    .background(
+                                        if (playing) scheme.primary else scheme.surface.copy(alpha = 0f),
+                                        CircleShape,
+                                    ),
+                        ) {
+                            Icon(
+                                painterResource(R.drawable.ic_volume),
+                                contentDescription = stringResource(R.string.audio_play),
+                                tint = if (playing) scheme.onPrimary else scheme.onSurfaceVariant,
+                                modifier = Modifier.size(20.dp),
+                            )
+                        }
+                    }
+                    IconButton(
+                        onClick = {
+                            haptics.tap()
+                            actions.onToggleTranslation(line.id)
+                        },
+                    ) {
+                        Icon(
+                            painterResource(R.drawable.ic_translate),
+                            contentDescription = stringResource(R.string.story_line_translation),
+                            tint = if (showTranslation) scheme.primary else scheme.onSurfaceVariant,
+                            modifier = Modifier.size(20.dp),
+                        )
+                    }
                 }
-            }
-            AnimatedVisibility(showTranslation) {
-                Text(
-                    line.ru,
-                    style = MaterialTheme.typography.bodyMedium,
-                    fontStyle = FontStyle.Italic,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier.padding(end = 12.dp, bottom = 4.dp),
-                )
+                AnimatedVisibility(
+                    visible = showTranslation,
+                    enter = expandVertically(KalbukasMotion.gentleSpring()) + fadeIn(tween(KalbukasMotion.SHORT_MS)),
+                    exit = shrinkVertically(KalbukasMotion.gentleSpring()) + fadeOut(tween(KalbukasMotion.FAST_MS)),
+                ) {
+                    Column(Modifier.padding(end = 12.dp, top = 6.dp, bottom = 2.dp)) {
+                        HorizontalDivider(
+                            color = scheme.outlineVariant.copy(alpha = 0.6f),
+                            modifier = Modifier.padding(bottom = 6.dp),
+                        )
+                        Text(
+                            line.ru,
+                            style = MaterialTheme.typography.bodyMedium,
+                            fontStyle = FontStyle.Italic,
+                            color = scheme.onSurfaceVariant,
+                        )
+                    }
+                }
             }
         }
     }
 }
 
-/** Words are links: tapping one opens its card. Words already in the deck are underlined. */
+/** Words are links: tapping one opens its pocket dictionary popup. Words already in the deck are underlined. */
 @Composable
 private fun InteractiveLine(
     line: StoryLine,
@@ -350,9 +635,21 @@ private fun InteractiveLine(
                 val inDeck = token.cardId in state.deckIds
                 val style =
                     when {
-                        selected -> SpanStyle(color = selectedColor, background = selectedColor.copy(alpha = 0.15f))
-                        inDeck -> SpanStyle(textDecoration = TextDecoration.Underline, color = deckColor)
-                        else -> SpanStyle()
+                        selected -> {
+                            SpanStyle(
+                                color = selectedColor,
+                                fontWeight = FontWeight.Bold,
+                                background = selectedColor.copy(alpha = 0.18f),
+                            )
+                        }
+
+                        inDeck -> {
+                            SpanStyle(textDecoration = TextDecoration.Underline, color = deckColor)
+                        }
+
+                        else -> {
+                            SpanStyle()
+                        }
                     }
                 withLink(LinkAnnotation.Clickable("w$i", TextLinkStyles(style)) { onSelectWord(lineIndex, i) }) {
                     append(shown)
@@ -366,6 +663,7 @@ private fun InteractiveLine(
 @Composable
 private fun WordSheet(
     token: StoryToken,
+    displayWord: String,
     caseName: Pair<String, String>?,
     inDeck: Boolean,
     speaking: Boolean,
@@ -374,67 +672,116 @@ private fun WordSheet(
     onDismiss: () -> Unit,
 ) {
     val haptics = rememberKalbukasHaptics()
-    ModalBottomSheet(onDismissRequest = onDismiss) {
+    val scheme = MaterialTheme.colorScheme
+    val baltic = KalbukasTheme.colors
+    ModalBottomSheet(
+        onDismissRequest = onDismiss,
+        containerColor = scheme.surface,
+        shape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp),
+    ) {
         Column(
-            Modifier.fillMaxWidth().navigationBarsPadding().padding(start = 24.dp, end = 24.dp, bottom = 24.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp),
+            Modifier.fillMaxWidth().navigationBarsPadding().padding(start = 24.dp, end = 24.dp, bottom = 28.dp),
+            verticalArrangement = Arrangement.spacedBy(14.dp),
         ) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Column(Modifier.weight(1f)) {
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+                Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                     Text(
-                        token.text,
+                        displayWord,
                         style = MaterialTheme.typography.headlineMedium,
-                        color = MaterialTheme.colorScheme.primary,
+                        color = scheme.primary,
                     )
-                    token.ru?.let { Text(it, style = MaterialTheme.typography.titleLarge) }
+                    token.ru?.let {
+                        Text(it, style = MaterialTheme.typography.titleLarge, color = scheme.onSurface)
+                    }
                 }
-                AudioButton(onClick = onSpeak, playing = speaking, size = 48.dp)
+                AudioButton(onClick = onSpeak, playing = speaking, size = 50.dp)
             }
             val lemma = token.lemma
             if (lemma != null && lemma != token.text) {
-                Text(stringResource(R.string.word_lemma, lemma), style = MaterialTheme.typography.bodyLarge)
-            }
-            FlowRow(
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-                verticalArrangement = Arrangement.spacedBy(4.dp),
-            ) {
-                grammarLabels(token).forEach { GrammarChip(it) }
-                val case = token.case
-                if (case != null && caseName != null) {
-                    GrammarChip(
-                        stringResource(R.string.word_case, caseName.first, caseName.second),
-                        KalbukasTheme.colors.case(case),
+                Surface(
+                    shape = MaterialTheme.shapes.small,
+                    color = scheme.surfaceContainerLow,
+                    border = BorderStroke(1.dp, scheme.outlineVariant.copy(alpha = 0.7f)),
+                    modifier = Modifier.fillMaxWidth(),
+                ) {
+                    Text(
+                        stringResource(R.string.word_lemma, lemma),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = scheme.onSurfaceVariant,
+                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
                     )
                 }
             }
-            if (token.cardId != null) {
-                if (inDeck) {
-                    OutlinedButton(
-                        onClick = {},
-                        enabled = false,
-                        modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
-                    ) {
-                        Icon(
-                            painterResource(R.drawable.ic_check),
-                            contentDescription = null,
-                            modifier = Modifier.size(18.dp),
+            val labels = grammarLabels(token)
+            val case = token.case
+            if (labels.isNotEmpty() || (case != null && caseName != null)) {
+                FlowRow(
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    if (case != null && caseName != null) {
+                        CaseTagPill(
+                            case = case,
+                            label = stringResource(R.string.word_case, caseName.first, caseName.second),
                         )
-                        Text(stringResource(R.string.word_in_deck), modifier = Modifier.padding(start = 8.dp))
                     }
-                } else {
-                    FilledTonalButton(
-                        onClick = {
-                            haptics.confirm()
-                            onAdd()
-                        },
-                        modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
-                    ) {
-                        Icon(
-                            painterResource(R.drawable.ic_add),
-                            contentDescription = null,
-                            modifier = Modifier.size(18.dp),
-                        )
-                        Text(stringResource(R.string.word_add), modifier = Modifier.padding(start = 8.dp))
+                    labels.forEach { label ->
+                        TintedPill(text = label)
+                    }
+                }
+            }
+            if (token.cardId != null) {
+                HorizontalDivider(color = scheme.outlineVariant.copy(alpha = 0.6f))
+                AnimatedContent(
+                    targetState = inDeck,
+                    transitionSpec = {
+                        fadeIn(tween(KalbukasMotion.SHORT_MS)) togetherWith fadeOut(tween(KalbukasMotion.FAST_MS))
+                    },
+                    label = "word-deck-cta",
+                ) { alreadyInDeck ->
+                    if (alreadyInDeck) {
+                        Surface(
+                            shape = MaterialTheme.shapes.medium,
+                            color = baltic.successContainer,
+                            border = BorderStroke(1.dp, baltic.success.copy(alpha = 0.35f)),
+                            modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp),
+                        ) {
+                            Row(
+                                modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 14.dp),
+                                horizontalArrangement = Arrangement.Center,
+                                verticalAlignment = Alignment.CenterVertically,
+                            ) {
+                                Icon(
+                                    painterResource(R.drawable.ic_check),
+                                    contentDescription = null,
+                                    tint = baltic.success,
+                                    modifier = Modifier.size(18.dp),
+                                )
+                                Spacer(Modifier.width(8.dp))
+                                Text(
+                                    stringResource(R.string.word_in_deck),
+                                    style = MaterialTheme.typography.titleSmall,
+                                    color = baltic.onSuccessContainer,
+                                )
+                            }
+                        }
+                    } else {
+                        Button(
+                            onClick = {
+                                haptics.confirm()
+                                onAdd()
+                            },
+                            shape = MaterialTheme.shapes.medium,
+                            modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp),
+                        ) {
+                            Icon(
+                                painterResource(R.drawable.ic_add),
+                                contentDescription = null,
+                                modifier = Modifier.size(18.dp),
+                            )
+                            Spacer(Modifier.width(8.dp))
+                            Text(stringResource(R.string.word_add), style = MaterialTheme.typography.titleMedium)
+                        }
                     }
                 }
             }
@@ -482,67 +829,144 @@ private fun posLabel(pos: String): Int? =
     }
 
 @Composable
-private fun GrammarChip(
-    label: String,
-    accent: Color? = null,
-) {
-    AssistChip(
-        onClick = {},
-        label = { Text(label) },
-        colors =
-            if (accent == null) {
-                AssistChipDefaults.assistChipColors()
-            } else {
-                AssistChipDefaults.assistChipColors(containerColor = accent.copy(alpha = 0.15f), labelColor = accent)
-            },
-        border = accent?.let { BorderStroke(1.dp, it) },
-    )
-}
-
-@Composable
 private fun QuestionCard(
     question: StoryQuestion,
     answer: Int?,
     checked: Boolean,
     onAnswer: (String, Int) -> Unit,
 ) {
-    val colors = KalbukasTheme.colors
+    val scheme = MaterialTheme.colorScheme
+    val baltic = KalbukasTheme.colors
+    val haptics = rememberKalbukasHaptics()
     Surface(
-        shape = MaterialTheme.shapes.medium,
-        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+        shape = MaterialTheme.shapes.large,
+        color = scheme.surface,
+        border = BorderStroke(1.dp, scheme.outlineVariant),
+        shadowElevation = 1.dp,
         modifier = Modifier.fillMaxWidth(),
     ) {
-        Column(Modifier.padding(vertical = 8.dp).selectableGroup()) {
+        Column(
+            modifier = Modifier.padding(14.dp).selectableGroup(),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
             Text(
                 question.ru,
                 style = MaterialTheme.typography.titleMedium,
-                modifier = Modifier.padding(horizontal = 16.dp, vertical = 6.dp),
+                modifier = Modifier.padding(horizontal = 4.dp, vertical = 2.dp),
             )
             question.options.forEachIndexed { i, option ->
-                val tint =
+                val isSelected = answer == i
+                val isCorrect = checked && i == question.correctIndex
+                val isWrong = checked && isSelected && i != question.correctIndex
+                val rowBg by animateColorAsState(
+                    targetValue =
+                        when {
+                            isCorrect -> baltic.successContainer
+                            isWrong -> scheme.errorContainer
+                            isSelected -> scheme.primaryContainer
+                            else -> scheme.surfaceContainerLow
+                        },
+                    animationSpec = tween(KalbukasMotion.SHORT_MS),
+                    label = "q-bg-${question.id}-$i",
+                )
+                val rowBorder by animateColorAsState(
+                    targetValue =
+                        when {
+                            isCorrect -> baltic.success
+                            isWrong -> scheme.error
+                            isSelected -> scheme.primary
+                            else -> scheme.outlineVariant.copy(alpha = 0.7f)
+                        },
+                    animationSpec = tween(KalbukasMotion.SHORT_MS),
+                    label = "q-border-${question.id}-$i",
+                )
+                val rowText =
                     when {
-                        !checked -> null
-                        i == question.correctIndex -> colors.success
-                        i == answer -> MaterialTheme.colorScheme.error
-                        else -> null
+                        isCorrect -> baltic.onSuccessContainer
+                        isWrong -> scheme.onErrorContainer
+                        isSelected -> scheme.onPrimaryContainer
+                        else -> scheme.onSurface
                     }
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
+
+                Surface(
+                    shape = MaterialTheme.shapes.medium,
+                    color = rowBg,
+                    border = BorderStroke(if (isSelected || isCorrect || isWrong) 1.5.dp else 1.dp, rowBorder),
                     modifier =
                         Modifier
                             .fillMaxWidth()
-                            .heightIn(min = 48.dp)
-                            .selectable(selected = answer == i, enabled = !checked, role = Role.RadioButton) {
+                            .heightIn(min = 50.dp)
+                            .selectable(selected = isSelected, enabled = !checked, role = Role.RadioButton) {
+                                haptics.tap()
                                 onAnswer(question.id, i)
-                            }.padding(horizontal = 8.dp),
+                            },
                 ) {
-                    RadioButton(selected = answer == i, onClick = null, enabled = !checked)
-                    Text(
-                        option,
-                        style = MaterialTheme.typography.bodyLarge,
-                        color = tint ?: MaterialTheme.colorScheme.onSurface,
-                        modifier = Modifier.padding(start = 8.dp),
-                    )
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(12.dp),
+                        modifier = Modifier.padding(horizontal = 14.dp, vertical = 12.dp),
+                    ) {
+                        QuestionIndicator(selected = isSelected, correct = isCorrect, wrong = isWrong)
+                        Text(
+                            option,
+                            style = MaterialTheme.typography.bodyLarge,
+                            color = rowText,
+                            modifier = Modifier.weight(1f),
+                        )
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun QuestionIndicator(
+    selected: Boolean,
+    correct: Boolean,
+    wrong: Boolean,
+) {
+    val scheme = MaterialTheme.colorScheme
+    val baltic = KalbukasTheme.colors
+    when {
+        correct -> {
+            Box(
+                contentAlignment = Alignment.Center,
+                modifier = Modifier.size(22.dp).background(baltic.success, CircleShape),
+            ) {
+                Icon(
+                    painterResource(R.drawable.ic_check),
+                    contentDescription = null,
+                    tint = baltic.onSuccess,
+                    modifier = Modifier.size(14.dp),
+                )
+            }
+        }
+
+        wrong -> {
+            Box(
+                contentAlignment = Alignment.Center,
+                modifier = Modifier.size(22.dp).background(scheme.error, CircleShape),
+            ) {
+                Icon(
+                    painterResource(R.drawable.ic_wrong),
+                    contentDescription = null,
+                    tint = scheme.onError,
+                    modifier = Modifier.size(14.dp),
+                )
+            }
+        }
+
+        else -> {
+            Box(
+                contentAlignment = Alignment.Center,
+                modifier =
+                    Modifier
+                        .size(22.dp)
+                        .border(2.dp, if (selected) scheme.primary else scheme.outline, CircleShape),
+            ) {
+                if (selected) {
+                    Box(Modifier.size(10.dp).background(scheme.primary, CircleShape))
                 }
             }
         }
@@ -555,47 +979,108 @@ private fun QuestionsFooter(
     total: Int,
     actions: StoryActions,
 ) {
-    Column(Modifier.fillMaxWidth().padding(top = 8.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+    val haptics = rememberKalbukasHaptics()
+    val baltic = KalbukasTheme.colors
+    Column(
+        Modifier.fillMaxWidth().padding(top = 8.dp, bottom = 16.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
         when {
             !state.checked -> {
                 Button(
-                    onClick = actions.onCheck,
+                    onClick = {
+                        haptics.confirm()
+                        actions.onCheck()
+                    },
                     enabled = state.allAnswered,
-                    modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp),
-                ) { Text(stringResource(R.string.story_check)) }
+                    shape = MaterialTheme.shapes.medium,
+                    modifier = Modifier.fillMaxWidth().heightIn(min = 54.dp),
+                ) {
+                    Text(stringResource(R.string.story_check), style = MaterialTheme.typography.titleMedium)
+                }
             }
 
             state.finishedXp == null -> {
-                Text(
-                    stringResource(R.string.story_score, state.correctCount, total),
-                    style = MaterialTheme.typography.titleMedium,
-                )
-                Button(onClick = actions.onFinish, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) {
-                    Text(stringResource(R.string.story_finish))
+                Surface(
+                    shape = MaterialTheme.shapes.medium,
+                    color = MaterialTheme.colorScheme.surface,
+                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+                    modifier = Modifier.fillMaxWidth(),
+                ) {
+                    Text(
+                        stringResource(R.string.story_score, state.correctCount, total),
+                        style = MaterialTheme.typography.titleMedium,
+                        modifier = Modifier.padding(16.dp),
+                    )
+                }
+                Button(
+                    onClick = {
+                        haptics.confirm()
+                        actions.onFinish()
+                    },
+                    shape = MaterialTheme.shapes.medium,
+                    modifier = Modifier.fillMaxWidth().heightIn(min = 54.dp),
+                ) {
+                    Text(stringResource(R.string.story_finish), style = MaterialTheme.typography.titleMedium)
                 }
             }
 
             else -> {
-                Text(
-                    stringResource(R.string.story_score, state.correctCount, total),
-                    style = MaterialTheme.typography.titleMedium,
-                )
-                Text(
-                    if (state.finishedXp > 0) {
-                        stringResource(R.string.story_finished_xp, state.finishedXp)
-                    } else {
-                        stringResource(R.string.story_finished_again)
+                Surface(
+                    shape = MaterialTheme.shapes.large,
+                    color = baltic.successContainer,
+                    border = BorderStroke(1.dp, baltic.success.copy(alpha = 0.4f)),
+                    modifier = Modifier.fillMaxWidth(),
+                ) {
+                    Column(Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(10.dp),
+                        ) {
+                            Box(
+                                contentAlignment = Alignment.Center,
+                                modifier = Modifier.size(30.dp).background(baltic.success, CircleShape),
+                            ) {
+                                Icon(
+                                    painterResource(R.drawable.ic_check),
+                                    contentDescription = null,
+                                    tint = baltic.onSuccess,
+                                    modifier = Modifier.size(18.dp),
+                                )
+                            }
+                            Text(
+                                stringResource(R.string.story_score, state.correctCount, total),
+                                style = MaterialTheme.typography.titleMedium,
+                                color = baltic.onSuccessContainer,
+                            )
+                        }
+                        Text(
+                            if (state.finishedXp > 0) {
+                                stringResource(R.string.story_finished_xp, state.finishedXp)
+                            } else {
+                                stringResource(R.string.story_finished_again)
+                            },
+                            style = MaterialTheme.typography.bodyLarge,
+                            color = baltic.onSuccessContainer,
+                        )
+                    }
+                }
+                OutlinedButton(
+                    onClick = {
+                        haptics.tap()
+                        actions.onBack()
                     },
-                    style = MaterialTheme.typography.bodyLarge,
-                    color = KalbukasTheme.colors.success,
-                )
-                OutlinedButton(onClick = actions.onBack, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
-                    Text(stringResource(R.string.review_done))
+                    shape = MaterialTheme.shapes.medium,
+                    modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp),
+                ) {
+                    Text(stringResource(R.string.review_done), style = MaterialTheme.typography.titleMedium)
                 }
             }
         }
     }
 }
+
+private const val NARRATOR_SPEAKER = "Pasakotojas"
 
 private fun previewToken(
     text: String,
@@ -615,7 +1100,7 @@ private val previewStory =
         lines =
             listOf(
                 StoryLine(
-                    "s01.l02",
+                    "s01.l01",
                     "Pasakotojas",
                     "Rūta eina į kavinę.",
                     "Рута идёт в кафе.",
@@ -627,29 +1112,40 @@ private val previewStory =
                         previewToken(".", "PUNCT", space = false),
                     ),
                 ),
+                StoryLine(
+                    "s01.l02",
+                    "Rūta",
+                    "Labas rytas! Vieną kavą su pienu, prašom.",
+                    "Доброе утро! Один кофе с молоком, пожалуйста.",
+                    listOf(
+                        previewToken("Labas", "ADJ", "labas", "добрый", GrammaticalCase.NOMINATIVE, space = false),
+                        previewToken("rytas", "NOUN", "rytas", "утро", GrammaticalCase.NOMINATIVE),
+                        previewToken("!", "PUNCT", space = false),
+                    ),
+                ),
             ),
         questions = listOf(StoryQuestion("s01.q1", "Куда идёт Рута?", listOf("В магазин", "В кафе"), 1)),
     )
 
-@Preview(name = "Light", showBackground = true)
+@Preview(name = "Light 360dp", widthDp = 360, showBackground = true)
 @Composable
 private fun StoryLightPreview() {
     KalbukasTheme(ThemeMode.LIGHT) {
         StoryScreen(
-            StoryUiState(loading = false, story = previewStory, openTranslations = setOf("s01.l02")),
-            null,
+            StoryUiState(loading = false, story = previewStory, openTranslations = setOf("s01.l01"), playingAll = true),
+            "Rūta eina į kavinę.",
             StoryActions(),
         )
     }
 }
 
-@Preview(name = "Dark", showBackground = true, backgroundColor = 0xFF1C2124)
+@Preview(name = "Dark 360dp", widthDp = 360, showBackground = true, backgroundColor = 0xFF1C2124)
 @Composable
 private fun StoryDarkPreview() {
     KalbukasTheme(ThemeMode.DARK) {
         StoryScreen(
             StoryUiState(loading = false, story = previewStory, answers = mapOf("s01.q1" to 1)),
-            null,
+            "Labas rytas! Vieną kavą su pienu, prašom.",
             StoryActions(),
         )
     }

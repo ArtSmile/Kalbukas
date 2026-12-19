@@ -6,15 +6,16 @@ import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 
-/** [text] with every occurrence of [parts] (case-insensitive) in bold [color]. */
+/** [text] with every occurrence of [parts] (case-insensitive) in bold [color] and optional soft [background]. */
 fun highlighted(
     text: String,
     parts: List<String>,
     color: Color,
+    background: Color = Color.Unspecified,
 ): AnnotatedString =
     buildAnnotatedString {
         append(text)
-        val style = SpanStyle(color = color, fontWeight = FontWeight.Bold)
+        val style = SpanStyle(color = color, fontWeight = FontWeight.Bold, background = background)
         parts.filter { it.isNotBlank() }.forEach { part ->
             var from = 0
             while (true) {

@@ -52,6 +52,9 @@ import app.kalbukas.domain.model.ClozeExercise
 import app.kalbukas.domain.model.DialogueChoiceExercise
 import app.kalbukas.domain.model.Situation
 import app.kalbukas.ui.components.AudioButton
+import app.kalbukas.ui.components.CaseTagPill
+import app.kalbukas.ui.components.grammaticalCaseFromTag
+import app.kalbukas.ui.components.lithuanianName
 import app.kalbukas.ui.components.rememberKalbukasHaptics
 import app.kalbukas.ui.lesson.CurrentExercise
 import app.kalbukas.ui.theme.KalbukasMotion
@@ -75,6 +78,12 @@ fun ClozeChoiceContent(
         onCheck = { selected?.let { env.actions.submitText(options[it]) } },
     ) {
         PromptCard {
+            grammaticalCaseFromTag(exercise.grammarTag)?.let { grammaticalCase ->
+                CaseTagPill(
+                    case = grammaticalCase,
+                    label = "${grammaticalCase.lithuanianName()} · ${grammaticalCase.code}",
+                )
+            }
             ClozeSentence(exercise, filled = selected?.let { options[it] }, env = env)
             Text(
                 exercise.ru,

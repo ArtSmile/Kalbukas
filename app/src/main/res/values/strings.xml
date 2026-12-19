@@ -233,6 +233,9 @@
     <!-- Smart review (FSRS) -->
     <string name="review_deck_empty">Колода пока пуста. Пройди урок — его новые слова сами попадут сюда с примерами.</string>
     <string name="review_deck_stats">К повторению: %1$d · Новых: %2$d · Всего: %3$d</string>
+    <string name="review_stat_due">К повторению</string>
+    <string name="review_stat_new">Новых</string>
+    <string name="review_stat_total">Всего</string>
     <string name="review_start">Начать повторение · %1$d</string>
     <string name="review_all_done">На сегодня всё! Следующие карточки появятся позже.</string>
     <string name="review_mixed_title">Смешанная тренировка</string>
@@ -240,7 +243,13 @@
     <string name="review_session_title">Повторение</string>
     <string name="review_remaining">Осталось: %1$d</string>
     <string name="review_show_answer">Показать ответ</string>
+    <string name="review_tap_to_reveal">Нажми на карточку или кнопку ниже, чтобы проверить себя</string>
     <string name="review_question">Что значит выделенное слово?</string>
+    <string name="review_rate_prompt">Насколько легко вспомнилось?</string>
+    <string name="review_card_state_new">Новое</string>
+    <string name="review_card_state_learning">Изучение</string>
+    <string name="review_card_state_review">Повторение</string>
+    <string name="review_card_state_relearning">Закрепление</string>
     <string name="review_rating_again">Снова</string>
     <string name="review_rating_hard">Трудно</string>
     <string name="review_rating_good">Хорошо</string>
@@ -272,6 +281,7 @@
 
     <!-- Case lab -->
     <string name="case_questions">Вопросы: %1$s</string>
+    <string name="case_vocative_hint">Обращение (без вопроса)</string>
     <string name="case_usage">Когда нужен</string>
     <string name="case_endings">Окончания</string>
     <string name="case_column_paradigm">Тип слова</string>
@@ -282,7 +292,9 @@
 
     <!-- Stories -->
     <string name="story_play_all">Слушать всю историю</string>
+    <string name="story_playing_now">Идёт озвучка истории…</string>
     <string name="story_stop">Остановить</string>
+    <string name="story_translations_short">Перевод</string>
     <string name="story_show_translation">Показать перевод</string>
     <string name="story_hide_translation">Скрыть перевод</string>
     <string name="story_line_translation">Перевод строки</string>

@@ -32,8 +32,11 @@ import app.kalbukas.domain.model.ClozeExercise
 import app.kalbukas.domain.model.Direction
 import app.kalbukas.domain.model.ListenExercise
 import app.kalbukas.domain.model.TranslateExercise
+import app.kalbukas.ui.components.CaseTagPill
 import app.kalbukas.ui.components.DiacriticBar
+import app.kalbukas.ui.components.grammaticalCaseFromTag
 import app.kalbukas.ui.components.insert
+import app.kalbukas.ui.components.lithuanianName
 import app.kalbukas.ui.lesson.CurrentExercise
 
 /** Translation typed from memory (SPEC.md §3.4 type 2). */
@@ -94,6 +97,12 @@ fun ClozeTypeContent(
 ) {
     TypingBoard(current.key, stringResource(R.string.exercise_cloze), lithuanianInput = true, env = env) {
         PromptCard {
+            grammaticalCaseFromTag(exercise.grammarTag)?.let { grammaticalCase ->
+                CaseTagPill(
+                    case = grammaticalCase,
+                    label = "${grammaticalCase.lithuanianName()} · ${grammaticalCase.code}",
+                )
+            }
             ClozeSentence(exercise, filled = null, env = env)
             Text(
                 exercise.ru,

@@ -1,35 +1,52 @@
 package app.kalbukas.ui.review
 
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
-import androidx.compose.material3.Card
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.scale
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
@@ -40,7 +57,11 @@ import app.kalbukas.domain.model.CaseInfo
 import app.kalbukas.domain.model.DeckStats
 import app.kalbukas.domain.model.GrammaticalCase
 import app.kalbukas.domain.model.ThemeMode
+import app.kalbukas.ui.components.CaseAvatar
+import app.kalbukas.ui.components.CaseSpectrumDots
 import app.kalbukas.ui.components.ScreenHeader
+import app.kalbukas.ui.components.rememberKalbukasHaptics
+import app.kalbukas.ui.theme.KalbukasMotion
 import app.kalbukas.ui.theme.KalbukasTheme
 
 @Composable
@@ -52,11 +73,27 @@ fun ReviewScreenRoute(
 ) {
     val cases by viewModel.cases.collectAsStateWithLifecycle()
     val stats by viewModel.stats.collectAsStateWithLifecycle()
+    val haptics = rememberKalbukasHaptics()
     LifecycleResumeEffect(Unit) {
         viewModel.refresh()
         onPauseOrDispose { }
     }
-    ReviewScreen(stats, cases, onStartReview, onOpenCase, onMixedDrill)
+    ReviewScreen(
+        stats = stats,
+        cases = cases,
+        onStartReview = {
+            haptics.tap()
+            onStartReview()
+        },
+        onOpenCase = {
+            haptics.tap()
+            onOpenCase(it)
+        },
+        onMixedDrill = {
+            haptics.tap()
+            onMixedDrill()
+        },
+    )
 }
 
 @Composable
@@ -68,38 +105,33 @@ fun ReviewScreen(
     onMixedDrill: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    LazyColumn(modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = 24.dp)) {
-        item {
+    LazyColumn(
+        modifier = modifier.fillMaxSize(),
+        contentPadding = PaddingValues(bottom = 32.dp),
+        verticalArrangement = Arrangement.spacedBy(10.dp),
+    ) {
+        item(key = "header") {
             ScreenHeader(stringResource(R.string.tab_review), subtitle = stringResource(R.string.review_subtitle))
         }
-        item { DeckCard(stats, onStartReview) }
-        item {
+        item(key = "deck") {
+            DeckCard(stats, onStartReview)
+        }
+        item(key = "caselab-header") {
             Text(
                 stringResource(R.string.review_case_lab),
                 style = MaterialTheme.typography.titleLarge,
-                modifier = Modifier.padding(start = 20.dp, top = 24.dp, bottom = 8.dp).semantics { heading() },
+                modifier =
+                    Modifier
+                        .padding(
+                            start = 20.dp,
+                            end = 20.dp,
+                            top = 14.dp,
+                            bottom = 2.dp,
+                        ).semantics { heading() },
             )
         }
-        item {
-            Card(onClick = onMixedDrill, modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp)) {
-                Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
-                    Icon(
-                        painterResource(R.drawable.ic_play),
-                        contentDescription = null,
-                        tint = MaterialTheme.colorScheme.primary,
-                        modifier = Modifier.size(32.dp),
-                    )
-                    Column(Modifier.weight(1f).padding(start = 16.dp)) {
-                        Text(stringResource(R.string.review_mixed_title), style = MaterialTheme.typography.titleMedium)
-                        Text(
-                            stringResource(R.string.review_mixed_body),
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        )
-                    }
-                    Icon(painterResource(R.drawable.ic_chevron_right), contentDescription = null)
-                }
-            }
+        item(key = "mixed-drill") {
+            MixedDrillCard(onMixedDrill)
         }
         items(cases, key = { it.case.code }) { info ->
             CaseRow(info, onClick = { onOpenCase(info.case.code) })
@@ -112,118 +144,320 @@ private fun DeckCard(
     stats: DeckStats?,
     onStartReview: () -> Unit,
 ) {
-    Card(Modifier.fillMaxWidth().padding(horizontal = 16.dp)) {
-        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Icon(
-                    painterResource(R.drawable.ic_tab_review),
-                    contentDescription = null,
-                    tint = MaterialTheme.colorScheme.primary,
-                    modifier = Modifier.size(36.dp),
-                )
-                Column(Modifier.padding(start = 16.dp)) {
-                    Text(stringResource(R.string.review_fsrs_title), style = MaterialTheme.typography.titleMedium)
-                    val body =
-                        when {
-                            stats == null -> {
-                                ""
-                            }
-
-                            stats.total == 0 -> {
-                                stringResource(R.string.review_deck_empty)
-                            }
-
-                            else -> {
-                                stringResource(
-                                    R.string.review_deck_stats,
-                                    stats.due,
-                                    stats.newAvailable,
-                                    stats.total,
-                                )
-                            }
-                        }
-                    Text(
-                        body,
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+    val scheme = MaterialTheme.colorScheme
+    val baltic = KalbukasTheme.colors
+    Surface(
+        modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp),
+        shape = MaterialTheme.shapes.large,
+        color = scheme.surface,
+        border = BorderStroke(1.dp, scheme.outlineVariant),
+        shadowElevation = 1.dp,
+    ) {
+        Column(Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+                Box(
+                    contentAlignment = Alignment.Center,
+                    modifier = Modifier.size(48.dp).background(scheme.primaryContainer, RoundedCornerShape(14.dp)),
+                ) {
+                    Icon(
+                        painterResource(R.drawable.ic_tab_review),
+                        contentDescription = null,
+                        tint = scheme.onPrimaryContainer,
+                        modifier = Modifier.size(26.dp),
                     )
+                }
+                Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                    Text(stringResource(R.string.review_fsrs_title), style = MaterialTheme.typography.titleMedium)
+                    if (stats != null && stats.total == 0) {
+                        Text(
+                            stringResource(R.string.review_deck_empty),
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = scheme.onSurfaceVariant,
+                        )
+                    }
                 }
             }
             if (stats != null && stats.total > 0) {
-                if (stats.sessionSize > 0) {
-                    Button(onClick = onStartReview, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
-                        Text(stringResource(R.string.review_start, minOf(stats.sessionSize, SESSION_LIMIT)))
-                    }
-                } else {
-                    Text(
-                        stringResource(R.string.review_all_done),
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = KalbukasTheme.colors.success,
+                val statsDescription =
+                    stringResource(R.string.review_deck_stats, stats.due, stats.newAvailable, stats.total)
+                Row(
+                    modifier =
+                        Modifier
+                            .fillMaxWidth()
+                            .semantics(mergeDescendants = true) { contentDescription = statsDescription },
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    DeckMetricTile(
+                        value = "${stats.due}",
+                        label = stringResource(R.string.review_stat_due),
+                        accent = scheme.primary,
+                        modifier = Modifier.weight(1f),
+                    )
+                    DeckMetricTile(
+                        value = "${stats.newAvailable}",
+                        label = stringResource(R.string.review_stat_new),
+                        accent = scheme.secondary,
+                        modifier = Modifier.weight(1f),
+                    )
+                    DeckMetricTile(
+                        value = "${stats.total}",
+                        label = stringResource(R.string.review_stat_total),
+                        accent = scheme.onSurfaceVariant,
+                        modifier = Modifier.weight(1f),
                     )
                 }
+                if (stats.sessionSize > 0) {
+                    Button(
+                        onClick = onStartReview,
+                        shape = MaterialTheme.shapes.medium,
+                        modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp),
+                    ) {
+                        Icon(painterResource(R.drawable.ic_play), contentDescription = null, Modifier.size(18.dp))
+                        Spacer(Modifier.width(8.dp))
+                        Text(
+                            stringResource(R.string.review_start, minOf(stats.sessionSize, SESSION_LIMIT)),
+                            style = MaterialTheme.typography.titleMedium,
+                        )
+                    }
+                } else {
+                    Surface(
+                        shape = MaterialTheme.shapes.medium,
+                        color = baltic.successContainer,
+                        border = BorderStroke(1.dp, baltic.success.copy(alpha = 0.3f)),
+                        modifier = Modifier.fillMaxWidth(),
+                    ) {
+                        Row(
+                            modifier = Modifier.padding(horizontal = 14.dp, vertical = 12.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(10.dp),
+                        ) {
+                            Icon(
+                                painterResource(R.drawable.ic_check),
+                                contentDescription = null,
+                                tint = baltic.success,
+                                modifier = Modifier.size(20.dp),
+                            )
+                            Text(
+                                stringResource(R.string.review_all_done),
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = baltic.onSuccessContainer,
+                            )
+                        }
+                    }
+                }
             }
+        }
+    }
+}
+
+@Composable
+private fun DeckMetricTile(
+    value: String,
+    label: String,
+    accent: Color,
+    modifier: Modifier = Modifier,
+) {
+    Surface(
+        modifier = modifier,
+        shape = MaterialTheme.shapes.medium,
+        color = MaterialTheme.colorScheme.surfaceContainerLow,
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.7f)),
+    ) {
+        Column(
+            modifier = Modifier.padding(horizontal = 8.dp, vertical = 10.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(2.dp),
+        ) {
+            Text(
+                text = value,
+                style = MaterialTheme.typography.titleLarge,
+                fontWeight = FontWeight.Bold,
+                color = accent,
+                maxLines = 1,
+                softWrap = false,
+            )
+            Text(
+                text = label,
+                style = MaterialTheme.typography.labelSmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                textAlign = TextAlign.Center,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+        }
+    }
+}
+
+@Composable
+private fun MixedDrillCard(onMixedDrill: () -> Unit) {
+    val scheme = MaterialTheme.colorScheme
+    val interactionSource = remember { MutableInteractionSource() }
+    val pressed by interactionSource.collectIsPressedAsState()
+    val scale by animateFloatAsState(
+        targetValue = if (pressed) 0.98f else 1f,
+        animationSpec = KalbukasMotion.snappySpring(),
+        label = "mixed-drill-scale",
+    )
+    Surface(
+        onClick = onMixedDrill,
+        interactionSource = interactionSource,
+        shape = MaterialTheme.shapes.large,
+        color = scheme.secondaryContainer,
+        contentColor = scheme.onSecondaryContainer,
+        border = BorderStroke(1.dp, scheme.secondary.copy(alpha = 0.3f)),
+        modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp).scale(scale),
+    ) {
+        Row(
+            modifier = Modifier.padding(16.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(14.dp),
+        ) {
+            Box(
+                contentAlignment = Alignment.Center,
+                modifier = Modifier.size(46.dp).background(scheme.secondary, CircleShape),
+            ) {
+                Icon(
+                    painterResource(R.drawable.ic_play),
+                    contentDescription = null,
+                    tint = scheme.onSecondary,
+                    modifier = Modifier.size(24.dp),
+                )
+            }
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                Text(stringResource(R.string.review_mixed_title), style = MaterialTheme.typography.titleMedium)
+                Text(
+                    stringResource(R.string.review_mixed_body),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = scheme.onSecondaryContainer.copy(alpha = 0.82f),
+                )
+                Spacer(Modifier.height(2.dp))
+                CaseSpectrumDots()
+            }
+            Icon(
+                painterResource(R.drawable.ic_chevron_right),
+                contentDescription = null,
+                tint = scheme.onSecondaryContainer,
+            )
         }
     }
 }
 
 private const val SESSION_LIMIT = 20
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun CaseRow(info: CaseInfo, onClick: () -> Unit) {
-    val color = KalbukasTheme.colors.case(info.case)
-    Row(
-        verticalAlignment = Alignment.CenterVertically,
-        modifier =
-            Modifier
-                .fillMaxWidth()
-                .heightIn(min = 56.dp)
-                .clickable(onClick = onClick)
-                .padding(horizontal = 20.dp, vertical = 10.dp),
+private fun CaseRow(
+    info: CaseInfo,
+    onClick: () -> Unit,
+) {
+    val scheme = MaterialTheme.colorScheme
+    val caseColor = KalbukasTheme.colors.case(info.case)
+    val interactionSource = remember { MutableInteractionSource() }
+    val pressed by interactionSource.collectIsPressedAsState()
+    val scale by animateFloatAsState(
+        targetValue = if (pressed) 0.98f else 1f,
+        animationSpec = KalbukasMotion.snappySpring(),
+        label = "case-row-scale-${info.case.code}",
+    )
+
+    Surface(
+        onClick = onClick,
+        interactionSource = interactionSource,
+        shape = MaterialTheme.shapes.medium,
+        color = scheme.surface,
+        border = BorderStroke(1.dp, scheme.outlineVariant),
+        shadowElevation = if (pressed) 0.dp else 1.dp,
+        modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp).scale(scale),
     ) {
-        Box(
-            contentAlignment = Alignment.Center,
-            modifier = Modifier.size(40.dp).background(color, CircleShape),
+        Row(
+            modifier = Modifier.fillMaxWidth().height(IntrinsicSize.Min),
+            verticalAlignment = Alignment.CenterVertically,
         ) {
-            Text(
-                info.name.take(1),
-                color = MaterialTheme.colorScheme.surface,
-                fontWeight = FontWeight.Bold,
-                style = MaterialTheme.typography.titleMedium,
-            )
+            Box(Modifier.width(5.dp).fillMaxHeight().background(caseColor))
+            Row(
+                modifier = Modifier.weight(1f).heightIn(min = 68.dp).padding(horizontal = 14.dp, vertical = 12.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(12.dp),
+            ) {
+                CaseAvatar(info.case, size = 44.dp)
+                Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
+                    Text(
+                        info.name,
+                        style = MaterialTheme.typography.titleMedium,
+                        color = caseColor,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                    Text(
+                        info.nameRu,
+                        style = MaterialTheme.typography.bodySmall,
+                        color = scheme.onSurfaceVariant,
+                    )
+                    if (info.questions.isNotEmpty()) {
+                        FlowRow(
+                            horizontalArrangement = Arrangement.spacedBy(6.dp),
+                            verticalArrangement = Arrangement.spacedBy(4.dp),
+                        ) {
+                            info.questions.forEach { q ->
+                                Surface(
+                                    shape = CircleShape,
+                                    color = caseColor.copy(alpha = 0.12f),
+                                ) {
+                                    Text(
+                                        text = q,
+                                        style = MaterialTheme.typography.labelSmall,
+                                        color = caseColor,
+                                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 2.dp),
+                                    )
+                                }
+                            }
+                        }
+                    }
+                }
+                Column(horizontalAlignment = Alignment.End, verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    Text(
+                        pluralStringResource(R.plurals.review_drill_count, info.drillCount, info.drillCount),
+                        style = MaterialTheme.typography.labelSmall,
+                        color = scheme.onSurfaceVariant,
+                        maxLines = 1,
+                        softWrap = false,
+                    )
+                    Icon(
+                        painterResource(R.drawable.ic_chevron_right),
+                        contentDescription = null,
+                        tint = scheme.onSurfaceVariant,
+                        modifier = Modifier.size(18.dp),
+                    )
+                }
+            }
         }
-        Column(Modifier.weight(1f).padding(start = 16.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-            Text(info.name, style = MaterialTheme.typography.titleMedium, color = color)
-            Text(
-                "${info.nameRu} · ${info.questions.joinToString(" ")}",
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-        }
-        Text(
-            pluralStringResource(R.plurals.review_drill_count, info.drillCount, info.drillCount),
-            style = MaterialTheme.typography.labelMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
     }
 }
 
-private fun previewCase(case: GrammaticalCase, name: String, nameRu: String, question: String, drills: Int) =
-    CaseInfo(case, name, nameRu, listOf(question), emptyList(), emptyList(), drills)
+private fun previewCase(
+    case: GrammaticalCase,
+    name: String,
+    nameRu: String,
+    questions: List<String>,
+    drills: Int,
+) = CaseInfo(case, name, nameRu, questions, emptyList(), emptyList(), drills)
 
 private val previewCases =
     listOf(
-        previewCase(GrammaticalCase.NOMINATIVE, "Vardininkas", "Именительный", "kas?", 5),
-        previewCase(GrammaticalCase.LOCATIVE, "Vietininkas", "Местный", "kur?", 6),
+        previewCase(GrammaticalCase.NOMINATIVE, "Vardininkas", "Именительный", listOf("kas?"), 5),
+        previewCase(GrammaticalCase.GENITIVE, "Kilmininkas", "Родительный", listOf("ko?", "kieno?"), 6),
+        previewCase(GrammaticalCase.LOCATIVE, "Vietininkas", "Местный", listOf("kur?", "kame?"), 6),
+        previewCase(GrammaticalCase.VOCATIVE, "Šauksmininkas", "Звательный", emptyList(), 4),
     )
 
-@Preview(name = "Light", showBackground = true)
+@Preview(name = "Light 360dp", widthDp = 360, showBackground = true)
 @Composable
 private fun ReviewLightPreview() {
     KalbukasTheme(ThemeMode.LIGHT) { ReviewScreen(DeckStats(12, 5, 40), previewCases, {}, {}, {}) }
 }
 
-@Preview(name = "Dark", showBackground = true, backgroundColor = 0xFF1C2124)
+@Preview(name = "Dark 360dp", widthDp = 360, showBackground = true, backgroundColor = 0xFF1C2124)
 @Composable
 private fun ReviewDarkPreview() {
-    KalbukasTheme(ThemeMode.DARK) { ReviewScreen(DeckStats(0, 0, 0), previewCases, {}, {}, {}) }
+    KalbukasTheme(ThemeMode.DARK) { ReviewScreen(DeckStats(0, 0, 24), previewCases, {}, {}, {}) }
 }
