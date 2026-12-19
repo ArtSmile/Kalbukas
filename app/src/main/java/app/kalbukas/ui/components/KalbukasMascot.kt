@@ -7,7 +7,6 @@ import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.size
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
@@ -54,15 +53,13 @@ fun KalbukasMascot(
             0f
         }
     val baltic = KalbukasTheme.colors
-    val scheme = MaterialTheme.colorScheme
     val feather = baltic.mascotFeather
     val belly = baltic.mascotBelly
     val beak = baltic.mascotBeak
-    val eyeInk = scheme.onBackground
+    val eyeInk = baltic.mascotEyeInk
     val straw = baltic.mascotStraw
     val amber = baltic.gintarai
     val leaf = baltic.success
-    val rim = scheme.outline
 
     val semanticsModifier =
         if (description != null) modifier.semantics { contentDescription = description } else modifier
@@ -233,7 +230,7 @@ fun KalbukasMascot(
         )
         // Subtle base shadow
         drawOval(
-            color = rim.copy(alpha = 0.14f),
+            color = eyeInk.copy(alpha = 0.16f),
             topLeft = Offset(w * 0.24f, h * 0.93f),
             size = Size(w * 0.52f, h * 0.05f),
         )

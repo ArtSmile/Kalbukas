@@ -36,6 +36,7 @@ data class KalbukasColors(
     val mascotBelly: Color,
     val mascotBeak: Color,
     val mascotStraw: Color,
+    val mascotEyeInk: Color,
     private val cases: Map<GrammaticalCase, Color>,
 ) {
     fun case(case: GrammaticalCase): Color = cases.getValue(case)
@@ -71,6 +72,7 @@ internal val LightKalbukasColors =
         mascotBelly = Color(0xFFF6EFE0),
         mascotBeak = Color(0xFFE29327),
         mascotStraw = Color(0xFFE6C87D),
+        mascotEyeInk = Color(0xFF1A2226),
         cases =
             mapOf(
                 GrammaticalCase.NOMINATIVE to Color(0xFF3B6EA8),
@@ -113,6 +115,7 @@ internal val DarkKalbukasColors =
         mascotBelly = Color(0xFFEDE6D6),
         mascotBeak = Color(0xFFF2B45A),
         mascotStraw = Color(0xFFEDD18A),
+        mascotEyeInk = Color(0xFF1A2226),
         cases =
             mapOf(
                 GrammaticalCase.NOMINATIVE to Color(0xFF8DB4E2),
