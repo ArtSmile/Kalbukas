@@ -1,0 +1,2269 @@
+{
+  "id": "u02",
+  "version": 2,
+  "order": 2,
+  "level": "A1",
+  "title": "Kavinėje",
+  "titleRu": "В кафе: еда, числа, покупки",
+  "icon": "coffee",
+  "cheatSheet": {
+    "id": "u02.cs",
+    "pages": [
+      {
+        "title": "Galininkas — «что?» (ką?)",
+        "blocks": [
+          {
+            "type": "text",
+            "ru": "Прямое дополнение после большинства глаголов (gerti, valgyti, pirkti, mėgti) стоит в винительном падеже — Galininkas."
+          },
+          {
+            "type": "table",
+            "case": "ACC",
+            "header": [
+              "Vardininkas",
+              "Galininkas"
+            ],
+            "rows": [
+              [
+                "kava",
+                "kavą"
+              ],
+              [
+                "arbata",
+                "arbatą"
+              ],
+              [
+                "kavinė",
+                "kavinę"
+              ],
+              [
+                "pienas",
+                "pieną"
+              ],
+              [
+                "sūris",
+                "sūrį"
+              ],
+              [
+                "cukrus",
+                "cukrų"
+              ]
+            ]
+          },
+          {
+            "type": "tip",
+            "ru": "Окончания: -as → -ą, -is → -į, -us → -ų, -a → -ą, -ė → -ę. Носовые буквы ą, ę, į, ų в современном литовском читаются как долгие a, e, i, u."
+          },
+          {
+            "type": "example",
+            "lt": "Aš geriu kavą ir valgau pyragą.",
+            "ru": "Я пью кофе и ем пирог.",
+            "highlight": [
+              "kavą",
+              "pyragą"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Kilmininkas — «чего?» (ko?)",
+        "blocks": [
+          {
+            "type": "text",
+            "ru": "Родительный падеж нужен: 1) после отрицания — Negeriu kavos; 2) после norėti, ieškoti, laukti — Noriu arbatos; 3) после слов количества (daug, mažai, kiek, kilogramas, butelis) — butelis vandens; 4) после предлогов iš, be, prie, šalia — be cukraus."
+          },
+          {
+            "type": "table",
+            "case": "GEN",
+            "header": [
+              "Vardininkas",
+              "Kilmininkas"
+            ],
+            "rows": [
+              [
+                "kava",
+                "kavos"
+              ],
+              [
+                "pienas",
+                "pieno"
+              ],
+              [
+                "sūris",
+                "sūrio"
+              ],
+              [
+                "cukrus",
+                "cukraus"
+              ],
+              [
+                "vanduo",
+                "vandens"
+              ],
+              [
+                "obuolys",
+                "obuolio (мн. obuolių)"
+              ]
+            ]
+          },
+          {
+            "type": "example",
+            "lt": "Aš geriu kavą, bet negeriu pieno.",
+            "ru": "Я пью кофе, но не пью молока.",
+            "highlight": [
+              "kavą",
+              "pieno"
+            ]
+          },
+          {
+            "type": "example",
+            "lt": "Norėčiau arbatos be cukraus.",
+            "ru": "Я бы выпил чаю без сахара.",
+            "highlight": [
+              "arbatos",
+              "cukraus"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Числа и цены",
+        "blocks": [
+          {
+            "type": "text",
+            "ru": "После 1 — единственное число, после 2–9 — множественное, после 10–20 и круглых десятков — родительный падеж мн. ч. Глагол kainuoti («стоить») требует винительного падежа."
+          },
+          {
+            "type": "table",
+            "header": [
+              "Число",
+              "Сколько? (Vardininkas)",
+              "Kainuoja… (Galininkas)"
+            ],
+            "rows": [
+              [
+                "1",
+                "vienas euras",
+                "vieną eurą"
+              ],
+              [
+                "2",
+                "du eurai",
+                "du eurus"
+              ],
+              [
+                "3",
+                "trys eurai",
+                "tris eurus"
+              ],
+              [
+                "5",
+                "penki eurai",
+                "penkis eurus"
+              ],
+              [
+                "10",
+                "dešimt eurų",
+                "dešimt eurų"
+              ],
+              [
+                "20",
+                "dvidešimt eurų",
+                "dvidešimt eurų"
+              ],
+              [
+                "100",
+                "šimtas eurų",
+                "šimtą eurų"
+              ]
+            ]
+          },
+          {
+            "type": "example",
+            "lt": "Kava kainuoja du eurus.",
+            "ru": "Кофе стоит два евро.",
+            "highlight": [
+              "du eurus"
+            ]
+          },
+          {
+            "type": "tip",
+            "ru": "Короткий ответ на «Kiek kainuoja?» без глагола: правильно «Du eurus.» (Galininkas, как после kainuoja). В живой речи часто говорят «Du eurai.» — это тоже засчитывается."
+          }
+        ]
+      }
+    ]
+  },
+  "vocabulary": [
+    {
+      "id": "v.kavine",
+      "lt": "kavinė",
+      "ru": "кафе",
+      "pos": "NOUN",
+      "gender": "F",
+      "forms": {
+        "GEN.SG": "kavinės",
+        "ACC.SG": "kavinę",
+        "INS.SG": "kavine",
+        "LOC.SG": "kavinėje"
+      },
+      "example": {
+        "lt": "Mes esame kavinėje.",
+        "ru": "Мы в кафе.",
+        "highlight": [
+          "kavinėje"
+        ]
+      }
+    },
+    {
+      "id": "v.kava",
+      "lt": "kava",
+      "ltStress": "kavà",
+      "ru": "кофе",
+      "pos": "NOUN",
+      "gender": "F",
+      "forms": {
+        "GEN.SG": "kavos",
+        "ACC.SG": "kavą",
+        "INS.SG": "kava",
+        "LOC.SG": "kavoje"
+      },
+      "example": {
+        "lt": "Aš geriu kavą.",
+        "ru": "Я пью кофе.",
+        "highlight": [
+          "kavą"
+        ]
+      }
+    },
+    {
+      "id": "v.arbata",
+      "lt": "arbata",
+      "ru": "чай",
+      "pos": "NOUN",
+      "gender": "F",
+      "forms": {
+        "GEN.SG": "arbatos",
+        "ACC.SG": "arbatą",
+        "INS.SG": "arbata",
+        "LOC.SG": "arbatoje"
+      },
+      "example": {
+        "lt": "Norėčiau arbatos.",
+        "ru": "Я бы выпил чаю.",
+        "highlight": [
+          "arbatos"
+        ]
+      }
+    },
+    {
+      "id": "v.pienas",
+      "lt": "pienas",
+      "ltStress": "píenas",
+      "ru": "молоко",
+      "pos": "NOUN",
+      "gender": "M",
+      "forms": {
+        "GEN.SG": "pieno",
+        "ACC.SG": "pieną",
+        "INS.SG": "pienu",
+        "LOC.SG": "piene"
+      },
+      "example": {
+        "lt": "Kava su pienu.",
+        "ru": "Кофе с молоком.",
+        "highlight": [
+          "pienu"
+        ]
+      }
+    },
+    {
+      "id": "v.vanduo",
+      "lt": "vanduo",
+      "ltStress": "vanduõ",
+      "ru": "вода",
+      "pos": "NOUN",
+      "gender": "M",
+      "forms": {
+        "GEN.SG": "vandens",
+        "ACC.SG": "vandenį",
+        "INS.SG": "vandeniu",
+        "LOC.SG": "vandenyje"
+      },
+      "example": {
+        "lt": "Prašom butelį vandens.",
+        "ru": "Бутылку воды, пожалуйста.",
+        "highlight": [
+          "vandens"
+        ]
+      }
+    },
+    {
+      "id": "v.cukrus",
+      "lt": "cukrus",
+      "ru": "сахар",
+      "pos": "NOUN",
+      "gender": "M",
+      "forms": {
+        "GEN.SG": "cukraus",
+        "ACC.SG": "cukrų",
+        "INS.SG": "cukrumi",
+        "LOC.SG": "cukruje"
+      },
+      "example": {
+        "lt": "Arbata be cukraus.",
+        "ru": "Чай без сахара.",
+        "highlight": [
+          "cukraus"
+        ]
+      }
+    },
+    {
+      "id": "v.su",
+      "lt": "su",
+      "ru": "с (+ Įnagininkas)",
+      "pos": "PREP",
+      "example": {
+        "lt": "Kava su pienu.",
+        "ru": "Кофе с молоком.",
+        "highlight": [
+          "su"
+        ]
+      }
+    },
+    {
+      "id": "v.be",
+      "lt": "be",
+      "ru": "без (+ Kilmininkas)",
+      "pos": "PREP",
+      "example": {
+        "lt": "Kava be cukraus.",
+        "ru": "Кофе без сахара.",
+        "highlight": [
+          "be"
+        ]
+      }
+    },
+    {
+      "id": "v.noreti",
+      "lt": "norėti",
+      "ru": "хотеть (+ Kilmininkas)",
+      "pos": "VERB",
+      "forms": {
+        "INF": "norėti",
+        "PRES.1SG": "noriu",
+        "PRES.2SG": "nori",
+        "PRES.3": "nori",
+        "PAST.3": "norėjo",
+        "COND.1SG": "norėčiau",
+        "COND.2PL": "norėtumėte"
+      },
+      "example": {
+        "lt": "Noriu kavos.",
+        "ru": "Я хочу кофе.",
+        "highlight": [
+          "Noriu"
+        ]
+      }
+    },
+    {
+      "id": "v.gerti",
+      "lt": "gerti",
+      "ru": "пить",
+      "pos": "VERB",
+      "forms": {
+        "INF": "gerti",
+        "PRES.1SG": "geriu",
+        "PRES.2SG": "geri",
+        "PRES.3": "geria",
+        "PAST.3": "gėrė"
+      },
+      "example": {
+        "lt": "Ji geria arbatą.",
+        "ru": "Она пьёт чай.",
+        "highlight": [
+          "geria"
+        ]
+      }
+    },
+    {
+      "id": "p.ko_noretumete",
+      "lt": "Ko norėtumėte?",
+      "ru": "Что желаете? (вежливо)"
+    },
+    {
+      "id": "v.duona",
+      "lt": "duona",
+      "ru": "хлеб",
+      "pos": "NOUN",
+      "gender": "F",
+      "forms": {
+        "GEN.SG": "duonos",
+        "ACC.SG": "duoną",
+        "INS.SG": "duona",
+        "LOC.SG": "duonoje"
+      },
+      "example": {
+        "lt": "Aš valgau duoną.",
+        "ru": "Я ем хлеб.",
+        "highlight": [
+          "duoną"
+        ]
+      }
+    },
+    {
+      "id": "v.suris",
+      "lt": "sūris",
+      "ru": "сыр",
+      "pos": "NOUN",
+      "gender": "M",
+      "forms": {
+        "GEN.SG": "sūrio",
+        "ACC.SG": "sūrį",
+        "INS.SG": "sūriu",
+        "LOC.SG": "sūryje"
+      },
+      "example": {
+        "lt": "Duona su sūriu.",
+        "ru": "Хлеб с сыром.",
+        "highlight": [
+          "sūriu"
+        ]
+      }
+    },
+    {
+      "id": "v.sriuba",
+      "lt": "sriuba",
+      "ru": "суп",
+      "pos": "NOUN",
+      "gender": "F",
+      "forms": {
+        "GEN.SG": "sriubos",
+        "ACC.SG": "sriubą",
+        "INS.SG": "sriuba",
+        "LOC.SG": "sriuboje"
+      },
+      "example": {
+        "lt": "Sriuba labai skani.",
+        "ru": "Суп очень вкусный.",
+        "highlight": [
+          "Sriuba"
+        ]
+      }
+    },
+    {
+      "id": "v.mesa",
+      "lt": "mėsa",
+      "ru": "мясо",
+      "pos": "NOUN",
+      "gender": "F",
+      "forms": {
+        "GEN.SG": "mėsos",
+        "ACC.SG": "mėsą",
+        "INS.SG": "mėsa",
+        "LOC.SG": "mėsoje"
+      },
+      "example": {
+        "lt": "Aš nevalgau mėsos.",
+        "ru": "Я не ем мяса.",
+        "highlight": [
+          "mėsos"
+        ]
+      }
+    },
+    {
+      "id": "v.zuvis",
+      "lt": "žuvis",
+      "ru": "рыба",
+      "pos": "NOUN",
+      "gender": "F",
+      "forms": {
+        "GEN.SG": "žuvies",
+        "ACC.SG": "žuvį",
+        "INS.SG": "žuvimi",
+        "LOC.SG": "žuvyje"
+      },
+      "example": {
+        "lt": "Aš mėgstu žuvį.",
+        "ru": "Я люблю рыбу.",
+        "highlight": [
+          "žuvį"
+        ]
+      }
+    },
+    {
+      "id": "v.obuolys",
+      "lt": "obuolys",
+      "ru": "яблоко",
+      "pos": "NOUN",
+      "gender": "M",
+      "forms": {
+        "GEN.SG": "obuolio",
+        "ACC.SG": "obuolį",
+        "INS.SG": "obuoliu",
+        "LOC.SG": "obuolyje",
+        "NOM.PL": "obuoliai",
+        "GEN.PL": "obuolių"
+      },
+      "example": {
+        "lt": "Kilogramas obuolių.",
+        "ru": "Килограмм яблок.",
+        "highlight": [
+          "obuolių"
+        ]
+      }
+    },
+    {
+      "id": "v.pyragas",
+      "lt": "pyragas",
+      "ru": "пирог",
+      "pos": "NOUN",
+      "gender": "M",
+      "forms": {
+        "GEN.SG": "pyrago",
+        "ACC.SG": "pyragą",
+        "INS.SG": "pyragu",
+        "LOC.SG": "pyrage"
+      },
+      "example": {
+        "lt": "Pyragas labai skanus.",
+        "ru": "Пирог очень вкусный.",
+        "highlight": [
+          "Pyragas"
+        ]
+      }
+    },
+    {
+      "id": "v.valgyti",
+      "lt": "valgyti",
+      "ru": "есть, кушать",
+      "pos": "VERB",
+      "forms": {
+        "INF": "valgyti",
+        "PRES.1SG": "valgau",
+        "PRES.2SG": "valgai",
+        "PRES.3": "valgo",
+        "PAST.3": "valgė"
+      },
+      "example": {
+        "lt": "Ką tu valgai?",
+        "ru": "Что ты ешь?",
+        "highlight": [
+          "valgai"
+        ]
+      }
+    },
+    {
+      "id": "v.megti",
+      "lt": "mėgti",
+      "ru": "любить, нравиться",
+      "pos": "VERB",
+      "forms": {
+        "INF": "mėgti",
+        "PRES.1SG": "mėgstu",
+        "PRES.2SG": "mėgsti",
+        "PRES.3": "mėgsta",
+        "PAST.3": "mėgo",
+        "PRES.2PL": "mėgstate"
+      },
+      "example": {
+        "lt": "Aš mėgstu kavą.",
+        "ru": "Я люблю кофе.",
+        "highlight": [
+          "mėgstu"
+        ]
+      }
+    },
+    {
+      "id": "v.skanus",
+      "lt": "skanus",
+      "ru": "вкусный",
+      "pos": "ADJ",
+      "forms": {
+        "NOM.F": "skani"
+      },
+      "example": {
+        "lt": "Sriuba skani.",
+        "ru": "Суп вкусный.",
+        "highlight": [
+          "skani"
+        ]
+      }
+    },
+    {
+      "id": "v.vienas",
+      "lt": "vienas",
+      "ru": "один",
+      "pos": "NUM",
+      "forms": {
+        "NOM.F": "viena",
+        "ACC": "vieną"
+      },
+      "example": {
+        "lt": "Vieną kavą, prašom.",
+        "ru": "Один кофе, пожалуйста.",
+        "highlight": [
+          "Vieną"
+        ]
+      }
+    },
+    {
+      "id": "v.du",
+      "lt": "du",
+      "ru": "два",
+      "pos": "NUM",
+      "forms": {
+        "NOM.F": "dvi",
+        "ACC": "du"
+      },
+      "example": {
+        "lt": "Du eurai.",
+        "ru": "Два евро.",
+        "highlight": [
+          "Du"
+        ]
+      }
+    },
+    {
+      "id": "v.trys",
+      "lt": "trys",
+      "ru": "три",
+      "pos": "NUM",
+      "forms": {
+        "ACC": "tris"
+      },
+      "example": {
+        "lt": "Trys obuoliai.",
+        "ru": "Три яблока.",
+        "highlight": [
+          "Trys"
+        ]
+      }
+    },
+    {
+      "id": "v.keturi",
+      "lt": "keturi",
+      "ru": "четыре",
+      "pos": "NUM",
+      "forms": {
+        "NOM.F": "keturios",
+        "ACC": "keturis"
+      },
+      "example": {
+        "lt": "Keturi eurai.",
+        "ru": "Четыре евро.",
+        "highlight": [
+          "Keturi"
+        ]
+      }
+    },
+    {
+      "id": "v.penki",
+      "lt": "penki",
+      "ru": "пять",
+      "pos": "NUM",
+      "forms": {
+        "NOM.F": "penkios",
+        "ACC": "penkis"
+      },
+      "example": {
+        "lt": "Penki eurai.",
+        "ru": "Пять евро.",
+        "highlight": [
+          "Penki"
+        ]
+      }
+    },
+    {
+      "id": "v.sesi",
+      "lt": "šeši",
+      "ru": "шесть",
+      "pos": "NUM",
+      "forms": {
+        "NOM.F": "šešios",
+        "ACC": "šešis"
+      },
+      "example": {
+        "lt": "Šeši obuoliai.",
+        "ru": "Шесть яблок.",
+        "highlight": [
+          "Šeši"
+        ]
+      }
+    },
+    {
+      "id": "v.septyni",
+      "lt": "septyni",
+      "ru": "семь",
+      "pos": "NUM",
+      "forms": {
+        "NOM.F": "septynios",
+        "ACC": "septynis"
+      },
+      "example": {
+        "lt": "Septyni eurai.",
+        "ru": "Семь евро.",
+        "highlight": [
+          "Septyni"
+        ]
+      }
+    },
+    {
+      "id": "v.astuoni",
+      "lt": "aštuoni",
+      "ru": "восемь",
+      "pos": "NUM",
+      "forms": {
+        "NOM.F": "aštuonios",
+        "ACC": "aštuonis"
+      },
+      "example": {
+        "lt": "Aštuoni eurai.",
+        "ru": "Восемь евро.",
+        "highlight": [
+          "Aštuoni"
+        ]
+      }
+    },
+    {
+      "id": "v.devyni",
+      "lt": "devyni",
+      "ru": "девять",
+      "pos": "NUM",
+      "forms": {
+        "NOM.F": "devynios",
+        "ACC": "devynis"
+      },
+      "example": {
+        "lt": "Devyni eurai.",
+        "ru": "Девять евро.",
+        "highlight": [
+          "Devyni"
+        ]
+      }
+    },
+    {
+      "id": "v.desimt",
+      "lt": "dešimt",
+      "ru": "десять",
+      "pos": "NUM",
+      "example": {
+        "lt": "Dešimt eurų.",
+        "ru": "Десять евро.",
+        "highlight": [
+          "Dešimt"
+        ]
+      }
+    },
+    {
+      "id": "v.dvidesimt",
+      "lt": "dvidešimt",
+      "ru": "двадцать",
+      "pos": "NUM",
+      "example": {
+        "lt": "Dvidešimt eurų.",
+        "ru": "Двадцать евро.",
+        "highlight": [
+          "Dvidešimt"
+        ]
+      }
+    },
+    {
+      "id": "v.simtas",
+      "lt": "šimtas",
+      "ru": "сто",
+      "pos": "NUM",
+      "forms": {
+        "ACC": "šimtą"
+      },
+      "example": {
+        "lt": "Šimtas eurų.",
+        "ru": "Сто евро.",
+        "highlight": [
+          "Šimtas"
+        ]
+      }
+    },
+    {
+      "id": "v.euras",
+      "lt": "euras",
+      "ru": "евро",
+      "pos": "NOUN",
+      "gender": "M",
+      "forms": {
+        "GEN.SG": "euro",
+        "ACC.SG": "eurą",
+        "INS.SG": "euru",
+        "LOC.SG": "eure",
+        "NOM.PL": "eurai",
+        "GEN.PL": "eurų",
+        "ACC.PL": "eurus"
+      },
+      "example": {
+        "lt": "Kava kainuoja du eurus.",
+        "ru": "Кофе стоит два евро.",
+        "highlight": [
+          "eurus"
+        ]
+      }
+    },
+    {
+      "id": "v.kiek",
+      "lt": "kiek",
+      "ru": "сколько",
+      "pos": "ADV",
+      "example": {
+        "lt": "Kiek kainuoja?",
+        "ru": "Сколько стоит?",
+        "highlight": [
+          "Kiek"
+        ]
+      }
+    },
+    {
+      "id": "v.kainuoti",
+      "lt": "kainuoti",
+      "ru": "стоить (+ Galininkas)",
+      "pos": "VERB",
+      "forms": {
+        "INF": "kainuoti",
+        "PRES.3": "kainuoja",
+        "PAST.3": "kainavo"
+      },
+      "example": {
+        "lt": "Sūris kainuoja penkis eurus.",
+        "ru": "Сыр стоит пять евро.",
+        "highlight": [
+          "kainuoja"
+        ]
+      }
+    },
+    {
+      "id": "p.kiek_kainuoja",
+      "lt": "Kiek kainuoja?",
+      "ru": "Сколько стоит?"
+    },
+    {
+      "id": "v.parduotuve",
+      "lt": "parduotuvė",
+      "ru": "магазин",
+      "pos": "NOUN",
+      "gender": "F",
+      "forms": {
+        "GEN.SG": "parduotuvės",
+        "ACC.SG": "parduotuvę",
+        "INS.SG": "parduotuve",
+        "LOC.SG": "parduotuvėje"
+      },
+      "example": {
+        "lt": "Parduotuvėje perku duoną.",
+        "ru": "В магазине я покупаю хлеб.",
+        "highlight": [
+          "Parduotuvėje"
+        ]
+      }
+    },
+    {
+      "id": "v.pirkti",
+      "lt": "pirkti",
+      "ru": "покупать",
+      "pos": "VERB",
+      "forms": {
+        "INF": "pirkti",
+        "PRES.1SG": "perku",
+        "PRES.2SG": "perki",
+        "PRES.3": "perka",
+        "PAST.3": "pirko"
+      },
+      "example": {
+        "lt": "Ką tu perki?",
+        "ru": "Что ты покупаешь?",
+        "highlight": [
+          "perki"
+        ]
+      }
+    },
+    {
+      "id": "v.kilogramas",
+      "lt": "kilogramas",
+      "ru": "килограмм",
+      "pos": "NOUN",
+      "gender": "M",
+      "forms": {
+        "GEN.SG": "kilogramo",
+        "ACC.SG": "kilogramą",
+        "INS.SG": "kilogramu",
+        "LOC.SG": "kilograme"
+      },
+      "example": {
+        "lt": "Prašom kilogramą obuolių.",
+        "ru": "Килограмм яблок, пожалуйста.",
+        "highlight": [
+          "kilogramą"
+        ]
+      }
+    },
+    {
+      "id": "v.butelis",
+      "lt": "butelis",
+      "ru": "бутылка",
+      "pos": "NOUN",
+      "gender": "M",
+      "forms": {
+        "GEN.SG": "butelio",
+        "ACC.SG": "butelį",
+        "INS.SG": "buteliu",
+        "LOC.SG": "butelyje"
+      },
+      "example": {
+        "lt": "Butelis vandens.",
+        "ru": "Бутылка воды.",
+        "highlight": [
+          "Butelis"
+        ]
+      }
+    },
+    {
+      "id": "v.daug",
+      "lt": "daug",
+      "ru": "много (+ Kilmininkas)",
+      "pos": "ADV",
+      "example": {
+        "lt": "Aš geriu daug vandens.",
+        "ru": "Я пью много воды.",
+        "highlight": [
+          "daug"
+        ]
+      }
+    },
+    {
+      "id": "v.mazai",
+      "lt": "mažai",
+      "ru": "мало (+ Kilmininkas)",
+      "pos": "ADV",
+      "example": {
+        "lt": "Kavoje mažai cukraus.",
+        "ru": "В кофе мало сахара.",
+        "highlight": [
+          "mažai"
+        ]
+      }
+    },
+    {
+      "id": "v.pigus",
+      "lt": "pigus",
+      "ru": "дешёвый",
+      "pos": "ADJ",
+      "forms": {
+        "NOM.F": "pigi"
+      },
+      "example": {
+        "lt": "Duona pigi.",
+        "ru": "Хлеб дешёвый.",
+        "highlight": [
+          "pigi"
+        ]
+      }
+    },
+    {
+      "id": "v.brangus",
+      "lt": "brangus",
+      "ru": "дорогой (о цене)",
+      "pos": "ADJ",
+      "forms": {
+        "NOM.F": "brangi"
+      },
+      "example": {
+        "lt": "Sūris brangus.",
+        "ru": "Сыр дорогой.",
+        "highlight": [
+          "brangus"
+        ]
+      }
+    },
+    {
+      "id": "v.dar",
+      "lt": "dar",
+      "ru": "ещё",
+      "pos": "ADV",
+      "example": {
+        "lt": "Dar vieną arbatą, prašom.",
+        "ru": "Ещё один чай, пожалуйста.",
+        "highlight": [
+          "Dar"
+        ]
+      }
+    },
+    {
+      "id": "v.saskaita",
+      "lt": "sąskaita",
+      "ru": "счёт",
+      "pos": "NOUN",
+      "gender": "F",
+      "forms": {
+        "GEN.SG": "sąskaitos",
+        "ACC.SG": "sąskaitą",
+        "INS.SG": "sąskaita",
+        "LOC.SG": "sąskaitoje"
+      },
+      "example": {
+        "lt": "Prašom sąskaitą.",
+        "ru": "Счёт, пожалуйста.",
+        "highlight": [
+          "sąskaitą"
+        ]
+      }
+    },
+    {
+      "id": "v.kortele",
+      "lt": "kortelė",
+      "ru": "карта (банковская)",
+      "pos": "NOUN",
+      "gender": "F",
+      "forms": {
+        "GEN.SG": "kortelės",
+        "ACC.SG": "kortelę",
+        "INS.SG": "kortele",
+        "LOC.SG": "kortelėje"
+      },
+      "example": {
+        "lt": "Moku kortele.",
+        "ru": "Плачу картой.",
+        "highlight": [
+          "kortele"
+        ]
+      }
+    },
+    {
+      "id": "v.moketi",
+      "lt": "mokėti",
+      "ru": "платить",
+      "pos": "VERB",
+      "forms": {
+        "INF": "mokėti",
+        "PRES.1SG": "moku",
+        "PRES.2SG": "moki",
+        "PRES.3": "moka",
+        "PAST.3": "mokėjo"
+      },
+      "example": {
+        "lt": "Ar galiu mokėti kortele?",
+        "ru": "Можно оплатить картой?",
+        "highlight": [
+          "mokėti"
+        ]
+      }
+    },
+    {
+      "id": "p.prasom_saskaita",
+      "lt": "Prašom sąskaitą.",
+      "ru": "Счёт, пожалуйста."
+    },
+    {
+      "id": "p.tai_viskas",
+      "lt": "Tai viskas.",
+      "ru": "Это всё."
+    },
+    {
+      "id": "p.ar_galiu_moketi_kortele",
+      "lt": "Ar galiu mokėti kortele?",
+      "ru": "Можно оплатить картой?"
+    }
+  ],
+  "lessons": [
+    {
+      "id": "u02.l01",
+      "order": 1,
+      "title": "Kavinėje",
+      "titleRu": "В кафе",
+      "newVocab": [
+        "v.kavine",
+        "v.kava",
+        "v.arbata",
+        "v.pienas",
+        "v.vanduo",
+        "v.cukrus",
+        "v.su",
+        "v.be",
+        "v.noreti",
+        "v.gerti",
+        "p.ko_noretumete"
+      ],
+      "exercises": [
+        {
+          "id": "u02.l01.e01",
+          "type": "match_pairs",
+          "kind": "LT_RU",
+          "pairs": [
+            [
+              "kava",
+              "кофе"
+            ],
+            [
+              "arbata",
+              "чай"
+            ],
+            [
+              "pienas",
+              "молоко"
+            ],
+            [
+              "vanduo",
+              "вода"
+            ],
+            [
+              "kavinė",
+              "кафе"
+            ]
+          ],
+          "vocabRefs": [
+            "v.kava",
+            "v.arbata",
+            "v.pienas",
+            "v.vanduo",
+            "v.kavine"
+          ]
+        },
+        {
+          "id": "u02.l01.e02",
+          "type": "listen",
+          "mode": "type",
+          "lt": "Ko norėtumėte?",
+          "ru": "Что желаете?",
+          "accepted": [
+            "Ko norėtumėte?"
+          ],
+          "vocabRefs": [
+            "p.ko_noretumete",
+            "v.noreti"
+          ]
+        },
+        {
+          "id": "u02.l01.e03",
+          "type": "dialogue_choice",
+          "situation": "CAFE",
+          "context": [
+            {
+              "speaker": "Padavėja",
+              "lt": "Laba diena! Ko norėtumėte?",
+              "ru": "Добрый день! Что желаете?"
+            }
+          ],
+          "options": [
+            {
+              "lt": "Norėčiau kavos su pienu.",
+              "ru": "Я бы выпил кофе с молоком.",
+              "correct": true
+            },
+            {
+              "lt": "Norėčiau kava su pienas.",
+              "ru": "Я бы хотел кофе с молоко.",
+              "correct": false,
+              "why": "После norėti нужен родительный падеж (kavos), после su — творительный (pienu)."
+            },
+            {
+              "lt": "Aš esu kava.",
+              "ru": "Я — кофе.",
+              "correct": false,
+              "why": "Получилось «я — кофе». Нужно заказать: Norėčiau kavos."
+            }
+          ],
+          "vocabRefs": [
+            "p.ko_noretumete",
+            "v.noreti",
+            "v.kava",
+            "v.su",
+            "v.pienas"
+          ]
+        },
+        {
+          "id": "u02.l01.e04",
+          "type": "cloze",
+          "lt": "Aš geriu ___.",
+          "ru": "Я пью чай.",
+          "accepted": [
+            "arbatą"
+          ],
+          "hint": "gerti + ką? → Galininkas",
+          "options": [
+            "arbata",
+            "arbatą",
+            "arbatos"
+          ],
+          "grammarTag": "ACC.SG",
+          "vocabRefs": [
+            "v.gerti",
+            "v.arbata"
+          ]
+        },
+        {
+          "id": "u02.l01.e05",
+          "type": "cloze",
+          "lt": "Norėčiau ___, prašom.",
+          "ru": "Воды, пожалуйста.",
+          "accepted": [
+            "vandens"
+          ],
+          "hint": "norėti + ko? → Kilmininkas",
+          "options": [
+            "vanduo",
+            "vandenį",
+            "vandens"
+          ],
+          "grammarTag": "GEN.SG",
+          "vocabRefs": [
+            "v.noreti",
+            "v.vanduo"
+          ]
+        },
+        {
+          "id": "u02.l01.e06",
+          "type": "cloze",
+          "lt": "Kava su ___.",
+          "ru": "Кофе с молоком.",
+          "accepted": [
+            "pienu"
+          ],
+          "hint": "su + kuo? → Įnagininkas",
+          "options": [
+            "pienas",
+            "pieno",
+            "pienu"
+          ],
+          "grammarTag": "INS.SG",
+          "vocabRefs": [
+            "v.su",
+            "v.pienas",
+            "v.kava"
+          ]
+        },
+        {
+          "id": "u02.l01.e07",
+          "type": "cloze",
+          "lt": "Arbata be ___.",
+          "ru": "Чай без сахара.",
+          "accepted": [
+            "cukraus"
+          ],
+          "hint": "be + Kilmininkas: cukrus → cukraus",
+          "grammarTag": "GEN.SG",
+          "vocabRefs": [
+            "v.be",
+            "v.cukrus",
+            "v.arbata"
+          ]
+        },
+        {
+          "id": "u02.l01.e08",
+          "type": "word_bank",
+          "direction": "RU_LT",
+          "prompt": "Я пью кофе с молоком.",
+          "answer": [
+            "Aš",
+            "geriu",
+            "kavą",
+            "su",
+            "pienu"
+          ],
+          "distractors": [
+            "kava",
+            "pieno",
+            "noriu"
+          ],
+          "vocabRefs": [
+            "v.gerti",
+            "v.kava",
+            "v.su",
+            "v.pienas"
+          ]
+        },
+        {
+          "id": "u02.l01.e09",
+          "type": "shadowing",
+          "lt": "Kavinėje geriu arbatą be cukraus.",
+          "ru": "В кафе я пью чай без сахара.",
+          "vocabRefs": [
+            "v.kavine",
+            "v.gerti",
+            "v.arbata",
+            "v.be",
+            "v.cukrus"
+          ]
+        },
+        {
+          "id": "u02.l01.e10",
+          "type": "match_pairs",
+          "kind": "WORD_CASE",
+          "pairs": [
+            [
+              "pienas",
+              "Vardininkas"
+            ],
+            [
+              "pieno",
+              "Kilmininkas"
+            ],
+            [
+              "pieną",
+              "Galininkas"
+            ],
+            [
+              "pienu",
+              "Įnagininkas"
+            ]
+          ],
+          "vocabRefs": [
+            "v.pienas"
+          ]
+        },
+        {
+          "id": "u02.l01.e11",
+          "type": "translate",
+          "direction": "RU_LT",
+          "prompt": "Я не пью кофе.",
+          "accepted": [
+            "Aš negeriu kavos.",
+            "Negeriu kavos.",
+            "Kavos aš negeriu.",
+            "Kavos negeriu."
+          ],
+          "vocabRefs": [
+            "v.gerti",
+            "v.kava"
+          ]
+        },
+        {
+          "id": "u02.l01.e12",
+          "type": "listen",
+          "mode": "assemble",
+          "lt": "Norėčiau kavos su pienu.",
+          "ru": "Я бы выпил кофе с молоком.",
+          "accepted": [
+            "Norėčiau kavos su pienu."
+          ],
+          "vocabRefs": [
+            "v.noreti",
+            "v.kava",
+            "v.su",
+            "v.pienas"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u02.l02",
+      "order": 2,
+      "title": "Maistas",
+      "titleRu": "Еда",
+      "newVocab": [
+        "v.duona",
+        "v.suris",
+        "v.sriuba",
+        "v.mesa",
+        "v.zuvis",
+        "v.obuolys",
+        "v.pyragas",
+        "v.valgyti",
+        "v.megti",
+        "v.skanus"
+      ],
+      "exercises": [
+        {
+          "id": "u02.l02.e01",
+          "type": "match_pairs",
+          "kind": "LT_RU",
+          "pairs": [
+            [
+              "duona",
+              "хлеб"
+            ],
+            [
+              "sūris",
+              "сыр"
+            ],
+            [
+              "sriuba",
+              "суп"
+            ],
+            [
+              "mėsa",
+              "мясо"
+            ],
+            [
+              "žuvis",
+              "рыба"
+            ]
+          ],
+          "vocabRefs": [
+            "v.duona",
+            "v.suris",
+            "v.sriuba",
+            "v.mesa",
+            "v.zuvis"
+          ]
+        },
+        {
+          "id": "u02.l02.e02",
+          "type": "match_pairs",
+          "kind": "LT_RU",
+          "pairs": [
+            [
+              "obuolys",
+              "яблоко"
+            ],
+            [
+              "pyragas",
+              "пирог"
+            ],
+            [
+              "valgyti",
+              "есть, кушать"
+            ],
+            [
+              "mėgti",
+              "любить"
+            ],
+            [
+              "skanus",
+              "вкусный"
+            ]
+          ],
+          "vocabRefs": [
+            "v.obuolys",
+            "v.pyragas",
+            "v.valgyti",
+            "v.megti",
+            "v.skanus"
+          ]
+        },
+        {
+          "id": "u02.l02.e03",
+          "type": "cloze",
+          "lt": "Aš valgau ___.",
+          "ru": "Я ем суп.",
+          "accepted": [
+            "sriubą"
+          ],
+          "hint": "valgyti + ką? → Galininkas",
+          "options": [
+            "sriuba",
+            "sriubą",
+            "sriubos"
+          ],
+          "grammarTag": "ACC.SG",
+          "vocabRefs": [
+            "v.valgyti",
+            "v.sriuba"
+          ]
+        },
+        {
+          "id": "u02.l02.e04",
+          "type": "cloze",
+          "lt": "Aš mėgstu ___.",
+          "ru": "Я люблю рыбу.",
+          "accepted": [
+            "žuvį"
+          ],
+          "hint": "žuvis (ж. р.) → žuvį",
+          "options": [
+            "žuvis",
+            "žuvį",
+            "žuvies"
+          ],
+          "grammarTag": "ACC.SG",
+          "vocabRefs": [
+            "v.megti",
+            "v.zuvis"
+          ]
+        },
+        {
+          "id": "u02.l02.e05",
+          "type": "cloze",
+          "lt": "Aš nevalgau ___.",
+          "ru": "Я не ем мяса.",
+          "accepted": [
+            "mėsos"
+          ],
+          "hint": "после отрицания — Kilmininkas",
+          "options": [
+            "mėsa",
+            "mėsą",
+            "mėsos"
+          ],
+          "grammarTag": "GEN.SG",
+          "vocabRefs": [
+            "v.valgyti",
+            "v.mesa"
+          ]
+        },
+        {
+          "id": "u02.l02.e06",
+          "type": "listen",
+          "mode": "type",
+          "lt": "Sriuba labai skani.",
+          "ru": "Суп очень вкусный.",
+          "accepted": [
+            "Sriuba labai skani."
+          ],
+          "vocabRefs": [
+            "v.sriuba",
+            "v.skanus"
+          ]
+        },
+        {
+          "id": "u02.l02.e07",
+          "type": "word_bank",
+          "direction": "RU_LT",
+          "prompt": "Я ем хлеб с сыром.",
+          "answer": [
+            "Aš",
+            "valgau",
+            "duoną",
+            "su",
+            "sūriu"
+          ],
+          "distractors": [
+            "duona",
+            "sūris",
+            "geriu"
+          ],
+          "vocabRefs": [
+            "v.valgyti",
+            "v.duona",
+            "v.su",
+            "v.suris"
+          ]
+        },
+        {
+          "id": "u02.l02.e08",
+          "type": "dialogue_choice",
+          "situation": "CAFE",
+          "context": [
+            {
+              "speaker": "Padavėjas",
+              "lt": "Ar mėgstate žuvį?",
+              "ru": "Вы любите рыбу?"
+            }
+          ],
+          "options": [
+            {
+              "lt": "Ne, aš nevalgau žuvies.",
+              "ru": "Нет, я не ем рыбу.",
+              "correct": true
+            },
+            {
+              "lt": "Ne, aš nevalgau žuvį.",
+              "ru": "Нет, я не ем рыбу.",
+              "correct": false,
+              "why": "После отрицания нужен Kilmininkas: nevalgau žuvies."
+            },
+            {
+              "lt": "Taip, aš esu žuvis.",
+              "ru": "Да, я — рыба.",
+              "correct": false,
+              "why": "Получилось «я — рыба»."
+            }
+          ],
+          "vocabRefs": [
+            "v.megti",
+            "v.zuvis",
+            "v.valgyti"
+          ]
+        },
+        {
+          "id": "u02.l02.e09",
+          "type": "translate",
+          "direction": "RU_LT",
+          "prompt": "Пирог очень вкусный.",
+          "accepted": [
+            "Pyragas labai skanus.",
+            "Pyragas yra labai skanus."
+          ],
+          "vocabRefs": [
+            "v.pyragas",
+            "v.skanus"
+          ]
+        },
+        {
+          "id": "u02.l02.e10",
+          "type": "shadowing",
+          "lt": "Aš mėgstu obuolių pyragą.",
+          "ru": "Я люблю яблочный пирог.",
+          "vocabRefs": [
+            "v.megti",
+            "v.obuolys",
+            "v.pyragas"
+          ]
+        },
+        {
+          "id": "u02.l02.e11",
+          "type": "listen",
+          "mode": "assemble",
+          "lt": "Valgau duoną ir sūrį.",
+          "ru": "Я ем хлеб и сыр.",
+          "accepted": [
+            "Valgau duoną ir sūrį."
+          ],
+          "vocabRefs": [
+            "v.valgyti",
+            "v.duona",
+            "v.suris"
+          ]
+        },
+        {
+          "id": "u02.l02.e12",
+          "type": "match_pairs",
+          "kind": "WORD_CASE",
+          "pairs": [
+            [
+              "sūris",
+              "Vardininkas"
+            ],
+            [
+              "sūrio",
+              "Kilmininkas"
+            ],
+            [
+              "sūrį",
+              "Galininkas"
+            ],
+            [
+              "sūriu",
+              "Įnagininkas"
+            ],
+            [
+              "sūryje",
+              "Vietininkas"
+            ]
+          ],
+          "vocabRefs": [
+            "v.suris"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u02.l03",
+      "order": 3,
+      "title": "Skaičiai ir kainos",
+      "titleRu": "Числа и цены",
+      "newVocab": [
+        "v.vienas",
+        "v.du",
+        "v.trys",
+        "v.keturi",
+        "v.penki",
+        "v.sesi",
+        "v.septyni",
+        "v.astuoni",
+        "v.devyni",
+        "v.desimt",
+        "v.dvidesimt",
+        "v.simtas",
+        "v.euras",
+        "v.kiek",
+        "v.kainuoti",
+        "p.kiek_kainuoja"
+      ],
+      "exercises": [
+        {
+          "id": "u02.l03.e01",
+          "type": "match_pairs",
+          "kind": "LT_RU",
+          "pairs": [
+            [
+              "vienas",
+              "один"
+            ],
+            [
+              "du",
+              "два"
+            ],
+            [
+              "trys",
+              "три"
+            ],
+            [
+              "keturi",
+              "четыре"
+            ],
+            [
+              "penki",
+              "пять"
+            ]
+          ],
+          "vocabRefs": [
+            "v.vienas",
+            "v.du",
+            "v.trys",
+            "v.keturi",
+            "v.penki"
+          ]
+        },
+        {
+          "id": "u02.l03.e02",
+          "type": "match_pairs",
+          "kind": "LT_RU",
+          "pairs": [
+            [
+              "šeši",
+              "шесть"
+            ],
+            [
+              "septyni",
+              "семь"
+            ],
+            [
+              "aštuoni",
+              "восемь"
+            ],
+            [
+              "devyni",
+              "девять"
+            ],
+            [
+              "dešimt",
+              "десять"
+            ]
+          ],
+          "vocabRefs": [
+            "v.sesi",
+            "v.septyni",
+            "v.astuoni",
+            "v.devyni",
+            "v.desimt"
+          ]
+        },
+        {
+          "id": "u02.l03.e03",
+          "type": "listen",
+          "mode": "type",
+          "lt": "Kiek kainuoja kava?",
+          "ru": "Сколько стоит кофе?",
+          "accepted": [
+            "Kiek kainuoja kava?",
+            "Kiek kava kainuoja?"
+          ],
+          "vocabRefs": [
+            "p.kiek_kainuoja",
+            "v.kiek",
+            "v.kainuoti",
+            "v.kava"
+          ]
+        },
+        {
+          "id": "u02.l03.e04",
+          "type": "cloze",
+          "lt": "Du ___.",
+          "ru": "Два евро.",
+          "accepted": [
+            "eurai"
+          ],
+          "hint": "после 2–9 — множественное число",
+          "options": [
+            "euras",
+            "eurai",
+            "eurų"
+          ],
+          "grammarTag": "NOM.PL",
+          "vocabRefs": [
+            "v.du",
+            "v.euras"
+          ]
+        },
+        {
+          "id": "u02.l03.e05",
+          "type": "cloze",
+          "lt": "Dvidešimt ___.",
+          "ru": "Двадцать евро.",
+          "accepted": [
+            "eurų"
+          ],
+          "hint": "после 10, 20, 100 — родительный мн. ч.",
+          "options": [
+            "euras",
+            "eurai",
+            "eurų"
+          ],
+          "grammarTag": "GEN.PL",
+          "vocabRefs": [
+            "v.dvidesimt",
+            "v.euras"
+          ]
+        },
+        {
+          "id": "u02.l03.e06",
+          "type": "cloze",
+          "lt": "Arbata kainuoja tris ___.",
+          "ru": "Чай стоит три евро.",
+          "accepted": [
+            "eurus"
+          ],
+          "hint": "kainuoti + ką? → Galininkas",
+          "options": [
+            "eurai",
+            "eurus",
+            "eurų"
+          ],
+          "grammarTag": "ACC.PL",
+          "vocabRefs": [
+            "v.kainuoti",
+            "v.trys",
+            "v.euras"
+          ]
+        },
+        {
+          "id": "u02.l03.e07",
+          "type": "match_pairs",
+          "kind": "LT_RU",
+          "pairs": [
+            [
+              "dvidešimt",
+              "двадцать"
+            ],
+            [
+              "šimtas",
+              "сто"
+            ],
+            [
+              "kiek?",
+              "сколько?"
+            ],
+            [
+              "euras",
+              "евро"
+            ],
+            [
+              "kainuoti",
+              "стоить"
+            ]
+          ],
+          "vocabRefs": [
+            "v.dvidesimt",
+            "v.simtas",
+            "v.kiek",
+            "v.euras",
+            "v.kainuoti"
+          ]
+        },
+        {
+          "id": "u02.l03.e08",
+          "type": "dialogue_choice",
+          "situation": "SHOP",
+          "context": [
+            {
+              "speaker": "Pirkėjas",
+              "lt": "Kiek kainuoja kava?",
+              "ru": "Сколько стоит кофе?"
+            }
+          ],
+          "options": [
+            {
+              "lt": "Du eurus.",
+              "ru": "Два евро.",
+              "correct": true
+            },
+            {
+              "lt": "Du euras.",
+              "ru": "Два евро.",
+              "correct": false,
+              "why": "После «du» нужно множественное число, а после «kainuoja» — Galininkas: du eurus."
+            },
+            {
+              "lt": "Dešimt eurus.",
+              "ru": "Десять евро.",
+              "correct": false,
+              "why": "После «dešimt» — родительный мн. ч.: dešimt eurų."
+            }
+          ],
+          "vocabRefs": [
+            "p.kiek_kainuoja",
+            "v.du",
+            "v.euras",
+            "v.desimt"
+          ]
+        },
+        {
+          "id": "u02.l03.e09",
+          "type": "translate",
+          "direction": "RU_LT",
+          "prompt": "Сколько стоит чай?",
+          "accepted": [
+            "Kiek kainuoja arbata?",
+            "Kiek arbata kainuoja?"
+          ],
+          "vocabRefs": [
+            "p.kiek_kainuoja",
+            "v.kiek",
+            "v.kainuoti"
+          ]
+        },
+        {
+          "id": "u02.l03.e10",
+          "type": "word_bank",
+          "direction": "RU_LT",
+          "prompt": "Кофе стоит два евро.",
+          "answer": [
+            "Kava",
+            "kainuoja",
+            "du",
+            "eurus"
+          ],
+          "distractors": [
+            "eurai",
+            "dvi",
+            "eurų"
+          ],
+          "vocabRefs": [
+            "v.kainuoti",
+            "v.du",
+            "v.euras"
+          ]
+        },
+        {
+          "id": "u02.l03.e11",
+          "type": "listen",
+          "mode": "type",
+          "lt": "Šimtas eurų? Ne, ačiū.",
+          "ru": "Сто евро? Нет, спасибо.",
+          "accepted": [
+            "Šimtas eurų? Ne, ačiū."
+          ],
+          "vocabRefs": [
+            "v.simtas",
+            "v.euras"
+          ]
+        },
+        {
+          "id": "u02.l03.e12",
+          "type": "shadowing",
+          "lt": "Vienas, du, trys, keturi, penki, šeši, septyni, aštuoni, devyni, dešimt.",
+          "ru": "Один, два, три, четыре, пять, шесть, семь, восемь, девять, десять.",
+          "vocabRefs": [
+            "v.vienas",
+            "v.du",
+            "v.trys",
+            "v.keturi",
+            "v.penki",
+            "v.sesi",
+            "v.septyni",
+            "v.astuoni",
+            "v.devyni",
+            "v.desimt"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u02.l04",
+      "order": 4,
+      "title": "Parduotuvėje",
+      "titleRu": "В магазине",
+      "newVocab": [
+        "v.parduotuve",
+        "v.pirkti",
+        "v.kilogramas",
+        "v.butelis",
+        "v.daug",
+        "v.mazai",
+        "v.pigus",
+        "v.brangus",
+        "v.dar",
+        "v.saskaita",
+        "v.kortele",
+        "v.moketi",
+        "p.prasom_saskaita",
+        "p.tai_viskas",
+        "p.ar_galiu_moketi_kortele"
+      ],
+      "exercises": [
+        {
+          "id": "u02.l04.e01",
+          "type": "match_pairs",
+          "kind": "LT_RU",
+          "pairs": [
+            [
+              "parduotuvė",
+              "магазин"
+            ],
+            [
+              "pirkti",
+              "покупать"
+            ],
+            [
+              "kilogramas",
+              "килограмм"
+            ],
+            [
+              "butelis",
+              "бутылка"
+            ],
+            [
+              "sąskaita",
+              "счёт"
+            ]
+          ],
+          "vocabRefs": [
+            "v.parduotuve",
+            "v.pirkti",
+            "v.kilogramas",
+            "v.butelis",
+            "v.saskaita"
+          ]
+        },
+        {
+          "id": "u02.l04.e02",
+          "type": "match_pairs",
+          "kind": "LT_RU",
+          "pairs": [
+            [
+              "pigus",
+              "дешёвый"
+            ],
+            [
+              "brangus",
+              "дорогой"
+            ],
+            [
+              "daug",
+              "много"
+            ],
+            [
+              "mažai",
+              "мало"
+            ],
+            [
+              "dar",
+              "ещё"
+            ]
+          ],
+          "vocabRefs": [
+            "v.pigus",
+            "v.brangus",
+            "v.daug",
+            "v.mazai",
+            "v.dar"
+          ]
+        },
+        {
+          "id": "u02.l04.e03",
+          "type": "cloze",
+          "lt": "Prašom kilogramą ___.",
+          "ru": "Килограмм сыра, пожалуйста.",
+          "accepted": [
+            "sūrio"
+          ],
+          "hint": "kilogramas + ko? → Kilmininkas",
+          "options": [
+            "sūris",
+            "sūrį",
+            "sūrio"
+          ],
+          "grammarTag": "GEN.SG",
+          "vocabRefs": [
+            "v.kilogramas",
+            "v.suris"
+          ]
+        },
+        {
+          "id": "u02.l04.e04",
+          "type": "cloze",
+          "lt": "Prašom butelį ___.",
+          "ru": "Бутылку воды, пожалуйста.",
+          "accepted": [
+            "vandens"
+          ],
+          "hint": "butelis + ko? → Kilmininkas",
+          "options": [
+            "vanduo",
+            "vandenį",
+            "vandens"
+          ],
+          "grammarTag": "GEN.SG",
+          "vocabRefs": [
+            "v.butelis",
+            "v.vanduo"
+          ]
+        },
+        {
+          "id": "u02.l04.e05",
+          "type": "cloze",
+          "lt": "Parduotuvėje perku daug ___.",
+          "ru": "В магазине я покупаю много яблок.",
+          "accepted": [
+            "obuolių"
+          ],
+          "hint": "daug + Kilmininkas мн. ч.",
+          "options": [
+            "obuoliai",
+            "obuolius",
+            "obuolių"
+          ],
+          "grammarTag": "GEN.PL",
+          "vocabRefs": [
+            "v.parduotuve",
+            "v.pirkti",
+            "v.daug",
+            "v.obuolys"
+          ]
+        },
+        {
+          "id": "u02.l04.e06",
+          "type": "dialogue_choice",
+          "situation": "CAFE",
+          "context": [
+            {
+              "speaker": "Tu",
+              "lt": "Prašom sąskaitą.",
+              "ru": "Счёт, пожалуйста."
+            },
+            {
+              "speaker": "Padavėjas",
+              "lt": "Prašom. Dvidešimt eurų.",
+              "ru": "Пожалуйста. Двадцать евро."
+            }
+          ],
+          "options": [
+            {
+              "lt": "Ar galiu mokėti kortele?",
+              "ru": "Можно оплатить картой?",
+              "correct": true
+            },
+            {
+              "lt": "Ar galiu mokėti kortelė?",
+              "ru": "Можно оплатить карта?",
+              "correct": false,
+              "why": "«Чем?» — Įnagininkas: mokėti kortele."
+            },
+            {
+              "lt": "Labanakt!",
+              "ru": "Спокойной ночи!",
+              "correct": false,
+              "why": "Это пожелание перед сном, а не ответ официанту."
+            }
+          ],
+          "vocabRefs": [
+            "p.prasom_saskaita",
+            "v.saskaita",
+            "p.ar_galiu_moketi_kortele",
+            "v.moketi",
+            "v.kortele"
+          ]
+        },
+        {
+          "id": "u02.l04.e07",
+          "type": "listen",
+          "mode": "type",
+          "lt": "Ar galiu mokėti kortele?",
+          "ru": "Можно оплатить картой?",
+          "accepted": [
+            "Ar galiu mokėti kortele?"
+          ],
+          "vocabRefs": [
+            "p.ar_galiu_moketi_kortele",
+            "v.moketi",
+            "v.kortele"
+          ]
+        },
+        {
+          "id": "u02.l04.e08",
+          "type": "word_bank",
+          "direction": "RU_LT",
+          "prompt": "Сыр дорогой, хлеб дешёвый.",
+          "answer": [
+            "Sūris",
+            "brangus",
+            "duona",
+            "pigi"
+          ],
+          "distractors": [
+            "pigus",
+            "brangi",
+            "daug"
+          ],
+          "vocabRefs": [
+            "v.suris",
+            "v.brangus",
+            "v.pigus",
+            "v.duona"
+          ]
+        },
+        {
+          "id": "u02.l04.e09",
+          "type": "translate",
+          "direction": "RU_LT",
+          "prompt": "Счёт, пожалуйста.",
+          "accepted": [
+            "Prašom sąskaitą.",
+            "Sąskaitą, prašom.",
+            "Prašau sąskaitos."
+          ],
+          "vocabRefs": [
+            "p.prasom_saskaita",
+            "v.saskaita"
+          ]
+        },
+        {
+          "id": "u02.l04.e10",
+          "type": "dialogue_choice",
+          "situation": "SHOP",
+          "context": [
+            {
+              "speaker": "Pardavėja",
+              "lt": "Ar dar ko nors norėtumėte?",
+              "ru": "Что-нибудь ещё?"
+            }
+          ],
+          "options": [
+            {
+              "lt": "Ne, ačiū. Tai viskas.",
+              "ru": "Нет, спасибо. Это всё.",
+              "correct": true
+            },
+            {
+              "lt": "Taip, tai viskas.",
+              "ru": "Да, это всё.",
+              "correct": false,
+              "why": "«Taip» означает «да, ещё» — это противоречит «это всё»."
+            },
+            {
+              "lt": "Aš esu parduotuvė.",
+              "ru": "Я — магазин.",
+              "correct": false,
+              "why": "Получилось «я — магазин»."
+            }
+          ],
+          "vocabRefs": [
+            "v.dar",
+            "p.tai_viskas",
+            "v.parduotuve"
+          ]
+        },
+        {
+          "id": "u02.l04.e11",
+          "type": "shadowing",
+          "lt": "Ne, ačiū. Tai viskas.",
+          "ru": "Нет, спасибо. Это всё.",
+          "vocabRefs": [
+            "p.tai_viskas"
+          ]
+        },
+        {
+          "id": "u02.l04.e12",
+          "type": "listen",
+          "mode": "assemble",
+          "lt": "Kavoje mažai cukraus.",
+          "ru": "В кофе мало сахара.",
+          "accepted": [
+            "Kavoje mažai cukraus."
+          ],
+          "vocabRefs": [
+            "v.mazai",
+            "v.cukrus",
+            "v.kava"
+          ]
+        }
+      ]
+    }
+  ]
+}

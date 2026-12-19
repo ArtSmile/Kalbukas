@@ -1,0 +1,2171 @@
+{
+  "id": "u03",
+  "version": 1,
+  "order": 3,
+  "level": "A1",
+  "title": "Mieste",
+  "titleRu": "Город, транспорт, ориентация",
+  "icon": "city",
+  "cheatSheet": {
+    "id": "u03.cs",
+    "pages": [
+      {
+        "title": "Vietininkas — «где?» (kur?)",
+        "blocks": [
+          {
+            "type": "text",
+            "ru": "Местный падеж отвечает на вопрос «где?». Предлог не нужен: «в городе» — просто mieste."
+          },
+          {
+            "type": "table",
+            "case": "LOC",
+            "header": [
+              "Vardininkas",
+              "Vietininkas",
+              "Окончание"
+            ],
+            "rows": [
+              [
+                "miestas",
+                "mieste",
+                "-as → -e"
+              ],
+              [
+                "senamiestis",
+                "senamiestyje",
+                "-is → -yje"
+              ],
+              [
+                "Vilnius",
+                "Vilniuje",
+                "-ius → -iuje"
+              ],
+              [
+                "muziejus",
+                "muziejuje",
+                "-us → -uje"
+              ],
+              [
+                "Lietuva",
+                "Lietuvoje",
+                "-a → -oje"
+              ],
+              [
+                "gatvė",
+                "gatvėje",
+                "-ė → -ėje"
+              ],
+              [
+                "stotis (ж. р.)",
+                "stotyje",
+                "-is → -yje"
+              ]
+            ]
+          },
+          {
+            "type": "example",
+            "lt": "Aš gyvenu Vilniuje, senamiestyje.",
+            "ru": "Я живу в Вильнюсе, в Старом городе.",
+            "highlight": [
+              "Vilniuje",
+              "senamiestyje"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Где? или куда?",
+        "blocks": [
+          {
+            "type": "text",
+            "ru": "«Где?» — Vietininkas без предлога. «Куда?» — предлог į + Galininkas."
+          },
+          {
+            "type": "table",
+            "header": [
+              "Где? (Vietininkas)",
+              "Куда? (į + Galininkas)"
+            ],
+            "rows": [
+              [
+                "mieste",
+                "į miestą"
+              ],
+              [
+                "stotyje",
+                "į stotį"
+              ],
+              [
+                "parke",
+                "į parką"
+              ],
+              [
+                "Vilniuje",
+                "į Vilnių"
+              ],
+              [
+                "gatvėje",
+                "į gatvę"
+              ]
+            ]
+          },
+          {
+            "type": "example",
+            "lt": "Aš esu parke. Jis eina į parką.",
+            "ru": "Я в парке. Он идёт в парк.",
+            "highlight": [
+              "parke",
+              "į parką"
+            ]
+          },
+          {
+            "type": "tip",
+            "ru": "«Домой» — namo, «дома» — namie или namuose."
+          }
+        ]
+      },
+      {
+        "title": "На чём? — Įnagininkas",
+        "blocks": [
+          {
+            "type": "text",
+            "ru": "Средство передвижения после važiuoti стоит в творительном падеже, без предлога: važiuoti autobusu — «ехать на автобусе». Taksi не склоняется, а «пешком» — pėsčiomis."
+          },
+          {
+            "type": "table",
+            "case": "INS",
+            "header": [
+              "Vardininkas",
+              "Įnagininkas"
+            ],
+            "rows": [
+              [
+                "autobusas",
+                "autobusu"
+              ],
+              [
+                "troleibusas",
+                "troleibusu"
+              ],
+              [
+                "traukinys",
+                "traukiniu"
+              ],
+              [
+                "dviratis",
+                "dviračiu"
+              ],
+              [
+                "automobilis",
+                "automobiliu"
+              ]
+            ]
+          },
+          {
+            "type": "example",
+            "lt": "Į centrą važiuoju autobusu.",
+            "ru": "В центр я еду на автобусе.",
+            "highlight": [
+              "autobusu"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "vocabulary": [
+    {
+      "id": "v.kur",
+      "lt": "kur",
+      "ru": "где; куда",
+      "pos": "ADV",
+      "example": {
+        "lt": "Kur yra bankas?",
+        "ru": "Где банк?",
+        "highlight": [
+          "Kur"
+        ]
+      }
+    },
+    {
+      "id": "v.miestas",
+      "lt": "miestas",
+      "ru": "город",
+      "pos": "NOUN",
+      "gender": "M",
+      "forms": {
+        "GEN.SG": "miesto",
+        "ACC.SG": "miestą",
+        "INS.SG": "miestu",
+        "LOC.SG": "mieste"
+      },
+      "example": {
+        "lt": "Vilnius yra didelis miestas.",
+        "ru": "Вильнюс — большой город.",
+        "highlight": [
+          "miestas"
+        ]
+      }
+    },
+    {
+      "id": "v.gatve",
+      "lt": "gatvė",
+      "ru": "улица",
+      "pos": "NOUN",
+      "gender": "F",
+      "forms": {
+        "GEN.SG": "gatvės",
+        "ACC.SG": "gatvę",
+        "INS.SG": "gatve",
+        "LOC.SG": "gatvėje"
+      },
+      "example": {
+        "lt": "Aš gyvenu šioje gatvėje.",
+        "ru": "Я живу на этой улице.",
+        "highlight": [
+          "gatvėje"
+        ]
+      }
+    },
+    {
+      "id": "v.stotis",
+      "lt": "stotis",
+      "ru": "вокзал, станция",
+      "pos": "NOUN",
+      "gender": "F",
+      "forms": {
+        "GEN.SG": "stoties",
+        "ACC.SG": "stotį",
+        "INS.SG": "stotimi",
+        "LOC.SG": "stotyje"
+      },
+      "example": {
+        "lt": "Kur yra stotis?",
+        "ru": "Где вокзал?",
+        "highlight": [
+          "stotis"
+        ]
+      }
+    },
+    {
+      "id": "v.parkas",
+      "lt": "parkas",
+      "ru": "парк",
+      "pos": "NOUN",
+      "gender": "M",
+      "forms": {
+        "GEN.SG": "parko",
+        "ACC.SG": "parką",
+        "INS.SG": "parku",
+        "LOC.SG": "parke"
+      },
+      "example": {
+        "lt": "Einu į parką.",
+        "ru": "Я иду в парк.",
+        "highlight": [
+          "parką"
+        ]
+      }
+    },
+    {
+      "id": "v.bankas",
+      "lt": "bankas",
+      "ru": "банк",
+      "pos": "NOUN",
+      "gender": "M",
+      "forms": {
+        "GEN.SG": "banko",
+        "ACC.SG": "banką",
+        "INS.SG": "banku",
+        "LOC.SG": "banke"
+      },
+      "example": {
+        "lt": "Bankas yra centre.",
+        "ru": "Банк в центре.",
+        "highlight": [
+          "Bankas"
+        ]
+      }
+    },
+    {
+      "id": "v.vaistine",
+      "lt": "vaistinė",
+      "ru": "аптека",
+      "pos": "NOUN",
+      "gender": "F",
+      "forms": {
+        "GEN.SG": "vaistinės",
+        "ACC.SG": "vaistinę",
+        "INS.SG": "vaistine",
+        "LOC.SG": "vaistinėje"
+      },
+      "example": {
+        "lt": "Vaistinė yra šalia banko.",
+        "ru": "Аптека рядом с банком.",
+        "highlight": [
+          "Vaistinė"
+        ]
+      }
+    },
+    {
+      "id": "v.muziejus",
+      "lt": "muziejus",
+      "ru": "музей",
+      "pos": "NOUN",
+      "gender": "M",
+      "forms": {
+        "GEN.SG": "muziejaus",
+        "ACC.SG": "muziejų",
+        "INS.SG": "muziejumi",
+        "LOC.SG": "muziejuje"
+      },
+      "example": {
+        "lt": "Muziejus yra senamiestyje.",
+        "ru": "Музей в Старом городе.",
+        "highlight": [
+          "Muziejus"
+        ]
+      }
+    },
+    {
+      "id": "v.senamiestis",
+      "lt": "senamiestis",
+      "ru": "Старый город",
+      "pos": "NOUN",
+      "gender": "M",
+      "forms": {
+        "GEN.SG": "senamiesčio",
+        "ACC.SG": "senamiestį",
+        "INS.SG": "senamiesčiu",
+        "LOC.SG": "senamiestyje"
+      },
+      "example": {
+        "lt": "Mes gyvename senamiestyje.",
+        "ru": "Мы живём в Старом городе.",
+        "highlight": [
+          "senamiestyje"
+        ]
+      }
+    },
+    {
+      "id": "v.vilnius",
+      "lt": "Vilnius",
+      "ru": "Вильнюс",
+      "pos": "NOUN",
+      "gender": "M",
+      "forms": {
+        "GEN.SG": "Vilniaus",
+        "ACC.SG": "Vilnių",
+        "INS.SG": "Vilniumi",
+        "LOC.SG": "Vilniuje"
+      },
+      "example": {
+        "lt": "Aš gyvenu Vilniuje.",
+        "ru": "Я живу в Вильнюсе.",
+        "highlight": [
+          "Vilniuje"
+        ]
+      }
+    },
+    {
+      "id": "v.centras",
+      "lt": "centras",
+      "ru": "центр",
+      "pos": "NOUN",
+      "gender": "M",
+      "forms": {
+        "GEN.SG": "centro",
+        "ACC.SG": "centrą",
+        "INS.SG": "centru",
+        "LOC.SG": "centre"
+      },
+      "example": {
+        "lt": "Važiuoju į centrą.",
+        "ru": "Я еду в центр.",
+        "highlight": [
+          "centrą"
+        ]
+      }
+    },
+    {
+      "id": "v.cia",
+      "lt": "čia",
+      "ru": "здесь, тут",
+      "pos": "ADV",
+      "example": {
+        "lt": "Stotelė yra čia.",
+        "ru": "Остановка здесь.",
+        "highlight": [
+          "čia"
+        ]
+      }
+    },
+    {
+      "id": "v.ten",
+      "lt": "ten",
+      "ru": "там",
+      "pos": "ADV",
+      "example": {
+        "lt": "Parkas yra ten.",
+        "ru": "Парк там.",
+        "highlight": [
+          "ten"
+        ]
+      }
+    },
+    {
+      "id": "v.autobusas",
+      "lt": "autobusas",
+      "ru": "автобус",
+      "pos": "NOUN",
+      "gender": "M",
+      "forms": {
+        "GEN.SG": "autobuso",
+        "ACC.SG": "autobusą",
+        "INS.SG": "autobusu",
+        "LOC.SG": "autobuse",
+        "GEN.PL": "autobusų"
+      },
+      "example": {
+        "lt": "Važiuoju autobusu.",
+        "ru": "Я еду на автобусе.",
+        "highlight": [
+          "autobusu"
+        ]
+      }
+    },
+    {
+      "id": "v.troleibusas",
+      "lt": "troleibusas",
+      "ru": "троллейбус",
+      "pos": "NOUN",
+      "gender": "M",
+      "forms": {
+        "GEN.SG": "troleibuso",
+        "ACC.SG": "troleibusą",
+        "INS.SG": "troleibusu",
+        "LOC.SG": "troleibuse"
+      },
+      "example": {
+        "lt": "Troleibusas važiuoja į centrą.",
+        "ru": "Троллейбус идёт в центр.",
+        "highlight": [
+          "Troleibusas"
+        ]
+      }
+    },
+    {
+      "id": "v.traukinys",
+      "lt": "traukinys",
+      "ru": "поезд",
+      "pos": "NOUN",
+      "gender": "M",
+      "forms": {
+        "GEN.SG": "traukinio",
+        "ACC.SG": "traukinį",
+        "INS.SG": "traukiniu",
+        "LOC.SG": "traukinyje"
+      },
+      "example": {
+        "lt": "Į Kauną važiuoju traukiniu.",
+        "ru": "В Каунас я еду на поезде.",
+        "highlight": [
+          "traukiniu"
+        ]
+      }
+    },
+    {
+      "id": "v.taksi",
+      "lt": "taksi",
+      "ru": "такси (не склоняется)",
+      "pos": "NOUN",
+      "example": {
+        "lt": "Važiuoju taksi.",
+        "ru": "Я еду на такси.",
+        "highlight": [
+          "taksi"
+        ]
+      }
+    },
+    {
+      "id": "v.dviratis",
+      "lt": "dviratis",
+      "ru": "велосипед",
+      "pos": "NOUN",
+      "gender": "M",
+      "forms": {
+        "GEN.SG": "dviračio",
+        "ACC.SG": "dviratį",
+        "INS.SG": "dviračiu",
+        "LOC.SG": "dviratyje"
+      },
+      "example": {
+        "lt": "Mėgstu važiuoti dviračiu.",
+        "ru": "Я люблю ездить на велосипеде.",
+        "highlight": [
+          "dviračiu"
+        ]
+      }
+    },
+    {
+      "id": "v.automobilis",
+      "lt": "automobilis",
+      "ru": "автомобиль, машина",
+      "pos": "NOUN",
+      "gender": "M",
+      "forms": {
+        "GEN.SG": "automobilio",
+        "ACC.SG": "automobilį",
+        "INS.SG": "automobiliu",
+        "LOC.SG": "automobilyje"
+      },
+      "example": {
+        "lt": "Mano automobilis yra prie namų.",
+        "ru": "Моя машина возле дома.",
+        "highlight": [
+          "automobilis"
+        ]
+      }
+    },
+    {
+      "id": "v.vaziuoti",
+      "lt": "važiuoti",
+      "ru": "ехать",
+      "pos": "VERB",
+      "forms": {
+        "INF": "važiuoti",
+        "PRES.1SG": "važiuoju",
+        "PRES.2SG": "važiuoji",
+        "PRES.3": "važiuoja",
+        "PAST.3": "važiavo",
+        "PRES.2PL": "važiuojate"
+      },
+      "example": {
+        "lt": "Kur tu važiuoji?",
+        "ru": "Куда ты едешь?",
+        "highlight": [
+          "važiuoji"
+        ]
+      }
+    },
+    {
+      "id": "v.eiti",
+      "lt": "eiti",
+      "ru": "идти",
+      "pos": "VERB",
+      "forms": {
+        "INF": "eiti",
+        "PRES.1SG": "einu",
+        "PRES.2SG": "eini",
+        "PRES.3": "eina",
+        "PAST.3": "ėjo",
+        "PRES.2PL": "einate",
+        "IMP.2PL": "eikite"
+      },
+      "example": {
+        "lt": "Einu į parką.",
+        "ru": "Я иду в парк.",
+        "highlight": [
+          "Einu"
+        ]
+      }
+    },
+    {
+      "id": "v.pesciomis",
+      "lt": "pėsčiomis",
+      "ru": "пешком",
+      "pos": "ADV",
+      "example": {
+        "lt": "Einu pėsčiomis.",
+        "ru": "Я иду пешком.",
+        "highlight": [
+          "pėsčiomis"
+        ]
+      }
+    },
+    {
+      "id": "v.bilietas",
+      "lt": "bilietas",
+      "ru": "билет",
+      "pos": "NOUN",
+      "gender": "M",
+      "forms": {
+        "GEN.SG": "bilieto",
+        "ACC.SG": "bilietą",
+        "INS.SG": "bilietu",
+        "LOC.SG": "biliete"
+      },
+      "example": {
+        "lt": "Vieną bilietą, prašom.",
+        "ru": "Один билет, пожалуйста.",
+        "highlight": [
+          "bilietą"
+        ]
+      }
+    },
+    {
+      "id": "v.stotele",
+      "lt": "stotelė",
+      "ru": "остановка",
+      "pos": "NOUN",
+      "gender": "F",
+      "forms": {
+        "GEN.SG": "stotelės",
+        "ACC.SG": "stotelę",
+        "INS.SG": "stotele",
+        "LOC.SG": "stotelėje"
+      },
+      "example": {
+        "lt": "Autobusų stotelė yra čia.",
+        "ru": "Автобусная остановка здесь.",
+        "highlight": [
+          "stotelė"
+        ]
+      }
+    },
+    {
+      "id": "v.kada",
+      "lt": "kada",
+      "ru": "когда",
+      "pos": "ADV",
+      "example": {
+        "lt": "Kada važiuoji į Kauną?",
+        "ru": "Когда ты едешь в Каунас?",
+        "highlight": [
+          "Kada"
+        ]
+      }
+    },
+    {
+      "id": "v.kairen",
+      "lt": "kairėn",
+      "ru": "налево",
+      "pos": "ADV",
+      "example": {
+        "lt": "Pasukite kairėn.",
+        "ru": "Поверните налево.",
+        "highlight": [
+          "kairėn"
+        ]
+      }
+    },
+    {
+      "id": "v.desinen",
+      "lt": "dešinėn",
+      "ru": "направо",
+      "pos": "ADV",
+      "example": {
+        "lt": "Pasukite dešinėn.",
+        "ru": "Поверните направо.",
+        "highlight": [
+          "dešinėn"
+        ]
+      }
+    },
+    {
+      "id": "v.tiesiai",
+      "lt": "tiesiai",
+      "ru": "прямо",
+      "pos": "ADV",
+      "example": {
+        "lt": "Eikite tiesiai.",
+        "ru": "Идите прямо.",
+        "highlight": [
+          "tiesiai"
+        ]
+      }
+    },
+    {
+      "id": "v.paskui",
+      "lt": "paskui",
+      "ru": "потом",
+      "pos": "ADV",
+      "example": {
+        "lt": "Paskui pasukite dešinėn.",
+        "ru": "Потом поверните направо.",
+        "highlight": [
+          "Paskui"
+        ]
+      }
+    },
+    {
+      "id": "v.toli",
+      "lt": "toli",
+      "ru": "далеко",
+      "pos": "ADV",
+      "example": {
+        "lt": "Ar stotis toli?",
+        "ru": "Вокзал далеко?",
+        "highlight": [
+          "toli"
+        ]
+      }
+    },
+    {
+      "id": "v.arti",
+      "lt": "arti",
+      "ru": "близко",
+      "pos": "ADV",
+      "example": {
+        "lt": "Parkas yra arti.",
+        "ru": "Парк близко.",
+        "highlight": [
+          "arti"
+        ]
+      }
+    },
+    {
+      "id": "v.salia",
+      "lt": "šalia",
+      "ru": "рядом с (+ Kilmininkas)",
+      "pos": "PREP",
+      "example": {
+        "lt": "Šalia banko yra vaistinė.",
+        "ru": "Рядом с банком — аптека.",
+        "highlight": [
+          "Šalia"
+        ]
+      }
+    },
+    {
+      "id": "v.prie",
+      "lt": "prie",
+      "ru": "у, возле (+ Kilmininkas)",
+      "pos": "PREP",
+      "example": {
+        "lt": "Viešbutis yra prie stoties.",
+        "ru": "Гостиница у вокзала.",
+        "highlight": [
+          "prie"
+        ]
+      }
+    },
+    {
+      "id": "v.iki",
+      "lt": "iki",
+      "ru": "до (+ Kilmininkas)",
+      "pos": "PREP",
+      "example": {
+        "lt": "Iki stoties penkios minutės.",
+        "ru": "До вокзала пять минут.",
+        "highlight": [
+          "Iki"
+        ]
+      }
+    },
+    {
+      "id": "p.kaip_nueiti",
+      "lt": "Kaip nueiti į stotį?",
+      "ru": "Как пройти к вокзалу?"
+    },
+    {
+      "id": "v.pasukti",
+      "lt": "pasukti",
+      "ru": "повернуть",
+      "pos": "VERB",
+      "forms": {
+        "INF": "pasukti",
+        "PRES.1SG": "pasuku",
+        "PRES.2SG": "pasuki",
+        "PRES.3": "pasuka",
+        "PAST.3": "pasuko",
+        "IMP.2PL": "pasukite"
+      },
+      "example": {
+        "lt": "Pasukite dešinėn.",
+        "ru": "Поверните направо.",
+        "highlight": [
+          "Pasukite"
+        ]
+      }
+    },
+    {
+      "id": "v.sankryza",
+      "lt": "sankryža",
+      "ru": "перекрёсток",
+      "pos": "NOUN",
+      "gender": "F",
+      "forms": {
+        "GEN.SG": "sankryžos",
+        "ACC.SG": "sankryžą",
+        "INS.SG": "sankryža",
+        "LOC.SG": "sankryžoje"
+      },
+      "example": {
+        "lt": "Prie sankryžos pasukite kairėn.",
+        "ru": "У перекрёстка поверните налево.",
+        "highlight": [
+          "sankryžos"
+        ]
+      }
+    },
+    {
+      "id": "v.tiltas",
+      "lt": "tiltas",
+      "ru": "мост",
+      "pos": "NOUN",
+      "gender": "M",
+      "forms": {
+        "GEN.SG": "tilto",
+        "ACC.SG": "tiltą",
+        "INS.SG": "tiltu",
+        "LOC.SG": "tilte"
+      },
+      "example": {
+        "lt": "Eikite per tiltą.",
+        "ru": "Идите через мост.",
+        "highlight": [
+          "tiltą"
+        ]
+      }
+    },
+    {
+      "id": "v.aikste",
+      "lt": "aikštė",
+      "ru": "площадь",
+      "pos": "NOUN",
+      "gender": "F",
+      "forms": {
+        "GEN.SG": "aikštės",
+        "ACC.SG": "aikštę",
+        "INS.SG": "aikšte",
+        "LOC.SG": "aikštėje"
+      },
+      "example": {
+        "lt": "Katedros aikštė yra Vilniuje.",
+        "ru": "Кафедральная площадь находится в Вильнюсе.",
+        "highlight": [
+          "aikštė"
+        ]
+      }
+    },
+    {
+      "id": "v.viesbutis",
+      "lt": "viešbutis",
+      "ru": "гостиница",
+      "pos": "NOUN",
+      "gender": "M",
+      "forms": {
+        "GEN.SG": "viešbučio",
+        "ACC.SG": "viešbutį",
+        "INS.SG": "viešbučiu",
+        "LOC.SG": "viešbutyje"
+      },
+      "example": {
+        "lt": "Mano viešbutis yra centre.",
+        "ru": "Моя гостиница в центре.",
+        "highlight": [
+          "viešbutis"
+        ]
+      }
+    },
+    {
+      "id": "v.restoranas",
+      "lt": "restoranas",
+      "ru": "ресторан",
+      "pos": "NOUN",
+      "gender": "M",
+      "forms": {
+        "GEN.SG": "restorano",
+        "ACC.SG": "restoraną",
+        "INS.SG": "restoranu",
+        "LOC.SG": "restorane"
+      },
+      "example": {
+        "lt": "Restoranas yra netoli.",
+        "ru": "Ресторан недалеко.",
+        "highlight": [
+          "Restoranas"
+        ]
+      }
+    },
+    {
+      "id": "v.oro_uostas",
+      "lt": "oro uostas",
+      "ru": "аэропорт",
+      "pos": "NOUN",
+      "gender": "M",
+      "forms": {
+        "GEN.SG": "oro uosto",
+        "ACC.SG": "oro uostą",
+        "INS.SG": "oro uostu",
+        "LOC.SG": "oro uoste"
+      },
+      "example": {
+        "lt": "Važiuoju į oro uostą.",
+        "ru": "Я еду в аэропорт.",
+        "highlight": [
+          "oro uostą"
+        ]
+      }
+    },
+    {
+      "id": "v.kaunas",
+      "lt": "Kaunas",
+      "ru": "Каунас",
+      "pos": "NOUN",
+      "gender": "M",
+      "forms": {
+        "GEN.SG": "Kauno",
+        "ACC.SG": "Kauną",
+        "INS.SG": "Kaunu",
+        "LOC.SG": "Kaune"
+      },
+      "example": {
+        "lt": "Aš gyvenu Kaune.",
+        "ru": "Я живу в Каунасе.",
+        "highlight": [
+          "Kaune"
+        ]
+      }
+    },
+    {
+      "id": "v.zemelapis",
+      "lt": "žemėlapis",
+      "ru": "карта (местности)",
+      "pos": "NOUN",
+      "gender": "M",
+      "forms": {
+        "GEN.SG": "žemėlapio",
+        "ACC.SG": "žemėlapį",
+        "INS.SG": "žemėlapiu",
+        "LOC.SG": "žemėlapyje"
+      },
+      "example": {
+        "lt": "Ar turite žemėlapį?",
+        "ru": "У вас есть карта?",
+        "highlight": [
+          "žemėlapį"
+        ]
+      }
+    },
+    {
+      "id": "v.minute",
+      "lt": "minutė",
+      "ru": "минута",
+      "pos": "NOUN",
+      "gender": "F",
+      "forms": {
+        "GEN.SG": "minutės",
+        "ACC.SG": "minutę",
+        "INS.SG": "minute",
+        "LOC.SG": "minutėje",
+        "NOM.PL": "minutės",
+        "GEN.PL": "minučių"
+      },
+      "example": {
+        "lt": "Penkios minutės pėsčiomis.",
+        "ru": "Пять минут пешком.",
+        "highlight": [
+          "minutės"
+        ]
+      }
+    },
+    {
+      "id": "v.netoli",
+      "lt": "netoli",
+      "ru": "недалеко (от + Kilmininkas)",
+      "pos": "ADV",
+      "example": {
+        "lt": "Stotis yra netoli centro.",
+        "ru": "Вокзал недалеко от центра.",
+        "highlight": [
+          "netoli"
+        ]
+      }
+    },
+    {
+      "id": "v.namai",
+      "lt": "namai",
+      "ru": "дом (жильё), домой",
+      "pos": "NOUN",
+      "gender": "M",
+      "num": "PL",
+      "forms": {
+        "GEN.PL": "namų",
+        "ACC.PL": "namus",
+        "INS.PL": "namais",
+        "LOC.PL": "namuose"
+      },
+      "example": {
+        "lt": "Aš esu namuose.",
+        "ru": "Я дома.",
+        "highlight": [
+          "namuose"
+        ]
+      }
+    },
+    {
+      "id": "p.as_pasiklydau",
+      "lt": "Aš pasiklydau.",
+      "ru": "Я заблудился / заблудилась."
+    },
+    {
+      "id": "p.gal_galite_padeti",
+      "lt": "Gal galite padėti?",
+      "ru": "Не могли бы вы помочь?"
+    }
+  ],
+  "lessons": [
+    {
+      "id": "u03.l01",
+      "order": 1,
+      "title": "Kur yra…?",
+      "titleRu": "Где находится…?",
+      "newVocab": [
+        "v.kur",
+        "v.miestas",
+        "v.gatve",
+        "v.stotis",
+        "v.parkas",
+        "v.bankas",
+        "v.vaistine",
+        "v.muziejus",
+        "v.senamiestis",
+        "v.vilnius",
+        "v.centras",
+        "v.cia",
+        "v.ten"
+      ],
+      "exercises": [
+        {
+          "id": "u03.l01.e01",
+          "type": "match_pairs",
+          "kind": "LT_RU",
+          "pairs": [
+            [
+              "miestas",
+              "город"
+            ],
+            [
+              "gatvė",
+              "улица"
+            ],
+            [
+              "stotis",
+              "вокзал"
+            ],
+            [
+              "parkas",
+              "парк"
+            ],
+            [
+              "bankas",
+              "банк"
+            ]
+          ],
+          "vocabRefs": [
+            "v.miestas",
+            "v.gatve",
+            "v.stotis",
+            "v.parkas",
+            "v.bankas"
+          ]
+        },
+        {
+          "id": "u03.l01.e02",
+          "type": "match_pairs",
+          "kind": "LT_RU",
+          "pairs": [
+            [
+              "vaistinė",
+              "аптека"
+            ],
+            [
+              "muziejus",
+              "музей"
+            ],
+            [
+              "senamiestis",
+              "Старый город"
+            ],
+            [
+              "centras",
+              "центр"
+            ],
+            [
+              "kur?",
+              "где?"
+            ]
+          ],
+          "vocabRefs": [
+            "v.vaistine",
+            "v.muziejus",
+            "v.senamiestis",
+            "v.centras",
+            "v.kur"
+          ]
+        },
+        {
+          "id": "u03.l01.e03",
+          "type": "listen",
+          "mode": "type",
+          "lt": "Atsiprašau, kur yra stotis?",
+          "ru": "Извините, где вокзал?",
+          "accepted": [
+            "Atsiprašau, kur yra stotis?"
+          ],
+          "vocabRefs": [
+            "v.kur",
+            "v.stotis"
+          ]
+        },
+        {
+          "id": "u03.l01.e04",
+          "type": "cloze",
+          "lt": "Aš gyvenu ___.",
+          "ru": "Я живу в Вильнюсе.",
+          "accepted": [
+            "Vilniuje"
+          ],
+          "hint": "kur? → Vietininkas",
+          "options": [
+            "Vilnius",
+            "Vilniaus",
+            "Vilniuje"
+          ],
+          "grammarTag": "LOC.SG",
+          "vocabRefs": [
+            "v.vilnius"
+          ]
+        },
+        {
+          "id": "u03.l01.e05",
+          "type": "cloze",
+          "lt": "Bankas yra ___.",
+          "ru": "Банк в центре.",
+          "accepted": [
+            "centre"
+          ],
+          "hint": "-as → -e",
+          "options": [
+            "centras",
+            "centre",
+            "centrą"
+          ],
+          "grammarTag": "LOC.SG",
+          "vocabRefs": [
+            "v.bankas",
+            "v.centras"
+          ]
+        },
+        {
+          "id": "u03.l01.e06",
+          "type": "cloze",
+          "lt": "Muziejus yra ___.",
+          "ru": "Музей в Старом городе.",
+          "accepted": [
+            "senamiestyje"
+          ],
+          "hint": "senamiestis → -yje",
+          "grammarTag": "LOC.SG",
+          "vocabRefs": [
+            "v.muziejus",
+            "v.senamiestis"
+          ]
+        },
+        {
+          "id": "u03.l01.e07",
+          "type": "dialogue_choice",
+          "situation": "CITY",
+          "context": [
+            {
+              "speaker": "Turistas",
+              "lt": "Atsiprašau, kur yra vaistinė?",
+              "ru": "Извините, где аптека?"
+            }
+          ],
+          "options": [
+            {
+              "lt": "Vaistinė yra čia, šioje gatvėje.",
+              "ru": "Аптека здесь, на этой улице.",
+              "correct": true
+            },
+            {
+              "lt": "Vaistinė yra gatvė.",
+              "ru": "Аптека — это улица.",
+              "correct": false,
+              "why": "На вопрос «где?» нужен Vietininkas: gatvėje."
+            },
+            {
+              "lt": "Aš esu vaistinė.",
+              "ru": "Я — аптека.",
+              "correct": false,
+              "why": "Получилось «я — аптека»."
+            }
+          ],
+          "vocabRefs": [
+            "v.kur",
+            "v.vaistine",
+            "v.cia",
+            "v.gatve"
+          ]
+        },
+        {
+          "id": "u03.l01.e08",
+          "type": "word_bank",
+          "direction": "RU_LT",
+          "prompt": "Парк там.",
+          "answer": [
+            "Parkas",
+            "yra",
+            "ten"
+          ],
+          "acceptedAlternatives": [
+            [
+              "Parkas",
+              "ten"
+            ]
+          ],
+          "distractors": [
+            "čia",
+            "parke",
+            "kur"
+          ],
+          "vocabRefs": [
+            "v.parkas",
+            "v.ten"
+          ]
+        },
+        {
+          "id": "u03.l01.e09",
+          "type": "translate",
+          "direction": "RU_LT",
+          "prompt": "Где банк?",
+          "accepted": [
+            "Kur yra bankas?",
+            "Kur bankas?"
+          ],
+          "vocabRefs": [
+            "v.kur",
+            "v.bankas"
+          ]
+        },
+        {
+          "id": "u03.l01.e10",
+          "type": "shadowing",
+          "lt": "Senamiestis yra Vilniaus centre.",
+          "ru": "Старый город находится в центре Вильнюса.",
+          "vocabRefs": [
+            "v.senamiestis",
+            "v.vilnius",
+            "v.centras"
+          ]
+        },
+        {
+          "id": "u03.l01.e11",
+          "type": "listen",
+          "mode": "assemble",
+          "lt": "Stotis yra ten, ne čia.",
+          "ru": "Вокзал там, а не здесь.",
+          "accepted": [
+            "Stotis yra ten, ne čia."
+          ],
+          "vocabRefs": [
+            "v.stotis",
+            "v.ten",
+            "v.cia"
+          ]
+        },
+        {
+          "id": "u03.l01.e12",
+          "type": "match_pairs",
+          "kind": "WORD_CASE",
+          "pairs": [
+            [
+              "miestas",
+              "Vardininkas"
+            ],
+            [
+              "miesto",
+              "Kilmininkas"
+            ],
+            [
+              "miestą",
+              "Galininkas"
+            ],
+            [
+              "mieste",
+              "Vietininkas"
+            ],
+            [
+              "miestu",
+              "Įnagininkas"
+            ]
+          ],
+          "vocabRefs": [
+            "v.miestas"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u03.l02",
+      "order": 2,
+      "title": "Transportas",
+      "titleRu": "Транспорт",
+      "newVocab": [
+        "v.autobusas",
+        "v.troleibusas",
+        "v.traukinys",
+        "v.taksi",
+        "v.dviratis",
+        "v.automobilis",
+        "v.vaziuoti",
+        "v.eiti",
+        "v.pesciomis",
+        "v.bilietas",
+        "v.stotele",
+        "v.kada"
+      ],
+      "exercises": [
+        {
+          "id": "u03.l02.e01",
+          "type": "match_pairs",
+          "kind": "LT_RU",
+          "pairs": [
+            [
+              "autobusas",
+              "автобус"
+            ],
+            [
+              "troleibusas",
+              "троллейбус"
+            ],
+            [
+              "traukinys",
+              "поезд"
+            ],
+            [
+              "dviratis",
+              "велосипед"
+            ],
+            [
+              "automobilis",
+              "автомобиль"
+            ]
+          ],
+          "vocabRefs": [
+            "v.autobusas",
+            "v.troleibusas",
+            "v.traukinys",
+            "v.dviratis",
+            "v.automobilis"
+          ]
+        },
+        {
+          "id": "u03.l02.e02",
+          "type": "cloze",
+          "lt": "Aš važiuoju ___.",
+          "ru": "Я еду на автобусе.",
+          "accepted": [
+            "autobusu"
+          ],
+          "hint": "važiuoti + kuo? → Įnagininkas",
+          "options": [
+            "autobusas",
+            "autobusu",
+            "autobuse"
+          ],
+          "grammarTag": "INS.SG",
+          "vocabRefs": [
+            "v.vaziuoti",
+            "v.autobusas"
+          ]
+        },
+        {
+          "id": "u03.l02.e03",
+          "type": "cloze",
+          "lt": "Jis važiuoja ___.",
+          "ru": "Он едет на поезде.",
+          "accepted": [
+            "traukiniu"
+          ],
+          "hint": "važiuoti + kuo? → Įnagininkas",
+          "options": [
+            "traukinys",
+            "traukinį",
+            "traukiniu"
+          ],
+          "grammarTag": "INS.SG",
+          "vocabRefs": [
+            "v.vaziuoti",
+            "v.traukinys"
+          ]
+        },
+        {
+          "id": "u03.l02.e04",
+          "type": "cloze",
+          "lt": "Ji ___ į parką pėsčiomis.",
+          "ru": "Она идёт в парк пешком.",
+          "accepted": [
+            "eina"
+          ],
+          "hint": "ji → eina",
+          "options": [
+            "einu",
+            "eini",
+            "eina"
+          ],
+          "grammarTag": "PRES.3",
+          "vocabRefs": [
+            "v.eiti",
+            "v.pesciomis"
+          ]
+        },
+        {
+          "id": "u03.l02.e05",
+          "type": "listen",
+          "mode": "type",
+          "lt": "Kur yra autobusų stotelė?",
+          "ru": "Где автобусная остановка?",
+          "accepted": [
+            "Kur yra autobusų stotelė?"
+          ],
+          "vocabRefs": [
+            "v.stotele",
+            "v.autobusas"
+          ]
+        },
+        {
+          "id": "u03.l02.e06",
+          "type": "dialogue_choice",
+          "situation": "TRANSPORT",
+          "context": [
+            {
+              "speaker": "Taksistas",
+              "lt": "Laba diena! Kur važiuojate?",
+              "ru": "Добрый день! Куда едем?"
+            }
+          ],
+          "options": [
+            {
+              "lt": "Į stotį, prašom.",
+              "ru": "На вокзал, пожалуйста.",
+              "correct": true
+            },
+            {
+              "lt": "Stotyje, prašom.",
+              "ru": "На вокзале, пожалуйста.",
+              "correct": false,
+              "why": "Спрашивают «куда?» — į + Galininkas: į stotį. Stotyje — «где?»."
+            },
+            {
+              "lt": "Taksi, prašom.",
+              "ru": "Такси, пожалуйста.",
+              "correct": false,
+              "why": "Вы уже в такси — водитель спрашивает, куда ехать."
+            }
+          ],
+          "vocabRefs": [
+            "v.vaziuoti",
+            "v.stotis",
+            "v.taksi"
+          ]
+        },
+        {
+          "id": "u03.l02.e07",
+          "type": "word_bank",
+          "direction": "RU_LT",
+          "prompt": "Я еду на велосипеде.",
+          "answer": [
+            "Aš",
+            "važiuoju",
+            "dviračiu"
+          ],
+          "distractors": [
+            "dviratis",
+            "einu",
+            "dviratyje"
+          ],
+          "vocabRefs": [
+            "v.vaziuoti",
+            "v.dviratis"
+          ]
+        },
+        {
+          "id": "u03.l02.e08",
+          "type": "translate",
+          "direction": "RU_LT",
+          "prompt": "Один билет, пожалуйста.",
+          "accepted": [
+            "Vieną bilietą, prašom.",
+            "Prašom vieną bilietą.",
+            "Vieną bilietą, prašau.",
+            "Prašau vieną bilietą."
+          ],
+          "vocabRefs": [
+            "v.bilietas",
+            "v.vienas"
+          ]
+        },
+        {
+          "id": "u03.l02.e09",
+          "type": "listen",
+          "mode": "assemble",
+          "lt": "Kada troleibusas važiuoja į centrą?",
+          "ru": "Когда троллейбус идёт в центр?",
+          "accepted": [
+            "Kada troleibusas važiuoja į centrą?"
+          ],
+          "vocabRefs": [
+            "v.kada",
+            "v.troleibusas",
+            "v.vaziuoti",
+            "v.centras"
+          ]
+        },
+        {
+          "id": "u03.l02.e10",
+          "type": "match_pairs",
+          "kind": "LT_RU",
+          "pairs": [
+            [
+              "taksi",
+              "такси"
+            ],
+            [
+              "bilietas",
+              "билет"
+            ],
+            [
+              "stotelė",
+              "остановка"
+            ],
+            [
+              "pėsčiomis",
+              "пешком"
+            ],
+            [
+              "kada?",
+              "когда?"
+            ]
+          ],
+          "vocabRefs": [
+            "v.taksi",
+            "v.bilietas",
+            "v.stotele",
+            "v.pesciomis",
+            "v.kada"
+          ]
+        },
+        {
+          "id": "u03.l02.e11",
+          "type": "shadowing",
+          "lt": "Į senamiestį einu pėsčiomis.",
+          "ru": "В Старый город я иду пешком.",
+          "vocabRefs": [
+            "v.eiti",
+            "v.pesciomis",
+            "v.senamiestis"
+          ]
+        },
+        {
+          "id": "u03.l02.e12",
+          "type": "translate",
+          "direction": "RU_LT",
+          "prompt": "Я еду на машине.",
+          "accepted": [
+            "Aš važiuoju automobiliu.",
+            "Važiuoju automobiliu.",
+            "Aš važiuoju mašina.",
+            "Važiuoju mašina."
+          ],
+          "vocabRefs": [
+            "v.vaziuoti",
+            "v.automobilis"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u03.l03",
+      "order": 3,
+      "title": "Kaip nueiti?",
+      "titleRu": "Как пройти?",
+      "newVocab": [
+        "v.kairen",
+        "v.desinen",
+        "v.tiesiai",
+        "v.paskui",
+        "v.toli",
+        "v.arti",
+        "v.salia",
+        "v.prie",
+        "v.iki",
+        "p.kaip_nueiti",
+        "v.pasukti",
+        "v.sankryza",
+        "v.tiltas",
+        "v.aikste"
+      ],
+      "exercises": [
+        {
+          "id": "u03.l03.e01",
+          "type": "match_pairs",
+          "kind": "LT_RU",
+          "pairs": [
+            [
+              "kairėn",
+              "налево"
+            ],
+            [
+              "dešinėn",
+              "направо"
+            ],
+            [
+              "tiesiai",
+              "прямо"
+            ],
+            [
+              "toli",
+              "далеко"
+            ],
+            [
+              "arti",
+              "близко"
+            ]
+          ],
+          "vocabRefs": [
+            "v.kairen",
+            "v.desinen",
+            "v.tiesiai",
+            "v.toli",
+            "v.arti"
+          ]
+        },
+        {
+          "id": "u03.l03.e02",
+          "type": "listen",
+          "mode": "type",
+          "lt": "Kaip nueiti į stotį?",
+          "ru": "Как пройти к вокзалу?",
+          "accepted": [
+            "Kaip nueiti į stotį?"
+          ],
+          "vocabRefs": [
+            "p.kaip_nueiti",
+            "v.stotis"
+          ]
+        },
+        {
+          "id": "u03.l03.e03",
+          "type": "dialogue_choice",
+          "situation": "CITY",
+          "context": [
+            {
+              "speaker": "Turistė",
+              "lt": "Atsiprašau, kaip nueiti į senamiestį?",
+              "ru": "Извините, как пройти в Старый город?"
+            }
+          ],
+          "options": [
+            {
+              "lt": "Eikite tiesiai, paskui pasukite kairėn.",
+              "ru": "Идите прямо, потом поверните налево.",
+              "correct": true
+            },
+            {
+              "lt": "Eikite tiesiai senamiestyje.",
+              "ru": "Идите прямо в Старом городе.",
+              "correct": false,
+              "why": "Senamiestyje — «в Старом городе» (где?), а спрашивают, как туда пройти."
+            },
+            {
+              "lt": "Senamiestis yra muziejus.",
+              "ru": "Старый город — это музей.",
+              "correct": false,
+              "why": "Это не ответ на вопрос «как пройти?»."
+            }
+          ],
+          "vocabRefs": [
+            "p.kaip_nueiti",
+            "v.tiesiai",
+            "v.paskui",
+            "v.pasukti",
+            "v.kairen"
+          ]
+        },
+        {
+          "id": "u03.l03.e04",
+          "type": "cloze",
+          "lt": "Pasukite ___, ten yra bankas.",
+          "ru": "Поверните направо, там банк.",
+          "accepted": [
+            "dešinėn"
+          ],
+          "options": [
+            "dešinėn",
+            "kairėn",
+            "tiesiai"
+          ],
+          "vocabRefs": [
+            "v.pasukti",
+            "v.desinen"
+          ]
+        },
+        {
+          "id": "u03.l03.e05",
+          "type": "cloze",
+          "lt": "Vaistinė yra šalia ___.",
+          "ru": "Аптека рядом с банком.",
+          "accepted": [
+            "banko"
+          ],
+          "hint": "šalia + Kilmininkas",
+          "options": [
+            "bankas",
+            "banko",
+            "banke"
+          ],
+          "grammarTag": "GEN.SG",
+          "vocabRefs": [
+            "v.salia",
+            "v.bankas"
+          ]
+        },
+        {
+          "id": "u03.l03.e06",
+          "type": "cloze",
+          "lt": "Autobusų stotelė yra prie ___.",
+          "ru": "Автобусная остановка у моста.",
+          "accepted": [
+            "tilto"
+          ],
+          "hint": "prie + Kilmininkas",
+          "options": [
+            "tiltas",
+            "tilto",
+            "tilte"
+          ],
+          "grammarTag": "GEN.SG",
+          "vocabRefs": [
+            "v.prie",
+            "v.tiltas",
+            "v.stotele"
+          ]
+        },
+        {
+          "id": "u03.l03.e07",
+          "type": "match_pairs",
+          "kind": "LT_RU",
+          "pairs": [
+            [
+              "sankryža",
+              "перекрёсток"
+            ],
+            [
+              "tiltas",
+              "мост"
+            ],
+            [
+              "aikštė",
+              "площадь"
+            ],
+            [
+              "šalia",
+              "рядом с"
+            ],
+            [
+              "prie",
+              "у, возле"
+            ]
+          ],
+          "vocabRefs": [
+            "v.sankryza",
+            "v.tiltas",
+            "v.aikste",
+            "v.salia",
+            "v.prie"
+          ]
+        },
+        {
+          "id": "u03.l03.e08",
+          "type": "word_bank",
+          "direction": "RU_LT",
+          "prompt": "Идите прямо до перекрёстка.",
+          "answer": [
+            "Eikite",
+            "tiesiai",
+            "iki",
+            "sankryžos"
+          ],
+          "distractors": [
+            "sankryža",
+            "kairėn",
+            "prie"
+          ],
+          "vocabRefs": [
+            "v.tiesiai",
+            "v.iki",
+            "v.sankryza"
+          ]
+        },
+        {
+          "id": "u03.l03.e09",
+          "type": "translate",
+          "direction": "RU_LT",
+          "prompt": "Это далеко?",
+          "accepted": [
+            "Ar toli?",
+            "Ar tai toli?",
+            "Ar čia toli?",
+            "Ar tai yra toli?"
+          ],
+          "vocabRefs": [
+            "v.toli"
+          ]
+        },
+        {
+          "id": "u03.l03.e10",
+          "type": "listen",
+          "mode": "assemble",
+          "lt": "Prie sankryžos pasukite dešinėn.",
+          "ru": "У перекрёстка поверните направо.",
+          "accepted": [
+            "Prie sankryžos pasukite dešinėn."
+          ],
+          "vocabRefs": [
+            "v.prie",
+            "v.sankryza",
+            "v.pasukti",
+            "v.desinen"
+          ]
+        },
+        {
+          "id": "u03.l03.e11",
+          "type": "shadowing",
+          "lt": "Iki aikštės arti.",
+          "ru": "До площади близко.",
+          "vocabRefs": [
+            "v.iki",
+            "v.aikste",
+            "v.arti"
+          ]
+        },
+        {
+          "id": "u03.l03.e12",
+          "type": "cloze",
+          "lt": "Eikite tiesiai, ___ pasukite kairėn.",
+          "ru": "Идите прямо, потом поверните налево.",
+          "accepted": [
+            "paskui"
+          ],
+          "options": [
+            "paskui",
+            "toli",
+            "šalia"
+          ],
+          "vocabRefs": [
+            "v.paskui",
+            "v.kairen",
+            "v.pasukti"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u03.l04",
+      "order": 4,
+      "title": "Kelionė",
+      "titleRu": "В поездке",
+      "newVocab": [
+        "v.viesbutis",
+        "v.restoranas",
+        "v.oro_uostas",
+        "v.kaunas",
+        "v.zemelapis",
+        "v.minute",
+        "v.netoli",
+        "v.namai",
+        "p.as_pasiklydau",
+        "p.gal_galite_padeti"
+      ],
+      "exercises": [
+        {
+          "id": "u03.l04.e01",
+          "type": "match_pairs",
+          "kind": "LT_RU",
+          "pairs": [
+            [
+              "viešbutis",
+              "гостиница"
+            ],
+            [
+              "restoranas",
+              "ресторан"
+            ],
+            [
+              "oro uostas",
+              "аэропорт"
+            ],
+            [
+              "žemėlapis",
+              "карта"
+            ],
+            [
+              "minutė",
+              "минута"
+            ]
+          ],
+          "vocabRefs": [
+            "v.viesbutis",
+            "v.restoranas",
+            "v.oro_uostas",
+            "v.zemelapis",
+            "v.minute"
+          ]
+        },
+        {
+          "id": "u03.l04.e02",
+          "type": "dialogue_choice",
+          "situation": "CITY",
+          "context": [
+            {
+              "speaker": "Tu",
+              "lt": "Atsiprašau, aš pasiklydau. Gal galite padėti?",
+              "ru": "Извините, я заблудился. Не могли бы вы помочь?"
+            },
+            {
+              "speaker": "Moteris",
+              "lt": "Žinoma! Kur jūs einate?",
+              "ru": "Конечно! Куда вы идёте?"
+            }
+          ],
+          "options": [
+            {
+              "lt": "Į viešbutį prie stoties.",
+              "ru": "В гостиницу у вокзала.",
+              "correct": true
+            },
+            {
+              "lt": "Viešbutyje prie stoties.",
+              "ru": "В гостинице у вокзала.",
+              "correct": false,
+              "why": "Спрашивают «куда?» — į + Galininkas: į viešbutį."
+            },
+            {
+              "lt": "Aš esu viešbutis.",
+              "ru": "Я — гостиница.",
+              "correct": false,
+              "why": "Получилось «я — гостиница»."
+            }
+          ],
+          "vocabRefs": [
+            "p.as_pasiklydau",
+            "p.gal_galite_padeti",
+            "v.viesbutis",
+            "v.prie"
+          ]
+        },
+        {
+          "id": "u03.l04.e03",
+          "type": "cloze",
+          "lt": "Restoranas yra netoli ___.",
+          "ru": "Ресторан недалеко от центра.",
+          "accepted": [
+            "centro"
+          ],
+          "hint": "netoli + Kilmininkas",
+          "options": [
+            "centras",
+            "centro",
+            "centre"
+          ],
+          "grammarTag": "GEN.SG",
+          "vocabRefs": [
+            "v.restoranas",
+            "v.netoli",
+            "v.centras"
+          ]
+        },
+        {
+          "id": "u03.l04.e04",
+          "type": "cloze",
+          "lt": "Aš važiuoju į ___.",
+          "ru": "Я еду в Каунас.",
+          "accepted": [
+            "Kauną"
+          ],
+          "hint": "kur? (куда) → į + Galininkas",
+          "options": [
+            "Kaunas",
+            "Kauną",
+            "Kaune"
+          ],
+          "grammarTag": "ACC.SG",
+          "vocabRefs": [
+            "v.kaunas",
+            "v.vaziuoti"
+          ]
+        },
+        {
+          "id": "u03.l04.e05",
+          "type": "cloze",
+          "lt": "Mano viešbutis yra ___.",
+          "ru": "Моя гостиница в Каунасе.",
+          "accepted": [
+            "Kaune"
+          ],
+          "hint": "kur? (где) → Vietininkas",
+          "options": [
+            "Kaunas",
+            "Kauną",
+            "Kaune"
+          ],
+          "grammarTag": "LOC.SG",
+          "vocabRefs": [
+            "v.viesbutis",
+            "v.kaunas"
+          ]
+        },
+        {
+          "id": "u03.l04.e06",
+          "type": "listen",
+          "mode": "type",
+          "lt": "Iki oro uosto dvidešimt minučių.",
+          "ru": "До аэропорта двадцать минут.",
+          "accepted": [
+            "Iki oro uosto dvidešimt minučių."
+          ],
+          "vocabRefs": [
+            "v.oro_uostas",
+            "v.minute",
+            "v.iki",
+            "v.dvidesimt"
+          ]
+        },
+        {
+          "id": "u03.l04.e07",
+          "type": "translate",
+          "direction": "RU_LT",
+          "prompt": "Я дома.",
+          "accepted": [
+            "Aš esu namuose.",
+            "Esu namuose.",
+            "Aš namuose.",
+            "Aš esu namie.",
+            "Esu namie.",
+            "Aš namie."
+          ],
+          "vocabRefs": [
+            "v.namai"
+          ]
+        },
+        {
+          "id": "u03.l04.e08",
+          "type": "word_bank",
+          "direction": "LT_RU",
+          "prompt": "Aš pasiklydau. Gal galite padėti?",
+          "answer": [
+            "Я",
+            "заблудился",
+            "не",
+            "могли",
+            "бы",
+            "вы",
+            "помочь"
+          ],
+          "acceptedAlternatives": [
+            [
+              "Я",
+              "заблудилась",
+              "не",
+              "могли",
+              "бы",
+              "вы",
+              "помочь"
+            ]
+          ],
+          "distractors": [
+            "заблудилась",
+            "помог",
+            "дома"
+          ],
+          "vocabRefs": [
+            "p.as_pasiklydau",
+            "p.gal_galite_padeti"
+          ]
+        },
+        {
+          "id": "u03.l04.e09",
+          "type": "shadowing",
+          "lt": "Gal galite padėti? Ar turite žemėlapį?",
+          "ru": "Не могли бы вы помочь? У вас есть карта?",
+          "vocabRefs": [
+            "p.gal_galite_padeti",
+            "v.zemelapis"
+          ]
+        },
+        {
+          "id": "u03.l04.e10",
+          "type": "cloze",
+          "lt": "Iki stoties penkios ___.",
+          "ru": "До вокзала пять минут.",
+          "accepted": [
+            "minutės"
+          ],
+          "hint": "penkios + им. п. мн. ч.; после 10 — minučių",
+          "options": [
+            "minutė",
+            "minutės",
+            "minučių"
+          ],
+          "grammarTag": "NOM.PL",
+          "vocabRefs": [
+            "v.minute",
+            "v.penki",
+            "v.iki",
+            "v.stotis"
+          ]
+        },
+        {
+          "id": "u03.l04.e11",
+          "type": "listen",
+          "mode": "assemble",
+          "lt": "Oro uostas toli, namai netoli.",
+          "ru": "Аэропорт далеко, а дом недалеко.",
+          "accepted": [
+            "Oro uostas toli, namai netoli."
+          ],
+          "vocabRefs": [
+            "v.oro_uostas",
+            "v.toli",
+            "v.namai",
+            "v.netoli"
+          ]
+        },
+        {
+          "id": "u03.l04.e12",
+          "type": "match_pairs",
+          "kind": "WORD_CASE",
+          "pairs": [
+            [
+              "Kaunas",
+              "Vardininkas"
+            ],
+            [
+              "Kauno",
+              "Kilmininkas"
+            ],
+            [
+              "Kauną",
+              "Galininkas"
+            ],
+            [
+              "Kaune",
+              "Vietininkas"
+            ],
+            [
+              "Kaunu",
+              "Įnagininkas"
+            ]
+          ],
+          "vocabRefs": [
+            "v.kaunas"
+          ]
+        }
+      ]
+    }
+  ]
+}

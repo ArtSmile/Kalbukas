@@ -1,0 +1,75 @@
+{
+  "version": 1,
+  "items": [
+    {
+      "id": "shop.freeze",
+      "kind": "STREAK_FREEZE",
+      "price": 200,
+      "maxOwned": 2,
+      "titleRu": "Заморозка серии",
+      "descriptionRu": "Сохранит серию, если пропустишь день"
+    },
+    {
+      "id": "shop.boost2x",
+      "kind": "XP_BOOST",
+      "price": 100,
+      "multiplier": 2.0,
+      "durationMin": 15,
+      "titleRu": "Бустер ×2 XP",
+      "descriptionRu": "Двойной опыт на 15 минут"
+    },
+    {
+      "id": "shop.hearts",
+      "kind": "HEART_REFILL",
+      "price": 50,
+      "titleRu": "Полные сердца",
+      "descriptionRu": "Восстанавливает 5 сердец в режиме вызова"
+    },
+    {
+      "id": "theme.baltic_night",
+      "kind": "THEME",
+      "price": 300,
+      "titleRu": "Тема «Балтийская ночь»",
+      "descriptionRu": "Глубокие синие тона"
+    },
+    {
+      "id": "theme.linen_meadow",
+      "kind": "THEME",
+      "price": 300,
+      "titleRu": "Тема «Льняной луг»",
+      "descriptionRu": "Светлая тема с васильковым акцентом"
+    },
+    {
+      "id": "acc.scarf_amber",
+      "kind": "MASCOT_ACCESSORY",
+      "price": 150,
+      "slot": "NECK",
+      "titleRu": "Янтарный шарф",
+      "descriptionRu": "Тёплый шарф для Kalbukas"
+    },
+    {
+      "id": "acc.hat_straw",
+      "kind": "MASCOT_ACCESSORY",
+      "price": 200,
+      "slot": "HEAD",
+      "titleRu": "Соломенная шляпа",
+      "descriptionRu": "Для прогулок по Тракаю"
+    },
+    {
+      "id": "acc.glasses_round",
+      "kind": "MASCOT_ACCESSORY",
+      "price": 250,
+      "slot": "FACE",
+      "titleRu": "Круглые очки",
+      "descriptionRu": "Для чтения мини-историй"
+    },
+    {
+      "id": "acc.crown_oak",
+      "kind": "MASCOT_ACCESSORY",
+      "price": 400,
+      "slot": "HEAD",
+      "titleRu": "Дубовый венок",
+      "descriptionRu": "Для чемпионов Vyčio lyga"
+    }
+  ]
+}

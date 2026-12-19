@@ -1,0 +1,872 @@
+{
+  "id": "s02",
+  "version": 1,
+  "level": "A1",
+  "title": "Turguje",
+  "titleRu": "Покупки на рынке",
+  "requiresUnit": "u02",
+  "lines": [
+    {
+      "id": "s02.l01",
+      "speaker": "Pasakotojas",
+      "lt": "Šeštadienį Rūta eina į turgų.",
+      "ru": "В субботу Рута идёт на рынок.",
+      "tokens": [
+        {
+          "t": "Šeštadienį",
+          "lemma": "šeštadienis",
+          "pos": "NOUN",
+          "case": "ACC",
+          "num": "SG",
+          "gender": "M",
+          "ru": "в субботу"
+        },
+        {
+          "t": "Rūta",
+          "lemma": "Rūta",
+          "pos": "NOUN",
+          "case": "NOM",
+          "num": "SG",
+          "gender": "F",
+          "ru": "Рута (имя)"
+        },
+        {
+          "t": "eina",
+          "lemma": "eiti",
+          "pos": "VERB",
+          "tense": "PRES",
+          "person": "3",
+          "ru": "идёт",
+          "vocabRef": "v.eiti"
+        },
+        {
+          "t": "į",
+          "lemma": "į",
+          "pos": "PREP",
+          "ru": "на, в (куда?)"
+        },
+        {
+          "t": "turgų",
+          "lemma": "turgus",
+          "pos": "NOUN",
+          "case": "ACC",
+          "num": "SG",
+          "gender": "M",
+          "ru": "рынок"
+        },
+        {
+          "t": ".",
+          "pos": "PUNCT"
+        }
+      ]
+    },
+    {
+      "id": "s02.l02",
+      "speaker": "Pasakotojas",
+      "lt": "Turguje daug žmonių.",
+      "ru": "На рынке много людей.",
+      "tokens": [
+        {
+          "t": "Turguje",
+          "lemma": "turgus",
+          "pos": "NOUN",
+          "case": "LOC",
+          "num": "SG",
+          "gender": "M",
+          "ru": "на рынке"
+        },
+        {
+          "t": "daug",
+          "lemma": "daug",
+          "pos": "ADV",
+          "ru": "много",
+          "vocabRef": "v.daug"
+        },
+        {
+          "t": "žmonių",
+          "lemma": "žmogus",
+          "pos": "NOUN",
+          "case": "GEN",
+          "num": "PL",
+          "gender": "M",
+          "ru": "людей"
+        },
+        {
+          "t": ".",
+          "pos": "PUNCT"
+        }
+      ]
+    },
+    {
+      "id": "s02.l03",
+      "speaker": "Pardavėja",
+      "lt": "Laba diena! Ko jums reikia?",
+      "ru": "Добрый день! Что вам нужно?",
+      "tokens": [
+        {
+          "t": "Laba",
+          "lemma": "labas",
+          "pos": "ADJ",
+          "case": "NOM",
+          "num": "SG",
+          "gender": "F",
+          "ru": "добрый"
+        },
+        {
+          "t": "diena",
+          "lemma": "diena",
+          "pos": "NOUN",
+          "case": "NOM",
+          "num": "SG",
+          "gender": "F",
+          "ru": "день"
+        },
+        {
+          "t": "!",
+          "pos": "PUNCT"
+        },
+        {
+          "t": "Ko",
+          "lemma": "kas",
+          "pos": "PRON",
+          "case": "GEN",
+          "ru": "что (чего)"
+        },
+        {
+          "t": "jums",
+          "lemma": "jūs",
+          "pos": "PRON",
+          "case": "DAT",
+          "num": "PL",
+          "ru": "вам",
+          "vocabRef": "v.jus"
+        },
+        {
+          "t": "reikia",
+          "lemma": "reikėti",
+          "pos": "VERB",
+          "tense": "PRES",
+          "person": "3",
+          "ru": "нужно"
+        },
+        {
+          "t": "?",
+          "pos": "PUNCT"
+        }
+      ]
+    },
+    {
+      "id": "s02.l04",
+      "speaker": "Rūta",
+      "lt": "Laba diena! Ar obuoliai švieži?",
+      "ru": "Добрый день! Яблоки свежие?",
+      "tokens": [
+        {
+          "t": "Laba",
+          "lemma": "labas",
+          "pos": "ADJ",
+          "case": "NOM",
+          "num": "SG",
+          "gender": "F",
+          "ru": "добрый"
+        },
+        {
+          "t": "diena",
+          "lemma": "diena",
+          "pos": "NOUN",
+          "case": "NOM",
+          "num": "SG",
+          "gender": "F",
+          "ru": "день"
+        },
+        {
+          "t": "!",
+          "pos": "PUNCT"
+        },
+        {
+          "t": "Ar",
+          "lemma": "ar",
+          "pos": "PART",
+          "ru": "ли (вопрос)",
+          "vocabRef": "v.ar"
+        },
+        {
+          "t": "obuoliai",
+          "lemma": "obuolys",
+          "pos": "NOUN",
+          "case": "NOM",
+          "num": "PL",
+          "gender": "M",
+          "ru": "яблоки",
+          "vocabRef": "v.obuolys"
+        },
+        {
+          "t": "švieži",
+          "lemma": "šviežias",
+          "pos": "ADJ",
+          "case": "NOM",
+          "num": "PL",
+          "gender": "M",
+          "ru": "свежие"
+        },
+        {
+          "t": "?",
+          "pos": "PUNCT"
+        }
+      ]
+    },
+    {
+      "id": "s02.l05",
+      "speaker": "Pardavėja",
+      "lt": "Taip, labai švieži ir saldūs.",
+      "ru": "Да, очень свежие и сладкие.",
+      "tokens": [
+        {
+          "t": "Taip",
+          "lemma": "taip",
+          "pos": "PART",
+          "ru": "да",
+          "vocabRef": "v.taip"
+        },
+        {
+          "t": ",",
+          "pos": "PUNCT"
+        },
+        {
+          "t": "labai",
+          "lemma": "labai",
+          "pos": "ADV",
+          "ru": "очень",
+          "vocabRef": "v.labai"
+        },
+        {
+          "t": "švieži",
+          "lemma": "šviežias",
+          "pos": "ADJ",
+          "case": "NOM",
+          "num": "PL",
+          "gender": "M",
+          "ru": "свежие"
+        },
+        {
+          "t": "ir",
+          "lemma": "ir",
+          "pos": "CONJ",
+          "ru": "и",
+          "vocabRef": "v.ir"
+        },
+        {
+          "t": "saldūs",
+          "lemma": "saldus",
+          "pos": "ADJ",
+          "case": "NOM",
+          "num": "PL",
+          "gender": "M",
+          "ru": "сладкие"
+        },
+        {
+          "t": ".",
+          "pos": "PUNCT"
+        }
+      ]
+    },
+    {
+      "id": "s02.l06",
+      "speaker": "Rūta",
+      "lt": "Kiek kainuoja kilogramas obuolių?",
+      "ru": "Сколько стоит килограмм яблок?",
+      "tokens": [
+        {
+          "t": "Kiek",
+          "lemma": "kiek",
+          "pos": "ADV",
+          "ru": "сколько",
+          "vocabRef": "v.kiek"
+        },
+        {
+          "t": "kainuoja",
+          "lemma": "kainuoti",
+          "pos": "VERB",
+          "tense": "PRES",
+          "person": "3",
+          "ru": "стоит",
+          "vocabRef": "v.kainuoti"
+        },
+        {
+          "t": "kilogramas",
+          "lemma": "kilogramas",
+          "pos": "NOUN",
+          "case": "NOM",
+          "num": "SG",
+          "gender": "M",
+          "ru": "килограмм",
+          "vocabRef": "v.kilogramas"
+        },
+        {
+          "t": "obuolių",
+          "lemma": "obuolys",
+          "pos": "NOUN",
+          "case": "GEN",
+          "num": "PL",
+          "gender": "M",
+          "ru": "яблок",
+          "vocabRef": "v.obuolys"
+        },
+        {
+          "t": "?",
+          "pos": "PUNCT"
+        }
+      ]
+    },
+    {
+      "id": "s02.l07",
+      "speaker": "Pardavėja",
+      "lt": "Du eurus.",
+      "ru": "Два евро.",
+      "tokens": [
+        {
+          "t": "Du",
+          "lemma": "du",
+          "pos": "NUM",
+          "case": "ACC",
+          "num": "PL",
+          "gender": "M",
+          "ru": "два",
+          "vocabRef": "v.du"
+        },
+        {
+          "t": "eurus",
+          "lemma": "euras",
+          "pos": "NOUN",
+          "case": "ACC",
+          "num": "PL",
+          "gender": "M",
+          "ru": "евро",
+          "vocabRef": "v.euras"
+        },
+        {
+          "t": ".",
+          "pos": "PUNCT"
+        }
+      ]
+    },
+    {
+      "id": "s02.l08",
+      "speaker": "Rūta",
+      "lt": "Prašom du kilogramus obuolių ir vieną agurką.",
+      "ru": "Два килограмма яблок и один огурец, пожалуйста.",
+      "tokens": [
+        {
+          "t": "Prašom",
+          "lemma": "prašom",
+          "pos": "PART",
+          "ru": "пожалуйста (дайте)"
+        },
+        {
+          "t": "du",
+          "lemma": "du",
+          "pos": "NUM",
+          "case": "ACC",
+          "num": "PL",
+          "gender": "M",
+          "ru": "два",
+          "vocabRef": "v.du"
+        },
+        {
+          "t": "kilogramus",
+          "lemma": "kilogramas",
+          "pos": "NOUN",
+          "case": "ACC",
+          "num": "PL",
+          "gender": "M",
+          "ru": "килограмма",
+          "vocabRef": "v.kilogramas"
+        },
+        {
+          "t": "obuolių",
+          "lemma": "obuolys",
+          "pos": "NOUN",
+          "case": "GEN",
+          "num": "PL",
+          "gender": "M",
+          "ru": "яблок",
+          "vocabRef": "v.obuolys"
+        },
+        {
+          "t": "ir",
+          "lemma": "ir",
+          "pos": "CONJ",
+          "ru": "и",
+          "vocabRef": "v.ir"
+        },
+        {
+          "t": "vieną",
+          "lemma": "vienas",
+          "pos": "NUM",
+          "case": "ACC",
+          "num": "SG",
+          "gender": "M",
+          "ru": "один",
+          "vocabRef": "v.vienas"
+        },
+        {
+          "t": "agurką",
+          "lemma": "agurkas",
+          "pos": "NOUN",
+          "case": "ACC",
+          "num": "SG",
+          "gender": "M",
+          "ru": "огурец"
+        },
+        {
+          "t": ".",
+          "pos": "PUNCT"
+        }
+      ]
+    },
+    {
+      "id": "s02.l09",
+      "speaker": "Pardavėja",
+      "lt": "Gal norite ir pomidorų?",
+      "ru": "Может, хотите и помидоров?",
+      "tokens": [
+        {
+          "t": "Gal",
+          "lemma": "gal",
+          "pos": "PART",
+          "ru": "может быть"
+        },
+        {
+          "t": "norite",
+          "lemma": "norėti",
+          "pos": "VERB",
+          "tense": "PRES",
+          "person": "2",
+          "num": "PL",
+          "ru": "хотите",
+          "vocabRef": "v.noreti"
+        },
+        {
+          "t": "ir",
+          "lemma": "ir",
+          "pos": "CONJ",
+          "ru": "и",
+          "vocabRef": "v.ir"
+        },
+        {
+          "t": "pomidorų",
+          "lemma": "pomidoras",
+          "pos": "NOUN",
+          "case": "GEN",
+          "num": "PL",
+          "gender": "M",
+          "ru": "помидоров"
+        },
+        {
+          "t": "?",
+          "pos": "PUNCT"
+        }
+      ]
+    },
+    {
+      "id": "s02.l10",
+      "speaker": "Rūta",
+      "lt": "Ne, ačiū. Pomidorų nereikia.",
+      "ru": "Нет, спасибо. Помидоры не нужны.",
+      "tokens": [
+        {
+          "t": "Ne",
+          "lemma": "ne",
+          "pos": "PART",
+          "ru": "нет",
+          "vocabRef": "v.ne"
+        },
+        {
+          "t": ",",
+          "pos": "PUNCT"
+        },
+        {
+          "t": "ačiū",
+          "lemma": "ačiū",
+          "pos": "INTJ",
+          "ru": "спасибо",
+          "vocabRef": "v.aciu"
+        },
+        {
+          "t": ".",
+          "pos": "PUNCT"
+        },
+        {
+          "t": "Pomidorų",
+          "lemma": "pomidoras",
+          "pos": "NOUN",
+          "case": "GEN",
+          "num": "PL",
+          "gender": "M",
+          "ru": "помидоров"
+        },
+        {
+          "t": "nereikia",
+          "lemma": "reikėti",
+          "pos": "VERB",
+          "tense": "PRES",
+          "person": "3",
+          "ru": "не нужно"
+        },
+        {
+          "t": ".",
+          "pos": "PUNCT"
+        }
+      ]
+    },
+    {
+      "id": "s02.l11",
+      "speaker": "Pardavėja",
+      "lt": "Iš viso penki eurai.",
+      "ru": "Итого пять евро.",
+      "tokens": [
+        {
+          "t": "Iš",
+          "lemma": "iš",
+          "pos": "PREP",
+          "ru": "из (iš viso — итого)",
+          "vocabRef": "v.is"
+        },
+        {
+          "t": "viso",
+          "lemma": "visas",
+          "pos": "PRON",
+          "case": "GEN",
+          "num": "SG",
+          "gender": "M",
+          "ru": "всего"
+        },
+        {
+          "t": "penki",
+          "lemma": "penki",
+          "pos": "NUM",
+          "case": "NOM",
+          "num": "PL",
+          "gender": "M",
+          "ru": "пять",
+          "vocabRef": "v.penki"
+        },
+        {
+          "t": "eurai",
+          "lemma": "euras",
+          "pos": "NOUN",
+          "case": "NOM",
+          "num": "PL",
+          "gender": "M",
+          "ru": "евро",
+          "vocabRef": "v.euras"
+        },
+        {
+          "t": ".",
+          "pos": "PUNCT"
+        }
+      ]
+    },
+    {
+      "id": "s02.l12",
+      "speaker": "Pasakotojas",
+      "lt": "Rūta turi dešimt eurų.",
+      "ru": "У Руты есть десять евро.",
+      "tokens": [
+        {
+          "t": "Rūta",
+          "lemma": "Rūta",
+          "pos": "NOUN",
+          "case": "NOM",
+          "num": "SG",
+          "gender": "F",
+          "ru": "Рута (имя)"
+        },
+        {
+          "t": "turi",
+          "lemma": "turėti",
+          "pos": "VERB",
+          "tense": "PRES",
+          "person": "3",
+          "ru": "имеет, есть"
+        },
+        {
+          "t": "dešimt",
+          "lemma": "dešimt",
+          "pos": "NUM",
+          "ru": "десять",
+          "vocabRef": "v.desimt"
+        },
+        {
+          "t": "eurų",
+          "lemma": "euras",
+          "pos": "NOUN",
+          "case": "GEN",
+          "num": "PL",
+          "gender": "M",
+          "ru": "евро",
+          "vocabRef": "v.euras"
+        },
+        {
+          "t": ".",
+          "pos": "PUNCT"
+        }
+      ]
+    },
+    {
+      "id": "s02.l13",
+      "speaker": "Pardavėja",
+      "lt": "Štai jūsų grąža, penki eurai.",
+      "ru": "Вот ваша сдача, пять евро.",
+      "tokens": [
+        {
+          "t": "Štai",
+          "lemma": "štai",
+          "pos": "PART",
+          "ru": "вот"
+        },
+        {
+          "t": "jūsų",
+          "lemma": "jūs",
+          "pos": "PRON",
+          "case": "GEN",
+          "num": "PL",
+          "ru": "ваша",
+          "vocabRef": "v.jus"
+        },
+        {
+          "t": "grąža",
+          "lemma": "grąža",
+          "pos": "NOUN",
+          "case": "NOM",
+          "num": "SG",
+          "gender": "F",
+          "ru": "сдача"
+        },
+        {
+          "t": ",",
+          "pos": "PUNCT"
+        },
+        {
+          "t": "penki",
+          "lemma": "penki",
+          "pos": "NUM",
+          "case": "NOM",
+          "num": "PL",
+          "gender": "M",
+          "ru": "пять",
+          "vocabRef": "v.penki"
+        },
+        {
+          "t": "eurai",
+          "lemma": "euras",
+          "pos": "NOUN",
+          "case": "NOM",
+          "num": "PL",
+          "gender": "M",
+          "ru": "евро",
+          "vocabRef": "v.euras"
+        },
+        {
+          "t": ".",
+          "pos": "PUNCT"
+        }
+      ]
+    },
+    {
+      "id": "s02.l14",
+      "speaker": "Rūta",
+      "lt": "Ačiū! Gražios dienos!",
+      "ru": "Спасибо! Хорошего дня!",
+      "tokens": [
+        {
+          "t": "Ačiū",
+          "lemma": "ačiū",
+          "pos": "INTJ",
+          "ru": "спасибо",
+          "vocabRef": "v.aciu"
+        },
+        {
+          "t": "!",
+          "pos": "PUNCT"
+        },
+        {
+          "t": "Gražios",
+          "lemma": "gražus",
+          "pos": "ADJ",
+          "case": "GEN",
+          "num": "SG",
+          "gender": "F",
+          "ru": "хорошего (букв. красивого)"
+        },
+        {
+          "t": "dienos",
+          "lemma": "diena",
+          "pos": "NOUN",
+          "case": "GEN",
+          "num": "SG",
+          "gender": "F",
+          "ru": "дня"
+        },
+        {
+          "t": "!",
+          "pos": "PUNCT"
+        }
+      ]
+    },
+    {
+      "id": "s02.l15",
+      "speaker": "Pasakotojas",
+      "lt": "Paskui Rūta perka duoną ir sūrį.",
+      "ru": "Потом Рута покупает хлеб и сыр.",
+      "tokens": [
+        {
+          "t": "Paskui",
+          "lemma": "paskui",
+          "pos": "ADV",
+          "ru": "потом",
+          "vocabRef": "v.paskui"
+        },
+        {
+          "t": "Rūta",
+          "lemma": "Rūta",
+          "pos": "NOUN",
+          "case": "NOM",
+          "num": "SG",
+          "gender": "F",
+          "ru": "Рута (имя)"
+        },
+        {
+          "t": "perka",
+          "lemma": "pirkti",
+          "pos": "VERB",
+          "tense": "PRES",
+          "person": "3",
+          "ru": "покупает",
+          "vocabRef": "v.pirkti"
+        },
+        {
+          "t": "duoną",
+          "lemma": "duona",
+          "pos": "NOUN",
+          "case": "ACC",
+          "num": "SG",
+          "gender": "F",
+          "ru": "хлеб",
+          "vocabRef": "v.duona"
+        },
+        {
+          "t": "ir",
+          "lemma": "ir",
+          "pos": "CONJ",
+          "ru": "и",
+          "vocabRef": "v.ir"
+        },
+        {
+          "t": "sūrį",
+          "lemma": "sūris",
+          "pos": "NOUN",
+          "case": "ACC",
+          "num": "SG",
+          "gender": "M",
+          "ru": "сыр",
+          "vocabRef": "v.suris"
+        },
+        {
+          "t": ".",
+          "pos": "PUNCT"
+        }
+      ]
+    },
+    {
+      "id": "s02.l16",
+      "speaker": "Pasakotojas",
+      "lt": "Krepšys sunkus, bet Rūta laiminga.",
+      "ru": "Сумка тяжёлая, но Рута довольна.",
+      "tokens": [
+        {
+          "t": "Krepšys",
+          "lemma": "krepšys",
+          "pos": "NOUN",
+          "case": "NOM",
+          "num": "SG",
+          "gender": "M",
+          "ru": "сумка, корзина"
+        },
+        {
+          "t": "sunkus",
+          "lemma": "sunkus",
+          "pos": "ADJ",
+          "case": "NOM",
+          "num": "SG",
+          "gender": "M",
+          "ru": "тяжёлая"
+        },
+        {
+          "t": ",",
+          "pos": "PUNCT"
+        },
+        {
+          "t": "bet",
+          "lemma": "bet",
+          "pos": "CONJ",
+          "ru": "но"
+        },
+        {
+          "t": "Rūta",
+          "lemma": "Rūta",
+          "pos": "NOUN",
+          "case": "NOM",
+          "num": "SG",
+          "gender": "F",
+          "ru": "Рута (имя)"
+        },
+        {
+          "t": "laiminga",
+          "lemma": "laimingas",
+          "pos": "ADJ",
+          "case": "NOM",
+          "num": "SG",
+          "gender": "F",
+          "ru": "счастлива, довольна"
+        },
+        {
+          "t": ".",
+          "pos": "PUNCT"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "s02.q1",
+      "ru": "Сколько стоит килограмм яблок?",
+      "options": [
+        "Два евро",
+        "Пять евро",
+        "Десять евро"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "s02.q2",
+      "ru": "Что Рута не покупает у продавщицы?",
+      "options": [
+        "Огурец",
+        "Помидоры",
+        "Яблоки"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "s02.q3",
+      "ru": "Сколько сдачи получает Рута?",
+      "options": [
+        "Два евро",
+        "Пять евро",
+        "Десять евро"
+      ],
+      "correctIndex": 1
+    }
+  ]
+}

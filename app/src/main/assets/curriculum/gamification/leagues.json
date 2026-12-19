@@ -1,0 +1,74 @@
+{
+  "version": 1,
+  "leagues": [
+    {
+      "tier": 1,
+      "id": "GINTARO",
+      "name": "Gintaro lyga",
+      "nameRu": "Янтарная",
+      "botDailyXp": [
+        20,
+        90
+      ]
+    },
+    {
+      "tier": 2,
+      "id": "AZUOLO",
+      "name": "Ąžuolo lyga",
+      "nameRu": "Дубовая",
+      "botDailyXp": [
+        30,
+        120
+      ]
+    },
+    {
+      "tier": 3,
+      "id": "KURSIU",
+      "name": "Kuršių lyga",
+      "nameRu": "Куршская",
+      "botDailyXp": [
+        40,
+        160
+      ]
+    },
+    {
+      "tier": 4,
+      "id": "TRAKU",
+      "name": "Trakų lyga",
+      "nameRu": "Тракайская",
+      "botDailyXp": [
+        60,
+        200
+      ]
+    },
+    {
+      "tier": 5,
+      "id": "GEDIMINO",
+      "name": "Gedimino lyga",
+      "nameRu": "Гедиминаса",
+      "botDailyXp": [
+        80,
+        260
+      ]
+    },
+    {
+      "tier": 6,
+      "id": "VYCIO",
+      "name": "Vyčio lyga",
+      "nameRu": "Витиса",
+      "botDailyXp": [
+        100,
+        340
+      ]
+    }
+  ],
+  "promoteTop": 5,
+  "demoteBottom": 3,
+  "groupSize": 16,
+  "rewards": {
+    "place1": 50,
+    "place2": 30,
+    "place3": 20,
+    "promotion": 10
+  }
+}

@@ -1,0 +1,382 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "code": "NOM",
+      "name": "Vardininkas",
+      "nameRu": "Именительный",
+      "questions": [
+        "kas?"
+      ],
+      "usageRu": [
+        "Подлежащее: Rūta geria kavą. — Рута пьёт кофе.",
+        "Именная часть после būti: Tai mano brolis. — Это мой брат.",
+        "Словарная (начальная) форма слова."
+      ],
+      "endings": [
+        {
+          "paradigm": "-as (miestas)",
+          "sg": "-as (miestas)",
+          "pl": "-ai (miestai)"
+        },
+        {
+          "paradigm": "-ias (kelias)",
+          "sg": "-ias (kelias)",
+          "pl": "-iai (keliai)"
+        },
+        {
+          "paradigm": "-is (brolis)",
+          "sg": "-is (brolis)",
+          "pl": "-iai (broliai)"
+        },
+        {
+          "paradigm": "-us (turgus)",
+          "sg": "-us (turgus)",
+          "pl": "-ūs (turgūs)"
+        },
+        {
+          "paradigm": "-ius (skaičius, Vilnius)",
+          "sg": "-ius (skaičius)",
+          "pl": "-iai (skaičiai)"
+        },
+        {
+          "paradigm": "-a (mama)",
+          "sg": "-a (mama)",
+          "pl": "-os (mamos)"
+        },
+        {
+          "paradigm": "-ė (gatvė)",
+          "sg": "-ė (gatvė)",
+          "pl": "-ės (gatvės)"
+        },
+        {
+          "paradigm": "-is, ж. р. (stotis)",
+          "sg": "-is (stotis)",
+          "pl": "-ys (stotys)"
+        }
+      ]
+    },
+    {
+      "code": "GEN",
+      "name": "Kilmininkas",
+      "nameRu": "Родительный",
+      "questions": [
+        "ko?",
+        "kieno?"
+      ],
+      "usageRu": [
+        "Принадлежность: Rūtos namas — дом Руты.",
+        "После отрицания вместо винительного: Neturiu laiko. — У меня нет времени.",
+        "Количество и меры: daug žmonių, kilogramas obuolių, dešimt eurų.",
+        "Глаголы norėti, laukti, ieškoti, reikėti и предлоги be, iš, prie, nuo, iki, po (через): be pieno, prie lango."
+      ],
+      "endings": [
+        {
+          "paradigm": "-as (miestas)",
+          "sg": "-o (miesto)",
+          "pl": "-ų (miestų)"
+        },
+        {
+          "paradigm": "-ias (kelias)",
+          "sg": "-io (kelio)",
+          "pl": "-ių (kelių)"
+        },
+        {
+          "paradigm": "-is (brolis)",
+          "sg": "-io (brolio)",
+          "pl": "-ių (brolių)"
+        },
+        {
+          "paradigm": "-us (turgus)",
+          "sg": "-aus (turgaus)",
+          "pl": "-ų (turgų)"
+        },
+        {
+          "paradigm": "-ius (skaičius, Vilnius)",
+          "sg": "-iaus (skaičiaus, Vilniaus)",
+          "pl": "-ių (skaičių)"
+        },
+        {
+          "paradigm": "-a (mama)",
+          "sg": "-os (mamos)",
+          "pl": "-ų (mamų)"
+        },
+        {
+          "paradigm": "-ė (gatvė)",
+          "sg": "-ės (gatvės)",
+          "pl": "-ių (gatvių)"
+        },
+        {
+          "paradigm": "-is, ж. р. (stotis)",
+          "sg": "-ies (stoties)",
+          "pl": "-ių (stočių)"
+        }
+      ]
+    },
+    {
+      "code": "DAT",
+      "name": "Naudininkas",
+      "nameRu": "Дательный",
+      "questions": [
+        "kam?"
+      ],
+      "usageRu": [
+        "Кому: Duodu mamai obuolį. — Даю маме яблоко.",
+        "Нужда и вкусы: Man reikia kavos. Man patinka Vilnius.",
+        "Возраст: Tomui dvidešimt metų. — Томасу двадцать лет."
+      ],
+      "endings": [
+        {
+          "paradigm": "-as (miestas)",
+          "sg": "-ui (miestui)",
+          "pl": "-ams (miestams)"
+        },
+        {
+          "paradigm": "-ias (kelias)",
+          "sg": "-iui (keliui)",
+          "pl": "-iams (keliams)"
+        },
+        {
+          "paradigm": "-is (brolis)",
+          "sg": "-iui (broliui)",
+          "pl": "-iams (broliams)"
+        },
+        {
+          "paradigm": "-us (turgus)",
+          "sg": "-ui (turgui)",
+          "pl": "-ums (turgums)"
+        },
+        {
+          "paradigm": "-ius (skaičius, Vilnius)",
+          "sg": "-iui (skaičiui, Vilniui)",
+          "pl": "-iams (skaičiams)"
+        },
+        {
+          "paradigm": "-a (mama)",
+          "sg": "-ai (mamai)",
+          "pl": "-oms (mamoms)"
+        },
+        {
+          "paradigm": "-ė (gatvė)",
+          "sg": "-ei (gatvei)",
+          "pl": "-ėms (gatvėms)"
+        },
+        {
+          "paradigm": "-is, ж. р. (stotis)",
+          "sg": "-iai (stočiai)",
+          "pl": "-ims (stotims)"
+        }
+      ]
+    },
+    {
+      "code": "ACC",
+      "name": "Galininkas",
+      "nameRu": "Винительный",
+      "questions": [
+        "ką?"
+      ],
+      "usageRu": [
+        "Прямое дополнение: Geriu kavą. — Пью кофе.",
+        "Направление с į: Einu į kavinę. — Иду в кафе.",
+        "Время без предлога: šeštadienį, kiekvieną dieną.",
+        "Предлоги per, pro, apie, už (за что): Ačiū už pagalbą!"
+      ],
+      "endings": [
+        {
+          "paradigm": "-as (miestas)",
+          "sg": "-ą (miestą)",
+          "pl": "-us (miestus)"
+        },
+        {
+          "paradigm": "-ias (kelias)",
+          "sg": "-ią (kelią)",
+          "pl": "-ius (kelius)"
+        },
+        {
+          "paradigm": "-is (brolis)",
+          "sg": "-į (brolį)",
+          "pl": "-ius (brolius)"
+        },
+        {
+          "paradigm": "-us (turgus)",
+          "sg": "-ų (turgų)",
+          "pl": "-us (turgus)"
+        },
+        {
+          "paradigm": "-ius (skaičius, Vilnius)",
+          "sg": "-ių (skaičių, Vilnių)",
+          "pl": "-ius (skaičius)"
+        },
+        {
+          "paradigm": "-a (mama)",
+          "sg": "-ą (mamą)",
+          "pl": "-as (mamas)"
+        },
+        {
+          "paradigm": "-ė (gatvė)",
+          "sg": "-ę (gatvę)",
+          "pl": "-es (gatves)"
+        },
+        {
+          "paradigm": "-is, ж. р. (stotis)",
+          "sg": "-į (stotį)",
+          "pl": "-is (stotis)"
+        }
+      ]
+    },
+    {
+      "code": "INS",
+      "name": "Įnagininkas",
+      "nameRu": "Творительный",
+      "questions": [
+        "kuo?",
+        "su kuo?"
+      ],
+      "usageRu": [
+        "С кем / с чем — с предлогом su: kava su pienu, su draugu.",
+        "Средство и транспорт без предлога: važiuoju autobusu, moku kortele.",
+        "Путь: eikite šia gatve. — Идите по этой улице."
+      ],
+      "endings": [
+        {
+          "paradigm": "-as (miestas)",
+          "sg": "-u (miestu)",
+          "pl": "-ais (miestais)"
+        },
+        {
+          "paradigm": "-ias (kelias)",
+          "sg": "-iu (keliu)",
+          "pl": "-iais (keliais)"
+        },
+        {
+          "paradigm": "-is (brolis)",
+          "sg": "-iu (broliu)",
+          "pl": "-iais (broliais)"
+        },
+        {
+          "paradigm": "-us (turgus)",
+          "sg": "-umi (turgumi)",
+          "pl": "-umis (turgumis)"
+        },
+        {
+          "paradigm": "-ius (skaičius, Vilnius)",
+          "sg": "-iumi (skaičiumi, Vilniumi)",
+          "pl": "-iais (skaičiais)"
+        },
+        {
+          "paradigm": "-a (mama)",
+          "sg": "-a (mama)",
+          "pl": "-omis (mamomis)"
+        },
+        {
+          "paradigm": "-ė (gatvė)",
+          "sg": "-e (gatve)",
+          "pl": "-ėmis (gatvėmis)"
+        },
+        {
+          "paradigm": "-is, ж. р. (stotis)",
+          "sg": "-imi (stotimi)",
+          "pl": "-imis (stotimis)"
+        }
+      ]
+    },
+    {
+      "code": "LOC",
+      "name": "Vietininkas",
+      "nameRu": "Местный",
+      "questions": [
+        "kur?",
+        "kame?"
+      ],
+      "usageRu": [
+        "Где — без предлога: Gyvenu Vilniuje. Sėdime kavinėje.",
+        "Русское «в/на» + предложный обычно передаётся Vietininkas: stotyje — на вокзале, turguje — на рынке."
+      ],
+      "endings": [
+        {
+          "paradigm": "-as (miestas)",
+          "sg": "-e (mieste)",
+          "pl": "-uose (miestuose)"
+        },
+        {
+          "paradigm": "-ias (kelias)",
+          "sg": "-yje (kelyje)",
+          "pl": "-iuose (keliuose)"
+        },
+        {
+          "paradigm": "-is (brolis)",
+          "sg": "-yje (brolyje)",
+          "pl": "-iuose (broliuose)"
+        },
+        {
+          "paradigm": "-us (turgus)",
+          "sg": "-uje (turguje)",
+          "pl": "-uose (turguose)"
+        },
+        {
+          "paradigm": "-ius (skaičius, Vilnius)",
+          "sg": "-iuje (skaičiuje, Vilniuje)",
+          "pl": "-iuose (skaičiuose)"
+        },
+        {
+          "paradigm": "-a (mama)",
+          "sg": "-oje (mamoje)",
+          "pl": "-ose (mamose)"
+        },
+        {
+          "paradigm": "-ė (gatvė)",
+          "sg": "-ėje (gatvėje)",
+          "pl": "-ėse (gatvėse)"
+        },
+        {
+          "paradigm": "-is, ж. р. (stotis)",
+          "sg": "-yje (stotyje)",
+          "pl": "-yse (stotyse)"
+        }
+      ]
+    },
+    {
+      "code": "VOC",
+      "name": "Šauksmininkas",
+      "nameRu": "Звательный",
+      "questions": [],
+      "usageRu": [
+        "Обращение: Labas, Jonai! Broli, ateik!",
+        "Мужские имена на -as → -ai (Jonas → Jonai), нарицательные на -as → -e (ponas → pone).",
+        "Во множественном числе совпадает с именительным: Labas, draugai!"
+      ],
+      "endings": [
+        {
+          "paradigm": "-as, нарицательное (ponas)",
+          "sg": "-e (pone)",
+          "pl": "-ai (ponai)"
+        },
+        {
+          "paradigm": "-as, имя (Jonas)",
+          "sg": "-ai (Jonai)",
+          "pl": "-ai (Jonai)"
+        },
+        {
+          "paradigm": "-is (brolis)",
+          "sg": "-i (broli)",
+          "pl": "-iai (broliai)"
+        },
+        {
+          "paradigm": "-us (sūnus)",
+          "sg": "-au (sūnau)",
+          "pl": "-ūs (sūnūs)"
+        },
+        {
+          "paradigm": "-a (mama)",
+          "sg": "-a (mama)",
+          "pl": "-os (mamos)"
+        },
+        {
+          "paradigm": "-ė (sesė)",
+          "sg": "-e (sese)",
+          "pl": "-ės (sesės)"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">Kalbukas</string>
+
+    <!-- Bottom navigation -->
+    <string name="tab_learn">Учиться</string>
+    <string name="tab_review">Повторение</string>
+    <string name="tab_stories">Истории</string>
+    <string name="tab_league">Лига</string>
+    <string name="tab_profile">Профиль</string>
+
+    <!-- Startup -->
+    <string name="startup_loading">Готовим уроки…</string>
+    <string name="startup_error_title">Не удалось загрузить уроки</string>
+    <string name="startup_error_body">Учебные материалы внутри приложения повреждены или не читаются. Попробуй ещё раз; если не поможет — переустанови приложение.</string>
+    <string name="action_retry">Повторить</string>
+    <string name="action_back">Назад</string>
+
+    <!-- Learn -->
+    <string name="learn_subtitle">Литовский язык, шаг за шагом</string>
+    <string name="learn_mistakes">Ошибки</string>
+    <string name="learn_cheat_sheet">Шпаргалка</string>
+    <string name="learn_unit_number">Модуль %1$d</string>
+    <plurals name="learn_unit_progress">
+        <item quantity="one">%1$d из %2$d урока</item>
+        <item quantity="few">%1$d из %2$d уроков</item>
+        <item quantity="many">%1$d из %2$d уроков</item>
+        <item quantity="other">%1$d из %2$d урока</item>
+    </plurals>
+    <string name="learn_locked_hint">Сначала пройди предыдущий урок</string>
+    <string name="learn_lesson_completed">Урок «%1$s» пройден</string>
+    <string name="learn_lesson_available">Урок «%1$s», можно начать</string>
+    <string name="learn_lesson_locked">Урок «%1$s» закрыт</string>
+    <string name="learn_empty">Уроков пока нет</string>
+
+    <!-- Review -->
+    <string name="review_subtitle">Карточки FSRS и Лаборатория падежей</string>
+    <string name="review_fsrs_title">Умное повторение</string>
+    <string name="review_fsrs_body">Колода появится, когда ты пройдёшь первые уроки: каждое новое слово попадёт сюда с примером из урока.</string>
+    <string name="review_case_lab">Лаборатория падежей</string>
+    <plurals name="review_drill_count">
+        <item quantity="one">%d дрилл</item>
+        <item quantity="few">%d дрилла</item>
+        <item quantity="many">%d дриллов</item>
+        <item quantity="other">%d дрилла</item>
+    </plurals>
+
+    <!-- Stories -->
+    <string name="stories_subtitle">Короткие истории и диалоги с переводом по нажатию</string>
+    <plurals name="stories_line_count">
+        <item quantity="one">%d реплика</item>
+        <item quantity="few">%d реплики</item>
+        <item quantity="many">%d реплик</item>
+        <item quantity="other">%d реплики</item>
+    </plurals>
+
+    <!-- League -->
+    <string name="league_subtitle">Шесть лиг, 15 соперников, неделя с понедельника</string>
+    <string name="league_current">Твоя лига</string>
+    <string name="league_duel">Блиц-дуэль 1 на 1</string>
+    <string name="league_tier">Уровень %1$d</string>
+
+    <!-- Profile -->
+    <string name="profile_subtitle">Статистика, достижения и настройки</string>
+    <string name="profile_theme">Тема оформления</string>
+    <string name="theme_system">Как в системе</string>
+    <string name="theme_light">Светлая</string>
+    <string name="theme_dark">Тёмная</string>
+    <string name="profile_achievements">Достижения</string>
+    <string name="profile_shop">Магазин Gintarai</string>
+    <string name="profile_settings">Настройки</string>
+    <string name="profile_about">О приложении</string>
+
+    <!-- Stub screens -->
+    <string name="stub_title">Скоро</string>
+    <string name="stub_lesson">Урок</string>
+    <string name="stub_lesson_body">Упражнения урока появятся в Фазе 2: облако слов, перевод, пропуски, аудирование, пары, диалоги и говорение.</string>
+    <string name="stub_cheat_sheet">Шпаргалка</string>
+    <string name="stub_cheat_sheet_body">Короткие правила модуля откроются в Фазе 2.</string>
+    <string name="stub_mistakes">Работа над ошибками</string>
+    <string name="stub_mistakes_body">Здесь соберутся задания, в которых ты ошибся. Режим появится в Фазе 2.</string>
+    <string name="stub_story">Мини-история</string>
+    <string name="stub_story_body">Интерактивный текст с переводом по нажатию и аудио — в Фазе 3.</string>
+    <string name="stub_case_drill">Дрилл падежа</string>
+    <string name="stub_case_drill_body">Тренировка окончаний с цветовой подсказкой — в Фазе 3.</string>
+    <string name="stub_duel">Блиц-дуэль</string>
+    <string name="stub_duel_body">Двухминутный раунд против призрака соперника — в Фазе 4.</string>
+    <string name="stub_achievements_body">Медали за серию, словарь, лиги и дуэли — в Фазе 4.</string>
+    <string name="stub_shop_body">Заморозки серии, бустеры и украшения для Kalbukas — в Фазе 4.</string>
+    <string name="stub_settings_body">Строгость проверки, ударения, скорость голоса и напоминания — в Фазе 2 и 5.</string>
+    <string name="stub_about_body">Лицензии и атрибуция голоса Ingutė — в Фазе 5.</string>
+</resources>

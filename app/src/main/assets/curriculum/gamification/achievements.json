@@ -1,0 +1,243 @@
+{
+  "version": 1,
+  "achievements": [
+    {
+      "id": "ach.ugnis",
+      "titleRu": "Огонь серии",
+      "descriptionRu": "Занимайся {n} дней подряд",
+      "metric": "STREAK_DAYS",
+      "tiers": [
+        7,
+        30,
+        100
+      ],
+      "rewardGintarai": [
+        20,
+        60,
+        200
+      ],
+      "icon": "flame"
+    },
+    {
+      "id": "ach.zodynas",
+      "titleRu": "Словарный запас",
+      "descriptionRu": "Выучи {n} карточек",
+      "metric": "CARDS_LEARNED",
+      "tiers": [
+        50,
+        200,
+        500
+      ],
+      "rewardGintarai": [
+        20,
+        60,
+        150
+      ],
+      "icon": "book"
+    },
+    {
+      "id": "ach.tobulas",
+      "titleRu": "Без единой ошибки",
+      "descriptionRu": "Пройди {n} уроков без ошибок",
+      "metric": "PERFECT_LESSONS",
+      "tiers": [
+        5,
+        20,
+        50
+      ],
+      "rewardGintarai": [
+        20,
+        50,
+        120
+      ],
+      "icon": "diamond"
+    },
+    {
+      "id": "ach.linksniai",
+      "titleRu": "Мастер падежей",
+      "descriptionRu": "Ответь верно на {n} дриллов падежей",
+      "metric": "CASE_DRILLS_CORRECT",
+      "tiers": [
+        50,
+        200,
+        500
+      ],
+      "rewardGintarai": [
+        20,
+        50,
+        120
+      ],
+      "icon": "cases"
+    },
+    {
+      "id": "ach.cempionas",
+      "titleRu": "Чемпион лиги",
+      "descriptionRu": "Займи 1-е место в лиге {n} раз",
+      "metric": "LEAGUE_FIRST_PLACES",
+      "tiers": [
+        1,
+        3,
+        10
+      ],
+      "rewardGintarai": [
+        30,
+        80,
+        200
+      ],
+      "icon": "trophy"
+    },
+    {
+      "id": "ach.kopejas",
+      "titleRu": "Восхождение",
+      "descriptionRu": "Дойди до лиги уровня {n}",
+      "metric": "HIGHEST_LEAGUE_TIER",
+      "tiers": [
+        3,
+        5,
+        6
+      ],
+      "rewardGintarai": [
+        30,
+        80,
+        200
+      ],
+      "icon": "mountain"
+    },
+    {
+      "id": "ach.dvikova",
+      "titleRu": "Дуэлянт",
+      "descriptionRu": "Выиграй {n} блиц-дуэлей",
+      "metric": "DUELS_WON",
+      "tiers": [
+        1,
+        10,
+        50
+      ],
+      "rewardGintarai": [
+        10,
+        50,
+        150
+      ],
+      "icon": "swords"
+    },
+    {
+      "id": "ach.skaitytojas",
+      "titleRu": "Читатель",
+      "descriptionRu": "Прочитай {n} мини-историй",
+      "metric": "STORIES_COMPLETED",
+      "tiers": [
+        1,
+        3,
+        10
+      ],
+      "rewardGintarai": [
+        10,
+        40,
+        100
+      ],
+      "icon": "reader"
+    },
+    {
+      "id": "ach.kartotojas",
+      "titleRu": "Повторение — мать учения",
+      "descriptionRu": "Повтори {n} карточек",
+      "metric": "FSRS_REVIEWS",
+      "tiers": [
+        100,
+        1000,
+        5000
+      ],
+      "rewardGintarai": [
+        20,
+        80,
+        250
+      ],
+      "icon": "repeat"
+    },
+    {
+      "id": "ach.paukstis",
+      "titleRu": "Ранняя пташка",
+      "descriptionRu": "Пройди {n} уроков до 9:00",
+      "metric": "LESSONS_BEFORE_9",
+      "tiers": [
+        5,
+        20,
+        50
+      ],
+      "rewardGintarai": [
+        15,
+        40,
+        100
+      ],
+      "icon": "sunrise"
+    },
+    {
+      "id": "ach.peleda",
+      "titleRu": "Ночная сова",
+      "descriptionRu": "Пройди {n} уроков после 22:00",
+      "metric": "LESSONS_AFTER_22",
+      "tiers": [
+        5,
+        20,
+        50
+      ],
+      "rewardGintarai": [
+        15,
+        40,
+        100
+      ],
+      "icon": "moon"
+    },
+    {
+      "id": "ach.xp",
+      "titleRu": "Коллекционер XP",
+      "descriptionRu": "Набери {n} XP",
+      "metric": "TOTAL_XP",
+      "tiers": [
+        1000,
+        5000,
+        20000
+      ],
+      "rewardGintarai": [
+        20,
+        80,
+        250
+      ],
+      "icon": "bolt"
+    },
+    {
+      "id": "ach.klaidos",
+      "titleRu": "Работа над ошибками",
+      "descriptionRu": "Исправь {n} ошибок",
+      "metric": "MISTAKES_FIXED",
+      "tiers": [
+        10,
+        50,
+        200
+      ],
+      "rewardGintarai": [
+        15,
+        40,
+        120
+      ],
+      "icon": "wrench"
+    },
+    {
+      "id": "ach.kalbetojas",
+      "titleRu": "Говорун",
+      "descriptionRu": "Выполни {n} упражнений на говорение",
+      "metric": "SHADOWING_DONE",
+      "tiers": [
+        10,
+        50,
+        200
+      ],
+      "rewardGintarai": [
+        15,
+        40,
+        120
+      ],
+      "icon": "mic"
+    }
+  ]
+}

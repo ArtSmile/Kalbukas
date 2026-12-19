@@ -1,0 +1,46 @@
+package app.kalbukas
+
+import android.os.Bundle
+import androidx.activity.ComponentActivity
+import androidx.activity.compose.setContent
+import androidx.activity.enableEdgeToEdge
+import androidx.activity.viewModels
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
+import androidx.compose.runtime.getValue
+import androidx.compose.ui.Modifier
+import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import app.kalbukas.ui.main.MainViewModel
+import app.kalbukas.ui.main.StartupError
+import app.kalbukas.ui.main.StartupLoading
+import app.kalbukas.ui.main.StartupState
+import app.kalbukas.ui.navigation.KalbukasApp
+import app.kalbukas.ui.theme.KalbukasTheme
+import dagger.hilt.android.AndroidEntryPoint
+
+@AndroidEntryPoint
+class MainActivity : ComponentActivity() {
+    private val viewModel: MainViewModel by viewModels()
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        val splash = installSplashScreen()
+        super.onCreate(savedInstanceState)
+        splash.setKeepOnScreenCondition { viewModel.startup.value == StartupState.Loading }
+        enableEdgeToEdge()
+        setContent {
+            val themeMode by viewModel.themeMode.collectAsStateWithLifecycle()
+            val startup by viewModel.startup.collectAsStateWithLifecycle()
+            KalbukasTheme(themeMode) {
+                Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
+                    when (val s = startup) {
+                        StartupState.Loading -> StartupLoading()
+                        StartupState.Ready -> KalbukasApp()
+                        is StartupState.Failed -> StartupError(s.reason, onRetry = viewModel::sync)
+                    }
+                }
+            }
+        }
+    }
+}

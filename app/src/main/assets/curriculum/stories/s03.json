@@ -1,0 +1,949 @@
+{
+  "id": "s03",
+  "version": 1,
+  "level": "A1",
+  "title": "Kaip nueiti į Senamiestį?",
+  "titleRu": "Как пройти в Старый город?",
+  "requiresUnit": "u03",
+  "lines": [
+    {
+      "id": "s03.l01",
+      "speaker": "Pasakotojas",
+      "lt": "Tomas yra turistas.",
+      "ru": "Томас — турист.",
+      "tokens": [
+        {
+          "t": "Tomas",
+          "lemma": "Tomas",
+          "pos": "NOUN",
+          "case": "NOM",
+          "num": "SG",
+          "gender": "M",
+          "ru": "Томас (имя)"
+        },
+        {
+          "t": "yra",
+          "lemma": "būti",
+          "pos": "VERB",
+          "tense": "PRES",
+          "person": "3",
+          "ru": "есть, является",
+          "vocabRef": "v.buti"
+        },
+        {
+          "t": "turistas",
+          "lemma": "turistas",
+          "pos": "NOUN",
+          "case": "NOM",
+          "num": "SG",
+          "gender": "M",
+          "ru": "турист"
+        },
+        {
+          "t": ".",
+          "pos": "PUNCT"
+        }
+      ]
+    },
+    {
+      "id": "s03.l02",
+      "speaker": "Pasakotojas",
+      "lt": "Jis pirmą kartą Vilniuje.",
+      "ru": "Он впервые в Вильнюсе.",
+      "tokens": [
+        {
+          "t": "Jis",
+          "lemma": "jis",
+          "pos": "PRON",
+          "case": "NOM",
+          "num": "SG",
+          "gender": "M",
+          "ru": "он",
+          "vocabRef": "v.jis"
+        },
+        {
+          "t": "pirmą",
+          "lemma": "pirmas",
+          "pos": "ADJ",
+          "case": "ACC",
+          "num": "SG",
+          "gender": "M",
+          "ru": "первый (pirmą kartą — впервые)"
+        },
+        {
+          "t": "kartą",
+          "lemma": "kartas",
+          "pos": "NOUN",
+          "case": "ACC",
+          "num": "SG",
+          "gender": "M",
+          "ru": "раз"
+        },
+        {
+          "t": "Vilniuje",
+          "lemma": "Vilnius",
+          "pos": "NOUN",
+          "case": "LOC",
+          "num": "SG",
+          "gender": "M",
+          "ru": "в Вильнюсе",
+          "vocabRef": "v.vilnius"
+        },
+        {
+          "t": ".",
+          "pos": "PUNCT"
+        }
+      ]
+    },
+    {
+      "id": "s03.l03",
+      "speaker": "Pasakotojas",
+      "lt": "Tomas stovi stotyje ir žiūri į žemėlapį.",
+      "ru": "Томас стоит на вокзале и смотрит на карту.",
+      "tokens": [
+        {
+          "t": "Tomas",
+          "lemma": "Tomas",
+          "pos": "NOUN",
+          "case": "NOM",
+          "num": "SG",
+          "gender": "M",
+          "ru": "Томас (имя)"
+        },
+        {
+          "t": "stovi",
+          "lemma": "stovėti",
+          "pos": "VERB",
+          "tense": "PRES",
+          "person": "3",
+          "ru": "стоит"
+        },
+        {
+          "t": "stotyje",
+          "lemma": "stotis",
+          "pos": "NOUN",
+          "case": "LOC",
+          "num": "SG",
+          "gender": "F",
+          "ru": "на вокзале",
+          "vocabRef": "v.stotis"
+        },
+        {
+          "t": "ir",
+          "lemma": "ir",
+          "pos": "CONJ",
+          "ru": "и",
+          "vocabRef": "v.ir"
+        },
+        {
+          "t": "žiūri",
+          "lemma": "žiūrėti",
+          "pos": "VERB",
+          "tense": "PRES",
+          "person": "3",
+          "ru": "смотрит"
+        },
+        {
+          "t": "į",
+          "lemma": "į",
+          "pos": "PREP",
+          "ru": "на (куда?)"
+        },
+        {
+          "t": "žemėlapį",
+          "lemma": "žemėlapis",
+          "pos": "NOUN",
+          "case": "ACC",
+          "num": "SG",
+          "gender": "M",
+          "ru": "карту",
+          "vocabRef": "v.zemelapis"
+        },
+        {
+          "t": ".",
+          "pos": "PUNCT"
+        }
+      ]
+    },
+    {
+      "id": "s03.l04",
+      "speaker": "Turistas",
+      "lt": "Atsiprašau, kaip nueiti į Senamiestį?",
+      "ru": "Извините, как пройти в Старый город?",
+      "tokens": [
+        {
+          "t": "Atsiprašau",
+          "lemma": "atsiprašyti",
+          "pos": "VERB",
+          "tense": "PRES",
+          "person": "1",
+          "num": "SG",
+          "ru": "извините (букв. извиняюсь)"
+        },
+        {
+          "t": ",",
+          "pos": "PUNCT"
+        },
+        {
+          "t": "kaip",
+          "lemma": "kaip",
+          "pos": "ADV",
+          "ru": "как"
+        },
+        {
+          "t": "nueiti",
+          "lemma": "nueiti",
+          "pos": "VERB",
+          "ru": "дойти, пройти"
+        },
+        {
+          "t": "į",
+          "lemma": "į",
+          "pos": "PREP",
+          "ru": "в (куда?)"
+        },
+        {
+          "t": "Senamiestį",
+          "lemma": "Senamiestis",
+          "pos": "NOUN",
+          "case": "ACC",
+          "num": "SG",
+          "gender": "M",
+          "ru": "Старый город",
+          "vocabRef": "v.senamiestis"
+        },
+        {
+          "t": "?",
+          "pos": "PUNCT"
+        }
+      ]
+    },
+    {
+      "id": "s03.l05",
+      "speaker": "Praeivė",
+      "lt": "Senamiestis netoli. Galite eiti pėsčiomis.",
+      "ru": "Старый город недалеко. Можете идти пешком.",
+      "tokens": [
+        {
+          "t": "Senamiestis",
+          "lemma": "Senamiestis",
+          "pos": "NOUN",
+          "case": "NOM",
+          "num": "SG",
+          "gender": "M",
+          "ru": "Старый город",
+          "vocabRef": "v.senamiestis"
+        },
+        {
+          "t": "netoli",
+          "lemma": "netoli",
+          "pos": "ADV",
+          "ru": "недалеко",
+          "vocabRef": "v.netoli"
+        },
+        {
+          "t": ".",
+          "pos": "PUNCT"
+        },
+        {
+          "t": "Galite",
+          "lemma": "galėti",
+          "pos": "VERB",
+          "tense": "PRES",
+          "person": "2",
+          "num": "PL",
+          "ru": "можете"
+        },
+        {
+          "t": "eiti",
+          "lemma": "eiti",
+          "pos": "VERB",
+          "ru": "идти",
+          "vocabRef": "v.eiti"
+        },
+        {
+          "t": "pėsčiomis",
+          "lemma": "pėsčiomis",
+          "pos": "ADV",
+          "ru": "пешком",
+          "vocabRef": "v.pesciomis"
+        },
+        {
+          "t": ".",
+          "pos": "PUNCT"
+        }
+      ]
+    },
+    {
+      "id": "s03.l06",
+      "speaker": "Praeivė",
+      "lt": "Eikite tiesiai, paskui sukite kairėn.",
+      "ru": "Идите прямо, потом поверните налево.",
+      "tokens": [
+        {
+          "t": "Eikite",
+          "lemma": "eiti",
+          "pos": "VERB",
+          "mood": "IMP",
+          "person": "2",
+          "num": "PL",
+          "ru": "идите",
+          "vocabRef": "v.eiti"
+        },
+        {
+          "t": "tiesiai",
+          "lemma": "tiesiai",
+          "pos": "ADV",
+          "ru": "прямо",
+          "vocabRef": "v.tiesiai"
+        },
+        {
+          "t": ",",
+          "pos": "PUNCT"
+        },
+        {
+          "t": "paskui",
+          "lemma": "paskui",
+          "pos": "ADV",
+          "ru": "потом",
+          "vocabRef": "v.paskui"
+        },
+        {
+          "t": "sukite",
+          "lemma": "sukti",
+          "pos": "VERB",
+          "mood": "IMP",
+          "person": "2",
+          "num": "PL",
+          "ru": "поверните"
+        },
+        {
+          "t": "kairėn",
+          "lemma": "kairėn",
+          "pos": "ADV",
+          "ru": "налево",
+          "vocabRef": "v.kairen"
+        },
+        {
+          "t": ".",
+          "pos": "PUNCT"
+        }
+      ]
+    },
+    {
+      "id": "s03.l07",
+      "speaker": "Turistas",
+      "lt": "Tiesiai ir kairėn. O paskui?",
+      "ru": "Прямо и налево. А потом?",
+      "tokens": [
+        {
+          "t": "Tiesiai",
+          "lemma": "tiesiai",
+          "pos": "ADV",
+          "ru": "прямо",
+          "vocabRef": "v.tiesiai"
+        },
+        {
+          "t": "ir",
+          "lemma": "ir",
+          "pos": "CONJ",
+          "ru": "и",
+          "vocabRef": "v.ir"
+        },
+        {
+          "t": "kairėn",
+          "lemma": "kairėn",
+          "pos": "ADV",
+          "ru": "налево",
+          "vocabRef": "v.kairen"
+        },
+        {
+          "t": ".",
+          "pos": "PUNCT"
+        },
+        {
+          "t": "O",
+          "lemma": "o",
+          "pos": "CONJ",
+          "ru": "а"
+        },
+        {
+          "t": "paskui",
+          "lemma": "paskui",
+          "pos": "ADV",
+          "ru": "потом",
+          "vocabRef": "v.paskui"
+        },
+        {
+          "t": "?",
+          "pos": "PUNCT"
+        }
+      ]
+    },
+    {
+      "id": "s03.l08",
+      "speaker": "Praeivė",
+      "lt": "Paskui eikite šia gatve iki aikštės.",
+      "ru": "Потом идите по этой улице до площади.",
+      "tokens": [
+        {
+          "t": "Paskui",
+          "lemma": "paskui",
+          "pos": "ADV",
+          "ru": "потом",
+          "vocabRef": "v.paskui"
+        },
+        {
+          "t": "eikite",
+          "lemma": "eiti",
+          "pos": "VERB",
+          "mood": "IMP",
+          "person": "2",
+          "num": "PL",
+          "ru": "идите",
+          "vocabRef": "v.eiti"
+        },
+        {
+          "t": "šia",
+          "lemma": "šis",
+          "pos": "PRON",
+          "case": "INS",
+          "num": "SG",
+          "gender": "F",
+          "ru": "этой"
+        },
+        {
+          "t": "gatve",
+          "lemma": "gatvė",
+          "pos": "NOUN",
+          "case": "INS",
+          "num": "SG",
+          "gender": "F",
+          "ru": "по улице",
+          "vocabRef": "v.gatve"
+        },
+        {
+          "t": "iki",
+          "lemma": "iki",
+          "pos": "PREP",
+          "ru": "до",
+          "vocabRef": "v.iki"
+        },
+        {
+          "t": "aikštės",
+          "lemma": "aikštė",
+          "pos": "NOUN",
+          "case": "GEN",
+          "num": "SG",
+          "gender": "F",
+          "ru": "площади",
+          "vocabRef": "v.aikste"
+        },
+        {
+          "t": ".",
+          "pos": "PUNCT"
+        }
+      ]
+    },
+    {
+      "id": "s03.l09",
+      "speaker": "Turistas",
+      "lt": "Ar toli?",
+      "ru": "Это далеко?",
+      "tokens": [
+        {
+          "t": "Ar",
+          "lemma": "ar",
+          "pos": "PART",
+          "ru": "ли (вопрос)",
+          "vocabRef": "v.ar"
+        },
+        {
+          "t": "toli",
+          "lemma": "toli",
+          "pos": "ADV",
+          "ru": "далеко",
+          "vocabRef": "v.toli"
+        },
+        {
+          "t": "?",
+          "pos": "PUNCT"
+        }
+      ]
+    },
+    {
+      "id": "s03.l10",
+      "speaker": "Praeivė",
+      "lt": "Ne, apie dešimt minučių.",
+      "ru": "Нет, около десяти минут.",
+      "tokens": [
+        {
+          "t": "Ne",
+          "lemma": "ne",
+          "pos": "PART",
+          "ru": "нет",
+          "vocabRef": "v.ne"
+        },
+        {
+          "t": ",",
+          "pos": "PUNCT"
+        },
+        {
+          "t": "apie",
+          "lemma": "apie",
+          "pos": "PREP",
+          "ru": "около"
+        },
+        {
+          "t": "dešimt",
+          "lemma": "dešimt",
+          "pos": "NUM",
+          "ru": "десять",
+          "vocabRef": "v.desimt"
+        },
+        {
+          "t": "minučių",
+          "lemma": "minutė",
+          "pos": "NOUN",
+          "case": "GEN",
+          "num": "PL",
+          "gender": "F",
+          "ru": "минут",
+          "vocabRef": "v.minute"
+        },
+        {
+          "t": ".",
+          "pos": "PUNCT"
+        }
+      ]
+    },
+    {
+      "id": "s03.l11",
+      "speaker": "Turistas",
+      "lt": "O ar galiu važiuoti autobusu?",
+      "ru": "А можно поехать на автобусе?",
+      "tokens": [
+        {
+          "t": "O",
+          "lemma": "o",
+          "pos": "CONJ",
+          "ru": "а"
+        },
+        {
+          "t": "ar",
+          "lemma": "ar",
+          "pos": "PART",
+          "ru": "ли (вопрос)",
+          "vocabRef": "v.ar"
+        },
+        {
+          "t": "galiu",
+          "lemma": "galėti",
+          "pos": "VERB",
+          "tense": "PRES",
+          "person": "1",
+          "num": "SG",
+          "ru": "могу"
+        },
+        {
+          "t": "važiuoti",
+          "lemma": "važiuoti",
+          "pos": "VERB",
+          "ru": "ехать",
+          "vocabRef": "v.vaziuoti"
+        },
+        {
+          "t": "autobusu",
+          "lemma": "autobusas",
+          "pos": "NOUN",
+          "case": "INS",
+          "num": "SG",
+          "gender": "M",
+          "ru": "на автобусе",
+          "vocabRef": "v.autobusas"
+        },
+        {
+          "t": "?",
+          "pos": "PUNCT"
+        }
+      ]
+    },
+    {
+      "id": "s03.l12",
+      "speaker": "Praeivė",
+      "lt": "Taip, autobusų stotelė yra dešinėje.",
+      "ru": "Да, автобусная остановка справа.",
+      "tokens": [
+        {
+          "t": "Taip",
+          "lemma": "taip",
+          "pos": "PART",
+          "ru": "да",
+          "vocabRef": "v.taip"
+        },
+        {
+          "t": ",",
+          "pos": "PUNCT"
+        },
+        {
+          "t": "autobusų",
+          "lemma": "autobusas",
+          "pos": "NOUN",
+          "case": "GEN",
+          "num": "PL",
+          "gender": "M",
+          "ru": "автобусная (букв. автобусов)",
+          "vocabRef": "v.autobusas"
+        },
+        {
+          "t": "stotelė",
+          "lemma": "stotelė",
+          "pos": "NOUN",
+          "case": "NOM",
+          "num": "SG",
+          "gender": "F",
+          "ru": "остановка",
+          "vocabRef": "v.stotele"
+        },
+        {
+          "t": "yra",
+          "lemma": "būti",
+          "pos": "VERB",
+          "tense": "PRES",
+          "person": "3",
+          "ru": "находится",
+          "vocabRef": "v.buti"
+        },
+        {
+          "t": "dešinėje",
+          "lemma": "dešinė",
+          "pos": "NOUN",
+          "case": "LOC",
+          "num": "SG",
+          "gender": "F",
+          "ru": "справа"
+        },
+        {
+          "t": ".",
+          "pos": "PUNCT"
+        }
+      ]
+    },
+    {
+      "id": "s03.l13",
+      "speaker": "Praeivė",
+      "lt": "Važiuokite dešimtu autobusu dvi stoteles.",
+      "ru": "Поезжайте на десятом автобусе две остановки.",
+      "tokens": [
+        {
+          "t": "Važiuokite",
+          "lemma": "važiuoti",
+          "pos": "VERB",
+          "mood": "IMP",
+          "person": "2",
+          "num": "PL",
+          "ru": "поезжайте",
+          "vocabRef": "v.vaziuoti"
+        },
+        {
+          "t": "dešimtu",
+          "lemma": "dešimtas",
+          "pos": "ADJ",
+          "case": "INS",
+          "num": "SG",
+          "gender": "M",
+          "ru": "десятым"
+        },
+        {
+          "t": "autobusu",
+          "lemma": "autobusas",
+          "pos": "NOUN",
+          "case": "INS",
+          "num": "SG",
+          "gender": "M",
+          "ru": "автобусом",
+          "vocabRef": "v.autobusas"
+        },
+        {
+          "t": "dvi",
+          "lemma": "du",
+          "pos": "NUM",
+          "case": "ACC",
+          "num": "PL",
+          "gender": "F",
+          "ru": "две",
+          "vocabRef": "v.du"
+        },
+        {
+          "t": "stoteles",
+          "lemma": "stotelė",
+          "pos": "NOUN",
+          "case": "ACC",
+          "num": "PL",
+          "gender": "F",
+          "ru": "остановки",
+          "vocabRef": "v.stotele"
+        },
+        {
+          "t": ".",
+          "pos": "PUNCT"
+        }
+      ]
+    },
+    {
+      "id": "s03.l14",
+      "speaker": "Turistas",
+      "lt": "Labai ačiū už pagalbą!",
+      "ru": "Большое спасибо за помощь!",
+      "tokens": [
+        {
+          "t": "Labai",
+          "lemma": "labai",
+          "pos": "ADV",
+          "ru": "очень (большое)",
+          "vocabRef": "v.labai"
+        },
+        {
+          "t": "ačiū",
+          "lemma": "ačiū",
+          "pos": "INTJ",
+          "ru": "спасибо",
+          "vocabRef": "v.aciu"
+        },
+        {
+          "t": "už",
+          "lemma": "už",
+          "pos": "PREP",
+          "ru": "за"
+        },
+        {
+          "t": "pagalbą",
+          "lemma": "pagalba",
+          "pos": "NOUN",
+          "case": "ACC",
+          "num": "SG",
+          "gender": "F",
+          "ru": "помощь"
+        },
+        {
+          "t": "!",
+          "pos": "PUNCT"
+        }
+      ]
+    },
+    {
+      "id": "s03.l15",
+      "speaker": "Praeivė",
+      "lt": "Nėra už ką. Sėkmės!",
+      "ru": "Не за что. Удачи!",
+      "tokens": [
+        {
+          "t": "Nėra",
+          "lemma": "būti",
+          "pos": "VERB",
+          "tense": "PRES",
+          "person": "3",
+          "ru": "нет (не за что)",
+          "vocabRef": "v.buti"
+        },
+        {
+          "t": "už",
+          "lemma": "už",
+          "pos": "PREP",
+          "ru": "за"
+        },
+        {
+          "t": "ką",
+          "lemma": "kas",
+          "pos": "PRON",
+          "case": "ACC",
+          "ru": "что"
+        },
+        {
+          "t": ".",
+          "pos": "PUNCT"
+        },
+        {
+          "t": "Sėkmės",
+          "lemma": "sėkmė",
+          "pos": "NOUN",
+          "case": "GEN",
+          "num": "SG",
+          "gender": "F",
+          "ru": "удачи"
+        },
+        {
+          "t": "!",
+          "pos": "PUNCT"
+        }
+      ]
+    },
+    {
+      "id": "s03.l16",
+      "speaker": "Pasakotojas",
+      "lt": "Po dešimties minučių Tomas jau Senamiestyje.",
+      "ru": "Через десять минут Томас уже в Старом городе.",
+      "tokens": [
+        {
+          "t": "Po",
+          "lemma": "po",
+          "pos": "PREP",
+          "ru": "через (о времени)"
+        },
+        {
+          "t": "dešimties",
+          "lemma": "dešimt",
+          "pos": "NUM",
+          "case": "GEN",
+          "ru": "десяти",
+          "vocabRef": "v.desimt"
+        },
+        {
+          "t": "minučių",
+          "lemma": "minutė",
+          "pos": "NOUN",
+          "case": "GEN",
+          "num": "PL",
+          "gender": "F",
+          "ru": "минут",
+          "vocabRef": "v.minute"
+        },
+        {
+          "t": "Tomas",
+          "lemma": "Tomas",
+          "pos": "NOUN",
+          "case": "NOM",
+          "num": "SG",
+          "gender": "M",
+          "ru": "Томас (имя)"
+        },
+        {
+          "t": "jau",
+          "lemma": "jau",
+          "pos": "ADV",
+          "ru": "уже"
+        },
+        {
+          "t": "Senamiestyje",
+          "lemma": "Senamiestis",
+          "pos": "NOUN",
+          "case": "LOC",
+          "num": "SG",
+          "gender": "M",
+          "ru": "в Старом городе",
+          "vocabRef": "v.senamiestis"
+        },
+        {
+          "t": ".",
+          "pos": "PUNCT"
+        }
+      ]
+    },
+    {
+      "id": "s03.l17",
+      "speaker": "Pasakotojas",
+      "lt": "Jis mato gražias senas gatves ir bažnyčias.",
+      "ru": "Он видит красивые старые улицы и церкви.",
+      "tokens": [
+        {
+          "t": "Jis",
+          "lemma": "jis",
+          "pos": "PRON",
+          "case": "NOM",
+          "num": "SG",
+          "gender": "M",
+          "ru": "он",
+          "vocabRef": "v.jis"
+        },
+        {
+          "t": "mato",
+          "lemma": "matyti",
+          "pos": "VERB",
+          "tense": "PRES",
+          "person": "3",
+          "ru": "видит"
+        },
+        {
+          "t": "gražias",
+          "lemma": "gražus",
+          "pos": "ADJ",
+          "case": "ACC",
+          "num": "PL",
+          "gender": "F",
+          "ru": "красивые"
+        },
+        {
+          "t": "senas",
+          "lemma": "senas",
+          "pos": "ADJ",
+          "case": "ACC",
+          "num": "PL",
+          "gender": "F",
+          "ru": "старые"
+        },
+        {
+          "t": "gatves",
+          "lemma": "gatvė",
+          "pos": "NOUN",
+          "case": "ACC",
+          "num": "PL",
+          "gender": "F",
+          "ru": "улицы",
+          "vocabRef": "v.gatve"
+        },
+        {
+          "t": "ir",
+          "lemma": "ir",
+          "pos": "CONJ",
+          "ru": "и",
+          "vocabRef": "v.ir"
+        },
+        {
+          "t": "bažnyčias",
+          "lemma": "bažnyčia",
+          "pos": "NOUN",
+          "case": "ACC",
+          "num": "PL",
+          "gender": "F",
+          "ru": "церкви"
+        },
+        {
+          "t": ".",
+          "pos": "PUNCT"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "s03.q1",
+      "ru": "Где Томас смотрит на карту?",
+      "options": [
+        "На вокзале",
+        "В кафе",
+        "В гостинице"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "s03.q2",
+      "ru": "Сколько идти до Старого города?",
+      "options": [
+        "Около часа",
+        "Около десяти минут",
+        "Два часа"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "s03.q3",
+      "ru": "На каком автобусе можно поехать?",
+      "options": [
+        "На втором",
+        "На пятом",
+        "На десятом"
+      ],
+      "correctIndex": 2
+    }
+  ]
+}

@@ -1,0 +1,2070 @@
+{
+  "id": "u01",
+  "version": 1,
+  "order": 1,
+  "level": "A1",
+  "title": "Sveiki!",
+  "titleRu": "Приветствия, знакомство, вежливость",
+  "icon": "wave",
+  "cheatSheet": {
+    "id": "u01.cs",
+    "pages": [
+      {
+        "title": "Род существительных",
+        "blocks": [
+          {
+            "type": "text",
+            "ru": "В литовском два рода — мужской и женский. Род почти всегда видно по окончанию в именительном падеже (Vardininkas)."
+          },
+          {
+            "type": "table",
+            "case": "NOM",
+            "header": [
+              "Окончание",
+              "Род",
+              "Примеры"
+            ],
+            "rows": [
+              [
+                "-as",
+                "мужской",
+                "vardas, studentas"
+              ],
+              [
+                "-is",
+                "мужской",
+                "lietuvis, brolis"
+              ],
+              [
+                "-ys",
+                "мужской",
+                "kambarys, traukinys"
+              ],
+              [
+                "-us",
+                "мужской",
+                "turgus, sūnus"
+              ],
+              [
+                "-a",
+                "женский",
+                "mama, Lietuva"
+              ],
+              [
+                "-ė",
+                "женский",
+                "lietuvė, studentė"
+              ]
+            ]
+          },
+          {
+            "type": "tip",
+            "ru": "Профессии и национальности мужского рода на -as/-is часто имеют женскую пару на -a/-ė: mokytojas → mokytoja, studentas → studentė, lietuvis → lietuvė."
+          },
+          {
+            "type": "text",
+            "ru": "Исключений немного: например, dėdė («дядя») — мужского рода, хотя оканчивается на -ė."
+          }
+        ]
+      },
+      {
+        "title": "Глагол būti — «быть»",
+        "blocks": [
+          {
+            "type": "text",
+            "ru": "В отличие от русского, в настоящем времени связка «есть» обычно произносится: Aš esu studentas — «Я студент»."
+          },
+          {
+            "type": "table",
+            "header": [
+              "Лицо",
+              "būti",
+              "Отрицание"
+            ],
+            "rows": [
+              [
+                "aš",
+                "esu",
+                "nesu"
+              ],
+              [
+                "tu",
+                "esi",
+                "nesi"
+              ],
+              [
+                "jis / ji",
+                "yra",
+                "nėra"
+              ],
+              [
+                "mes",
+                "esame",
+                "nesame"
+              ],
+              [
+                "jūs",
+                "esate",
+                "nesate"
+              ],
+              [
+                "jie / jos",
+                "yra",
+                "nėra"
+              ]
+            ]
+          },
+          {
+            "type": "example",
+            "lt": "Aš esu Rūta. Aš nesu mokytoja.",
+            "ru": "Я Рута. Я не учительница.",
+            "highlight": [
+              "esu",
+              "nesu"
+            ]
+          },
+          {
+            "type": "tip",
+            "ru": "Отрицание пишется слитно с глаголом: ne + esu = nesu, ne + yra = nėra."
+          }
+        ]
+      },
+      {
+        "title": "Вежливость: tu и jūs",
+        "blocks": [
+          {
+            "type": "text",
+            "ru": "К другу, ребёнку или ровеснику обращаются на «tu». К незнакомому взрослому, продавцу, врачу — на «jūs»."
+          },
+          {
+            "type": "table",
+            "header": [
+              "С другом (tu)",
+              "Вежливо (jūs)"
+            ],
+            "rows": [
+              [
+                "Labas!",
+                "Laba diena!"
+              ],
+              [
+                "Kaip tau sekasi?",
+                "Kaip jums sekasi?"
+              ],
+              [
+                "Iš kur tu?",
+                "Iš kur jūs?"
+              ],
+              [
+                "Ar tu kalbi rusiškai?",
+                "Ar jūs kalbate rusiškai?"
+              ]
+            ]
+          },
+          {
+            "type": "example",
+            "lt": "Atsiprašau, ar jūs kalbate rusiškai?",
+            "ru": "Извините, вы говорите по-русски?",
+            "highlight": [
+              "Atsiprašau",
+              "jūs"
+            ]
+          },
+          {
+            "type": "tip",
+            "ru": "«Atsiprašau» — это и «извините» (чтобы обратиться к человеку), и «простите» (извинение)."
+          }
+        ]
+      }
+    ]
+  },
+  "vocabulary": [
+    {
+      "id": "p.labas",
+      "lt": "Labas!",
+      "ltStress": "Lãbas!",
+      "ru": "Привет!",
+      "example": {
+        "lt": "Labas, Rūta!",
+        "ru": "Привет, Рута!",
+        "highlight": [
+          "Labas"
+        ]
+      }
+    },
+    {
+      "id": "p.sveiki",
+      "lt": "Sveiki!",
+      "ru": "Здравствуйте! / Привет!",
+      "example": {
+        "lt": "Sveiki, aš esu Tomas.",
+        "ru": "Здравствуйте, я Томас.",
+        "highlight": [
+          "Sveiki"
+        ]
+      }
+    },
+    {
+      "id": "p.labas_rytas",
+      "lt": "Labas rytas!",
+      "ru": "Доброе утро!"
+    },
+    {
+      "id": "p.laba_diena",
+      "lt": "Laba diena!",
+      "ru": "Добрый день!"
+    },
+    {
+      "id": "p.labas_vakaras",
+      "lt": "Labas vakaras!",
+      "ru": "Добрый вечер!"
+    },
+    {
+      "id": "p.labanakt",
+      "lt": "Labanakt!",
+      "ru": "Спокойной ночи!"
+    },
+    {
+      "id": "p.viso_gero",
+      "lt": "Viso gero!",
+      "ru": "До свидания!"
+    },
+    {
+      "id": "p.iki",
+      "lt": "Iki!",
+      "ru": "Пока!",
+      "example": {
+        "lt": "Iki, Tomai!",
+        "ru": "Пока, Томас!",
+        "highlight": [
+          "Iki"
+        ]
+      }
+    },
+    {
+      "id": "v.aciu",
+      "lt": "ačiū",
+      "ltStress": "ãčiū",
+      "ru": "спасибо",
+      "pos": "INTJ",
+      "example": {
+        "lt": "Ačiū, gerai.",
+        "ru": "Спасибо, хорошо.",
+        "highlight": [
+          "Ačiū"
+        ]
+      }
+    },
+    {
+      "id": "p.prasom",
+      "lt": "Prašom.",
+      "ru": "Пожалуйста. (в ответ на «спасибо» и при просьбе)",
+      "example": {
+        "lt": "Kavą, prašom.",
+        "ru": "Кофе, пожалуйста.",
+        "highlight": [
+          "prašom"
+        ]
+      }
+    },
+    {
+      "id": "v.taip",
+      "lt": "taip",
+      "ltStress": "taĩp",
+      "ru": "да",
+      "pos": "PART",
+      "example": {
+        "lt": "Taip, aš esu studentas.",
+        "ru": "Да, я студент.",
+        "highlight": [
+          "Taip"
+        ]
+      }
+    },
+    {
+      "id": "v.ne",
+      "lt": "ne",
+      "ltStress": "nè",
+      "ru": "нет; не",
+      "pos": "PART",
+      "example": {
+        "lt": "Ne, ačiū.",
+        "ru": "Нет, спасибо.",
+        "highlight": [
+          "Ne"
+        ]
+      }
+    },
+    {
+      "id": "p.kaip_sekasi",
+      "lt": "Kaip sekasi?",
+      "ru": "Как дела?"
+    },
+    {
+      "id": "v.gerai",
+      "lt": "gerai",
+      "ru": "хорошо",
+      "pos": "ADV",
+      "example": {
+        "lt": "Man sekasi gerai.",
+        "ru": "У меня всё хорошо.",
+        "highlight": [
+          "gerai"
+        ]
+      }
+    },
+    {
+      "id": "v.labai",
+      "lt": "labai",
+      "ru": "очень",
+      "pos": "ADV",
+      "example": {
+        "lt": "Labai gerai!",
+        "ru": "Очень хорошо!",
+        "highlight": [
+          "Labai"
+        ]
+      }
+    },
+    {
+      "id": "v.puikiai",
+      "lt": "puikiai",
+      "ru": "отлично",
+      "pos": "ADV",
+      "example": {
+        "lt": "Puikiai, ačiū!",
+        "ru": "Отлично, спасибо!",
+        "highlight": [
+          "Puikiai"
+        ]
+      }
+    },
+    {
+      "id": "v.blogai",
+      "lt": "blogai",
+      "ru": "плохо",
+      "pos": "ADV",
+      "example": {
+        "lt": "Šiandien man sekasi blogai.",
+        "ru": "Сегодня у меня дела плохо.",
+        "highlight": [
+          "blogai"
+        ]
+      }
+    },
+    {
+      "id": "v.neblogai",
+      "lt": "neblogai",
+      "ru": "неплохо",
+      "pos": "ADV",
+      "example": {
+        "lt": "Neblogai, o tau?",
+        "ru": "Неплохо, а у тебя?",
+        "highlight": [
+          "Neblogai"
+        ]
+      }
+    },
+    {
+      "id": "p.o_tau",
+      "lt": "O tau?",
+      "ru": "А у тебя? (в ответ на «Kaip tau sekasi?»)"
+    },
+    {
+      "id": "p.atsiprasau",
+      "lt": "Atsiprašau.",
+      "ru": "Извините.",
+      "example": {
+        "lt": "Atsiprašau, kur yra kavinė?",
+        "ru": "Извините, где кафе?",
+        "highlight": [
+          "Atsiprašau"
+        ]
+      }
+    },
+    {
+      "id": "p.nieko_tokio",
+      "lt": "Nieko tokio.",
+      "ru": "Ничего страшного."
+    },
+    {
+      "id": "p.labai_aciu",
+      "lt": "Labai ačiū!",
+      "ru": "Большое спасибо!"
+    },
+    {
+      "id": "v.as",
+      "lt": "aš",
+      "ru": "я",
+      "pos": "PRON",
+      "forms": {
+        "GEN.SG": "manęs",
+        "DAT.SG": "man",
+        "ACC.SG": "mane",
+        "INS.SG": "manimi",
+        "LOC.SG": "manyje"
+      },
+      "example": {
+        "lt": "Aš esu Rūta.",
+        "ru": "Я Рута.",
+        "highlight": [
+          "Aš"
+        ]
+      }
+    },
+    {
+      "id": "v.tu",
+      "lt": "tu",
+      "ru": "ты",
+      "pos": "PRON",
+      "forms": {
+        "GEN.SG": "tavęs",
+        "DAT.SG": "tau",
+        "ACC.SG": "tave",
+        "INS.SG": "tavimi",
+        "LOC.SG": "tavyje"
+      },
+      "example": {
+        "lt": "Tu esi studentas?",
+        "ru": "Ты студент?",
+        "highlight": [
+          "Tu"
+        ]
+      }
+    },
+    {
+      "id": "v.jis",
+      "lt": "jis",
+      "ru": "он",
+      "pos": "PRON",
+      "forms": {
+        "GEN.SG": "jo",
+        "DAT.SG": "jam",
+        "ACC.SG": "jį",
+        "INS.SG": "juo",
+        "LOC.SG": "jame"
+      },
+      "example": {
+        "lt": "Jis yra mokytojas.",
+        "ru": "Он учитель.",
+        "highlight": [
+          "Jis"
+        ]
+      }
+    },
+    {
+      "id": "v.ji",
+      "lt": "ji",
+      "ru": "она",
+      "pos": "PRON",
+      "forms": {
+        "GEN.SG": "jos",
+        "DAT.SG": "jai",
+        "ACC.SG": "ją",
+        "INS.SG": "ja",
+        "LOC.SG": "joje"
+      },
+      "example": {
+        "lt": "Ji yra studentė.",
+        "ru": "Она студентка.",
+        "highlight": [
+          "Ji"
+        ]
+      }
+    },
+    {
+      "id": "v.buti",
+      "lt": "būti",
+      "ru": "быть",
+      "pos": "VERB",
+      "forms": {
+        "INF": "būti",
+        "PRES.1SG": "esu",
+        "PRES.2SG": "esi",
+        "PRES.3": "yra",
+        "PAST.3": "buvo",
+        "PRES.1PL": "esame",
+        "PRES.2PL": "esate",
+        "NEG.PRES.3": "nėra"
+      },
+      "example": {
+        "lt": "Aš esu studentė.",
+        "ru": "Я студентка.",
+        "highlight": [
+          "esu"
+        ]
+      }
+    },
+    {
+      "id": "v.vardas",
+      "lt": "vardas",
+      "ru": "имя",
+      "pos": "NOUN",
+      "gender": "M",
+      "forms": {
+        "GEN.SG": "vardo",
+        "ACC.SG": "vardą",
+        "INS.SG": "vardu",
+        "LOC.SG": "varde"
+      },
+      "example": {
+        "lt": "Mano vardas Tomas.",
+        "ru": "Меня зовут Томас.",
+        "highlight": [
+          "vardas"
+        ]
+      }
+    },
+    {
+      "id": "v.mano",
+      "lt": "mano",
+      "ru": "мой, моя",
+      "pos": "PRON",
+      "example": {
+        "lt": "Mano vardas Rūta.",
+        "ru": "Меня зовут Рута.",
+        "highlight": [
+          "Mano"
+        ]
+      }
+    },
+    {
+      "id": "v.tavo",
+      "lt": "tavo",
+      "ru": "твой, твоя",
+      "pos": "PRON",
+      "example": {
+        "lt": "Koks tavo vardas?",
+        "ru": "Как тебя зовут?",
+        "highlight": [
+          "tavo"
+        ]
+      }
+    },
+    {
+      "id": "p.koks_tavo_vardas",
+      "lt": "Koks tavo vardas?",
+      "ru": "Как тебя зовут?"
+    },
+    {
+      "id": "p.malonu_susipazinti",
+      "lt": "Malonu susipažinti!",
+      "ru": "Приятно познакомиться!"
+    },
+    {
+      "id": "v.studentas",
+      "lt": "studentas",
+      "ru": "студент",
+      "pos": "NOUN",
+      "gender": "M",
+      "forms": {
+        "GEN.SG": "studento",
+        "ACC.SG": "studentą",
+        "INS.SG": "studentu",
+        "LOC.SG": "studente",
+        "NOM.PL": "studentai"
+      },
+      "example": {
+        "lt": "Tomas yra studentas.",
+        "ru": "Томас — студент.",
+        "highlight": [
+          "studentas"
+        ]
+      }
+    },
+    {
+      "id": "v.studente",
+      "lt": "studentė",
+      "ru": "студентка",
+      "pos": "NOUN",
+      "gender": "F",
+      "forms": {
+        "GEN.SG": "studentės",
+        "ACC.SG": "studentę",
+        "INS.SG": "studente",
+        "LOC.SG": "studentėje",
+        "NOM.PL": "studentės"
+      },
+      "example": {
+        "lt": "Rūta yra studentė.",
+        "ru": "Рута — студентка.",
+        "highlight": [
+          "studentė"
+        ]
+      }
+    },
+    {
+      "id": "v.mokytojas",
+      "lt": "mokytojas",
+      "ru": "учитель",
+      "pos": "NOUN",
+      "gender": "M",
+      "forms": {
+        "GEN.SG": "mokytojo",
+        "ACC.SG": "mokytoją",
+        "INS.SG": "mokytoju",
+        "LOC.SG": "mokytojuje",
+        "NOM.PL": "mokytojai"
+      },
+      "example": {
+        "lt": "Jonas yra mokytojas.",
+        "ru": "Йонас — учитель.",
+        "highlight": [
+          "mokytojas"
+        ]
+      }
+    },
+    {
+      "id": "v.mokytoja",
+      "lt": "mokytoja",
+      "ru": "учительница",
+      "pos": "NOUN",
+      "gender": "F",
+      "forms": {
+        "GEN.SG": "mokytojos",
+        "ACC.SG": "mokytoją",
+        "INS.SG": "mokytoja",
+        "LOC.SG": "mokytojoje",
+        "NOM.PL": "mokytojos"
+      },
+      "example": {
+        "lt": "Mano mama yra mokytoja.",
+        "ru": "Моя мама — учительница.",
+        "highlight": [
+          "mokytoja"
+        ]
+      }
+    },
+    {
+      "id": "p.is_kur_tu",
+      "lt": "Iš kur tu?",
+      "ru": "Откуда ты?"
+    },
+    {
+      "id": "v.is",
+      "lt": "iš",
+      "ru": "из (+ Kilmininkas)",
+      "pos": "PREP",
+      "example": {
+        "lt": "Aš esu iš Lietuvos.",
+        "ru": "Я из Литвы.",
+        "highlight": [
+          "iš"
+        ]
+      }
+    },
+    {
+      "id": "v.lietuva",
+      "lt": "Lietuva",
+      "ltStress": "Lietuvà",
+      "ru": "Литва",
+      "pos": "NOUN",
+      "gender": "F",
+      "forms": {
+        "GEN.SG": "Lietuvos",
+        "ACC.SG": "Lietuvą",
+        "INS.SG": "Lietuva",
+        "LOC.SG": "Lietuvoje"
+      },
+      "example": {
+        "lt": "Aš gyvenu Lietuvoje.",
+        "ru": "Я живу в Литве.",
+        "highlight": [
+          "Lietuvoje"
+        ]
+      }
+    },
+    {
+      "id": "v.rusija",
+      "lt": "Rusija",
+      "ru": "Россия",
+      "pos": "NOUN",
+      "gender": "F",
+      "forms": {
+        "GEN.SG": "Rusijos",
+        "ACC.SG": "Rusiją",
+        "INS.SG": "Rusija",
+        "LOC.SG": "Rusijoje"
+      },
+      "example": {
+        "lt": "Jis iš Rusijos.",
+        "ru": "Он из России.",
+        "highlight": [
+          "Rusijos"
+        ]
+      }
+    },
+    {
+      "id": "v.lietuvis",
+      "lt": "lietuvis",
+      "ru": "литовец",
+      "pos": "NOUN",
+      "gender": "M",
+      "forms": {
+        "GEN.SG": "lietuvio",
+        "ACC.SG": "lietuvį",
+        "INS.SG": "lietuviu",
+        "LOC.SG": "lietuvyje",
+        "NOM.PL": "lietuviai"
+      },
+      "example": {
+        "lt": "Tomas yra lietuvis.",
+        "ru": "Томас — литовец.",
+        "highlight": [
+          "lietuvis"
+        ]
+      }
+    },
+    {
+      "id": "v.lietuve",
+      "lt": "lietuvė",
+      "ru": "литовка",
+      "pos": "NOUN",
+      "gender": "F",
+      "forms": {
+        "GEN.SG": "lietuvės",
+        "ACC.SG": "lietuvę",
+        "INS.SG": "lietuve",
+        "LOC.SG": "lietuvėje",
+        "NOM.PL": "lietuvės"
+      },
+      "example": {
+        "lt": "Rūta yra lietuvė.",
+        "ru": "Рута — литовка.",
+        "highlight": [
+          "lietuvė"
+        ]
+      }
+    },
+    {
+      "id": "v.gyventi",
+      "lt": "gyventi",
+      "ru": "жить",
+      "pos": "VERB",
+      "forms": {
+        "INF": "gyventi",
+        "PRES.1SG": "gyvenu",
+        "PRES.2SG": "gyveni",
+        "PRES.3": "gyvena",
+        "PAST.3": "gyveno",
+        "PRES.1PL": "gyvename",
+        "PRES.2PL": "gyvenate"
+      },
+      "example": {
+        "lt": "Aš gyvenu Lietuvoje.",
+        "ru": "Я живу в Литве.",
+        "highlight": [
+          "gyvenu"
+        ]
+      }
+    },
+    {
+      "id": "v.kalbeti",
+      "lt": "kalbėti",
+      "ru": "говорить",
+      "pos": "VERB",
+      "forms": {
+        "INF": "kalbėti",
+        "PRES.1SG": "kalbu",
+        "PRES.2SG": "kalbi",
+        "PRES.3": "kalba",
+        "PAST.3": "kalbėjo",
+        "PRES.1PL": "kalbame",
+        "PRES.2PL": "kalbate"
+      },
+      "example": {
+        "lt": "Aš kalbu rusiškai.",
+        "ru": "Я говорю по-русски.",
+        "highlight": [
+          "kalbu"
+        ]
+      }
+    },
+    {
+      "id": "v.lietuviskai",
+      "lt": "lietuviškai",
+      "ru": "по-литовски",
+      "pos": "ADV",
+      "example": {
+        "lt": "Ar tu kalbi lietuviškai?",
+        "ru": "Ты говоришь по-литовски?",
+        "highlight": [
+          "lietuviškai"
+        ]
+      }
+    },
+    {
+      "id": "v.rusiskai",
+      "lt": "rusiškai",
+      "ru": "по-русски",
+      "pos": "ADV",
+      "example": {
+        "lt": "Mes kalbame rusiškai.",
+        "ru": "Мы говорим по-русски.",
+        "highlight": [
+          "rusiškai"
+        ]
+      }
+    },
+    {
+      "id": "v.angliskai",
+      "lt": "angliškai",
+      "ru": "по-английски",
+      "pos": "ADV",
+      "example": {
+        "lt": "Jis kalba angliškai.",
+        "ru": "Он говорит по-английски.",
+        "highlight": [
+          "angliškai"
+        ]
+      }
+    },
+    {
+      "id": "v.truputi",
+      "lt": "truputį",
+      "ru": "немного",
+      "pos": "ADV",
+      "example": {
+        "lt": "Aš truputį kalbu lietuviškai.",
+        "ru": "Я немного говорю по-литовски.",
+        "highlight": [
+          "truputį"
+        ]
+      }
+    },
+    {
+      "id": "v.suprasti",
+      "lt": "suprasti",
+      "ru": "понимать",
+      "pos": "VERB",
+      "forms": {
+        "INF": "suprasti",
+        "PRES.1SG": "suprantu",
+        "PRES.2SG": "supranti",
+        "PRES.3": "supranta",
+        "PAST.3": "suprato"
+      },
+      "example": {
+        "lt": "Aš nesuprantu.",
+        "ru": "Я не понимаю.",
+        "highlight": [
+          "nesuprantu"
+        ]
+      }
+    },
+    {
+      "id": "v.ar",
+      "lt": "ar",
+      "ru": "ли (вопросительная частица)",
+      "pos": "PART",
+      "example": {
+        "lt": "Ar tu supranti?",
+        "ru": "Ты понимаешь?",
+        "highlight": [
+          "Ar"
+        ]
+      }
+    },
+    {
+      "id": "v.ir",
+      "lt": "ir",
+      "ru": "и",
+      "pos": "CONJ",
+      "example": {
+        "lt": "Tomas ir Rūta yra studentai.",
+        "ru": "Томас и Рута — студенты.",
+        "highlight": [
+          "ir"
+        ]
+      }
+    },
+    {
+      "id": "v.mes",
+      "lt": "mes",
+      "ru": "мы",
+      "pos": "PRON",
+      "forms": {
+        "GEN.PL": "mūsų",
+        "DAT.PL": "mums",
+        "ACC.PL": "mus"
+      },
+      "example": {
+        "lt": "Mes esame iš Rusijos.",
+        "ru": "Мы из России.",
+        "highlight": [
+          "Mes"
+        ]
+      }
+    },
+    {
+      "id": "v.jus",
+      "lt": "jūs",
+      "ru": "вы",
+      "pos": "PRON",
+      "forms": {
+        "GEN.PL": "jūsų",
+        "DAT.PL": "jums",
+        "ACC.PL": "jus"
+      },
+      "example": {
+        "lt": "Iš kur jūs?",
+        "ru": "Откуда вы?",
+        "highlight": [
+          "jūs"
+        ]
+      }
+    }
+  ],
+  "lessons": [
+    {
+      "id": "u01.l01",
+      "order": 1,
+      "title": "Labas!",
+      "titleRu": "Привет!",
+      "newVocab": [
+        "p.labas",
+        "p.sveiki",
+        "p.labas_rytas",
+        "p.laba_diena",
+        "p.labas_vakaras",
+        "p.labanakt",
+        "p.viso_gero",
+        "p.iki",
+        "v.aciu",
+        "p.prasom",
+        "v.taip",
+        "v.ne"
+      ],
+      "exercises": [
+        {
+          "id": "u01.l01.e01",
+          "type": "match_pairs",
+          "kind": "LT_RU",
+          "pairs": [
+            [
+              "Labas!",
+              "Привет!"
+            ],
+            [
+              "Labas rytas!",
+              "Доброе утро!"
+            ],
+            [
+              "Laba diena!",
+              "Добрый день!"
+            ],
+            [
+              "Labas vakaras!",
+              "Добрый вечер!"
+            ],
+            [
+              "Labanakt!",
+              "Спокойной ночи!"
+            ]
+          ],
+          "vocabRefs": [
+            "p.labas",
+            "p.labas_rytas",
+            "p.laba_diena",
+            "p.labas_vakaras",
+            "p.labanakt"
+          ]
+        },
+        {
+          "id": "u01.l01.e02",
+          "type": "shadowing",
+          "lt": "Labas rytas!",
+          "ru": "Доброе утро!",
+          "vocabRefs": [
+            "p.labas_rytas"
+          ]
+        },
+        {
+          "id": "u01.l01.e03",
+          "type": "listen",
+          "mode": "type",
+          "lt": "Sveiki!",
+          "ru": "Здравствуйте!",
+          "accepted": [
+            "Sveiki!"
+          ],
+          "vocabRefs": [
+            "p.sveiki"
+          ]
+        },
+        {
+          "id": "u01.l01.e04",
+          "type": "cloze",
+          "lt": "___ diena!",
+          "ru": "Добрый день!",
+          "accepted": [
+            "Laba"
+          ],
+          "hint": "diena — женского рода",
+          "options": [
+            "Labas",
+            "Laba"
+          ],
+          "grammarTag": "ADJ.F",
+          "vocabRefs": [
+            "p.laba_diena"
+          ]
+        },
+        {
+          "id": "u01.l01.e05",
+          "type": "cloze",
+          "lt": "Labas ___!",
+          "ru": "Добрый вечер!",
+          "accepted": [
+            "vakaras"
+          ],
+          "options": [
+            "vakaras",
+            "rytas",
+            "diena"
+          ],
+          "vocabRefs": [
+            "p.labas_vakaras"
+          ]
+        },
+        {
+          "id": "u01.l01.e06",
+          "type": "match_pairs",
+          "kind": "LT_RU",
+          "pairs": [
+            [
+              "Ačiū!",
+              "Спасибо!"
+            ],
+            [
+              "Prašom.",
+              "Пожалуйста."
+            ],
+            [
+              "Taip",
+              "Да"
+            ],
+            [
+              "Ne",
+              "Нет"
+            ],
+            [
+              "Viso gero!",
+              "До свидания!"
+            ]
+          ],
+          "vocabRefs": [
+            "v.aciu",
+            "p.prasom",
+            "v.taip",
+            "v.ne",
+            "p.viso_gero"
+          ]
+        },
+        {
+          "id": "u01.l01.e07",
+          "type": "dialogue_choice",
+          "situation": "MEETING",
+          "context": [
+            {
+              "speaker": "Kaimynė",
+              "lt": "Labas rytas!",
+              "ru": "Доброе утро!"
+            }
+          ],
+          "options": [
+            {
+              "lt": "Labas rytas!",
+              "ru": "Доброе утро!",
+              "correct": true
+            },
+            {
+              "lt": "Labanakt!",
+              "ru": "Спокойной ночи!",
+              "correct": false,
+              "why": "Так желают спокойной ночи перед сном."
+            },
+            {
+              "lt": "Viso gero!",
+              "ru": "До свидания!",
+              "correct": false,
+              "why": "Это прощание, а не приветствие."
+            }
+          ],
+          "vocabRefs": [
+            "p.labas_rytas",
+            "p.labanakt",
+            "p.viso_gero"
+          ]
+        },
+        {
+          "id": "u01.l01.e08",
+          "type": "word_bank",
+          "direction": "LT_RU",
+          "prompt": "Ačiū, iki!",
+          "answer": [
+            "Спасибо",
+            "пока"
+          ],
+          "distractors": [
+            "нет",
+            "привет",
+            "да"
+          ],
+          "vocabRefs": [
+            "v.aciu",
+            "p.iki"
+          ]
+        },
+        {
+          "id": "u01.l01.e09",
+          "type": "translate",
+          "direction": "RU_LT",
+          "prompt": "Привет!",
+          "accepted": [
+            "Labas!",
+            "Sveiki!"
+          ],
+          "vocabRefs": [
+            "p.labas",
+            "p.sveiki"
+          ]
+        },
+        {
+          "id": "u01.l01.e10",
+          "type": "dialogue_choice",
+          "situation": "MEETING",
+          "context": [
+            {
+              "speaker": "Draugas",
+              "lt": "Ačiū!",
+              "ru": "Спасибо!"
+            }
+          ],
+          "options": [
+            {
+              "lt": "Prašom.",
+              "ru": "Пожалуйста.",
+              "correct": true
+            },
+            {
+              "lt": "Ne.",
+              "ru": "Нет.",
+              "correct": false,
+              "why": "«Ne» — это «нет». На благодарность отвечают «Prašom»."
+            },
+            {
+              "lt": "Labas vakaras!",
+              "ru": "Добрый вечер!",
+              "correct": false,
+              "why": "Это приветствие, а тебя поблагодарили."
+            }
+          ],
+          "vocabRefs": [
+            "p.prasom",
+            "v.aciu"
+          ]
+        },
+        {
+          "id": "u01.l01.e11",
+          "type": "listen",
+          "mode": "assemble",
+          "lt": "Ne, ačiū. Iki!",
+          "ru": "Нет, спасибо. Пока!",
+          "accepted": [
+            "Ne, ačiū. Iki!"
+          ],
+          "vocabRefs": [
+            "v.ne",
+            "v.aciu",
+            "p.iki"
+          ]
+        },
+        {
+          "id": "u01.l01.e12",
+          "type": "translate",
+          "direction": "RU_LT",
+          "prompt": "Да, спасибо.",
+          "accepted": [
+            "Taip, ačiū."
+          ],
+          "vocabRefs": [
+            "v.taip",
+            "v.aciu"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u01.l02",
+      "order": 2,
+      "title": "Kaip sekasi?",
+      "titleRu": "Как дела?",
+      "newVocab": [
+        "p.kaip_sekasi",
+        "v.gerai",
+        "v.labai",
+        "v.puikiai",
+        "v.blogai",
+        "v.neblogai",
+        "p.o_tau",
+        "p.atsiprasau",
+        "p.nieko_tokio",
+        "p.labai_aciu"
+      ],
+      "exercises": [
+        {
+          "id": "u01.l02.e01",
+          "type": "match_pairs",
+          "kind": "LT_RU",
+          "pairs": [
+            [
+              "gerai",
+              "хорошо"
+            ],
+            [
+              "puikiai",
+              "отлично"
+            ],
+            [
+              "blogai",
+              "плохо"
+            ],
+            [
+              "neblogai",
+              "неплохо"
+            ],
+            [
+              "labai",
+              "очень"
+            ]
+          ],
+          "vocabRefs": [
+            "v.gerai",
+            "v.puikiai",
+            "v.blogai",
+            "v.neblogai",
+            "v.labai"
+          ]
+        },
+        {
+          "id": "u01.l02.e02",
+          "type": "listen",
+          "mode": "type",
+          "lt": "Kaip sekasi?",
+          "ru": "Как дела?",
+          "accepted": [
+            "Kaip sekasi?"
+          ],
+          "vocabRefs": [
+            "p.kaip_sekasi"
+          ]
+        },
+        {
+          "id": "u01.l02.e03",
+          "type": "dialogue_choice",
+          "situation": "MEETING",
+          "context": [
+            {
+              "speaker": "Draugė",
+              "lt": "Labas! Kaip sekasi?",
+              "ru": "Привет! Как дела?"
+            }
+          ],
+          "options": [
+            {
+              "lt": "Gerai, ačiū. O tau?",
+              "ru": "Хорошо, спасибо. А у тебя?",
+              "correct": true
+            },
+            {
+              "lt": "Labanakt!",
+              "ru": "Спокойной ночи!",
+              "correct": false,
+              "why": "Это пожелание перед сном, а тебя спросили, как дела."
+            },
+            {
+              "lt": "Atsiprašau.",
+              "ru": "Извините.",
+              "correct": false,
+              "why": "Извиняться не за что — тебя спросили, как дела."
+            }
+          ],
+          "vocabRefs": [
+            "p.kaip_sekasi",
+            "v.gerai",
+            "p.o_tau"
+          ]
+        },
+        {
+          "id": "u01.l02.e04",
+          "type": "word_bank",
+          "direction": "RU_LT",
+          "prompt": "Очень хорошо, спасибо.",
+          "answer": [
+            "Labai",
+            "gerai",
+            "ačiū"
+          ],
+          "distractors": [
+            "blogai",
+            "ne",
+            "prašom"
+          ],
+          "vocabRefs": [
+            "v.labai",
+            "v.gerai"
+          ]
+        },
+        {
+          "id": "u01.l02.e05",
+          "type": "shadowing",
+          "lt": "Puikiai, ačiū! O tau?",
+          "ru": "Отлично, спасибо! А у тебя?",
+          "vocabRefs": [
+            "v.puikiai",
+            "p.o_tau"
+          ]
+        },
+        {
+          "id": "u01.l02.e06",
+          "type": "translate",
+          "direction": "RU_LT",
+          "prompt": "Извините.",
+          "accepted": [
+            "Atsiprašau."
+          ],
+          "vocabRefs": [
+            "p.atsiprasau"
+          ]
+        },
+        {
+          "id": "u01.l02.e07",
+          "type": "dialogue_choice",
+          "situation": "MEETING",
+          "context": [
+            {
+              "speaker": "Vyras",
+              "lt": "Atsiprašau!",
+              "ru": "Извините!"
+            }
+          ],
+          "options": [
+            {
+              "lt": "Nieko tokio.",
+              "ru": "Ничего страшного.",
+              "correct": true
+            },
+            {
+              "lt": "Labai ačiū!",
+              "ru": "Большое спасибо!",
+              "correct": false,
+              "why": "Благодарить за извинение не принято."
+            },
+            {
+              "lt": "Puikiai.",
+              "ru": "Отлично.",
+              "correct": false,
+              "why": "Это ответ на вопрос «Как дела?»."
+            }
+          ],
+          "vocabRefs": [
+            "p.atsiprasau",
+            "p.nieko_tokio"
+          ]
+        },
+        {
+          "id": "u01.l02.e08",
+          "type": "cloze",
+          "lt": "Kaip ___?",
+          "ru": "Как дела?",
+          "accepted": [
+            "sekasi"
+          ],
+          "options": [
+            "sekasi",
+            "gerai",
+            "labai"
+          ],
+          "vocabRefs": [
+            "p.kaip_sekasi"
+          ]
+        },
+        {
+          "id": "u01.l02.e09",
+          "type": "listen",
+          "mode": "assemble",
+          "lt": "Neblogai. O tau?",
+          "ru": "Неплохо. А у тебя?",
+          "accepted": [
+            "Neblogai. O tau?"
+          ],
+          "vocabRefs": [
+            "v.neblogai",
+            "p.o_tau"
+          ]
+        },
+        {
+          "id": "u01.l02.e10",
+          "type": "word_bank",
+          "direction": "LT_RU",
+          "prompt": "Labai ačiū!",
+          "answer": [
+            "Большое",
+            "спасибо"
+          ],
+          "distractors": [
+            "очень",
+            "плохо",
+            "нет"
+          ],
+          "vocabRefs": [
+            "p.labai_aciu",
+            "v.labai"
+          ]
+        },
+        {
+          "id": "u01.l02.e11",
+          "type": "match_pairs",
+          "kind": "LT_RU",
+          "pairs": [
+            [
+              "Atsiprašau.",
+              "Извините."
+            ],
+            [
+              "Nieko tokio.",
+              "Ничего страшного."
+            ],
+            [
+              "Labai ačiū!",
+              "Большое спасибо!"
+            ],
+            [
+              "blogai",
+              "плохо"
+            ]
+          ],
+          "vocabRefs": [
+            "p.atsiprasau",
+            "p.nieko_tokio",
+            "p.labai_aciu",
+            "v.blogai"
+          ]
+        },
+        {
+          "id": "u01.l02.e12",
+          "type": "translate",
+          "direction": "RU_LT",
+          "prompt": "Большое спасибо!",
+          "accepted": [
+            "Labai ačiū!",
+            "Ačiū labai!"
+          ],
+          "vocabRefs": [
+            "p.labai_aciu"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u01.l03",
+      "order": 3,
+      "title": "Susipažinkime",
+      "titleRu": "Давай познакомимся",
+      "newVocab": [
+        "v.as",
+        "v.tu",
+        "v.jis",
+        "v.ji",
+        "v.buti",
+        "v.vardas",
+        "v.mano",
+        "v.tavo",
+        "p.koks_tavo_vardas",
+        "p.malonu_susipazinti",
+        "v.studentas",
+        "v.studente",
+        "v.mokytojas",
+        "v.mokytoja"
+      ],
+      "exercises": [
+        {
+          "id": "u01.l03.e01",
+          "type": "match_pairs",
+          "kind": "LT_RU",
+          "pairs": [
+            [
+              "aš",
+              "я"
+            ],
+            [
+              "tu",
+              "ты"
+            ],
+            [
+              "jis",
+              "он"
+            ],
+            [
+              "ji",
+              "она"
+            ],
+            [
+              "mano",
+              "мой, моя"
+            ]
+          ],
+          "vocabRefs": [
+            "v.as",
+            "v.tu",
+            "v.jis",
+            "v.ji",
+            "v.mano"
+          ]
+        },
+        {
+          "id": "u01.l03.e02",
+          "type": "listen",
+          "mode": "type",
+          "lt": "Mano vardas Rūta.",
+          "ru": "Меня зовут Рута.",
+          "accepted": [
+            "Mano vardas Rūta."
+          ],
+          "vocabRefs": [
+            "v.mano",
+            "v.vardas"
+          ]
+        },
+        {
+          "id": "u01.l03.e03",
+          "type": "dialogue_choice",
+          "situation": "MEETING",
+          "context": [
+            {
+              "speaker": "Mergina",
+              "lt": "Labas! Koks tavo vardas?",
+              "ru": "Привет! Как тебя зовут?"
+            }
+          ],
+          "options": [
+            {
+              "lt": "Mano vardas Tomas.",
+              "ru": "Меня зовут Томас.",
+              "correct": true
+            },
+            {
+              "lt": "Tavo vardas Tomas.",
+              "ru": "Тебя зовут Томас.",
+              "correct": false,
+              "why": "«Tavo» — «твой». О себе говорят «mano»."
+            },
+            {
+              "lt": "Aš esu mokytoja.",
+              "ru": "Я учительница.",
+              "correct": false,
+              "why": "Тебя спросили имя, а не профессию."
+            }
+          ],
+          "vocabRefs": [
+            "p.koks_tavo_vardas",
+            "v.mano",
+            "v.vardas",
+            "v.tavo"
+          ]
+        },
+        {
+          "id": "u01.l03.e04",
+          "type": "cloze",
+          "lt": "Aš ___ studentas.",
+          "ru": "Я студент.",
+          "accepted": [
+            "esu"
+          ],
+          "hint": "aš → esu",
+          "options": [
+            "esu",
+            "esi",
+            "yra"
+          ],
+          "grammarTag": "PRES.1SG",
+          "vocabRefs": [
+            "v.buti",
+            "v.as",
+            "v.studentas"
+          ]
+        },
+        {
+          "id": "u01.l03.e05",
+          "type": "cloze",
+          "lt": "Tu ___ mokytoja?",
+          "ru": "Ты учительница?",
+          "accepted": [
+            "esi"
+          ],
+          "hint": "tu → esi",
+          "options": [
+            "esu",
+            "esi",
+            "yra"
+          ],
+          "grammarTag": "PRES.2SG",
+          "vocabRefs": [
+            "v.buti",
+            "v.tu",
+            "v.mokytoja"
+          ]
+        },
+        {
+          "id": "u01.l03.e06",
+          "type": "cloze",
+          "lt": "Jis ___ mokytojas.",
+          "ru": "Он учитель.",
+          "accepted": [
+            "yra"
+          ],
+          "hint": "jis, ji → yra",
+          "options": [
+            "esu",
+            "esi",
+            "yra"
+          ],
+          "grammarTag": "PRES.3",
+          "vocabRefs": [
+            "v.buti",
+            "v.jis",
+            "v.mokytojas"
+          ]
+        },
+        {
+          "id": "u01.l03.e07",
+          "type": "word_bank",
+          "direction": "RU_LT",
+          "prompt": "Она студентка.",
+          "answer": [
+            "Ji",
+            "yra",
+            "studentė"
+          ],
+          "distractors": [
+            "Jis",
+            "esu",
+            "studentas"
+          ],
+          "vocabRefs": [
+            "v.ji",
+            "v.buti",
+            "v.studente"
+          ]
+        },
+        {
+          "id": "u01.l03.e08",
+          "type": "shadowing",
+          "lt": "Malonu susipažinti!",
+          "ru": "Приятно познакомиться!",
+          "vocabRefs": [
+            "p.malonu_susipazinti"
+          ]
+        },
+        {
+          "id": "u01.l03.e09",
+          "type": "translate",
+          "direction": "RU_LT",
+          "prompt": "Как тебя зовут?",
+          "accepted": [
+            "Koks tavo vardas?",
+            "Kuo tu vardu?"
+          ],
+          "vocabRefs": [
+            "p.koks_tavo_vardas",
+            "v.tavo"
+          ]
+        },
+        {
+          "id": "u01.l03.e10",
+          "type": "match_pairs",
+          "kind": "LT_RU",
+          "pairs": [
+            [
+              "studentas",
+              "студент"
+            ],
+            [
+              "studentė",
+              "студентка"
+            ],
+            [
+              "mokytojas",
+              "учитель"
+            ],
+            [
+              "mokytoja",
+              "учительница"
+            ],
+            [
+              "Malonu susipažinti!",
+              "Приятно познакомиться!"
+            ]
+          ],
+          "vocabRefs": [
+            "v.studentas",
+            "v.studente",
+            "v.mokytojas",
+            "v.mokytoja",
+            "p.malonu_susipazinti"
+          ]
+        },
+        {
+          "id": "u01.l03.e11",
+          "type": "translate",
+          "direction": "RU_LT",
+          "prompt": "Я студентка.",
+          "accepted": [
+            "Aš esu studentė.",
+            "Esu studentė.",
+            "Aš studentė."
+          ],
+          "vocabRefs": [
+            "v.as",
+            "v.buti",
+            "v.studente"
+          ]
+        },
+        {
+          "id": "u01.l03.e12",
+          "type": "listen",
+          "mode": "assemble",
+          "lt": "Tu esi studentas?",
+          "ru": "Ты студент?",
+          "accepted": [
+            "Tu esi studentas?"
+          ],
+          "vocabRefs": [
+            "v.tu",
+            "v.buti",
+            "v.studentas"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u01.l04",
+      "order": 4,
+      "title": "Iš kur tu?",
+      "titleRu": "Откуда ты?",
+      "newVocab": [
+        "p.is_kur_tu",
+        "v.is",
+        "v.lietuva",
+        "v.rusija",
+        "v.lietuvis",
+        "v.lietuve",
+        "v.gyventi",
+        "v.kalbeti",
+        "v.lietuviskai",
+        "v.rusiskai",
+        "v.angliskai",
+        "v.truputi",
+        "v.suprasti",
+        "v.ar",
+        "v.ir",
+        "v.mes",
+        "v.jus"
+      ],
+      "exercises": [
+        {
+          "id": "u01.l04.e01",
+          "type": "match_pairs",
+          "kind": "LT_RU",
+          "pairs": [
+            [
+              "Lietuva",
+              "Литва"
+            ],
+            [
+              "Rusija",
+              "Россия"
+            ],
+            [
+              "lietuvis",
+              "литовец"
+            ],
+            [
+              "lietuvė",
+              "литовка"
+            ],
+            [
+              "iš",
+              "из"
+            ]
+          ],
+          "vocabRefs": [
+            "v.lietuva",
+            "v.rusija",
+            "v.lietuvis",
+            "v.lietuve",
+            "v.is"
+          ]
+        },
+        {
+          "id": "u01.l04.e02",
+          "type": "dialogue_choice",
+          "situation": "MEETING",
+          "context": [
+            {
+              "speaker": "Vaikinas",
+              "lt": "Iš kur tu?",
+              "ru": "Откуда ты?"
+            }
+          ],
+          "options": [
+            {
+              "lt": "Aš iš Rusijos.",
+              "ru": "Я из России.",
+              "correct": true
+            },
+            {
+              "lt": "Aš iš Rusija.",
+              "ru": "Я из Россия.",
+              "correct": false,
+              "why": "После «iš» нужен родительный падеж: iš Rusijos."
+            },
+            {
+              "lt": "Aš esu Rusija.",
+              "ru": "Я — Россия.",
+              "correct": false,
+              "why": "Получилось «я — Россия». Нужно: Aš iš Rusijos."
+            }
+          ],
+          "vocabRefs": [
+            "p.is_kur_tu",
+            "v.is",
+            "v.rusija"
+          ]
+        },
+        {
+          "id": "u01.l04.e03",
+          "type": "cloze",
+          "lt": "Aš lietuvė. Aš iš ___.",
+          "ru": "Я литовка. Я из Литвы.",
+          "accepted": [
+            "Lietuvos"
+          ],
+          "hint": "iš + Kilmininkas",
+          "options": [
+            "Lietuva",
+            "Lietuvos",
+            "Lietuvoje"
+          ],
+          "grammarTag": "GEN.SG",
+          "vocabRefs": [
+            "v.is",
+            "v.lietuva",
+            "v.lietuve"
+          ]
+        },
+        {
+          "id": "u01.l04.e04",
+          "type": "cloze",
+          "lt": "Aš ___ Lietuvoje.",
+          "ru": "Я живу в Литве.",
+          "accepted": [
+            "gyvenu"
+          ],
+          "hint": "aš → -u",
+          "options": [
+            "gyvenu",
+            "gyveni",
+            "gyvena"
+          ],
+          "grammarTag": "PRES.1SG",
+          "vocabRefs": [
+            "v.gyventi",
+            "v.lietuva"
+          ]
+        },
+        {
+          "id": "u01.l04.e05",
+          "type": "match_pairs",
+          "kind": "LT_RU",
+          "pairs": [
+            [
+              "lietuviškai",
+              "по-литовски"
+            ],
+            [
+              "rusiškai",
+              "по-русски"
+            ],
+            [
+              "angliškai",
+              "по-английски"
+            ],
+            [
+              "truputį",
+              "немного"
+            ],
+            [
+              "mes",
+              "мы"
+            ]
+          ],
+          "vocabRefs": [
+            "v.lietuviskai",
+            "v.rusiskai",
+            "v.angliskai",
+            "v.truputi",
+            "v.mes"
+          ]
+        },
+        {
+          "id": "u01.l04.e06",
+          "type": "word_bank",
+          "direction": "RU_LT",
+          "prompt": "Я немного говорю по-литовски.",
+          "answer": [
+            "Aš",
+            "truputį",
+            "kalbu",
+            "lietuviškai"
+          ],
+          "acceptedAlternatives": [
+            [
+              "Aš",
+              "kalbu",
+              "truputį",
+              "lietuviškai"
+            ]
+          ],
+          "distractors": [
+            "kalbi",
+            "rusiškai"
+          ],
+          "vocabRefs": [
+            "v.truputi",
+            "v.kalbeti",
+            "v.lietuviskai"
+          ]
+        },
+        {
+          "id": "u01.l04.e07",
+          "type": "listen",
+          "mode": "type",
+          "lt": "Ar supranti lietuviškai?",
+          "ru": "Ты понимаешь по-литовски?",
+          "accepted": [
+            "Ar supranti lietuviškai?",
+            "Ar tu supranti lietuviškai?"
+          ],
+          "vocabRefs": [
+            "v.ar",
+            "v.suprasti",
+            "v.lietuviskai"
+          ]
+        },
+        {
+          "id": "u01.l04.e08",
+          "type": "translate",
+          "direction": "RU_LT",
+          "prompt": "Я не понимаю по-литовски.",
+          "accepted": [
+            "Aš nesuprantu lietuviškai.",
+            "Nesuprantu lietuviškai."
+          ],
+          "vocabRefs": [
+            "v.suprasti",
+            "v.lietuviskai"
+          ]
+        },
+        {
+          "id": "u01.l04.e09",
+          "type": "dialogue_choice",
+          "situation": "MEETING",
+          "context": [
+            {
+              "speaker": "Moteris",
+              "lt": "Ar jūs kalbate angliškai?",
+              "ru": "Вы говорите по-английски?"
+            }
+          ],
+          "options": [
+            {
+              "lt": "Taip, truputį.",
+              "ru": "Да, немного.",
+              "correct": true
+            },
+            {
+              "lt": "Taip, aš esu angliškai.",
+              "ru": "Да, я есть по-английски.",
+              "correct": false,
+              "why": "Здесь нужен глагол «kalbėti»: «Taip, kalbu» или просто «Taip, truputį»."
+            },
+            {
+              "lt": "Ne, ačiū.",
+              "ru": "Нет, спасибо.",
+              "correct": false,
+              "why": "Так вежливо отказываются от предложения, а здесь вопрос."
+            }
+          ],
+          "vocabRefs": [
+            "v.ar",
+            "v.jus",
+            "v.kalbeti",
+            "v.angliskai",
+            "v.truputi"
+          ]
+        },
+        {
+          "id": "u01.l04.e10",
+          "type": "cloze",
+          "lt": "Mes ___ lietuviškai ir rusiškai.",
+          "ru": "Мы говорим по-литовски и по-русски.",
+          "accepted": [
+            "kalbame"
+          ],
+          "hint": "mes → -ame",
+          "options": [
+            "kalbu",
+            "kalba",
+            "kalbame"
+          ],
+          "grammarTag": "PRES.1PL",
+          "vocabRefs": [
+            "v.mes",
+            "v.kalbeti",
+            "v.ir",
+            "v.lietuviskai",
+            "v.rusiskai"
+          ]
+        },
+        {
+          "id": "u01.l04.e11",
+          "type": "shadowing",
+          "lt": "Jis lietuvis ir gyvena Lietuvoje.",
+          "ru": "Он литовец и живёт в Литве.",
+          "vocabRefs": [
+            "v.lietuvis",
+            "v.ir",
+            "v.gyventi",
+            "v.lietuva"
+          ]
+        },
+        {
+          "id": "u01.l04.e12",
+          "type": "translate",
+          "direction": "RU_LT",
+          "prompt": "Откуда вы?",
+          "accepted": [
+            "Iš kur jūs?",
+            "Iš kur jūs esate?"
+          ],
+          "vocabRefs": [
+            "p.is_kur_tu",
+            "v.jus"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,788 @@
+{
+  "id": "s01",
+  "version": 1,
+  "level": "A1",
+  "title": "Rytinė kava",
+  "titleRu": "Утренний кофе",
+  "requiresUnit": "u02",
+  "lines": [
+    {
+      "id": "s01.l01",
+      "speaker": "Pasakotojas",
+      "lt": "Šiandien šeštadienis.",
+      "ru": "Сегодня суббота.",
+      "tokens": [
+        {
+          "t": "Šiandien",
+          "lemma": "šiandien",
+          "pos": "ADV",
+          "ru": "сегодня"
+        },
+        {
+          "t": "šeštadienis",
+          "lemma": "šeštadienis",
+          "pos": "NOUN",
+          "case": "NOM",
+          "num": "SG",
+          "gender": "M",
+          "ru": "суббота"
+        },
+        {
+          "t": ".",
+          "pos": "PUNCT"
+        }
+      ]
+    },
+    {
+      "id": "s01.l02",
+      "speaker": "Pasakotojas",
+      "lt": "Rūta eina į kavinę.",
+      "ru": "Рута идёт в кафе.",
+      "tokens": [
+        {
+          "t": "Rūta",
+          "lemma": "Rūta",
+          "pos": "NOUN",
+          "case": "NOM",
+          "num": "SG",
+          "gender": "F",
+          "ru": "Рута (имя)"
+        },
+        {
+          "t": "eina",
+          "lemma": "eiti",
+          "pos": "VERB",
+          "tense": "PRES",
+          "person": "3",
+          "ru": "идёт",
+          "vocabRef": "v.eiti"
+        },
+        {
+          "t": "į",
+          "lemma": "į",
+          "pos": "PREP",
+          "ru": "в (куда?)"
+        },
+        {
+          "t": "kavinę",
+          "lemma": "kavinė",
+          "pos": "NOUN",
+          "case": "ACC",
+          "num": "SG",
+          "gender": "F",
+          "ru": "кафе",
+          "vocabRef": "v.kavine"
+        },
+        {
+          "t": ".",
+          "pos": "PUNCT"
+        }
+      ]
+    },
+    {
+      "id": "s01.l03",
+      "speaker": "Pasakotojas",
+      "lt": "Kavinė yra netoli namų.",
+      "ru": "Кафе недалеко от дома.",
+      "tokens": [
+        {
+          "t": "Kavinė",
+          "lemma": "kavinė",
+          "pos": "NOUN",
+          "case": "NOM",
+          "num": "SG",
+          "gender": "F",
+          "ru": "кафе",
+          "vocabRef": "v.kavine"
+        },
+        {
+          "t": "yra",
+          "lemma": "būti",
+          "pos": "VERB",
+          "tense": "PRES",
+          "person": "3",
+          "ru": "находится",
+          "vocabRef": "v.buti"
+        },
+        {
+          "t": "netoli",
+          "lemma": "netoli",
+          "pos": "PREP",
+          "ru": "недалеко от",
+          "vocabRef": "v.netoli"
+        },
+        {
+          "t": "namų",
+          "lemma": "namai",
+          "pos": "NOUN",
+          "case": "GEN",
+          "num": "PL",
+          "gender": "M",
+          "ru": "дом",
+          "vocabRef": "v.namai"
+        },
+        {
+          "t": ".",
+          "pos": "PUNCT"
+        }
+      ]
+    },
+    {
+      "id": "s01.l04",
+      "speaker": "Padavėja",
+      "lt": "Labas rytas! Ko norėtumėte?",
+      "ru": "Доброе утро! Что желаете?",
+      "tokens": [
+        {
+          "t": "Labas",
+          "lemma": "labas",
+          "pos": "ADJ",
+          "case": "NOM",
+          "num": "SG",
+          "gender": "M",
+          "ru": "доброе"
+        },
+        {
+          "t": "rytas",
+          "lemma": "rytas",
+          "pos": "NOUN",
+          "case": "NOM",
+          "num": "SG",
+          "gender": "M",
+          "ru": "утро"
+        },
+        {
+          "t": "!",
+          "pos": "PUNCT"
+        },
+        {
+          "t": "Ko",
+          "lemma": "kas",
+          "pos": "PRON",
+          "case": "GEN",
+          "ru": "что (чего)"
+        },
+        {
+          "t": "norėtumėte",
+          "lemma": "norėti",
+          "pos": "VERB",
+          "mood": "COND",
+          "person": "2",
+          "num": "PL",
+          "ru": "хотели бы (Вы)",
+          "vocabRef": "v.noreti"
+        },
+        {
+          "t": "?",
+          "pos": "PUNCT"
+        }
+      ]
+    },
+    {
+      "id": "s01.l05",
+      "speaker": "Rūta",
+      "lt": "Labas rytas! Vieną kavą su pienu, prašom.",
+      "ru": "Доброе утро! Один кофе с молоком, пожалуйста.",
+      "tokens": [
+        {
+          "t": "Labas",
+          "lemma": "labas",
+          "pos": "ADJ",
+          "case": "NOM",
+          "num": "SG",
+          "gender": "M",
+          "ru": "доброе"
+        },
+        {
+          "t": "rytas",
+          "lemma": "rytas",
+          "pos": "NOUN",
+          "case": "NOM",
+          "num": "SG",
+          "gender": "M",
+          "ru": "утро"
+        },
+        {
+          "t": "!",
+          "pos": "PUNCT"
+        },
+        {
+          "t": "Vieną",
+          "lemma": "vienas",
+          "pos": "NUM",
+          "case": "ACC",
+          "num": "SG",
+          "gender": "F",
+          "ru": "один",
+          "vocabRef": "v.vienas"
+        },
+        {
+          "t": "kavą",
+          "lemma": "kava",
+          "pos": "NOUN",
+          "case": "ACC",
+          "num": "SG",
+          "gender": "F",
+          "ru": "кофе",
+          "vocabRef": "v.kava"
+        },
+        {
+          "t": "su",
+          "lemma": "su",
+          "pos": "PREP",
+          "ru": "с",
+          "vocabRef": "v.su"
+        },
+        {
+          "t": "pienu",
+          "lemma": "pienas",
+          "pos": "NOUN",
+          "case": "INS",
+          "num": "SG",
+          "gender": "M",
+          "ru": "молоком",
+          "vocabRef": "v.pienas"
+        },
+        {
+          "t": ",",
+          "pos": "PUNCT"
+        },
+        {
+          "t": "prašom",
+          "lemma": "prašom",
+          "pos": "PART",
+          "ru": "пожалуйста"
+        },
+        {
+          "t": ".",
+          "pos": "PUNCT"
+        }
+      ]
+    },
+    {
+      "id": "s01.l06",
+      "speaker": "Padavėja",
+      "lt": "Gal norite ir kruasano?",
+      "ru": "Может, хотите ещё и круассан?",
+      "tokens": [
+        {
+          "t": "Gal",
+          "lemma": "gal",
+          "pos": "PART",
+          "ru": "может быть"
+        },
+        {
+          "t": "norite",
+          "lemma": "norėti",
+          "pos": "VERB",
+          "tense": "PRES",
+          "person": "2",
+          "num": "PL",
+          "ru": "хотите",
+          "vocabRef": "v.noreti"
+        },
+        {
+          "t": "ir",
+          "lemma": "ir",
+          "pos": "CONJ",
+          "ru": "и (ещё)",
+          "vocabRef": "v.ir"
+        },
+        {
+          "t": "kruasano",
+          "lemma": "kruasanas",
+          "pos": "NOUN",
+          "case": "GEN",
+          "num": "SG",
+          "gender": "M",
+          "ru": "круассан(а)"
+        },
+        {
+          "t": "?",
+          "pos": "PUNCT"
+        }
+      ]
+    },
+    {
+      "id": "s01.l07",
+      "speaker": "Rūta",
+      "lt": "Taip, vieną kruasaną. Ačiū!",
+      "ru": "Да, один круассан. Спасибо!",
+      "tokens": [
+        {
+          "t": "Taip",
+          "lemma": "taip",
+          "pos": "PART",
+          "ru": "да",
+          "vocabRef": "v.taip"
+        },
+        {
+          "t": ",",
+          "pos": "PUNCT"
+        },
+        {
+          "t": "vieną",
+          "lemma": "vienas",
+          "pos": "NUM",
+          "case": "ACC",
+          "num": "SG",
+          "gender": "M",
+          "ru": "один",
+          "vocabRef": "v.vienas"
+        },
+        {
+          "t": "kruasaną",
+          "lemma": "kruasanas",
+          "pos": "NOUN",
+          "case": "ACC",
+          "num": "SG",
+          "gender": "M",
+          "ru": "круассан"
+        },
+        {
+          "t": ".",
+          "pos": "PUNCT"
+        },
+        {
+          "t": "Ačiū",
+          "lemma": "ačiū",
+          "pos": "INTJ",
+          "ru": "спасибо",
+          "vocabRef": "v.aciu"
+        },
+        {
+          "t": "!",
+          "pos": "PUNCT"
+        }
+      ]
+    },
+    {
+      "id": "s01.l08",
+      "speaker": "Padavėja",
+      "lt": "Gersite čia ar išsinešite?",
+      "ru": "Будете пить здесь или возьмёте с собой?",
+      "tokens": [
+        {
+          "t": "Gersite",
+          "lemma": "gerti",
+          "pos": "VERB",
+          "tense": "FUT",
+          "person": "2",
+          "num": "PL",
+          "ru": "будете пить",
+          "vocabRef": "v.gerti"
+        },
+        {
+          "t": "čia",
+          "lemma": "čia",
+          "pos": "ADV",
+          "ru": "здесь",
+          "vocabRef": "v.cia"
+        },
+        {
+          "t": "ar",
+          "lemma": "ar",
+          "pos": "CONJ",
+          "ru": "или",
+          "vocabRef": "v.ar"
+        },
+        {
+          "t": "išsinešite",
+          "lemma": "išsinešti",
+          "pos": "VERB",
+          "tense": "FUT",
+          "person": "2",
+          "num": "PL",
+          "ru": "возьмёте с собой"
+        },
+        {
+          "t": "?",
+          "pos": "PUNCT"
+        }
+      ]
+    },
+    {
+      "id": "s01.l09",
+      "speaker": "Rūta",
+      "lt": "Čia, prie lango.",
+      "ru": "Здесь, у окна.",
+      "tokens": [
+        {
+          "t": "Čia",
+          "lemma": "čia",
+          "pos": "ADV",
+          "ru": "здесь",
+          "vocabRef": "v.cia"
+        },
+        {
+          "t": ",",
+          "pos": "PUNCT"
+        },
+        {
+          "t": "prie",
+          "lemma": "prie",
+          "pos": "PREP",
+          "ru": "у, возле",
+          "vocabRef": "v.prie"
+        },
+        {
+          "t": "lango",
+          "lemma": "langas",
+          "pos": "NOUN",
+          "case": "GEN",
+          "num": "SG",
+          "gender": "M",
+          "ru": "окна"
+        },
+        {
+          "t": ".",
+          "pos": "PUNCT"
+        }
+      ]
+    },
+    {
+      "id": "s01.l10",
+      "speaker": "Pasakotojas",
+      "lt": "Rūta sėdi prie lango ir geria kavą.",
+      "ru": "Рута сидит у окна и пьёт кофе.",
+      "tokens": [
+        {
+          "t": "Rūta",
+          "lemma": "Rūta",
+          "pos": "NOUN",
+          "case": "NOM",
+          "num": "SG",
+          "gender": "F",
+          "ru": "Рута (имя)"
+        },
+        {
+          "t": "sėdi",
+          "lemma": "sėdėti",
+          "pos": "VERB",
+          "tense": "PRES",
+          "person": "3",
+          "ru": "сидит"
+        },
+        {
+          "t": "prie",
+          "lemma": "prie",
+          "pos": "PREP",
+          "ru": "у, возле",
+          "vocabRef": "v.prie"
+        },
+        {
+          "t": "lango",
+          "lemma": "langas",
+          "pos": "NOUN",
+          "case": "GEN",
+          "num": "SG",
+          "gender": "M",
+          "ru": "окна"
+        },
+        {
+          "t": "ir",
+          "lemma": "ir",
+          "pos": "CONJ",
+          "ru": "и",
+          "vocabRef": "v.ir"
+        },
+        {
+          "t": "geria",
+          "lemma": "gerti",
+          "pos": "VERB",
+          "tense": "PRES",
+          "person": "3",
+          "ru": "пьёт",
+          "vocabRef": "v.gerti"
+        },
+        {
+          "t": "kavą",
+          "lemma": "kava",
+          "pos": "NOUN",
+          "case": "ACC",
+          "num": "SG",
+          "gender": "F",
+          "ru": "кофе",
+          "vocabRef": "v.kava"
+        },
+        {
+          "t": ".",
+          "pos": "PUNCT"
+        }
+      ]
+    },
+    {
+      "id": "s01.l11",
+      "speaker": "Pasakotojas",
+      "lt": "Kava labai skani.",
+      "ru": "Кофе очень вкусный.",
+      "tokens": [
+        {
+          "t": "Kava",
+          "lemma": "kava",
+          "pos": "NOUN",
+          "case": "NOM",
+          "num": "SG",
+          "gender": "F",
+          "ru": "кофе",
+          "vocabRef": "v.kava"
+        },
+        {
+          "t": "labai",
+          "lemma": "labai",
+          "pos": "ADV",
+          "ru": "очень",
+          "vocabRef": "v.labai"
+        },
+        {
+          "t": "skani",
+          "lemma": "skanus",
+          "pos": "ADJ",
+          "case": "NOM",
+          "num": "SG",
+          "gender": "F",
+          "ru": "вкусный",
+          "vocabRef": "v.skanus"
+        },
+        {
+          "t": ".",
+          "pos": "PUNCT"
+        }
+      ]
+    },
+    {
+      "id": "s01.l12",
+      "speaker": "Rūta",
+      "lt": "Atsiprašau, kiek kainuoja?",
+      "ru": "Извините, сколько стоит?",
+      "tokens": [
+        {
+          "t": "Atsiprašau",
+          "lemma": "atsiprašyti",
+          "pos": "VERB",
+          "tense": "PRES",
+          "person": "1",
+          "num": "SG",
+          "ru": "извините (букв. извиняюсь)"
+        },
+        {
+          "t": ",",
+          "pos": "PUNCT"
+        },
+        {
+          "t": "kiek",
+          "lemma": "kiek",
+          "pos": "ADV",
+          "ru": "сколько",
+          "vocabRef": "v.kiek"
+        },
+        {
+          "t": "kainuoja",
+          "lemma": "kainuoti",
+          "pos": "VERB",
+          "tense": "PRES",
+          "person": "3",
+          "ru": "стоит",
+          "vocabRef": "v.kainuoti"
+        },
+        {
+          "t": "?",
+          "pos": "PUNCT"
+        }
+      ]
+    },
+    {
+      "id": "s01.l13",
+      "speaker": "Padavėja",
+      "lt": "Penkis eurus.",
+      "ru": "Пять евро.",
+      "tokens": [
+        {
+          "t": "Penkis",
+          "lemma": "penki",
+          "pos": "NUM",
+          "case": "ACC",
+          "num": "PL",
+          "gender": "M",
+          "ru": "пять",
+          "vocabRef": "v.penki"
+        },
+        {
+          "t": "eurus",
+          "lemma": "euras",
+          "pos": "NOUN",
+          "case": "ACC",
+          "num": "PL",
+          "gender": "M",
+          "ru": "евро",
+          "vocabRef": "v.euras"
+        },
+        {
+          "t": ".",
+          "pos": "PUNCT"
+        }
+      ]
+    },
+    {
+      "id": "s01.l14",
+      "speaker": "Rūta",
+      "lt": "Ar galiu mokėti kortele?",
+      "ru": "Можно заплатить картой?",
+      "tokens": [
+        {
+          "t": "Ar",
+          "lemma": "ar",
+          "pos": "PART",
+          "ru": "ли (вопрос)",
+          "vocabRef": "v.ar"
+        },
+        {
+          "t": "galiu",
+          "lemma": "galėti",
+          "pos": "VERB",
+          "tense": "PRES",
+          "person": "1",
+          "num": "SG",
+          "ru": "могу"
+        },
+        {
+          "t": "mokėti",
+          "lemma": "mokėti",
+          "pos": "VERB",
+          "ru": "платить",
+          "vocabRef": "v.moketi"
+        },
+        {
+          "t": "kortele",
+          "lemma": "kortelė",
+          "pos": "NOUN",
+          "case": "INS",
+          "num": "SG",
+          "gender": "F",
+          "ru": "картой",
+          "vocabRef": "v.kortele"
+        },
+        {
+          "t": "?",
+          "pos": "PUNCT"
+        }
+      ]
+    },
+    {
+      "id": "s01.l15",
+      "speaker": "Padavėja",
+      "lt": "Žinoma. Ačiū ir geros dienos!",
+      "ru": "Конечно. Спасибо и хорошего дня!",
+      "tokens": [
+        {
+          "t": "Žinoma",
+          "lemma": "žinoma",
+          "pos": "PART",
+          "ru": "конечно"
+        },
+        {
+          "t": ".",
+          "pos": "PUNCT"
+        },
+        {
+          "t": "Ačiū",
+          "lemma": "ačiū",
+          "pos": "INTJ",
+          "ru": "спасибо",
+          "vocabRef": "v.aciu"
+        },
+        {
+          "t": "ir",
+          "lemma": "ir",
+          "pos": "CONJ",
+          "ru": "и",
+          "vocabRef": "v.ir"
+        },
+        {
+          "t": "geros",
+          "lemma": "geras",
+          "pos": "ADJ",
+          "case": "GEN",
+          "num": "SG",
+          "gender": "F",
+          "ru": "хорошего"
+        },
+        {
+          "t": "dienos",
+          "lemma": "diena",
+          "pos": "NOUN",
+          "case": "GEN",
+          "num": "SG",
+          "gender": "F",
+          "ru": "дня"
+        },
+        {
+          "t": "!",
+          "pos": "PUNCT"
+        }
+      ]
+    },
+    {
+      "id": "s01.l16",
+      "speaker": "Rūta",
+      "lt": "Ačiū, iki!",
+      "ru": "Спасибо, пока!",
+      "tokens": [
+        {
+          "t": "Ačiū",
+          "lemma": "ačiū",
+          "pos": "INTJ",
+          "ru": "спасибо",
+          "vocabRef": "v.aciu"
+        },
+        {
+          "t": ",",
+          "pos": "PUNCT"
+        },
+        {
+          "t": "iki",
+          "lemma": "iki",
+          "pos": "INTJ",
+          "ru": "пока",
+          "vocabRef": "v.iki"
+        },
+        {
+          "t": "!",
+          "pos": "PUNCT"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "s01.q1",
+      "ru": "Куда идёт Рута?",
+      "options": [
+        "В магазин",
+        "В кафе",
+        "На рынок"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "s01.q2",
+      "ru": "Что заказывает Рута?",
+      "options": [
+        "Чай и торт",
+        "Кофе с молоком и круассан",
+        "Стакан воды"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "s01.q3",
+      "ru": "Как Рута платит?",
+      "options": [
+        "Наличными",
+        "Картой",
+        "Не платит"
+      ],
+      "correctIndex": 1
+    }
+  ]
+}

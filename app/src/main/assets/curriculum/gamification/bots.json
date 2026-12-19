@@ -1,0 +1,468 @@
+{
+  "version": 1,
+  "namePool": [
+    {
+      "id": "b.jonas",
+      "name": "Jonas",
+      "avatar": "bear"
+    },
+    {
+      "id": "b.ruta",
+      "name": "Rūta",
+      "avatar": "stork"
+    },
+    {
+      "id": "b.mantas",
+      "name": "Mantas",
+      "avatar": "lynx"
+    },
+    {
+      "id": "b.gintare",
+      "name": "Gintarė",
+      "avatar": "fox"
+    },
+    {
+      "id": "b.lukas",
+      "name": "Lukas",
+      "avatar": "wolf"
+    },
+    {
+      "id": "b.egle",
+      "name": "Eglė",
+      "avatar": "owl"
+    },
+    {
+      "id": "b.tomas",
+      "name": "Tomas",
+      "avatar": "hedgehog"
+    },
+    {
+      "id": "b.aiste",
+      "name": "Aistė",
+      "avatar": "deer"
+    },
+    {
+      "id": "b.paulius",
+      "name": "Paulius",
+      "avatar": "boar"
+    },
+    {
+      "id": "b.ieva",
+      "name": "Ieva",
+      "avatar": "beaver"
+    },
+    {
+      "id": "b.darius",
+      "name": "Darius",
+      "avatar": "hare"
+    },
+    {
+      "id": "b.agne",
+      "name": "Agnė",
+      "avatar": "squirrel"
+    },
+    {
+      "id": "b.karolis",
+      "name": "Karolis",
+      "avatar": "eagle"
+    },
+    {
+      "id": "b.simona",
+      "name": "Simona",
+      "avatar": "swan"
+    },
+    {
+      "id": "b.domantas",
+      "name": "Domantas",
+      "avatar": "elk"
+    },
+    {
+      "id": "b.austeja",
+      "name": "Austėja",
+      "avatar": "otter"
+    },
+    {
+      "id": "b.giedrius",
+      "name": "Giedrius",
+      "avatar": "badger"
+    },
+    {
+      "id": "b.laura",
+      "name": "Laura",
+      "avatar": "crane"
+    },
+    {
+      "id": "b.vytautas",
+      "name": "Vytautas",
+      "avatar": "heron"
+    },
+    {
+      "id": "b.ugne",
+      "name": "Ugnė",
+      "avatar": "cat"
+    },
+    {
+      "id": "b.andrius",
+      "name": "Andrius",
+      "avatar": "bear"
+    },
+    {
+      "id": "b.kotryna",
+      "name": "Kotryna",
+      "avatar": "stork"
+    },
+    {
+      "id": "b.matas",
+      "name": "Matas",
+      "avatar": "lynx"
+    },
+    {
+      "id": "b.gabija",
+      "name": "Gabija",
+      "avatar": "fox"
+    },
+    {
+      "id": "b.rokas",
+      "name": "Rokas",
+      "avatar": "wolf"
+    },
+    {
+      "id": "b.milda",
+      "name": "Milda",
+      "avatar": "owl"
+    },
+    {
+      "id": "b.justinas",
+      "name": "Justinas",
+      "avatar": "hedgehog"
+    },
+    {
+      "id": "b.indre",
+      "name": "Indrė",
+      "avatar": "deer"
+    },
+    {
+      "id": "b.zygimantas",
+      "name": "Žygimantas",
+      "avatar": "boar"
+    },
+    {
+      "id": "b.vilte",
+      "name": "Viltė",
+      "avatar": "beaver"
+    },
+    {
+      "id": "b.sarunas",
+      "name": "Šarūnas",
+      "avatar": "hare"
+    },
+    {
+      "id": "b.monika",
+      "name": "Monika",
+      "avatar": "squirrel"
+    },
+    {
+      "id": "b.marius",
+      "name": "Marius",
+      "avatar": "eagle"
+    },
+    {
+      "id": "b.goda",
+      "name": "Goda",
+      "avatar": "swan"
+    },
+    {
+      "id": "b.anna",
+      "name": "Anna",
+      "avatar": "elk"
+    },
+    {
+      "id": "b.mark",
+      "name": "Mark",
+      "avatar": "otter"
+    },
+    {
+      "id": "b.olga",
+      "name": "Olga",
+      "avatar": "badger"
+    },
+    {
+      "id": "b.dmitrij",
+      "name": "Dmitrij",
+      "avatar": "crane"
+    },
+    {
+      "id": "b.sofia",
+      "name": "Sofia",
+      "avatar": "heron"
+    },
+    {
+      "id": "b.pavel",
+      "name": "Pavel",
+      "avatar": "cat"
+    },
+    {
+      "id": "b.emma",
+      "name": "Emma",
+      "avatar": "bear"
+    },
+    {
+      "id": "b.nikita",
+      "name": "Nikita",
+      "avatar": "stork"
+    },
+    {
+      "id": "b.marta",
+      "name": "Marta",
+      "avatar": "lynx"
+    },
+    {
+      "id": "b.oleg",
+      "name": "Oleg",
+      "avatar": "fox"
+    },
+    {
+      "id": "b.hanna",
+      "name": "Hanna",
+      "avatar": "wolf"
+    },
+    {
+      "id": "b.igor",
+      "name": "Igor",
+      "avatar": "owl"
+    },
+    {
+      "id": "b.julia",
+      "name": "Julia",
+      "avatar": "hedgehog"
+    },
+    {
+      "id": "b.leon",
+      "name": "Leon",
+      "avatar": "deer"
+    }
+  ],
+  "archetypes": {
+    "SPRINTER": {
+      "hourWeights": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0.3,
+        0.9,
+        1,
+        0.8,
+        0.5,
+        0.4,
+        0.4,
+        0.3,
+        0.3,
+        0.3,
+        0.3,
+        0.3,
+        0.4,
+        0.4,
+        0.3,
+        0.2,
+        0.1,
+        0
+      ],
+      "weekdayFactor": [
+        1.8,
+        1.5,
+        1.1,
+        0.8,
+        0.6,
+        0.5,
+        0.4
+      ],
+      "sessionXp": [
+        10,
+        15,
+        20
+      ]
+    },
+    "STEADY": {
+      "hourWeights": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0.2,
+        0.4,
+        0.5,
+        0.5,
+        0.5,
+        0.6,
+        0.7,
+        0.6,
+        0.5,
+        0.5,
+        0.5,
+        0.6,
+        0.7,
+        0.7,
+        0.6,
+        0.4,
+        0.2,
+        0.1
+      ],
+      "weekdayFactor": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "dailyXpClamp": [
+        40,
+        80
+      ],
+      "sessionXp": [
+        10,
+        15
+      ]
+    },
+    "NIGHT_OWL": {
+      "hourWeights": [
+        0.5,
+        0.3,
+        0.1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0.1,
+        0.1,
+        0.1,
+        0.2,
+        0.2,
+        0.2,
+        0.2,
+        0.3,
+        0.4,
+        0.6,
+        0.8,
+        1,
+        1,
+        0.9,
+        0.7
+      ],
+      "weekdayFactor": [
+        1,
+        1,
+        1,
+        1,
+        1.1,
+        1.2,
+        1
+      ],
+      "sessionXp": [
+        10,
+        15,
+        20
+      ]
+    },
+    "WEEKEND_WARRIOR": {
+      "hourWeights": [
+        0.1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0.1,
+        0.2,
+        0.4,
+        0.7,
+        0.9,
+        1,
+        1,
+        0.9,
+        0.8,
+        0.8,
+        0.8,
+        0.8,
+        0.7,
+        0.7,
+        0.6,
+        0.4,
+        0.2,
+        0.1
+      ],
+      "weekdayFactor": [
+        0.4,
+        0.4,
+        0.5,
+        0.6,
+        1.4,
+        2.2,
+        2.0
+      ],
+      "sessionXp": [
+        15,
+        20,
+        25
+      ]
+    },
+    "RIVAL": {
+      "hourWeights": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0.2,
+        0.5,
+        0.6,
+        0.5,
+        0.4,
+        0.5,
+        0.6,
+        0.5,
+        0.4,
+        0.4,
+        0.5,
+        0.6,
+        0.8,
+        0.9,
+        0.8,
+        0.5,
+        0.3,
+        0.1
+      ],
+      "weekdayFactor": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "followPlayer": true,
+      "sessionXp": [
+        10,
+        15,
+        20
+      ]
+    }
+  },
+  "groupComposition": {
+    "SPRINTER": 3,
+    "STEADY": 5,
+    "NIGHT_OWL": 3,
+    "WEEKEND_WARRIOR": 3,
+    "RIVAL": 1
+  }
+}

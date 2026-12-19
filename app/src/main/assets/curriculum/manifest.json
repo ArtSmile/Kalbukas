@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 2,
+  "modules": [
+    {
+      "id": "u01",
+      "file": "units/u01.json",
+      "version": 1,
+      "sha256": "9d5b5c933a3c1db1ba7753883f56e8feb06ed0642d0b17a4f226d9b928addda6"
+    },
+    {
+      "id": "u02",
+      "file": "units/u02.json",
+      "version": 2,
+      "sha256": "0c89177e1012374c94a06bd282fb36b6d781e5d317ae558ca31e29059fb60262"
+    },
+    {
+      "id": "u03",
+      "file": "units/u03.json",
+      "version": 1,
+      "sha256": "c7154e2df3c1d92e66573c34e7ca6e6a2a6c2c7a05f2ea7beddb9e4dfae0a3b0"
+    }
+  ],
+  "stories": [
+    {
+      "id": "s01",
+      "file": "stories/s01.json",
+      "version": 1,
+      "sha256": "694d2c00336d95d91ef8c61e69cd3792c564783e48b4fca82dc612e7f195d437"
+    },
+    {
+      "id": "s02",
+      "file": "stories/s02.json",
+      "version": 1,
+      "sha256": "846053a73785ca2745cfac2dedddb5ba230fc4a5b6f45cd16d2743b802987fb7"
+    },
+    {
+      "id": "s03",
+      "file": "stories/s03.json",
+      "version": 1,
+      "sha256": "c82ebb34ace601e0d6c106d108e0acb5a59479fdd15ae40d3ead825aec239a2c"
+    }
+  ],
+  "grammar": [
+    {
+      "id": "cases",
+      "file": "grammar/cases.json",
+      "version": 1,
+      "sha256": "e5cc4c5bacd764ac857405874ff7335cec418156c1c32f076be693bd2e01c929"
+    },
+    {
+      "id": "case_drills",
+      "file": "grammar/case_drills.json",
+      "version": 1,
+      "sha256": "366236f812328f8af7605eec8b8bed4f66f1a5c3177c1b5a1f070b110ded58ed"
+    }
+  ],
+  "gamification": [
+    {
+      "id": "bots",
+      "file": "gamification/bots.json",
+      "version": 1,
+      "sha256": "ec5501568706ecb5c58c4b151eb077848e84d89ee2b3207887450954375124c6"
+    },
+    {
+      "id": "leagues",
+      "file": "gamification/leagues.json",
+      "version": 1,
+      "sha256": "083a90094f2e52584bcec27dc7de474de87c684b5d9aff98ec4bb20c865bfd03"
+    },
+    {
+      "id": "achievements",
+      "file": "gamification/achievements.json",
+      "version": 1,
+      "sha256": "2c566cb36ab88484874c2cf107548bd78ce0a1dd052332bb439138b6d0a97931"
+    },
+    {
+      "id": "quests",
+      "file": "gamification/quests.json",
+      "version": 1,
+      "sha256": "fa6ccd2186aecdb18adb9eb26da6933920c0b42e50ffa605874e673a50105ff8"
+    },
+    {
+      "id": "shop",
+      "file": "gamification/shop.json",
+      "version": 1,
+      "sha256": "a95e7d967fa58d6c814aff26fc2c24da56bbd6e09975091f9bf507b6048069cc"
+    }
+  ]
+}

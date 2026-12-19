@@ -1,0 +1,59 @@
+package app.kalbukas.ui.theme
+
+import androidx.compose.runtime.Immutable
+import androidx.compose.runtime.staticCompositionLocalOf
+import androidx.compose.ui.graphics.Color
+import app.kalbukas.domain.model.GrammaticalCase
+
+/** Colors outside the Material scheme: answer feedback and the seven case colors (SPEC.md §3.1). */
+@Immutable
+data class KalbukasColors(
+    val success: Color,
+    val onSuccess: Color,
+    val streak: Color,
+    val gintarai: Color,
+    val lockedNode: Color,
+    private val cases: Map<GrammaticalCase, Color>,
+) {
+    fun case(case: GrammaticalCase): Color = cases.getValue(case)
+}
+
+internal val LightKalbukasColors =
+    KalbukasColors(
+        success = Palette.Success,
+        onSuccess = Color.White,
+        streak = Color(0xFFE0661B),
+        gintarai = Palette.Amber,
+        lockedNode = Color(0xFFD9D1C2),
+        cases =
+            mapOf(
+                GrammaticalCase.NOMINATIVE to Color(0xFF3B6EA8),
+                GrammaticalCase.GENITIVE to Color(0xFF8E5BB5),
+                GrammaticalCase.DATIVE to Color(0xFF2E8B7A),
+                GrammaticalCase.ACCUSATIVE to Color(0xFFC0532B),
+                GrammaticalCase.INSTRUMENTAL to Color(0xFFA3772A),
+                GrammaticalCase.LOCATIVE to Color(0xFF3F7D3A),
+                GrammaticalCase.VOCATIVE to Color(0xFFB23A5E),
+            ),
+    )
+
+internal val DarkKalbukasColors =
+    KalbukasColors(
+        success = Palette.SuccessDark,
+        onSuccess = Color(0xFF003919),
+        streak = Color(0xFFFF9A52),
+        gintarai = Palette.AmberLight,
+        lockedNode = Color(0xFF3C454B),
+        cases =
+            mapOf(
+                GrammaticalCase.NOMINATIVE to Color(0xFF8DB4E2),
+                GrammaticalCase.GENITIVE to Color(0xFFC9A6E6),
+                GrammaticalCase.DATIVE to Color(0xFF7FD1C1),
+                GrammaticalCase.ACCUSATIVE to Color(0xFFF0A07F),
+                GrammaticalCase.INSTRUMENTAL to Color(0xFFE4C07A),
+                GrammaticalCase.LOCATIVE to Color(0xFF94CE8D),
+                GrammaticalCase.VOCATIVE to Color(0xFFEE93B0),
+            ),
+    )
+
+val LocalKalbukasColors = staticCompositionLocalOf { LightKalbukasColors }

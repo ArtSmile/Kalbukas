@@ -1,0 +1,114 @@
+package app.kalbukas.di
+
+import android.content.Context
+import androidx.datastore.core.DataStore
+import androidx.datastore.preferences.core.PreferenceDataStoreFactory
+import androidx.datastore.preferences.core.Preferences
+import androidx.datastore.preferences.preferencesDataStoreFile
+import androidx.room.Room
+import app.kalbukas.data.content.AndroidAssetSource
+import app.kalbukas.data.content.AssetSource
+import app.kalbukas.data.content.ContentImporter
+import app.kalbukas.data.db.KalbukasDatabase
+import app.kalbukas.data.db.dao.ContentDao
+import app.kalbukas.data.db.dao.FsrsDao
+import app.kalbukas.data.db.dao.GamificationDao
+import app.kalbukas.data.db.dao.LeagueDao
+import app.kalbukas.data.db.dao.LessonProgressDao
+import app.kalbukas.data.db.dao.MistakeDao
+import app.kalbukas.data.db.dao.WalletDao
+import app.kalbukas.data.db.dao.XpDao
+import app.kalbukas.data.prefs.SettingsStore
+import app.kalbukas.data.prefs.StreakStore
+import app.kalbukas.data.repository.CurriculumRepositoryImpl
+import app.kalbukas.data.repository.ProgressRepositoryImpl
+import app.kalbukas.domain.repository.ContentSync
+import app.kalbukas.domain.repository.CurriculumRepository
+import app.kalbukas.domain.repository.ProgressRepository
+import app.kalbukas.domain.repository.SettingsRepository
+import app.kalbukas.domain.repository.StreakRepository
+import dagger.Binds
+import dagger.Module
+import dagger.Provides
+import dagger.hilt.InstallIn
+import dagger.hilt.android.qualifiers.ApplicationContext
+import dagger.hilt.components.SingletonComponent
+import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.Dispatchers
+import java.time.Clock
+import javax.inject.Singleton
+
+@Module
+@InstallIn(SingletonComponent::class)
+object AppModule {
+    @Provides
+    @Singleton
+    fun clock(): Clock = Clock.systemDefaultZone()
+
+    @Provides
+    @IoDispatcher
+    fun ioDispatcher(): CoroutineDispatcher = Dispatchers.IO
+
+    @Provides
+    @Singleton
+    fun assetSource(
+        @ApplicationContext context: Context,
+    ): AssetSource = AndroidAssetSource(context.assets)
+
+    @Provides
+    @Singleton
+    fun database(
+        @ApplicationContext context: Context,
+    ): KalbukasDatabase =
+        Room.databaseBuilder(context, KalbukasDatabase::class.java, KalbukasDatabase.NAME).build()
+
+    @Provides fun contentDao(db: KalbukasDatabase): ContentDao = db.contentDao()
+
+    @Provides fun lessonProgressDao(db: KalbukasDatabase): LessonProgressDao = db.lessonProgressDao()
+
+    @Provides fun fsrsDao(db: KalbukasDatabase): FsrsDao = db.fsrsDao()
+
+    @Provides fun mistakeDao(db: KalbukasDatabase): MistakeDao = db.mistakeDao()
+
+    @Provides fun xpDao(db: KalbukasDatabase): XpDao = db.xpDao()
+
+    @Provides fun walletDao(db: KalbukasDatabase): WalletDao = db.walletDao()
+
+    @Provides fun leagueDao(db: KalbukasDatabase): LeagueDao = db.leagueDao()
+
+    @Provides fun gamificationDao(db: KalbukasDatabase): GamificationDao = db.gamificationDao()
+
+    @Provides
+    @Singleton
+    @SettingsPrefs
+    fun settingsPrefs(
+        @ApplicationContext context: Context,
+    ): DataStore<Preferences> =
+        PreferenceDataStoreFactory.create { context.preferencesDataStoreFile("settings") }
+
+    @Provides
+    @Singleton
+    @StreakPrefs
+    fun streakPrefs(
+        @ApplicationContext context: Context,
+    ): DataStore<Preferences> =
+        PreferenceDataStoreFactory.create { context.preferencesDataStoreFile("streak") }
+}
+
+@Module
+@InstallIn(SingletonComponent::class)
+abstract class BindingsModule {
+    @Binds abstract fun contentSync(impl: ContentImporter): ContentSync
+
+    @Binds abstract fun curriculum(impl: CurriculumRepositoryImpl): CurriculumRepository
+
+    @Binds abstract fun progress(impl: ProgressRepositoryImpl): ProgressRepository
+
+    @Binds
+    @Singleton
+    abstract fun settings(impl: SettingsStore): SettingsRepository
+
+    @Binds
+    @Singleton
+    abstract fun streak(impl: StreakStore): StreakRepository
+}

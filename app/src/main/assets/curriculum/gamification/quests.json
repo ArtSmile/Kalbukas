@@ -1,0 +1,96 @@
+{
+  "version": 1,
+  "templates": [
+    {
+      "id": "q.xp",
+      "difficulty": "EASY",
+      "metric": "XP_TODAY",
+      "targets": [
+        30,
+        60,
+        90
+      ],
+      "textRu": "Набери {n} XP"
+    },
+    {
+      "id": "q.story",
+      "difficulty": "EASY",
+      "metric": "STORIES_COMPLETED",
+      "targets": [
+        1
+      ],
+      "textRu": "Прочитай мини-историю"
+    },
+    {
+      "id": "q.lessons",
+      "difficulty": "EASY",
+      "metric": "LESSONS_COMPLETED",
+      "targets": [
+        1,
+        2
+      ],
+      "textRu": "Пройди уроков: {n}"
+    },
+    {
+      "id": "q.perfect",
+      "difficulty": "MEDIUM",
+      "metric": "PERFECT_LESSONS",
+      "targets": [
+        1
+      ],
+      "textRu": "Пройди урок без ошибок"
+    },
+    {
+      "id": "q.review",
+      "difficulty": "MEDIUM",
+      "metric": "FSRS_REVIEWS",
+      "targets": [
+        15,
+        25
+      ],
+      "textRu": "Повтори {n} карточек"
+    },
+    {
+      "id": "q.mistakes",
+      "difficulty": "MEDIUM",
+      "metric": "MISTAKES_FIXED",
+      "targets": [
+        5
+      ],
+      "textRu": "Исправь {n} ошибок"
+    },
+    {
+      "id": "q.cases",
+      "difficulty": "HARD",
+      "metric": "CASE_DRILLS_CORRECT",
+      "targets": [
+        20
+      ],
+      "textRu": "Ответь верно на {n} дриллов падежей"
+    },
+    {
+      "id": "q.duel",
+      "difficulty": "HARD",
+      "metric": "DUELS_WON",
+      "targets": [
+        1
+      ],
+      "textRu": "Выиграй блиц-дуэль"
+    },
+    {
+      "id": "q.combo",
+      "difficulty": "HARD",
+      "metric": "BEST_COMBO",
+      "targets": [
+        10
+      ],
+      "textRu": "Ответь верно {n} раз подряд"
+    }
+  ],
+  "rewardGintarai": {
+    "EASY": 10,
+    "MEDIUM": 15,
+    "HARD": 20,
+    "allThreeBonus": 15
+  }
+}
