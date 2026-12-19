@@ -256,7 +256,7 @@ private fun ProfileHeroCard(stats: ProfileStats) {
                             .background(scheme.primaryContainer.copy(alpha = 0.55f), CircleShape)
                             .border(1.5.dp, scheme.primary.copy(alpha = 0.35f), CircleShape),
                 ) {
-                    KalbukasMascot(equippedIds = equippedIds, size = 60.dp)
+                    KalbukasMascot(equippedIds = equippedIds, size = 60.dp, animated = true)
                 }
                 Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                     Text(

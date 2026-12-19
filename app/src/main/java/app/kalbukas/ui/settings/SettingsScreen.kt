@@ -1,8 +1,13 @@
 package app.kalbukas.ui.settings
 
+import android.Manifest
 import android.content.ActivityNotFoundException
 import android.content.Intent
+import android.content.pm.PackageManager
+import android.os.Build
 import android.speech.tts.TextToSpeech
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -12,6 +17,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Card
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilledTonalButton
@@ -24,11 +30,19 @@ import androidx.compose.material3.SegmentedButton
 import androidx.compose.material3.SegmentedButtonDefaults
 import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.Slider
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -40,6 +54,7 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.core.content.ContextCompat
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.kalbukas.R
@@ -47,7 +62,11 @@ import app.kalbukas.domain.model.AnswerStrictness
 import app.kalbukas.domain.model.ThemeMode
 import app.kalbukas.domain.model.UserSettings
 import app.kalbukas.platform.audio.SystemTtsStatus
+import app.kalbukas.ui.components.rememberKalbukasHaptics
 import app.kalbukas.ui.theme.KalbukasTheme
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import java.util.Locale
 import kotlin.math.roundToInt
 
@@ -58,10 +77,101 @@ fun SettingsRoute(
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     val context = LocalContext.current
+    val scope = rememberCoroutineScope()
+    val snackbar = remember { SnackbarHostState() }
+    val haptics = rememberKalbukasHaptics()
     val sample = stringResource(R.string.voice_sample_text)
+    val msgExportOk = stringResource(R.string.settings_backup_export_ok)
+    val msgImportOk = stringResource(R.string.settings_backup_import_ok)
+    val msgInvalid = stringResource(R.string.settings_backup_invalid)
+    val msgErrorFmt = stringResource(R.string.settings_backup_error)
+
+    var pendingImportJson by remember { mutableStateOf<String?>(null) }
+
+    LaunchedEffect(viewModel) {
+        viewModel.effects.collect { effect ->
+            when (effect) {
+                SettingsEffect.ExportSuccess -> {
+                    haptics.confirm()
+                    snackbar.showSnackbar(msgExportOk)
+                }
+
+                SettingsEffect.ImportSuccess -> {
+                    haptics.confirm()
+                    snackbar.showSnackbar(msgImportOk)
+                }
+
+                SettingsEffect.ImportInvalid -> {
+                    haptics.reject()
+                    snackbar.showSnackbar(msgInvalid)
+                }
+
+                is SettingsEffect.BackupError -> {
+                    haptics.reject()
+                    snackbar.showSnackbar(String.format(Locale.ROOT, msgErrorFmt, effect.message))
+                }
+            }
+        }
+    }
+
+    val notificationPermissionLauncher =
+        rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+            viewModel.update { it.copy(notificationsEnabled = granted) }
+        }
+
+    val exportLauncher =
+        rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/json")) { uri ->
+            if (uri == null) return@rememberLauncherForActivityResult
+            scope.launch {
+                runCatching {
+                    val json = viewModel.exportBackupJson()
+                    withContext(Dispatchers.IO) {
+                        context.contentResolver.openOutputStream(uri)?.use { stream ->
+                            stream.write(json.toByteArray(Charsets.UTF_8))
+                        } ?: error("Cannot open output stream")
+                    }
+                }.onSuccess {
+                    viewModel.notifyExportSuccess()
+                }.onFailure {
+                    viewModel.notifyBackupError(it.message ?: "io")
+                }
+            }
+        }
+
+    val importLauncher =
+        rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+            if (uri == null) return@rememberLauncherForActivityResult
+            scope.launch {
+                runCatching {
+                    withContext(Dispatchers.IO) {
+                        context.contentResolver.openInputStream(uri)?.use { stream ->
+                            stream.bufferedReader(Charsets.UTF_8).readText()
+                        } ?: error("Cannot open input stream")
+                    }
+                }.onSuccess { raw ->
+                    pendingImportJson = raw
+                }.onFailure {
+                    viewModel.notifyBackupError(it.message ?: "io")
+                }
+            }
+        }
+
     SettingsScreen(
         state = state,
+        snackbarHostState = snackbar,
         onUpdate = viewModel::update,
+        onToggleNotifications = { enabled ->
+            if (enabled && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
+                ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) !=
+                PackageManager.PERMISSION_GRANTED
+            ) {
+                notificationPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
+            } else {
+                viewModel.update { it.copy(notificationsEnabled = enabled) }
+            }
+        },
+        onExportBackup = { exportLauncher.launch(viewModel.suggestedBackupFileName()) },
+        onImportBackup = { importLauncher.launch(arrayOf("application/json", "text/plain")) },
         onPlaySample = { slow -> viewModel.playSample(sample, slow) },
         onInstallVoice = {
             try {
@@ -74,14 +184,40 @@ fun SettingsRoute(
         },
         onBack = onBack,
     )
+
+    if (pendingImportJson != null) {
+        AlertDialog(
+            onDismissRequest = { pendingImportJson = null },
+            title = { Text(stringResource(R.string.settings_backup_confirm_title)) },
+            text = { Text(stringResource(R.string.settings_backup_confirm_body)) },
+            confirmButton = {
+                TextButton(
+                    onClick = {
+                        val raw = pendingImportJson
+                        pendingImportJson = null
+                        if (raw != null) viewModel.importBackupJson(raw)
+                    },
+                ) { Text(stringResource(R.string.settings_backup_confirm_yes)) }
+            },
+            dismissButton = {
+                TextButton(onClick = { pendingImportJson = null }) {
+                    Text(stringResource(R.string.settings_backup_confirm_cancel))
+                }
+            },
+        )
+    }
 }
 
-/** Answer checking, stress marks, voice and speaking (SPEC.md §4 DataStore `settings`). */
+/** Answer checking, stress marks, voice, reminders and SAF backup (SPEC.md §4, §7, §8). */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun SettingsScreen(
     state: SettingsUiState,
+    snackbarHostState: SnackbarHostState,
     onUpdate: ((UserSettings) -> UserSettings) -> Unit,
+    onToggleNotifications: (Boolean) -> Unit,
+    onExportBackup: () -> Unit,
+    onImportBackup: () -> Unit,
     onPlaySample: (slow: Boolean) -> Unit,
     onInstallVoice: () -> Unit,
     onBack: () -> Unit,
@@ -90,6 +226,7 @@ fun SettingsScreen(
     val s = state.settings
     Scaffold(
         modifier = modifier,
+        snackbarHost = { SnackbarHost(snackbarHostState) },
         topBar = {
             TopAppBar(
                 title = { Text(stringResource(R.string.profile_settings)) },
@@ -151,6 +288,31 @@ fun SettingsScreen(
                 s.challengeMode,
             ) { v -> onUpdate { it.copy(challengeMode = v) } }
 
+            Section(stringResource(R.string.settings_section_reminders))
+            SwitchRow(
+                stringResource(R.string.settings_reminders_enabled),
+                stringResource(R.string.settings_reminders_body),
+                s.notificationsEnabled,
+                onToggleNotifications,
+            )
+            if (s.notificationsEnabled) {
+                Text(
+                    stringResource(R.string.settings_reminder_time, formatMinute(s.reminderMinuteOfDay)),
+                    style = MaterialTheme.typography.titleSmall,
+                )
+                SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
+                    REMINDER_PRESETS.forEachIndexed { i, mins ->
+                        SegmentedButton(
+                            selected = s.reminderMinuteOfDay == mins,
+                            onClick = { onUpdate { it.copy(reminderMinuteOfDay = mins) } },
+                            shape = SegmentedButtonDefaults.itemShape(i, REMINDER_PRESETS.size),
+                        ) {
+                            Text(formatMinute(mins), maxLines = 1)
+                        }
+                    }
+                }
+            }
+
             Section(stringResource(R.string.settings_section_voice))
             SpeedSlider(stringResource(R.string.settings_speed, s.ttsSpeed.format()), s.ttsSpeed, SPEED_RANGE) { v ->
                 onUpdate { it.copy(ttsSpeed = v) }
@@ -179,6 +341,31 @@ fun SettingsScreen(
                 s.speakingEnabled,
             ) { v -> onUpdate { it.copy(speakingEnabled = v) } }
             VoiceCard(state, onInstallVoice)
+
+            Section(stringResource(R.string.settings_section_backup))
+            Card(Modifier.fillMaxWidth()) {
+                Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                    Text(
+                        stringResource(R.string.settings_backup_body),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                    Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                        FilledTonalButton(
+                            onClick = onExportBackup,
+                            modifier = Modifier.weight(1f).heightIn(min = 48.dp),
+                        ) {
+                            Text(stringResource(R.string.settings_backup_export), maxLines = 1)
+                        }
+                        OutlinedButton(
+                            onClick = onImportBackup,
+                            modifier = Modifier.weight(1f).heightIn(min = 48.dp),
+                        ) {
+                            Text(stringResource(R.string.settings_backup_import), maxLines = 1)
+                        }
+                    }
+                }
+            }
         }
     }
 }
@@ -272,6 +459,10 @@ private fun VoiceCard(
 
 private fun Float.format(): String = String.format(Locale.forLanguageTag("ru"), "%.2f", this)
 
+private fun formatMinute(minuteOfDay: Int): String =
+    String.format(Locale.ROOT, "%02d:%02d", minuteOfDay / 60, minuteOfDay % 60)
+
+private val REMINDER_PRESETS = listOf(9 * 60, 14 * 60, 19 * 60, 21 * 60)
 private const val SPEED_STEP = 0.05f
 private val SPEED_RANGE = 0.6f..1.25f
 private val SLOW_RANGE = 0.5f..0.9f
@@ -280,7 +471,17 @@ private val SLOW_RANGE = 0.5f..0.9f
 @Composable
 private fun SettingsLightPreview() {
     KalbukasTheme(ThemeMode.LIGHT) {
-        SettingsScreen(SettingsUiState(clipCount = 616, ttsStatus = SystemTtsStatus.LANGUAGE_MISSING), {}, {}, {}, {})
+        SettingsScreen(
+            SettingsUiState(clipCount = 616, ttsStatus = SystemTtsStatus.LANGUAGE_MISSING),
+            SnackbarHostState(),
+            {},
+            {},
+            {},
+            {},
+            {},
+            {},
+            {},
+        )
     }
 }
 
@@ -288,6 +489,16 @@ private fun SettingsLightPreview() {
 @Composable
 private fun SettingsDarkPreview() {
     KalbukasTheme(ThemeMode.DARK) {
-        SettingsScreen(SettingsUiState(clipCount = 616, ttsStatus = SystemTtsStatus.READY), {}, {}, {}, {})
+        SettingsScreen(
+            SettingsUiState(clipCount = 616, ttsStatus = SystemTtsStatus.READY),
+            SnackbarHostState(),
+            {},
+            {},
+            {},
+            {},
+            {},
+            {},
+            {},
+        )
     }
 }

@@ -1,9 +1,15 @@
 package app.kalbukas.ui.components
 
+import androidx.compose.animation.core.RepeatMode
+import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.rememberInfiniteTransition
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
@@ -12,6 +18,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.tooling.preview.Preview
@@ -30,8 +37,22 @@ fun KalbukasMascot(
     equippedIds: Set<String>,
     modifier: Modifier = Modifier,
     size: Dp = 76.dp,
+    animated: Boolean = false,
     description: String? = null,
 ) {
+    val breath =
+        if (animated) {
+            val transition = rememberInfiniteTransition(label = "mascot-breath")
+            val v by transition.animateFloat(
+                initialValue = 0f,
+                targetValue = 1f,
+                animationSpec = infiniteRepeatable(tween(2_200), RepeatMode.Reverse),
+                label = "mascot-breath-v",
+            )
+            v
+        } else {
+            0f
+        }
     val baltic = KalbukasTheme.colors
     val scheme = MaterialTheme.colorScheme
     val feather = baltic.mascotFeather
@@ -45,8 +66,19 @@ fun KalbukasMascot(
 
     val semanticsModifier =
         if (description != null) modifier.semantics { contentDescription = description } else modifier
+    val motionModifier =
+        if (animated) {
+            semanticsModifier.graphicsLayer {
+                translationY = -breath * 3.5f
+                val s = 1f + breath * 0.03f
+                scaleX = s
+                scaleY = s
+            }
+        } else {
+            semanticsModifier
+        }
 
-    Canvas(modifier = semanticsModifier.size(size)) {
+    Canvas(modifier = motionModifier.size(size)) {
         val w = this.size.width
         val h = this.size.height
         val cx = w * 0.5f

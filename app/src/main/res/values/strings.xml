@@ -422,6 +422,52 @@
     <string name="profile_hearts_status">Режим вызова: %1$d / %2$d сердец</string>
     <string name="profile_hearts_refill">Следующее сердце через %1$d мин</string>
 
+    <!-- Phase 5: Reminders, Backup, Onboarding, About -->
+    <string name="reminder_channel_name">Напоминания об учёбе</string>
+    <string name="reminder_channel_desc">Ежедневные напоминания о серии и повторении карточек</string>
+    <string name="reminder_title_streak">Серия %1$d дн под угрозой</string>
+    <string name="reminder_body_streak">Зайди на 3 минуты, чтобы не потерять прогресс.</string>
+    <plurals name="reminder_title_cards">
+        <item quantity="one">%d карточка ждёт повторения</item>
+        <item quantity="few">%d карточки ждут повторения</item>
+        <item quantity="many">%d карточек ждут повторения</item>
+        <item quantity="other">%d карточки ждут повторения</item>
+    </plurals>
+    <string name="reminder_body_cards">Пара минут повторения поможет закрепить новые слова.</string>
+
+    <string name="settings_section_reminders">Напоминания</string>
+    <string name="settings_reminders_enabled">Ежедневное напоминание</string>
+    <string name="settings_reminders_body">Только если нет активности или накопились карточки.</string>
+    <string name="settings_reminder_time">Время: %1$s</string>
+    <string name="settings_section_backup">Резервная копия</string>
+    <string name="settings_backup_body">Весь прогресс сохраняется в один JSON-файл без интернета.</string>
+    <string name="settings_backup_export">Экспортировать JSON</string>
+    <string name="settings_backup_import">Импортировать JSON</string>
+    <string name="settings_backup_confirm_title">Восстановить резервную копию?</string>
+    <string name="settings_backup_confirm_body">Текущий прогресс, серия, монеты и настройки будут заменены данными из файла.</string>
+    <string name="settings_backup_confirm_yes">Восстановить</string>
+    <string name="settings_backup_confirm_cancel">Отмена</string>
+    <string name="settings_backup_export_ok">Резервная копия сохранена</string>
+    <string name="settings_backup_import_ok">Прогресс восстановлен</string>
+    <string name="settings_backup_error">Ошибка резервной копии: %1$s</string>
+    <string name="settings_backup_invalid">Файл повреждён или формат не поддерживается</string>
+
+    <string name="onboarding_title">Sveiki! Это Kalbukas</string>
+    <string name="onboarding_body">Учи литовский язык полностью офлайн: короткие уроки, умное повторение FSRS, 7 падежей и мини-истории.</string>
+    <string name="onboarding_goal_title">Ежедневная цель</string>
+    <string name="onboarding_goal_option">%1$d XP</string>
+    <string name="onboarding_ai_title">Голос синтезирован ИИ</string>
+    <string name="onboarding_ai_body">Литовские фразы озвучены моделью Ingutė (Piper) заранее — это не запись живого человека.</string>
+    <string name="onboarding_notifications">Включить напоминания</string>
+    <string name="onboarding_notifications_on">Напоминания включены</string>
+    <string name="onboarding_start">Начать обучение</string>
+
+    <string name="about_offline_badge">100% офлайн · без рекламы и аналитики</string>
+    <string name="about_ai_disclosure_title">Синтезированный голос</string>
+    <string name="about_ai_disclosure_body">Все литовские аудиозаписи созданы заранее ИИ-моделью Ingutė (lt_LT-ingute-medium, Piper), а не живым диктором. Лицензия NewGenLTU Open RAIL-D 1.0.</string>
+    <string name="about_license_toggle_show">Показать полный текст лицензии</string>
+    <string name="about_license_toggle_hide">Скрыть текст лицензии</string>
+
     <!-- Stub screens -->
     <string name="stub_title">Скоро</string>
 </resources>

@@ -1,5 +1,8 @@
 package app.kalbukas.ui.navigation
 
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Icon
@@ -31,6 +34,7 @@ import app.kalbukas.ui.placeholder.StubScreen
 import app.kalbukas.ui.profile.ProfileScreenRoute
 import app.kalbukas.ui.review.ReviewScreenRoute
 import app.kalbukas.ui.stories.StoriesScreenRoute
+import app.kalbukas.ui.theme.KalbukasMotion
 import app.kalbukas.ui.about.AboutRoute as AboutScreenRoute
 import app.kalbukas.ui.achievements.AchievementsRoute as AchievementsScreenRoute
 import app.kalbukas.ui.caselab.CaseRoute as CaseScreenRoute
@@ -70,6 +74,10 @@ fun KalbukasApp(navController: NavHostController = rememberNavController()) {
         NavHost(
             navController = navController,
             startDestination = LearnRoute,
+            enterTransition = { fadeIn(tween(KalbukasMotion.SHORT_MS)) },
+            exitTransition = { fadeOut(tween(KalbukasMotion.FAST_MS)) },
+            popEnterTransition = { fadeIn(tween(KalbukasMotion.SHORT_MS)) },
+            popExitTransition = { fadeOut(tween(KalbukasMotion.FAST_MS)) },
             modifier = Modifier.padding(padding).consumeWindowInsets(padding),
         ) {
             composable<LearnRoute> {

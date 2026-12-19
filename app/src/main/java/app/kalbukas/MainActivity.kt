@@ -17,6 +17,7 @@ import app.kalbukas.ui.main.StartupError
 import app.kalbukas.ui.main.StartupLoading
 import app.kalbukas.ui.main.StartupState
 import app.kalbukas.ui.navigation.KalbukasApp
+import app.kalbukas.ui.onboarding.OnboardingScreen
 import app.kalbukas.ui.theme.KalbukasTheme
 import dagger.hilt.android.AndroidEntryPoint
 
@@ -27,18 +28,34 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         val splash = installSplashScreen()
         super.onCreate(savedInstanceState)
-        splash.setKeepOnScreenCondition { viewModel.startup.value == StartupState.Loading }
+        splash.setKeepOnScreenCondition {
+            viewModel.startup.value == StartupState.Loading ||
+                (viewModel.startup.value == StartupState.Ready && viewModel.onboardingDone.value == null)
+        }
         enableEdgeToEdge()
         setContent {
             val themeMode by viewModel.themeMode.collectAsStateWithLifecycle()
             val colorTheme by viewModel.colorTheme.collectAsStateWithLifecycle()
+            val onboardingDone by viewModel.onboardingDone.collectAsStateWithLifecycle()
             val startup by viewModel.startup.collectAsStateWithLifecycle()
             KalbukasTheme(themeMode, colorTheme) {
                 Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
                     when (val s = startup) {
-                        StartupState.Loading -> StartupLoading()
-                        StartupState.Ready -> KalbukasApp()
-                        is StartupState.Failed -> StartupError(s.reason, onRetry = viewModel::sync)
+                        StartupState.Loading -> {
+                            StartupLoading()
+                        }
+
+                        StartupState.Ready -> {
+                            when (onboardingDone) {
+                                null -> StartupLoading()
+                                false -> OnboardingScreen(onFinish = viewModel::completeOnboarding)
+                                true -> KalbukasApp()
+                            }
+                        }
+
+                        is StartupState.Failed -> {
+                            StartupError(s.reason, onRetry = viewModel::sync)
+                        }
                     }
                 }
             }

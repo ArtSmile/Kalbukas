@@ -24,5 +24,7 @@ class ManifestTest {
 
         assertThat(permissions).doesNotContain("android.permission.INTERNET")
         assertThat(permissions).doesNotContain("android.permission.ACCESS_NETWORK_STATE")
+        assertThat(permissions).doesNotContain("android.permission.WAKE_LOCK")
+        assertThat(permissions).doesNotContain("android.permission.SCHEDULE_EXACT_ALARM")
     }
 }

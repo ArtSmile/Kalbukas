@@ -8,12 +8,14 @@ import app.kalbukas.domain.repository.GamificationRepository
 import app.kalbukas.domain.repository.LeagueRepository
 import app.kalbukas.domain.repository.SettingsRepository
 import app.kalbukas.domain.usecase.SyncContentUseCase
+import app.kalbukas.platform.notifications.ReminderScheduler
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
@@ -36,8 +38,9 @@ class MainViewModel
         private val syncContent: SyncContentUseCase,
         private val gamification: GamificationRepository,
         private val league: LeagueRepository,
+        private val reminders: ReminderScheduler,
+        private val settings: SettingsRepository,
         private val clock: Clock,
-        settings: SettingsRepository,
     ) : ViewModel() {
         private val _startup = MutableStateFlow<StartupState>(StartupState.Loading)
         val startup: StateFlow<StartupState> = _startup.asStateFlow()
@@ -52,8 +55,30 @@ class MainViewModel
                 .map { it.colorTheme }
                 .stateIn(viewModelScope, SharingStarted.Eagerly, UserSettings.DEFAULT_COLOR_THEME)
 
+        val onboardingDone: StateFlow<Boolean?> =
+            settings.settings
+                .map { it.onboardingDone }
+                .stateIn(viewModelScope, SharingStarted.Eagerly, null)
+
         init {
             sync()
+        }
+
+        fun completeOnboarding(
+            dailyGoalXp: Int,
+            notificationsEnabled: Boolean,
+        ) {
+            viewModelScope.launch {
+                settings.update {
+                    it.copy(
+                        dailyGoalXp = dailyGoalXp,
+                        notificationsEnabled = notificationsEnabled,
+                        onboardingDone = true,
+                    )
+                }
+                val s = settings.settings.first()
+                reminders.schedule(s.notificationsEnabled, s.reminderMinuteOfDay)
+            }
         }
 
         fun sync() {
@@ -65,6 +90,8 @@ class MainViewModel
                         val now = clock.instant()
                         gamification.refreshDaily(now)
                         league.sync(now)
+                        val s = settings.settings.first()
+                        reminders.schedule(s.notificationsEnabled, s.reminderMinuteOfDay)
                         StartupState.Ready
                     } catch (e: CancellationException) {
                         throw e
