@@ -49,11 +49,14 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.PlatformTextStyle
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.LineHeightStyle
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.LifecycleResumeEffect
@@ -477,11 +480,12 @@ private fun MiniStat(
     color: Color,
     modifier: Modifier = Modifier,
 ) {
+    val modern = KalbukasTheme.isModern
     Surface(
         modifier = modifier,
         shape = MaterialTheme.shapes.medium,
         color =
-            if (KalbukasTheme.isModern) {
+            if (modern) {
                 MaterialTheme.colorScheme.surface
             } else {
                 MaterialTheme.colorScheme.surfaceContainerLow
@@ -489,21 +493,35 @@ private fun MiniStat(
         border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.65f)),
     ) {
         Column(
-            modifier = Modifier.padding(horizontal = 6.dp, vertical = 10.dp),
+            modifier = Modifier.padding(horizontal = 8.dp, vertical = 8.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(2.dp),
+            verticalArrangement = Arrangement.spacedBy(2.dp, Alignment.CenterVertically),
         ) {
             Text(
                 value,
                 style =
-                    if (KalbukasTheme.isModern) {
-                        MaterialTheme.typography.titleLarge
+                    if (modern) {
+                        MaterialTheme.typography.headlineSmall.copy(
+                            fontFamily = PlayfairDisplayFamily,
+                            fontFeatureSettings = "lnum, tnum",
+                            fontWeight = FontWeight.ExtraBold,
+                            fontSize = if (value.length >= 5) 24.sp else 28.sp,
+                            lineHeight = 30.sp,
+                            letterSpacing = (-0.5).sp,
+                            platformStyle = PlatformTextStyle(includeFontPadding = false),
+                            lineHeightStyle =
+                                LineHeightStyle(
+                                    alignment = LineHeightStyle.Alignment.Center,
+                                    trim = LineHeightStyle.Trim.Both,
+                                ),
+                        )
                     } else {
                         MaterialTheme.typography.titleMedium
                     },
-                fontWeight = FontWeight.Bold,
+                fontWeight = if (modern) FontWeight.ExtraBold else FontWeight.Bold,
                 color = color,
                 maxLines = 1,
+                softWrap = false,
                 overflow = TextOverflow.Ellipsis,
             )
             Text(

@@ -2,11 +2,13 @@ package app.kalbukas.ui.theme
 
 import androidx.compose.material3.Typography
 import androidx.compose.ui.text.ExperimentalTextApi
+import androidx.compose.ui.text.PlatformTextStyle
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontVariation
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.LineHeightStyle
 import androidx.compose.ui.unit.sp
 import app.kalbukas.R
 
@@ -74,8 +76,26 @@ val OnestFamily: FontFamily =
         ),
     )
 
-private val ModernDisplay = TextStyle(fontFamily = PlayfairDisplayFamily)
-private val ModernUiFont = TextStyle(fontFamily = OnestFamily)
+private val TightLineHeightStyle =
+    LineHeightStyle(
+        alignment = LineHeightStyle.Alignment.Center,
+        trim = LineHeightStyle.Trim.Both,
+    )
+
+private val ModernDisplay =
+    TextStyle(
+        fontFamily = PlayfairDisplayFamily,
+        fontFeatureSettings = "lnum",
+        platformStyle = PlatformTextStyle(includeFontPadding = false),
+        lineHeightStyle = TightLineHeightStyle,
+    )
+
+private val ModernUiFont =
+    TextStyle(
+        fontFamily = OnestFamily,
+        platformStyle = PlatformTextStyle(includeFontPadding = false),
+        lineHeightStyle = TightLineHeightStyle,
+    )
 
 internal val ModernTypography =
     KalbukasTypography.copy(

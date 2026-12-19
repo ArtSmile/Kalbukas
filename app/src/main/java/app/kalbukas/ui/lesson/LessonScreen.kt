@@ -61,6 +61,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
@@ -446,10 +447,15 @@ private fun BalticProgressBar(
 
     val percent = (clamped * PERCENT).toInt()
     val progressLabel = stringResource(R.string.lesson_progress, percent)
-    val trackColor = MaterialTheme.colorScheme.surfaceContainerHighest
-    val fillStart = MaterialTheme.colorScheme.primary
-    val fillEnd = KalbukasTheme.colors.gintarai
-    val shineColor = MaterialTheme.colorScheme.onPrimary
+    val modern = KalbukasTheme.isModern
+    val scheme = MaterialTheme.colorScheme
+    val tokens = KalbukasTheme.colors
+    val trackColor = if (modern) scheme.surface else scheme.surfaceContainerHighest
+    val trackBorder = scheme.onBackground.copy(alpha = 0.22f)
+    val fillStart = scheme.primary
+    val fillEnd = tokens.gintarai
+    val modernFill = if (clamped >= 1f) tokens.success else scheme.primary
+    val shineColor = scheme.onPrimary
 
     Canvas(
         modifier =
@@ -459,38 +465,63 @@ private fun BalticProgressBar(
                 .semantics { contentDescription = progressLabel },
     ) {
         val radius = CornerRadius(size.height / 2f, size.height / 2f)
-        drawRoundRect(color = trackColor, cornerRadius = radius)
-        val fillWidth = (size.width * animatedProgress).coerceAtLeast(0f)
-        if (fillWidth > 0f) {
+        if (modern) {
+            drawRoundRect(color = trackColor, cornerRadius = radius)
+            val stroke = 1.dp.toPx()
             drawRoundRect(
-                brush = Brush.horizontalGradient(listOf(fillStart, fillEnd), endX = fillWidth.coerceAtLeast(1f)),
-                size = Size(fillWidth, size.height),
+                color = trackBorder,
+                topLeft = Offset(stroke / 2f, stroke / 2f),
+                size = Size(size.width - stroke, size.height - stroke),
                 cornerRadius = radius,
+                style = Stroke(width = stroke),
             )
-            // Soft upper edge highlight gives the bar a calm amber-stone depth.
-            val inset = size.height * 0.22f
-            if (fillWidth > inset * 3f) {
+            val inset = 2.dp.toPx()
+            val innerWidth = (size.width - inset * 2f).coerceAtLeast(0f)
+            val innerHeight = (size.height - inset * 2f).coerceAtLeast(0f)
+            val fillWidth = (innerWidth * animatedProgress).coerceAtLeast(0f)
+            if (fillWidth > 0f && innerHeight > 0f) {
+                val fillRadius = CornerRadius(innerHeight / 2f, innerHeight / 2f)
                 drawRoundRect(
-                    color = shineColor.copy(alpha = 0.22f),
-                    topLeft = Offset(inset, size.height * 0.18f),
-                    size = Size(fillWidth - inset * 2f, size.height * 0.24f),
-                    cornerRadius = radius,
+                    color = modernFill,
+                    topLeft = Offset(inset, inset),
+                    size = Size(fillWidth.coerceAtLeast(innerHeight).coerceAtMost(innerWidth), innerHeight),
+                    cornerRadius = fillRadius,
                 )
             }
-            // Brief subtle gleam wave sweeping across when progress advances.
-            if (sheen.value > 0f && sheen.value < 1f) {
-                val band = (fillWidth * 0.35f).coerceAtLeast(16.dp.toPx())
-                val sweepX = -band + (fillWidth + band) * sheen.value
+        } else {
+            drawRoundRect(color = trackColor, cornerRadius = radius)
+            val fillWidth = (size.width * animatedProgress).coerceAtLeast(0f)
+            if (fillWidth > 0f) {
                 drawRoundRect(
-                    brush =
-                        Brush.horizontalGradient(
-                            colors = listOf(Color.Transparent, shineColor.copy(alpha = 0.32f), Color.Transparent),
-                            startX = sweepX,
-                            endX = sweepX + band,
-                        ),
+                    brush = Brush.horizontalGradient(listOf(fillStart, fillEnd), endX = fillWidth.coerceAtLeast(1f)),
                     size = Size(fillWidth, size.height),
                     cornerRadius = radius,
                 )
+                // Soft upper edge highlight gives the bar a calm amber-stone depth.
+                val inset = size.height * 0.22f
+                if (fillWidth > inset * 3f) {
+                    drawRoundRect(
+                        color = shineColor.copy(alpha = 0.22f),
+                        topLeft = Offset(inset, size.height * 0.18f),
+                        size = Size(fillWidth - inset * 2f, size.height * 0.24f),
+                        cornerRadius = radius,
+                    )
+                }
+                // Brief subtle gleam wave sweeping across when progress advances.
+                if (sheen.value > 0f && sheen.value < 1f) {
+                    val band = (fillWidth * 0.35f).coerceAtLeast(16.dp.toPx())
+                    val sweepX = -band + (fillWidth + band) * sheen.value
+                    drawRoundRect(
+                        brush =
+                            Brush.horizontalGradient(
+                                colors = listOf(Color.Transparent, shineColor.copy(alpha = 0.32f), Color.Transparent),
+                                startX = sweepX,
+                                endX = sweepX + band,
+                            ),
+                        size = Size(fillWidth, size.height),
+                        cornerRadius = radius,
+                    )
+                }
             }
         }
     }
@@ -521,10 +552,12 @@ private fun ComboBadge(combo: Int) {
             contentAlignment = Alignment.Center,
             modifier = Modifier.padding(horizontal = 6.dp, vertical = 4.dp),
         ) {
+            val modern = KalbukasTheme.isModern
+            val tokens = KalbukasTheme.colors
             Surface(
                 shape = CircleShape,
-                color = KalbukasTheme.colors.warningContainer,
-                border = BorderStroke(1.dp, KalbukasTheme.colors.streak.copy(alpha = 0.45f)),
+                color = if (modern) tokens.pillOrangeBg else tokens.warningContainer,
+                border = if (modern) null else BorderStroke(1.dp, tokens.streak.copy(alpha = 0.45f)),
                 modifier =
                     Modifier
                         .scale(pop.value)
@@ -538,7 +571,7 @@ private fun ComboBadge(combo: Int) {
                     Icon(
                         painterResource(R.drawable.ic_flame),
                         contentDescription = null,
-                        tint = KalbukasTheme.colors.streak,
+                        tint = if (modern) tokens.pillOrangeFg else tokens.streak,
                         modifier = Modifier.size(16.dp),
                     )
                     AnimatedContent(

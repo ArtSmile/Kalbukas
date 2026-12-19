@@ -69,6 +69,7 @@ import app.kalbukas.ui.components.PlaceholderContent
 import app.kalbukas.ui.components.TintedPill
 import app.kalbukas.ui.components.rememberKalbukasHaptics
 import app.kalbukas.ui.theme.KalbukasTheme
+import app.kalbukas.ui.theme.ModernUi
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -309,15 +310,18 @@ private fun EndingsTable(
     color: Color,
 ) {
     val scheme = MaterialTheme.colorScheme
+    val modern = KalbukasTheme.isModern
     Surface(
         shape = MaterialTheme.shapes.large,
         color = scheme.surface,
         border = BorderStroke(1.dp, scheme.outlineVariant),
-        shadowElevation = 1.dp,
+        shadowElevation = ModernUi.cardElevation(1.dp),
         modifier = Modifier.fillMaxWidth(),
     ) {
         Row(Modifier.height(IntrinsicSize.Min)) {
-            Box(Modifier.width(6.dp).fillMaxHeight().background(color))
+            if (!modern) {
+                Box(Modifier.width(6.dp).fillMaxHeight().background(color))
+            }
             Column(Modifier.weight(1f)) {
                 Box(Modifier.fillMaxWidth().background(color.copy(alpha = 0.12f))) {
                     EndingHeaderRow()

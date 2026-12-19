@@ -420,7 +420,7 @@ private fun CaseRow(
         onClick = onClick,
         interactionSource = interactionSource,
         shape = MaterialTheme.shapes.medium,
-        color = if (modern && index % 2 == 1) tokens.grayCardBg else scheme.surface,
+        color = scheme.surface,
         border = BorderStroke(1.dp, scheme.outlineVariant),
         shadowElevation = ModernUi.cardElevation(if (pressed) 0.dp else 1.dp),
         modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp).scale(scale),
@@ -429,7 +429,9 @@ private fun CaseRow(
             modifier = Modifier.fillMaxWidth().height(IntrinsicSize.Min),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Box(Modifier.width(5.dp).fillMaxHeight().background(caseColor))
+            if (!modern) {
+                Box(Modifier.width(5.dp).fillMaxHeight().background(caseColor))
+            }
             Row(
                 modifier = Modifier.weight(1f).heightIn(min = 68.dp).padding(horizontal = 14.dp, vertical = 12.dp),
                 verticalAlignment = Alignment.CenterVertically,

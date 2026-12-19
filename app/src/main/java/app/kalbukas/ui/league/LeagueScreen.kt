@@ -511,7 +511,9 @@ private fun StandingRow(standing: LeagueStanding) {
             modifier = Modifier.fillMaxWidth().height(IntrinsicSize.Min),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Box(Modifier.width(4.dp).fillMaxHeight().background(zoneColor))
+            if (!KalbukasTheme.isModern) {
+                Box(Modifier.width(4.dp).fillMaxHeight().background(zoneColor))
+            }
             Row(
                 modifier = Modifier.weight(1f).padding(horizontal = 10.dp, vertical = 10.dp),
                 verticalAlignment = Alignment.CenterVertically,
@@ -533,6 +535,15 @@ private fun StandingRow(standing: LeagueStanding) {
                         fontWeight = FontWeight.Bold,
                         color = rankColor,
                     )
+                    if (KalbukasTheme.isModern && standing.zone != LeagueZone.STAY) {
+                        Box(
+                            modifier =
+                                Modifier
+                                    .align(Alignment.TopEnd)
+                                    .size(8.dp)
+                                    .background(zoneColor, CircleShape),
+                        )
+                    }
                 }
                 if (standing.isPlayer) {
                     KalbukasMascot(equippedIds = emptySet(), size = 36.dp)

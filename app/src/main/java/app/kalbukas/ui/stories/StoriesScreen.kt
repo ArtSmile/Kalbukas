@@ -126,28 +126,18 @@ fun StoriesScreen(
 @Composable
 private fun StoryListCard(
     story: StorySummary,
-    index: Int,
+    @Suppress("UNUSED_PARAMETER") index: Int,
     completed: Boolean,
     onClick: () -> Unit,
 ) {
     val scheme = MaterialTheme.colorScheme
     val baltic = KalbukasTheme.colors
     val modern = KalbukasTheme.isModern
-    val cardSlot = index % 3
-    val isDarkCard = modern && cardSlot == 2
-    val cardBg =
-        when {
-            isDarkCard -> baltic.darkCardBg
-            modern && cardSlot == 1 -> baltic.grayCardBg
-            else -> scheme.surface
-        }
-    val cardFg = if (isDarkCard) baltic.darkCardFg else scheme.onSurface
-    val cardMuted = if (isDarkCard) baltic.darkCardMuted else scheme.onSurfaceVariant
     val cardBorder =
-        when {
-            isDarkCard -> baltic.darkCardBorder
-            completed -> baltic.success.copy(alpha = 0.45f)
-            else -> scheme.outlineVariant
+        if (completed) {
+            baltic.success.copy(alpha = 0.5f)
+        } else {
+            scheme.outlineVariant
         }
     val interactionSource = remember { MutableInteractionSource() }
     val pressed by interactionSource.collectIsPressedAsState()
@@ -161,8 +151,8 @@ private fun StoryListCard(
         onClick = onClick,
         interactionSource = interactionSource,
         shape = MaterialTheme.shapes.large,
-        color = cardBg,
-        contentColor = cardFg,
+        color = scheme.surface,
+        contentColor = scheme.onSurface,
         border = BorderStroke(1.dp, cardBorder),
         shadowElevation = ModernUi.cardElevation(if (pressed) 0.dp else 1.dp),
         modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp).scale(scale),
@@ -179,8 +169,9 @@ private fun StoryListCard(
                         .size(48.dp)
                         .background(
                             when {
-                                completed -> baltic.pillGreenBg
-                                isDarkCard -> baltic.unitBanner
+                                completed && modern -> baltic.pillGreenBg
+                                completed -> baltic.successContainer
+                                modern -> baltic.unitBanner
                                 else -> scheme.primaryContainer
                             },
                             RoundedCornerShape(if (modern) 16.dp else 14.dp),
@@ -191,8 +182,9 @@ private fun StoryListCard(
                     contentDescription = null,
                     tint =
                         when {
-                            completed -> baltic.pillGreenFg
-                            isDarkCard -> baltic.onUnitBanner
+                            completed && modern -> baltic.pillGreenFg
+                            completed -> baltic.success
+                            modern -> baltic.onUnitBanner
                             else -> scheme.onPrimaryContainer
                         },
                     modifier = Modifier.size(24.dp),
@@ -202,7 +194,7 @@ private fun StoryListCard(
                 Text(
                     story.titleRu,
                     style = if (modern) MaterialTheme.typography.titleLarge else MaterialTheme.typography.titleMedium,
-                    color = cardFg,
+                    color = scheme.onSurface,
                     maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
                 )
@@ -210,7 +202,7 @@ private fun StoryListCard(
                     story.title,
                     style = MaterialTheme.typography.bodyMedium,
                     fontStyle = FontStyle.Italic,
-                    color = cardMuted,
+                    color = scheme.onSurfaceVariant,
                     maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
                 )
@@ -222,7 +214,7 @@ private fun StoryListCard(
                     Text(
                         pluralStringResource(R.plurals.stories_line_count, story.lineCount, story.lineCount),
                         style = MaterialTheme.typography.labelSmall,
-                        color = if (isDarkCard) baltic.bannerAccent else cardMuted,
+                        color = scheme.onSurfaceVariant,
                     )
                     if (completed) {
                         Surface(

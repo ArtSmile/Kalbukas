@@ -1,6 +1,7 @@
 package app.kalbukas.ui.cheatsheet
 
 import androidx.compose.animation.core.animateDpAsState
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
@@ -31,6 +32,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
@@ -58,10 +60,12 @@ import app.kalbukas.domain.model.CheatSheetPage
 import app.kalbukas.domain.model.GrammaticalCase
 import app.kalbukas.domain.model.ThemeMode
 import app.kalbukas.ui.components.AudioButton
+import app.kalbukas.ui.components.CaseTagPill
 import app.kalbukas.ui.components.PlaceholderContent
 import app.kalbukas.ui.components.rememberKalbukasHaptics
 import app.kalbukas.ui.theme.KalbukasMotion
 import app.kalbukas.ui.theme.KalbukasTheme
+import app.kalbukas.ui.theme.ModernUi
 import kotlinx.coroutines.launch
 
 @Composable
@@ -268,22 +272,47 @@ private fun ExampleRow(
 @Composable
 private fun TableBlock(table: CheatSheetBlock.Table) {
     val case = table.case
-    Card(Modifier.fillMaxWidth()) {
-        Row(Modifier.height(IntrinsicSize.Min)) {
-            if (case != null) {
-                Box(Modifier.width(6.dp).fillMaxHeight().background(KalbukasTheme.colors.case(case)))
-            }
-            Column(Modifier.horizontalScroll(rememberScrollState()).padding(12.dp)) {
+    val modern = KalbukasTheme.isModern
+    val scheme = MaterialTheme.colorScheme
+    if (modern) {
+        Surface(
+            modifier = Modifier.fillMaxWidth(),
+            shape = MaterialTheme.shapes.large,
+            color = scheme.surface,
+            border = BorderStroke(1.dp, scheme.outlineVariant),
+            shadowElevation = ModernUi.cardElevation(1.dp),
+        ) {
+            Column(Modifier.horizontalScroll(rememberScrollState()).padding(14.dp)) {
                 if (case != null) {
-                    Text(
-                        case.displayName(),
-                        style = MaterialTheme.typography.labelLarge,
-                        color = KalbukasTheme.colors.case(case),
+                    CaseTagPill(
+                        case = case,
+                        label = case.displayName(),
+                        modifier = Modifier.padding(bottom = 8.dp),
                     )
                 }
                 TableRow(table.header, header = true)
-                HorizontalDivider()
+                HorizontalDivider(color = scheme.outlineVariant)
                 table.rows.forEach { TableRow(it, header = false) }
+            }
+        }
+    } else {
+        Card(Modifier.fillMaxWidth()) {
+            Row(Modifier.height(IntrinsicSize.Min)) {
+                if (case != null) {
+                    Box(Modifier.width(6.dp).fillMaxHeight().background(KalbukasTheme.colors.case(case)))
+                }
+                Column(Modifier.horizontalScroll(rememberScrollState()).padding(12.dp)) {
+                    if (case != null) {
+                        Text(
+                            case.displayName(),
+                            style = MaterialTheme.typography.labelLarge,
+                            color = KalbukasTheme.colors.case(case),
+                        )
+                    }
+                    TableRow(table.header, header = true)
+                    HorizontalDivider()
+                    table.rows.forEach { TableRow(it, header = false) }
+                }
             }
         }
     }
