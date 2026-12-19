@@ -1,18 +1,13 @@
 package app.kalbukas.platform.audio
 
 import android.content.Context
+import android.media.AudioAttributes
+import android.media.MediaDataSource
+import android.media.MediaPlayer
+import android.media.PlaybackParams
 import android.speech.tts.TextToSpeech
 import android.speech.tts.UtteranceProgressListener
 import androidx.annotation.MainThread
-import androidx.annotation.OptIn
-import androidx.media3.common.AudioAttributes
-import androidx.media3.common.C
-import androidx.media3.common.MediaItem
-import androidx.media3.common.PlaybackParameters
-import androidx.media3.common.Player
-import androidx.media3.common.util.UnstableApi
-import androidx.media3.exoplayer.ExoPlayer
-import androidx.media3.exoplayer.upstream.DefaultBandwidthMeter
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -22,8 +17,9 @@ import javax.inject.Inject
 import javax.inject.Singleton
 
 /**
- * [SpeechOutput] with the cascade of SPEC.md ADR-3. Clips play through Media3 with Sonic time stretching, so a
- * slower speed keeps the pitch. All calls come from the main thread (ViewModels and composables).
+ * [SpeechOutput] with the cascade of SPEC.md ADR-3. Clips play through the platform [MediaPlayer] (which decodes
+ * local Ogg/Opus assets natively and supports pitch-preserving speed via [PlaybackParams] without pulling in
+ * network, wakelock, or virtual-device listeners). All calls come from the main thread (ViewModels and composables).
  */
 @Singleton
 class CascadingSpeechOutput
@@ -40,7 +36,7 @@ class CascadingSpeechOutput
 
         override val bundledClipCount: Int get() = clips.size
 
-        private var player: ExoPlayer? = null
+        private var player: MediaPlayer? = null
         private var tts: TextToSpeech? = null
         private var pendingTts: Pair<String, Float>? = null
 
@@ -76,8 +72,8 @@ class CascadingSpeechOutput
 
         @MainThread
         override fun stop() {
-            player?.stop()
-            tts?.stop()
+            releasePlayer()
+            runCatching { tts?.stop() }
             pendingTts = null
             speakingState.value = null
         }
@@ -91,40 +87,65 @@ class CascadingSpeechOutput
             asset: String,
             speed: Float,
         ) {
-            val exo = player ?: createPlayer().also { player = it }
-            exo.setMediaItem(MediaItem.fromUri("asset:///$asset"))
-            exo.playbackParameters = PlaybackParameters(speed)
-            exo.prepare()
-            exo.play()
-            speakingState.value = text
+            runCatching {
+                val mp = MediaPlayer()
+                player = mp
+                mp.setAudioAttributes(
+                    AudioAttributes
+                        .Builder()
+                        .setUsage(AudioAttributes.USAGE_MEDIA)
+                        .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH)
+                        .build(),
+                )
+                setAssetDataSource(mp, asset)
+                mp.setOnCompletionListener {
+                    if (player === mp) {
+                        releasePlayer()
+                        speakingState.compareAndSet(text, null)
+                    }
+                }
+                mp.setOnErrorListener { _, _, _ ->
+                    if (player === mp) {
+                        releasePlayer()
+                        speakingState.value = null
+                    }
+                    true
+                }
+                mp.prepare()
+                runCatching {
+                    mp.playbackParams = PlaybackParams().setSpeed(speed).setPitch(1.0f)
+                }
+                if (!mp.isPlaying) mp.start()
+                speakingState.value = text
+            }.onFailure {
+                releasePlayer()
+                speakingState.value = null
+                speakWithTts(text, speed)
+            }
         }
 
-        @OptIn(UnstableApi::class) // DefaultBandwidthMeter.Builder is marked unstable in Media3
-        private fun createPlayer(): ExoPlayer =
-            ExoPlayer
-                .Builder(context)
-                // Local assets only: no bandwidth estimation, so nothing watches the network state.
-                .setBandwidthMeter(DefaultBandwidthMeter.Builder(context).setResetOnNetworkTypeChange(false).build())
-                .build()
-                .apply {
-                    setAudioAttributes(
-                        AudioAttributes
-                            .Builder()
-                            .setUsage(C.USAGE_MEDIA)
-                            .setContentType(C.AUDIO_CONTENT_TYPE_SPEECH)
-                            .build(),
-                        true,
-                    )
-                    addListener(
-                        object : Player.Listener {
-                            override fun onPlaybackStateChanged(playbackState: Int) {
-                                if (playbackState == Player.STATE_ENDED || playbackState == Player.STATE_IDLE) {
-                                    speakingState.value = null
-                                }
-                            }
-                        },
-                    )
-                }
+        private fun setAssetDataSource(
+            mp: MediaPlayer,
+            asset: String,
+        ) {
+            val loadedFd =
+                runCatching {
+                    context.assets.openFd(asset).use { afd ->
+                        mp.setDataSource(afd.fileDescriptor, afd.startOffset, afd.length)
+                    }
+                }.isSuccess
+            if (!loadedFd) {
+                val bytes = context.assets.open(asset).use { it.readBytes() }
+                mp.setDataSource(ByteArrayMediaDataSource(bytes))
+            }
+        }
+
+        private fun releasePlayer() {
+            val active = player ?: return
+            player = null
+            runCatching { active.stop() }
+            runCatching { active.release() }
+        }
 
         private fun speakWithTts(
             text: String,
@@ -132,9 +153,12 @@ class CascadingSpeechOutput
         ) {
             when (ttsState.value) {
                 SystemTtsStatus.READY -> {
-                    tts?.setSpeechRate(speed)
-                    tts?.speak(text, TextToSpeech.QUEUE_FLUSH, null, text)
-                    speakingState.value = text
+                    val spoken =
+                        runCatching {
+                            tts?.setSpeechRate(speed)
+                            tts?.speak(text, TextToSpeech.QUEUE_FLUSH, null, text)
+                        }.isSuccess
+                    speakingState.value = if (spoken) text else null
                 }
 
                 SystemTtsStatus.UNKNOWN -> {
@@ -149,43 +173,75 @@ class CascadingSpeechOutput
         }
 
         private fun initTts() {
-            tts =
-                TextToSpeech(context) { status ->
-                    val engine = tts
-                    ttsState.value =
-                        when {
-                            status != TextToSpeech.SUCCESS || engine == null -> {
-                                SystemTtsStatus.NO_ENGINE
-                            }
+            runCatching {
+                tts =
+                    TextToSpeech(context) { status ->
+                        val engine = tts
+                        ttsState.value =
+                            runCatching {
+                                when {
+                                    status != TextToSpeech.SUCCESS || engine == null -> {
+                                        SystemTtsStatus.NO_ENGINE
+                                    }
 
-                            engine.isLanguageAvailable(LITHUANIAN) >= TextToSpeech.LANG_AVAILABLE -> {
-                                engine.setLanguage(LITHUANIAN)
-                                SystemTtsStatus.READY
-                            }
+                                    engine.isLanguageAvailable(LITHUANIAN) >= TextToSpeech.LANG_AVAILABLE -> {
+                                        engine.setLanguage(LITHUANIAN)
+                                        SystemTtsStatus.READY
+                                    }
 
-                            else -> {
-                                SystemTtsStatus.LANGUAGE_MISSING
-                            }
+                                    else -> {
+                                        SystemTtsStatus.LANGUAGE_MISSING
+                                    }
+                                }
+                            }.getOrDefault(SystemTtsStatus.NO_ENGINE)
+                        runCatching {
+                            engine?.setOnUtteranceProgressListener(
+                                object : UtteranceProgressListener() {
+                                    override fun onStart(utteranceId: String?) = Unit
+
+                                    override fun onDone(utteranceId: String?) {
+                                        speakingState.compareAndSet(utteranceId, null)
+                                    }
+
+                                    @Deprecated("Deprecated in Java")
+                                    override fun onError(utteranceId: String?) {
+                                        speakingState.compareAndSet(utteranceId, null)
+                                    }
+                                },
+                            )
                         }
-                    engine?.setOnUtteranceProgressListener(
-                        object : UtteranceProgressListener() {
-                            override fun onStart(utteranceId: String?) = Unit
-
-                            override fun onDone(utteranceId: String?) {
-                                speakingState.compareAndSet(utteranceId, null)
-                            }
-
-                            @Deprecated("Deprecated in Java")
-                            override fun onError(utteranceId: String?) {
-                                speakingState.compareAndSet(utteranceId, null)
-                            }
-                        },
-                    )
-                    pendingTts?.let { (text, speed) ->
-                        pendingTts = null
-                        speakWithTts(text, speed)
+                        pendingTts?.let { (text, speed) ->
+                            pendingTts = null
+                            speakWithTts(text, speed)
+                        }
                     }
-                }
+            }.onFailure {
+                tts = null
+                ttsState.value = SystemTtsStatus.NO_ENGINE
+                pendingTts = null
+                speakingState.value = null
+            }
+        }
+
+        private class ByteArrayMediaDataSource(
+            private val data: ByteArray,
+        ) : MediaDataSource() {
+            override fun readAt(
+                position: Long,
+                buffer: ByteArray,
+                offset: Int,
+                size: Int,
+            ): Int {
+                if (position >= data.size) return -1
+                val available = (data.size - position).toInt()
+                val count = minOf(size, available)
+                System.arraycopy(data, position.toInt(), buffer, offset, count)
+                return count
+            }
+
+            override fun getSize(): Long = data.size.toLong()
+
+            override fun close() = Unit
         }
 
         companion object {

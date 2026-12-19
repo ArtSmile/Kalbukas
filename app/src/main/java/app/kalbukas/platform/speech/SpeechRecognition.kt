@@ -88,7 +88,13 @@ class SpeechRecognition
         @RequiresApi(Build.VERSION_CODES.S)
         fun listen(): Flow<RecognitionEvent> =
             callbackFlow {
-                val recognizer = SpeechRecognizer.createOnDeviceSpeechRecognizer(context)
+                val recognizer =
+                    runCatching { SpeechRecognizer.createOnDeviceSpeechRecognizer(context) }
+                        .getOrElse {
+                            trySend(RecognitionEvent.Error(SpeechRecognizer.ERROR_CLIENT, languageUnavailable = true))
+                            close()
+                            return@callbackFlow
+                        }
                 recognizer.setRecognitionListener(
                     object : RecognitionListener {
                         override fun onReadyForSpeech(params: Bundle?) {
@@ -126,36 +132,49 @@ class SpeechRecognition
                         ) = Unit
                     },
                 )
-                recognizer.startListening(recognizerIntent())
+                runCatching { recognizer.startListening(recognizerIntent()) }
+                    .onFailure {
+                        trySend(RecognitionEvent.Error(SpeechRecognizer.ERROR_CLIENT, languageUnavailable = true))
+                        close()
+                    }
                 awaitClose {
-                    recognizer.cancel()
-                    recognizer.destroy()
+                    runCatching { recognizer.cancel() }
+                    runCatching { recognizer.destroy() }
                 }
             }
 
         @RequiresApi(Build.VERSION_CODES.TIRAMISU)
         private suspend fun hasLithuanianModel(): Boolean =
             suspendCancellableCoroutine { cont ->
-                val recognizer = SpeechRecognizer.createOnDeviceSpeechRecognizer(context)
+                val recognizer =
+                    runCatching { SpeechRecognizer.createOnDeviceSpeechRecognizer(context) }
+                        .getOrElse {
+                            if (cont.isActive) cont.resume(false)
+                            return@suspendCancellableCoroutine
+                        }
                 val done = { result: Boolean ->
-                    recognizer.destroy()
+                    runCatching { recognizer.destroy() }
                     if (cont.isActive) cont.resume(result)
                 }
                 val direct = Executor { it.run() }
-                recognizer.checkRecognitionSupport(
-                    recognizerIntent(),
-                    direct,
-                    object : RecognitionSupportCallback {
-                        override fun onSupportResult(recognitionSupport: RecognitionSupport) {
-                            done(recognitionSupport.installedOnDeviceLanguages.any { it.isLithuanian() })
-                        }
+                runCatching {
+                    recognizer.checkRecognitionSupport(
+                        recognizerIntent(),
+                        direct,
+                        object : RecognitionSupportCallback {
+                            override fun onSupportResult(recognitionSupport: RecognitionSupport) {
+                                done(recognitionSupport.installedOnDeviceLanguages.any { it.isLithuanian() })
+                            }
 
-                        override fun onError(error: Int) {
-                            done(false)
-                        }
-                    },
-                )
-                cont.invokeOnCancellation { recognizer.destroy() }
+                            override fun onError(error: Int) {
+                                done(false)
+                            }
+                        },
+                    )
+                }.onFailure {
+                    done(false)
+                }
+                cont.invokeOnCancellation { runCatching { recognizer.destroy() } }
             }
 
         private fun recognizerIntent(): Intent =

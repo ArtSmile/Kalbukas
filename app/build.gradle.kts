@@ -77,7 +77,6 @@ dependencies {
     implementation(libs.androidx.navigation.compose)
     implementation(libs.androidx.splashscreen)
     implementation(libs.androidx.datastore.preferences)
-    implementation(libs.androidx.media3.exoplayer)
     implementation(libs.androidx.work.runtime)
 
     implementation(platform(libs.compose.bom))

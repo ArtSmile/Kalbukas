@@ -63,21 +63,32 @@ class VoiceRecorder
         fun play(onDone: () -> Unit) {
             stopPlayback()
             if (!hasRecording) return onDone()
-            player =
-                MediaPlayer().apply {
-                    setDataSource(file.absolutePath)
-                    setOnCompletionListener {
-                        stopPlayback()
-                        onDone()
+            runCatching {
+                player =
+                    MediaPlayer().apply {
+                        setDataSource(file.absolutePath)
+                        setOnCompletionListener {
+                            stopPlayback()
+                            onDone()
+                        }
+                        setOnErrorListener { _, _, _ ->
+                            stopPlayback()
+                            onDone()
+                            true
+                        }
+                        prepare()
+                        start()
                     }
-                    prepare()
-                    start()
-                }
+            }.onFailure {
+                stopPlayback()
+                onDone()
+            }
         }
 
         fun stopPlayback() {
-            player?.release()
+            val active = player ?: return
             player = null
+            runCatching { active.release() }
         }
 
         /** Stops everything and deletes the recording. */
