@@ -23,6 +23,7 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
@@ -45,6 +46,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
@@ -59,6 +61,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
 import app.kalbukas.R
 import app.kalbukas.domain.model.ActivityDay
+import app.kalbukas.domain.model.AppThemeStyle
 import app.kalbukas.domain.model.DailyQuest
 import app.kalbukas.domain.model.LeagueTier
 import app.kalbukas.domain.model.ProfileStats
@@ -67,6 +70,7 @@ import app.kalbukas.domain.model.QuestDifficulty
 import app.kalbukas.domain.model.QuestMetric
 import app.kalbukas.domain.model.StreakState
 import app.kalbukas.domain.model.ThemeMode
+import app.kalbukas.domain.model.UserSettings
 import app.kalbukas.domain.repository.GamificationRepository
 import app.kalbukas.domain.repository.SettingsRepository
 import app.kalbukas.ui.components.KalbukasMascot
@@ -97,6 +101,11 @@ class ProfileViewModel
                 .map { it.themeMode }
                 .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), ThemeMode.SYSTEM)
 
+        val colorTheme: StateFlow<String> =
+            settings.settings
+                .map { it.colorTheme }
+                .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), UserSettings.DEFAULT_COLOR_THEME)
+
         val stats: StateFlow<ProfileStats?> =
             gamification
                 .observeProfileStats()
@@ -115,6 +124,10 @@ class ProfileViewModel
             viewModelScope.launch { settings.update { it.copy(themeMode = mode) } }
         }
 
+        fun setColorTheme(themeId: String) {
+            viewModelScope.launch { settings.update { it.copy(colorTheme = themeId) } }
+        }
+
         fun claimQuest(slot: Int) {
             viewModelScope.launch { gamification.claimQuest(slot, clock.instant()) }
         }
@@ -129,6 +142,7 @@ fun ProfileScreenRoute(
     viewModel: ProfileViewModel = hiltViewModel(),
 ) {
     val themeMode by viewModel.themeMode.collectAsStateWithLifecycle()
+    val colorTheme by viewModel.colorTheme.collectAsStateWithLifecycle()
     val stats by viewModel.stats.collectAsStateWithLifecycle()
     val questBoard by viewModel.questBoard.collectAsStateWithLifecycle()
     val haptics = rememberKalbukasHaptics()
@@ -138,11 +152,16 @@ fun ProfileScreenRoute(
     }
     ProfileScreen(
         themeMode = themeMode,
+        colorTheme = colorTheme,
         stats = stats,
         questBoard = questBoard,
         onThemeModeChange = {
             haptics.tap()
             viewModel.setThemeMode(it)
+        },
+        onColorThemeChange = {
+            haptics.tap()
+            viewModel.setColorTheme(it)
         },
         onClaimQuest = { slot ->
             haptics.confirm()
@@ -170,9 +189,11 @@ fun ProfileScreenRoute(
 @Composable
 fun ProfileScreen(
     themeMode: ThemeMode,
+    colorTheme: String,
     stats: ProfileStats?,
     questBoard: QuestBoard?,
     onThemeModeChange: (ThemeMode) -> Unit,
+    onColorThemeChange: (String) -> Unit,
     onClaimQuest: (Int) -> Unit,
     onOpenAchievements: () -> Unit,
     onOpenShop: () -> Unit,
@@ -212,6 +233,44 @@ fun ProfileScreen(
                     shape = SegmentedButtonDefaults.itemShape(index, modes.size),
                 ) { Text(stringResource(label)) }
             }
+        }
+        Text(
+            stringResource(R.string.profile_theme_style),
+            style = MaterialTheme.typography.titleMedium,
+            modifier = Modifier.padding(start = 20.dp, end = 20.dp, top = 18.dp, bottom = 8.dp).semantics { heading() },
+        )
+        val activeStyle = AppThemeStyle.fromId(colorTheme)
+        val baltic = KalbukasTheme.colors
+        Row(
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp),
+            horizontalArrangement = Arrangement.spacedBy(10.dp),
+        ) {
+            ThemeStyleCard(
+                title = stringResource(R.string.theme_style_classic),
+                subtitle = stringResource(R.string.theme_style_classic_desc),
+                swatchColors =
+                    listOf(
+                        baltic.classicPreviewBg,
+                        baltic.classicPreviewPrimary,
+                        baltic.classicPreviewSecondary,
+                    ),
+                selected = activeStyle == AppThemeStyle.CLASSIC,
+                onClick = { onColorThemeChange(AppThemeStyle.CLASSIC.id) },
+                modifier = Modifier.weight(1f),
+            )
+            ThemeStyleCard(
+                title = stringResource(R.string.theme_style_modern),
+                subtitle = stringResource(R.string.theme_style_modern_desc),
+                swatchColors =
+                    listOf(
+                        baltic.modernPreviewBg,
+                        baltic.modernPreviewPrimary,
+                        baltic.modernPreviewAccent,
+                    ),
+                selected = activeStyle == AppThemeStyle.MODERN,
+                onClick = { onColorThemeChange(AppThemeStyle.MODERN.id) },
+                modifier = Modifier.weight(1f),
+            )
         }
         HorizontalDivider(Modifier.padding(vertical = 16.dp))
         ProfileEntry(
@@ -774,18 +833,144 @@ private val previewQuestBoard =
         bonusClaimed = false,
     )
 
+@Composable
+private fun ThemeStyleCard(
+    title: String,
+    subtitle: String,
+    swatchColors: List<Color>,
+    selected: Boolean,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val scheme = MaterialTheme.colorScheme
+    Surface(
+        shape = MaterialTheme.shapes.medium,
+        color = if (selected) scheme.primaryContainer.copy(alpha = 0.45f) else scheme.surface,
+        border =
+            BorderStroke(
+                width = if (selected) 2.dp else 1.dp,
+                color = if (selected) scheme.primary else scheme.outlineVariant,
+            ),
+        modifier =
+            modifier
+                .heightIn(min = 84.dp)
+                .clip(MaterialTheme.shapes.medium)
+                .selectable(selected = selected, role = Role.RadioButton, onClick = onClick),
+    ) {
+        Column(
+            modifier = Modifier.padding(12.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(6.dp),
+            ) {
+                swatchColors.forEach { color ->
+                    Box(
+                        modifier =
+                            Modifier
+                                .size(18.dp)
+                                .background(color, CircleShape)
+                                .border(1.dp, scheme.outlineVariant, CircleShape),
+                    )
+                }
+            }
+            Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                Text(
+                    text = title,
+                    style = MaterialTheme.typography.titleSmall,
+                    fontWeight = if (selected) FontWeight.Bold else FontWeight.SemiBold,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
+                Text(
+                    text = subtitle,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = scheme.onSurfaceVariant,
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis,
+                )
+            }
+        }
+    }
+}
+
 @Preview(name = "Light 360dp", widthDp = 360, showBackground = true)
 @Composable
 private fun ProfileLightPreview() {
-    KalbukasTheme(ThemeMode.LIGHT) {
-        ProfileScreen(ThemeMode.SYSTEM, previewProfileStats, previewQuestBoard, {}, {}, {}, {}, {}, {})
+    KalbukasTheme(ThemeMode.LIGHT, AppThemeStyle.CLASSIC.id) {
+        ProfileScreen(
+            ThemeMode.SYSTEM,
+            AppThemeStyle.CLASSIC.id,
+            previewProfileStats,
+            previewQuestBoard,
+            {},
+            {},
+            {},
+            {},
+            {},
+            {},
+            {},
+        )
+    }
+}
+
+@Preview(name = "Modern Light 360dp", widthDp = 360, showBackground = true)
+@Composable
+private fun ProfileModernLightPreview() {
+    KalbukasTheme(ThemeMode.LIGHT, AppThemeStyle.MODERN.id) {
+        ProfileScreen(
+            ThemeMode.LIGHT,
+            AppThemeStyle.MODERN.id,
+            previewProfileStats,
+            previewQuestBoard,
+            {},
+            {},
+            {},
+            {},
+            {},
+            {},
+            {},
+        )
+    }
+}
+
+@Preview(name = "Modern Dark 360dp", widthDp = 360, showBackground = true, backgroundColor = 0xFF0A0B0D)
+@Composable
+private fun ProfileModernDarkPreview() {
+    KalbukasTheme(ThemeMode.DARK, AppThemeStyle.MODERN.id) {
+        ProfileScreen(
+            ThemeMode.DARK,
+            AppThemeStyle.MODERN.id,
+            previewProfileStats,
+            previewQuestBoard,
+            {},
+            {},
+            {},
+            {},
+            {},
+            {},
+            {},
+        )
     }
 }
 
 @Preview(name = "Dark 360dp", widthDp = 360, showBackground = true, backgroundColor = 0xFF1C2124)
 @Composable
 private fun ProfileDarkPreview() {
-    KalbukasTheme(ThemeMode.DARK) {
-        ProfileScreen(ThemeMode.DARK, previewProfileStats, previewQuestBoard, {}, {}, {}, {}, {}, {})
+    KalbukasTheme(ThemeMode.DARK, AppThemeStyle.CLASSIC.id) {
+        ProfileScreen(
+            ThemeMode.DARK,
+            AppThemeStyle.CLASSIC.id,
+            previewProfileStats,
+            previewQuestBoard,
+            {},
+            {},
+            {},
+            {},
+            {},
+            {},
+            {},
+        )
     }
 }

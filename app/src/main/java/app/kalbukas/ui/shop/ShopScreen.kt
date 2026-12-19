@@ -24,7 +24,6 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -61,9 +60,7 @@ import app.kalbukas.domain.model.ShopCatalogItem
 import app.kalbukas.domain.model.ShopItem
 import app.kalbukas.domain.model.ShopItemKind
 import app.kalbukas.domain.model.ThemeMode
-import app.kalbukas.domain.model.UserSettings
 import app.kalbukas.domain.repository.GamificationRepository
-import app.kalbukas.domain.repository.SettingsRepository
 import app.kalbukas.domain.repository.ShopRepository
 import app.kalbukas.ui.components.KalbukasMascot
 import app.kalbukas.ui.components.TintedPill
@@ -86,7 +83,6 @@ import javax.inject.Inject
 data class ShopUiState(
     val balance: Int = 0,
     val activeBoosterUntil: Instant? = null,
-    val activeTheme: String = UserSettings.DEFAULT_COLOR_THEME,
     val items: List<ShopCatalogItem> = emptyList(),
 )
 
@@ -96,17 +92,15 @@ class ShopViewModel
     constructor(
         private val shop: ShopRepository,
         gamification: GamificationRepository,
-        settings: SettingsRepository,
         private val clock: Clock,
     ) : ViewModel() {
         val state: StateFlow<ShopUiState> =
             combine(
                 gamification.observeBalance(),
                 gamification.observeActiveBoosterUntil(),
-                settings.settings,
                 shop.observeCatalog(),
-            ) { balance, booster, s, catalog ->
-                ShopUiState(balance, booster, s.colorTheme, catalog)
+            ) { balance, booster, catalog ->
+                ShopUiState(balance, booster, catalog)
             }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), ShopUiState())
 
         private val _effects = Channel<PurchaseResult>(Channel.BUFFERED)
@@ -117,10 +111,6 @@ class ShopViewModel
                 val res = shop.buy(itemId, clock.instant())
                 _effects.send(res)
             }
-        }
-
-        fun equipTheme(itemId: String) {
-            viewModelScope.launch { shop.equipTheme(itemId) }
         }
 
         fun toggleAccessory(itemId: String) {
@@ -184,10 +174,6 @@ fun ShopRoute(
         boosterMinutes = state.activeBoosterUntil?.let(viewModel::remainingBoosterMinutes),
         snackbarHostState = snackbar,
         onBuy = viewModel::buy,
-        onEquipTheme = {
-            haptics.tap()
-            viewModel.equipTheme(it)
-        },
         onToggleAccessory = {
             haptics.tap()
             viewModel.toggleAccessory(it)
@@ -206,7 +192,6 @@ fun ShopScreen(
     boosterMinutes: Long?,
     snackbarHostState: SnackbarHostState,
     onBuy: (String) -> Unit,
-    onEquipTheme: (String) -> Unit,
     onToggleAccessory: (String) -> Unit,
     onBack: () -> Unit,
     modifier: Modifier = Modifier,
@@ -217,7 +202,6 @@ fun ShopScreen(
                 it.item.kind == ShopItemKind.XP_BOOST ||
                 it.item.kind == ShopItemKind.HEART_REFILL
         }
-    val themes = state.items.filter { it.item.kind == ShopItemKind.THEME }
     val accessories = state.items.filter { it.item.kind == ShopItemKind.MASCOT_ACCESSORY }
     val equippedAccessories = accessories.filter { it.equipped }.map { it.item.id }.toSet()
 
@@ -317,26 +301,9 @@ fun ShopScreen(
                         catalog = catalog,
                         canAfford = state.balance >= catalog.item.price,
                         onBuy = { onBuy(catalog.item.id) },
-                        onEquipTheme = {},
                         onToggleAccessory = {},
                     )
                 }
-            }
-            item(key = "sec-themes") { SectionTitle(stringResource(R.string.shop_section_themes)) }
-            item(key = "default-theme") {
-                DefaultThemeCard(
-                    active = state.activeTheme == UserSettings.DEFAULT_COLOR_THEME,
-                    onEquip = { onEquipTheme(UserSettings.DEFAULT_COLOR_THEME) },
-                )
-            }
-            items(themes, key = { it.item.id }) { catalog ->
-                ShopItemCard(
-                    catalog = catalog,
-                    canAfford = state.balance >= catalog.item.price,
-                    onBuy = { onBuy(catalog.item.id) },
-                    onEquipTheme = { onEquipTheme(catalog.item.id) },
-                    onToggleAccessory = {},
-                )
             }
             if (accessories.isNotEmpty()) {
                 item(key = "sec-acc") { SectionTitle(stringResource(R.string.shop_section_accessories)) }
@@ -345,7 +312,6 @@ fun ShopScreen(
                         catalog = catalog,
                         canAfford = state.balance >= catalog.item.price,
                         onBuy = { onBuy(catalog.item.id) },
-                        onEquipTheme = {},
                         onToggleAccessory = { onToggleAccessory(catalog.item.id) },
                     )
                 }
@@ -412,54 +378,10 @@ private fun SectionTitle(title: String) {
 }
 
 @Composable
-private fun DefaultThemeCard(
-    active: Boolean,
-    onEquip: () -> Unit,
-) {
-    val swatch = KalbukasTheme.colors.themeDefaultSwatch
-    Surface(
-        shape = MaterialTheme.shapes.large,
-        color = MaterialTheme.colorScheme.surface,
-        border =
-            BorderStroke(
-                if (active) 1.5.dp else 1.dp,
-                if (active) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outlineVariant,
-            ),
-        modifier = Modifier.fillMaxWidth(),
-    ) {
-        Row(
-            modifier = Modifier.padding(16.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(12.dp),
-        ) {
-            Box(Modifier.size(36.dp).background(swatch, CircleShape))
-            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                Text(stringResource(R.string.shop_theme_default), style = MaterialTheme.typography.titleSmall)
-                Text(
-                    stringResource(R.string.shop_theme_default_desc),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-            }
-            if (active) {
-                TintedPill(
-                    text = stringResource(R.string.shop_equipped),
-                    containerColor = KalbukasTheme.colors.successContainer,
-                    contentColor = KalbukasTheme.colors.onSuccessContainer,
-                )
-            } else {
-                OutlinedButton(onClick = onEquip) { Text(stringResource(R.string.shop_equip)) }
-            }
-        }
-    }
-}
-
-@Composable
 private fun ShopItemCard(
     catalog: ShopCatalogItem,
     canAfford: Boolean,
     onBuy: () -> Unit,
-    onEquipTheme: () -> Unit,
     onToggleAccessory: () -> Unit,
 ) {
     val item = catalog.item
@@ -504,21 +426,6 @@ private fun ShopItemCard(
                 }
             }
             when (item.kind) {
-                ShopItemKind.THEME -> {
-                    if (catalog.isOwned) {
-                        if (!catalog.equipped) {
-                            FilledTonalButton(
-                                onClick = onEquipTheme,
-                                modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
-                            ) {
-                                Text(stringResource(R.string.shop_equip))
-                            }
-                        }
-                    } else {
-                        BuyButton(item.price, canAfford, interactionSource, onBuy)
-                    }
-                }
-
                 ShopItemKind.MASCOT_ACCESSORY -> {
                     if (catalog.isOwned) {
                         OutlinedButton(
@@ -550,16 +457,6 @@ private fun ShopItemLeading(item: ShopItem) {
     val scheme = MaterialTheme.colorScheme
     val baltic = KalbukasTheme.colors
     when (item.kind) {
-        ShopItemKind.THEME -> {
-            val swatch: Color =
-                when (item.id) {
-                    "theme.baltic_night" -> baltic.themeNightSwatch
-                    "theme.linen_meadow" -> baltic.themeMeadowSwatch
-                    else -> baltic.themeDefaultSwatch
-                }
-            Box(Modifier.size(38.dp).background(swatch, CircleShape))
-        }
-
         ShopItemKind.MASCOT_ACCESSORY -> {
             Box(
                 contentAlignment = Alignment.Center,
@@ -637,22 +534,6 @@ private val previewShop =
                 ),
                 ShopCatalogItem(
                     ShopItem(
-                        "theme.baltic_night",
-                        ShopItemKind.THEME,
-                        300,
-                        "Тема «Балтийская ночь»",
-                        "Глубокие синие тона",
-                        null,
-                        null,
-                        null,
-                        null,
-                    ),
-                    ownedCount = 0,
-                    activeUntil = null,
-                    equipped = false,
-                ),
-                ShopCatalogItem(
-                    ShopItem(
                         "acc.scarf_amber",
                         ShopItemKind.MASCOT_ACCESSORY,
                         150,
@@ -674,7 +555,7 @@ private val previewShop =
 @Composable
 private fun ShopLightPreview() {
     KalbukasTheme(ThemeMode.LIGHT) {
-        ShopScreen(previewShop, 12L, SnackbarHostState(), {}, {}, {}, {})
+        ShopScreen(previewShop, 12L, SnackbarHostState(), {}, {}, {})
     }
 }
 
@@ -682,6 +563,6 @@ private fun ShopLightPreview() {
 @Composable
 private fun ShopDarkPreview() {
     KalbukasTheme(ThemeMode.DARK) {
-        ShopScreen(previewShop, null, SnackbarHostState(), {}, {}, {}, {})
+        ShopScreen(previewShop, null, SnackbarHostState(), {}, {}, {})
     }
 }

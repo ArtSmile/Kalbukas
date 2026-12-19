@@ -114,59 +114,95 @@ internal val DarkColors =
         onErrorContainer = Palette.OnErrorContainerDark,
     )
 
-// Purchased theme: "theme.baltic_night" (deep Baltic sea blue accents).
-internal val BalticNightLightColors =
-    LightColors.copy(
-        primary = Color(0xFF28558A),
+// Built-in theme: "modern" — inspired by ArtSmile/CV (warm sand, crisp white/obsidian, cobalt blue, bold black & vivid accents).
+internal object ModernPalette {
+    val SandBg = Color(0xFFF4E9E1)
+    val LightSurface = Color(0xFFEEF1F5)
+    val White = Color(0xFFFFFFFF)
+    val ObsidianBg = Color(0xFF0A0B0D)
+    val ObsidianSurface = Color(0xFF16181C)
+    val ObsidianVariant = Color(0xFF22252B)
+    val Cobalt = Color(0xFF0072E3)
+    val CobaltDark = Color(0xFF4DA3FF)
+    val Navy = Color(0xFF004E9B)
+    val InkBlack = Color(0xFF000000)
+    val InkPill = Color(0xFF111111)
+    val InkMuted = Color(0xFF54504D)
+    val WhiteMuted = Color(0xFFB8BDC7)
+    val Yellow = Color(0xFFFFB200)
+    val Orange = Color(0xFFFF5C38)
+    val Red = Color(0xFFEA3737)
+    val RedDark = Color(0xFFFF6B6B)
+    val Purple = Color(0xFF8E4FE8)
+    val PurpleDark = Color(0xFFC79DFC)
+    val Green = Color(0xFF129E3B)
+    val GreenDark = Color(0xFF1BE349)
+    val PathTrack = Color(0xFFDDD2C9)
+    val PathTrackDark = Color(0xFF2B2F37)
+}
+
+internal val ModernLightColors =
+    lightColorScheme(
+        primary = ModernPalette.Cobalt,
         onPrimary = Color.White,
-        primaryContainer = Color(0xFFD6E4FA),
-        onPrimaryContainer = Color(0xFF0A2444),
-        secondary = Color(0xFF1F4E5F),
+        primaryContainer = Color(0xFFDCEBFF),
+        onPrimaryContainer = Color(0xFF002C5C),
+        secondary = ModernPalette.InkPill,
         onSecondary = Color.White,
-        secondaryContainer = Color(0xFFC8E6EF),
-        onSecondaryContainer = Color(0xFF052733),
-        background = Color(0xFFF1F5F9),
-        surface = Color(0xFFFAFBFD),
+        secondaryContainer = ModernPalette.LightSurface,
+        onSecondaryContainer = ModernPalette.InkBlack,
+        tertiary = ModernPalette.Purple,
+        onTertiary = Color.White,
+        tertiaryContainer = Color(0xFFEFE4FF),
+        onTertiaryContainer = Color(0xFF2B0B52),
+        background = ModernPalette.SandBg,
+        onBackground = ModernPalette.InkBlack,
+        surface = ModernPalette.White,
+        onSurface = ModernPalette.InkBlack,
+        surfaceVariant = ModernPalette.LightSurface,
+        onSurfaceVariant = ModernPalette.InkMuted,
+        surfaceContainerLowest = ModernPalette.White,
+        surfaceContainerLow = ModernPalette.White,
+        surfaceContainer = ModernPalette.LightSurface,
+        surfaceContainerHigh = Color(0xFFE4E9F0),
+        surfaceContainerHighest = Color(0xFFDAE1EB),
+        outline = Color(0xFF6B6560),
+        outlineVariant = Color(0xFFD8CFC8),
+        error = ModernPalette.Red,
+        onError = Color.White,
+        errorContainer = Color(0xFFFFE4E4),
+        onErrorContainer = Color(0xFF5F0A0A),
     )
 
-internal val BalticNightDarkColors =
-    DarkColors.copy(
-        primary = Color(0xFF8AB8F0),
-        onPrimary = Color(0xFF002854),
-        primaryContainer = Color(0xFF173D6A),
-        onPrimaryContainer = Color(0xFFD6E4FA),
-        secondary = Color(0xFF72C0D4),
-        onSecondary = Color(0xFF003543),
-        secondaryContainer = Color(0xFF144554),
-        onSecondaryContainer = Color(0xFFC8E6EF),
-        background = Color(0xFF111923),
-        surface = Color(0xFF18222F),
-        surfaceVariant = Color(0xFF243242),
-    )
-
-// Purchased theme: "theme.linen_meadow" (light linen with cornflower blue accents).
-internal val LinenMeadowLightColors =
-    LightColors.copy(
-        primary = Color(0xFF3E6CB5),
-        onPrimary = Color.White,
-        primaryContainer = Color(0xFFDCE8FC),
-        onPrimaryContainer = Color(0xFF0B2752),
-        secondary = Color(0xFF3E7B4F),
-        onSecondary = Color.White,
-        secondaryContainer = Color(0xFFCFEAD5),
-        onSecondaryContainer = Color(0xFF0B3017),
-        background = Color(0xFFF8F6EE),
-        surface = Color(0xFFFFFDF7),
-    )
-
-internal val LinenMeadowDarkColors =
-    DarkColors.copy(
-        primary = Color(0xFF9CBDF4),
-        onPrimary = Color(0xFF0B2959),
-        primaryContainer = Color(0xFF234782),
-        onPrimaryContainer = Color(0xFFDCE8FC),
-        secondary = Color(0xFF8BD19B),
-        onSecondary = Color(0xFF0C361A),
-        secondaryContainer = Color(0xFF1E4C2B),
-        onSecondaryContainer = Color(0xFFCFEAD5),
+internal val ModernDarkColors =
+    darkColorScheme(
+        primary = ModernPalette.CobaltDark,
+        onPrimary = Color(0xFF001B3D),
+        primaryContainer = ModernPalette.Navy,
+        onPrimaryContainer = Color(0xFFE3F0FF),
+        secondary = ModernPalette.Yellow,
+        onSecondary = Color(0xFF1A1200),
+        secondaryContainer = Color(0xFF3A2B00),
+        onSecondaryContainer = Color(0xFFFFE08A),
+        tertiary = ModernPalette.PurpleDark,
+        onTertiary = Color(0xFF2B0B52),
+        tertiaryContainer = Color(0xFF42236E),
+        onTertiaryContainer = Color(0xFFF0E3FF),
+        background = ModernPalette.ObsidianBg,
+        onBackground = Color.White,
+        surface = ModernPalette.ObsidianSurface,
+        onSurface = Color.White,
+        surfaceVariant = ModernPalette.ObsidianVariant,
+        onSurfaceVariant = ModernPalette.WhiteMuted,
+        surfaceContainerLowest = Color(0xFF000000),
+        surfaceContainerLow = Color(0xFF121417),
+        surfaceContainer = Color(0xFF1C1F24),
+        surfaceContainerHigh = ModernPalette.ObsidianVariant,
+        surfaceContainerHighest = Color(0xFF2D313A),
+        outline = Color(0xFF6E737D),
+        outlineVariant = Color(0xFF363940),
+        error = ModernPalette.RedDark,
+        onError = Color(0xFF4F0606),
+        errorContainer = Color(0xFF5A1414),
+        onErrorContainer = Color(0xFFFFD6D6),
     )

@@ -27,3 +27,53 @@ internal val KalbukasTypography =
         labelMedium = Base.copy(fontWeight = FontWeight.Medium, fontSize = 12.sp, lineHeight = 16.sp),
         labelSmall = Base.copy(fontWeight = FontWeight.Medium, fontSize = 11.sp, lineHeight = 16.sp),
     )
+
+// Editorial serif display + crisp sans body inspired by ArtSmile/CV (Fraunces + Outfit),
+// using system fonts so Lithuanian diacritics and stress marks stay crisp offline.
+private val ModernDisplay = TextStyle(fontFamily = FontFamily.Serif)
+
+internal val ModernTypography =
+    KalbukasTypography.copy(
+        displayMedium =
+            ModernDisplay.copy(
+                fontWeight = FontWeight.ExtraBold,
+                fontSize = 40.sp,
+                lineHeight = 46.sp,
+                letterSpacing = (-1.0).sp,
+            ),
+        displaySmall =
+            ModernDisplay.copy(
+                fontWeight = FontWeight.ExtraBold,
+                fontSize = 34.sp,
+                lineHeight = 40.sp,
+                letterSpacing = (-0.8).sp,
+            ),
+        headlineLarge =
+            ModernDisplay.copy(
+                fontWeight = FontWeight.ExtraBold,
+                fontSize = 30.sp,
+                lineHeight = 36.sp,
+                letterSpacing = (-0.7).sp,
+            ),
+        headlineMedium =
+            ModernDisplay.copy(
+                fontWeight = FontWeight.Bold,
+                fontSize = 26.sp,
+                lineHeight = 32.sp,
+                letterSpacing = (-0.6).sp,
+            ),
+        headlineSmall =
+            ModernDisplay.copy(
+                fontWeight = FontWeight.Bold,
+                fontSize = 22.sp,
+                lineHeight = 28.sp,
+                letterSpacing = (-0.5).sp,
+            ),
+        titleLarge =
+            ModernDisplay.copy(
+                fontWeight = FontWeight.Bold,
+                fontSize = 20.sp,
+                lineHeight = 26.sp,
+                letterSpacing = (-0.4).sp,
+            ),
+    )

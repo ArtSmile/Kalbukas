@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "items": [
     {
       "id": "shop.freeze",
@@ -24,20 +24,6 @@
       "price": 50,
       "titleRu": "Полные сердца",
       "descriptionRu": "Восстанавливает 5 сердец в режиме вызова"
-    },
-    {
-      "id": "theme.baltic_night",
-      "kind": "THEME",
-      "price": 300,
-      "titleRu": "Тема «Балтийская ночь»",
-      "descriptionRu": "Глубокие синие тона"
-    },
-    {
-      "id": "theme.linen_meadow",
-      "kind": "THEME",
-      "price": 300,
-      "titleRu": "Тема «Льняной луг»",
-      "descriptionRu": "Светлая тема с васильковым акцентом"
     },
     {
       "id": "acc.scarf_amber",

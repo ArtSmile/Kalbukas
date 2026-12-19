@@ -5,6 +5,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.ReadOnlyComposable
+import app.kalbukas.domain.model.AppThemeStyle
 import app.kalbukas.domain.model.ThemeMode
 import app.kalbukas.domain.model.UserSettings
 
@@ -20,17 +21,32 @@ fun KalbukasTheme(
             ThemeMode.LIGHT -> false
             ThemeMode.DARK -> true
         }
+    val style = AppThemeStyle.fromId(colorTheme)
     val scheme =
-        when (colorTheme) {
-            "theme.baltic_night" -> if (dark) BalticNightDarkColors else BalticNightLightColors
-            "theme.linen_meadow" -> if (dark) LinenMeadowDarkColors else LinenMeadowLightColors
-            else -> if (dark) DarkColors else LightColors
+        when (style) {
+            AppThemeStyle.CLASSIC -> if (dark) DarkColors else LightColors
+            AppThemeStyle.MODERN -> if (dark) ModernDarkColors else ModernLightColors
         }
-    CompositionLocalProvider(LocalKalbukasColors provides if (dark) DarkKalbukasColors else LightKalbukasColors) {
+    val extraColors =
+        when (style) {
+            AppThemeStyle.CLASSIC -> if (dark) DarkKalbukasColors else LightKalbukasColors
+            AppThemeStyle.MODERN -> if (dark) ModernDarkKalbukasColors else ModernLightKalbukasColors
+        }
+    val typography =
+        when (style) {
+            AppThemeStyle.CLASSIC -> KalbukasTypography
+            AppThemeStyle.MODERN -> ModernTypography
+        }
+    val shapes =
+        when (style) {
+            AppThemeStyle.CLASSIC -> KalbukasShapes
+            AppThemeStyle.MODERN -> ModernShapes
+        }
+    CompositionLocalProvider(LocalKalbukasColors provides extraColors) {
         MaterialTheme(
             colorScheme = scheme,
-            typography = KalbukasTypography,
-            shapes = KalbukasShapes,
+            typography = typography,
+            shapes = shapes,
             content = content,
         )
     }

@@ -81,9 +81,14 @@ class GamificationAndShopRepositoryTest {
         }
 
     @Test
-    fun `shop enforces balance, max freezes, heart refill, theme and accessory slots`() =
+    fun `shop enforces balance, max freezes, heart refill, no themes, and accessory slots`() =
         runBlocking {
-            val shop = ShopRepositoryImpl(db, hearts, settings, clock)
+            val shop = ShopRepositoryImpl(db, hearts, clock)
+
+            assertThat(shop.observeCatalog().first().map { it.item.id })
+                .doesNotContain("theme.baltic_night")
+            assertThat(shop.observeCatalog().first().map { it.item.id })
+                .doesNotContain("theme.linen_meadow")
 
             assertThat(shop.buy("shop.freeze", t1)).isEqualTo(PurchaseResult.NotEnoughGintarai)
 
@@ -99,8 +104,7 @@ class GamificationAndShopRepositoryTest {
             assertThat(hearts.load()?.hearts).isEqualTo(HeartsPolicy.MAX_HEARTS)
             assertThat(shop.buy("shop.hearts", t1)).isEqualTo(PurchaseResult.HeartsAlreadyFull)
 
-            assertThat(shop.buy("theme.baltic_night", t1)).isInstanceOf(PurchaseResult.Success::class.java)
-            assertThat(settings.settings.first().colorTheme).isEqualTo("theme.baltic_night")
+            assertThat(shop.buy("theme.baltic_night", t1)).isEqualTo(PurchaseResult.ItemNotFound)
 
             assertThat(shop.buy("acc.hat_straw", t1)).isInstanceOf(PurchaseResult.Success::class.java)
             assertThat(shop.buy("acc.crown_oak", t1)).isInstanceOf(PurchaseResult.Success::class.java)

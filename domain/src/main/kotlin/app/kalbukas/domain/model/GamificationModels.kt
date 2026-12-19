@@ -107,7 +107,6 @@ enum class ShopItemKind {
     STREAK_FREEZE,
     XP_BOOST,
     HEART_REFILL,
-    THEME,
     MASCOT_ACCESSORY,
 }
 

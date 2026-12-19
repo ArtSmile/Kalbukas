@@ -68,6 +68,11 @@
     <string name="theme_system">Как в системе</string>
     <string name="theme_light">Светлая</string>
     <string name="theme_dark">Тёмная</string>
+    <string name="profile_theme_style">Стиль оформления</string>
+    <string name="theme_style_classic">Классическая</string>
+    <string name="theme_style_classic_desc">Янтарь и балтийский лён</string>
+    <string name="theme_style_modern">Модерн</string>
+    <string name="theme_style_modern_desc">Песок, кобальт и контраст</string>
     <string name="profile_achievements">Достижения</string>
     <string name="profile_shop">Магазин Gintarai</string>
     <string name="profile_settings">Настройки</string>
@@ -396,10 +401,7 @@
     <string name="shop_equip">Надеть</string>
     <string name="shop_equipped">Активно</string>
     <string name="shop_unequip">Снять</string>
-    <string name="shop_theme_default">Классический лён (по умолчанию)</string>
-    <string name="shop_theme_default_desc">Тёплый янтарь и балтийский хвойный</string>
     <string name="shop_section_perks">Усилители и защита</string>
-    <string name="shop_section_themes">Темы оформления</string>
     <string name="shop_section_accessories">Аксессуары Kalbukas</string>
     <string name="shop_mascot_preview">Твой Kalbukas</string>
     <string name="shop_mascot_none">Надень аксессуар, чтобы примерить</string>

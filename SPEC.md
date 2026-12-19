@@ -462,12 +462,11 @@ assets/
 ], "rewardGintarai": { "EASY": 10, "MEDIUM": 15, "HARD": 20, "allThreeBonus": 15 } }
 
 // shop.json
-{ "version": 1, "items": [
+{ "version": 2, "items": [
   { "id": "shop.freeze",  "kind": "STREAK_FREEZE", "price": 200, "maxOwned": 2,
     "titleRu": "Заморозка серии", "descriptionRu": "Сохранит серию, если пропустишь день" },
   { "id": "shop.boost2x", "kind": "XP_BOOST", "price": 100, "multiplier": 2.0, "durationMin": 15 },
   { "id": "shop.hearts",  "kind": "HEART_REFILL", "price": 50 },
-  { "id": "theme.baltic_night", "kind": "THEME", "price": 300 },
   { "id": "acc.scarf_amber",    "kind": "MASCOT_ACCESSORY", "price": 150, "slot": "NECK" }
 ] }
 ```
@@ -652,6 +651,8 @@ Bottom bar (5 вкладок): **Учиться** · **Повторение** ·
 
 Типографика: системный шрифт с проверенной поддержкой литовских символов (Roboto / Noto Sans) — без
 кастомных шрифтов, чтобы диакритика и знаки ударения отрисовывались корректно. Формы: скругления 12/16/24 dp.
+В профиле доступны две бесплатные встроенные темы оформления: **Классическая** (янтарь/лён) и **Модерн**
+(палитра, контрастная типографика serif + sans и крупные скругления в стиле `ArtSmile/CV`, светлая и тёмная).
 Цвета падежей — п. 3.1. Тактильный отклик: `HapticFeedbackType.Confirm` / `Reject` (fallback `LongPress`).
 Анимации: `animateFloatAsState` для прогресса, `AnimatedContent` для смены заданий, конфетти на экране триумфа —
 лёгкий Canvas без сторонних библиотек.

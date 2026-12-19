@@ -241,7 +241,5 @@ interface ShopRepository {
         now: Instant,
     ): PurchaseResult
 
-    suspend fun equipTheme(itemId: String)
-
     suspend fun toggleAccessory(itemId: String)
 }
