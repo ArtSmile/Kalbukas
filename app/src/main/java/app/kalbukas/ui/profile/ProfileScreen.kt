@@ -1,8 +1,15 @@
 package app.kalbukas.ui.profile
 
 import androidx.annotation.DrawableRes
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -16,6 +23,7 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
@@ -37,6 +45,8 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -59,9 +69,11 @@ import app.kalbukas.domain.model.StreakState
 import app.kalbukas.domain.model.ThemeMode
 import app.kalbukas.domain.repository.GamificationRepository
 import app.kalbukas.domain.repository.SettingsRepository
+import app.kalbukas.ui.components.KalbukasMascot
 import app.kalbukas.ui.components.ScreenHeader
 import app.kalbukas.ui.components.TintedPill
 import app.kalbukas.ui.components.rememberKalbukasHaptics
+import app.kalbukas.ui.theme.KalbukasMotion
 import app.kalbukas.ui.theme.KalbukasTheme
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.SharingStarted
@@ -128,15 +140,30 @@ fun ProfileScreenRoute(
         themeMode = themeMode,
         stats = stats,
         questBoard = questBoard,
-        onThemeModeChange = viewModel::setThemeMode,
+        onThemeModeChange = {
+            haptics.tap()
+            viewModel.setThemeMode(it)
+        },
         onClaimQuest = { slot ->
             haptics.confirm()
             viewModel.claimQuest(slot)
         },
-        onOpenAchievements = onOpenAchievements,
-        onOpenShop = onOpenShop,
-        onOpenSettings = onOpenSettings,
-        onOpenAbout = onOpenAbout,
+        onOpenAchievements = {
+            haptics.tap()
+            onOpenAchievements()
+        },
+        onOpenShop = {
+            haptics.tap()
+            onOpenShop()
+        },
+        onOpenSettings = {
+            haptics.tap()
+            onOpenSettings()
+        },
+        onOpenAbout = {
+            haptics.tap()
+            onOpenAbout()
+        },
     )
 }
 
@@ -153,10 +180,11 @@ fun ProfileScreen(
     onOpenAbout: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    Column(modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(bottom = 28.dp)) {
+    Column(modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(bottom = 32.dp)) {
         ScreenHeader(stringResource(R.string.tab_profile), subtitle = stringResource(R.string.profile_subtitle))
         if (stats != null) {
-            ProfileStatsCard(stats)
+            ProfileHeroCard(stats)
+            ProfileStatsCard(stats, Modifier.padding(top = 12.dp))
             if (stats.challengeMode) {
                 HeartsStatusCard(stats, Modifier.padding(top = 10.dp))
             }
@@ -168,7 +196,7 @@ fun ProfileScreen(
         Text(
             stringResource(R.string.profile_theme),
             style = MaterialTheme.typography.titleMedium,
-            modifier = Modifier.padding(start = 20.dp, end = 20.dp, top = 18.dp, bottom = 8.dp),
+            modifier = Modifier.padding(start = 20.dp, end = 20.dp, top = 20.dp, bottom = 8.dp).semantics { heading() },
         )
         val modes =
             listOf(
@@ -204,16 +232,80 @@ fun ProfileScreen(
 }
 
 @Composable
-private fun ProfileStatsCard(stats: ProfileStats) {
+private fun ProfileHeroCard(stats: ProfileStats) {
+    val scheme = MaterialTheme.colorScheme
+    val baltic = KalbukasTheme.colors
+    val equippedIds = stats.equippedAccessories.map { it.id }.toSet()
+    val goalTarget = (stats.todayXp.toFloat() / stats.dailyGoalXp.coerceAtLeast(1)).coerceIn(0f, 1f)
+    val goalProgress by animateFloatAsState(goalTarget, KalbukasMotion.gentleSpring(), label = "daily-goal")
+
+    Surface(
+        shape = MaterialTheme.shapes.large,
+        color = scheme.surface,
+        border = BorderStroke(1.dp, scheme.outlineVariant),
+        shadowElevation = 1.dp,
+        modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp),
+    ) {
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+                Box(
+                    contentAlignment = Alignment.Center,
+                    modifier =
+                        Modifier
+                            .size(72.dp)
+                            .background(scheme.primaryContainer.copy(alpha = 0.55f), CircleShape)
+                            .border(1.5.dp, scheme.primary.copy(alpha = 0.35f), CircleShape),
+                ) {
+                    KalbukasMascot(equippedIds = equippedIds, size = 60.dp)
+                }
+                Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    Text(
+                        text = stringResource(R.string.app_name),
+                        style = MaterialTheme.typography.titleLarge,
+                        fontWeight = FontWeight.Bold,
+                    )
+                    stats.currentTier?.let { tier ->
+                        TintedPill(
+                            text = "${tier.name} · ${tier.nameRu}",
+                            containerColor = scheme.secondaryContainer,
+                            contentColor = scheme.onSecondaryContainer,
+                        )
+                    }
+                    Text(
+                        text = stringResource(R.string.profile_today_goal, stats.todayXp, stats.dailyGoalXp),
+                        style = MaterialTheme.typography.labelMedium,
+                        color = scheme.onSurfaceVariant,
+                    )
+                }
+            }
+            LinearProgressIndicator(
+                progress = { goalProgress },
+                modifier = Modifier.fillMaxWidth().height(9.dp).clip(CircleShape),
+                color = if (goalProgress >= 1f) baltic.success else scheme.primary,
+                trackColor = scheme.surfaceContainerHighest,
+                strokeCap = StrokeCap.Round,
+                gapSize = 0.dp,
+                drawStopIndicator = {},
+            )
+        }
+    }
+}
+
+@Composable
+private fun ProfileStatsCard(
+    stats: ProfileStats,
+    modifier: Modifier = Modifier,
+) {
     val scheme = MaterialTheme.colorScheme
     val baltic = KalbukasTheme.colors
     Surface(
         shape = MaterialTheme.shapes.large,
         color = scheme.surface,
         border = BorderStroke(1.dp, scheme.outlineVariant),
-        modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp),
+        shadowElevation = 0.5.dp,
+        modifier = modifier.fillMaxWidth().padding(horizontal = 16.dp),
     ) {
-        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 MiniStat(
                     stringResource(R.string.profile_stat_xp),
@@ -248,27 +340,10 @@ private fun ProfileStatsCard(stats: ProfileStats) {
                     Modifier.weight(1f),
                 )
                 MiniStat(
-                    stringResource(R.string.tab_league),
-                    stats.currentTier?.nameRu ?: "—",
-                    scheme.onSurface,
+                    stringResource(R.string.achievements_title),
+                    "${stats.achievementsUnlocked}/${stats.achievementsTotal}",
+                    baltic.gold,
                     Modifier.weight(1f),
-                )
-            }
-            val goalProgress = (stats.todayXp.toFloat() / stats.dailyGoalXp.coerceAtLeast(1)).coerceIn(0f, 1f)
-            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                Text(
-                    stringResource(R.string.profile_today_goal, stats.todayXp, stats.dailyGoalXp),
-                    style = MaterialTheme.typography.labelMedium,
-                    color = scheme.onSurfaceVariant,
-                )
-                LinearProgressIndicator(
-                    progress = { goalProgress },
-                    modifier = Modifier.fillMaxWidth().height(8.dp).clip(RoundedCornerShape(4.dp)),
-                    color = if (goalProgress >= 1f) baltic.success else scheme.primary,
-                    trackColor = scheme.surfaceContainerHighest,
-                    strokeCap = StrokeCap.Round,
-                    gapSize = 0.dp,
-                    drawStopIndicator = {},
                 )
             }
         }
@@ -286,10 +361,12 @@ private fun MiniStat(
         modifier = modifier,
         shape = MaterialTheme.shapes.medium,
         color = MaterialTheme.colorScheme.surfaceContainerLow,
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f)),
     ) {
         Column(
             modifier = Modifier.padding(horizontal = 6.dp, vertical = 10.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(2.dp),
         ) {
             Text(
                 value,
@@ -319,6 +396,7 @@ private fun HeartsStatusCard(
     Surface(
         shape = MaterialTheme.shapes.medium,
         color = MaterialTheme.colorScheme.errorContainer,
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.error.copy(alpha = 0.35f)),
         modifier = modifier.fillMaxWidth().padding(horizontal = 16.dp),
     ) {
         Row(
@@ -330,7 +408,7 @@ private fun HeartsStatusCard(
                 painterResource(R.drawable.ic_heart),
                 contentDescription = null,
                 tint = MaterialTheme.colorScheme.error,
-                modifier = Modifier.size(20.dp),
+                modifier = Modifier.size(22.dp),
             )
             Column(Modifier.weight(1f)) {
                 Text(
@@ -363,50 +441,82 @@ private fun StreakCalendarCard(
         shape = MaterialTheme.shapes.large,
         color = scheme.surface,
         border = BorderStroke(1.dp, scheme.outlineVariant),
+        shadowElevation = 0.5.dp,
         modifier = modifier.fillMaxWidth().padding(horizontal = 16.dp),
     ) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                Icon(
+                    painterResource(R.drawable.ic_flame),
+                    contentDescription = null,
+                    tint = baltic.streak,
+                    modifier = Modifier.size(20.dp),
+                )
                 Text(
                     stringResource(R.string.profile_calendar_title),
                     style = MaterialTheme.typography.titleSmall,
-                    modifier = Modifier.weight(1f),
+                    modifier = Modifier.weight(1f).padding(start = 6.dp),
                 )
-                TintedPill(text = stringResource(R.string.profile_stat_freezes, freezes))
+                TintedPill(
+                    text = stringResource(R.string.profile_stat_freezes, freezes),
+                    containerColor = scheme.tertiary.copy(alpha = 0.14f),
+                    contentColor = scheme.tertiary,
+                )
             }
             val rows = days.chunked(7)
+            val lastIdx = days.lastIndex
             Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                rows.forEach { week ->
+                rows.forEachIndexed { rIdx, week ->
                     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                        week.forEach { day ->
+                        week.forEachIndexed { cIdx, day ->
+                            val isToday = rIdx * 7 + cIdx == lastIdx
                             val bg =
                                 when {
-                                    day.xp > 0 -> baltic.streak
+                                    day.xp >= 40 -> baltic.streak
+                                    day.xp > 0 -> baltic.streak.copy(alpha = 0.62f)
                                     day.frozen -> scheme.tertiary
                                     else -> scheme.surfaceContainerHighest
                                 }
                             Box(
                                 Modifier
                                     .weight(1f)
-                                    .aspectRatio(1.4f)
-                                    .clip(RoundedCornerShape(6.dp))
-                                    .background(bg),
+                                    .aspectRatio(1.35f)
+                                    .clip(RoundedCornerShape(7.dp))
+                                    .background(bg)
+                                    .then(
+                                        if (isToday) {
+                                            Modifier.border(2.dp, scheme.onBackground, RoundedCornerShape(7.dp))
+                                        } else {
+                                            Modifier
+                                        },
+                                    ),
                             )
                         }
                     }
                 }
             }
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+            Row(
+                Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
                 Text(
                     stringResource(R.string.profile_stat_longest, streak.longest),
                     style = MaterialTheme.typography.labelSmall,
                     color = scheme.onSurfaceVariant,
                 )
-                Text(
-                    stringResource(R.string.profile_calendar_legend),
-                    style = MaterialTheme.typography.labelSmall,
-                    color = scheme.onSurfaceVariant,
-                )
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(6.dp),
+                ) {
+                    Box(Modifier.size(9.dp).background(baltic.streak, RoundedCornerShape(2.dp)))
+                    Box(Modifier.size(9.dp).background(scheme.tertiary, RoundedCornerShape(2.dp)))
+                    Text(
+                        stringResource(R.string.profile_calendar_legend),
+                        style = MaterialTheme.typography.labelSmall,
+                        color = scheme.onSurfaceVariant,
+                    )
+                }
             }
         }
     }
@@ -424,21 +534,57 @@ private fun DailyQuestsSection(
         shape = MaterialTheme.shapes.large,
         color = scheme.surface,
         border = BorderStroke(1.dp, scheme.outlineVariant),
+        shadowElevation = 0.5.dp,
         modifier = modifier.fillMaxWidth().padding(horizontal = 16.dp),
     ) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            Text(stringResource(R.string.quests_title), style = MaterialTheme.typography.titleMedium)
+            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                Text(
+                    stringResource(R.string.quests_title),
+                    style = MaterialTheme.typography.titleMedium,
+                    modifier = Modifier.weight(1f).semantics { heading() },
+                )
+                TintedPill(
+                    text = "${board.quests.count { it.completed }}/${board.quests.size}",
+                    containerColor =
+                        if (board.quests.all { it.completed }) {
+                            baltic.successContainer
+                        } else {
+                            scheme.primaryContainer
+                        },
+                    contentColor =
+                        if (board.quests.all { it.completed }) {
+                            baltic.onSuccessContainer
+                        } else {
+                            scheme.onPrimaryContainer
+                        },
+                )
+            }
             board.quests.forEach { quest ->
                 QuestRow(quest, onClaim = { onClaim(quest.slot) })
             }
-            Text(
-                stringResource(
-                    if (board.bonusClaimed) R.string.quest_all_bonus_claimed else R.string.quest_all_bonus,
-                    board.allThreeBonus,
-                ),
-                style = MaterialTheme.typography.labelMedium,
-                color = if (board.bonusClaimed) baltic.success else scheme.primary,
-            )
+            Surface(
+                shape = MaterialTheme.shapes.small,
+                color =
+                    if (board.bonusClaimed) {
+                        baltic.successContainer
+                    } else {
+                        scheme.primaryContainer.copy(
+                            alpha = 0.45f,
+                        )
+                    },
+                modifier = Modifier.fillMaxWidth(),
+            ) {
+                Text(
+                    stringResource(
+                        if (board.bonusClaimed) R.string.quest_all_bonus_claimed else R.string.quest_all_bonus,
+                        board.allThreeBonus,
+                    ),
+                    style = MaterialTheme.typography.labelMedium,
+                    color = if (board.bonusClaimed) baltic.onSuccessContainer else scheme.onPrimaryContainer,
+                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
+                )
+            }
         }
     }
 }
@@ -450,10 +596,12 @@ private fun QuestRow(
 ) {
     val scheme = MaterialTheme.colorScheme
     val baltic = KalbukasTheme.colors
-    val progress = (quest.progress.toFloat() / quest.target.coerceAtLeast(1)).coerceIn(0f, 1f)
+    val targetProgress = (quest.progress.toFloat() / quest.target.coerceAtLeast(1)).coerceIn(0f, 1f)
+    val progress by animateFloatAsState(targetProgress, KalbukasMotion.gentleSpring(), label = "quest-${quest.slot}")
+
     Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            Column(Modifier.weight(1f)) {
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                 Text(quest.titleRu, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Medium)
                 Text(
                     "${quest.progress} / ${quest.target} · " +
@@ -468,32 +616,46 @@ private fun QuestRow(
                     color = scheme.onSurfaceVariant,
                 )
             }
-            when {
-                quest.claimed -> {
-                    TintedPill(
-                        text = stringResource(R.string.quest_claimed),
-                        containerColor = baltic.successContainer,
-                        contentColor = baltic.onSuccessContainer,
-                    )
-                }
-
-                quest.claimable -> {
-                    Button(onClick = onClaim, modifier = Modifier.heightIn(min = 40.dp)) {
-                        Text(
-                            stringResource(R.string.quest_claim, quest.rewardGintarai),
-                            style = MaterialTheme.typography.labelMedium,
+            AnimatedContent(
+                targetState =
+                    when {
+                        quest.claimed -> 2
+                        quest.claimable -> 1
+                        else -> 0
+                    },
+                transitionSpec = {
+                    fadeIn(tween(KalbukasMotion.SHORT_MS)) togetherWith
+                        fadeOut(tween(KalbukasMotion.FAST_MS))
+                },
+                label = "quest-cta-${quest.slot}",
+            ) { state ->
+                when (state) {
+                    2 -> {
+                        TintedPill(
+                            text = stringResource(R.string.quest_claimed),
+                            containerColor = baltic.successContainer,
+                            contentColor = baltic.onSuccessContainer,
                         )
                     }
-                }
 
-                else -> {
-                    TintedPill(text = "+${quest.rewardGintarai}")
+                    1 -> {
+                        Button(onClick = onClaim, modifier = Modifier.heightIn(min = 40.dp)) {
+                            Text(
+                                stringResource(R.string.quest_claim, quest.rewardGintarai),
+                                style = MaterialTheme.typography.labelMedium,
+                            )
+                        }
+                    }
+
+                    else -> {
+                        TintedPill(text = "+${quest.rewardGintarai}")
+                    }
                 }
             }
         }
         LinearProgressIndicator(
             progress = { progress },
-            modifier = Modifier.fillMaxWidth().height(6.dp).clip(RoundedCornerShape(3.dp)),
+            modifier = Modifier.fillMaxWidth().height(7.dp).clip(CircleShape),
             color = if (quest.completed) baltic.success else scheme.primary,
             trackColor = scheme.surfaceContainerHighest,
             strokeCap = StrokeCap.Round,
@@ -557,7 +719,24 @@ private val previewProfileStats =
         currentTier = LeagueTier(1, "GINTARO", "Gintaro lyga", "Янтарная"),
         achievementsUnlocked = 3,
         achievementsTotal = 14,
-        activityDays = List(28) { i -> ActivityDay("d$i", if (i % 3 == 0) 20 else 0, 0, 0, i == 5) },
+        activityDays =
+            List(28) { i ->
+                ActivityDay(
+                    "d$i",
+                    if (i % 3 ==
+                        0
+                    ) {
+                        45
+                    } else if (i % 2 == 0) {
+                        15
+                    } else {
+                        0
+                    },
+                    0,
+                    0,
+                    i == 5,
+                )
+            },
         equippedAccessories = emptyList(),
     )
 

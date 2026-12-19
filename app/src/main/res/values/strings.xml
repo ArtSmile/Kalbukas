@@ -353,6 +353,8 @@
     <string name="league_archetype_night_owl">Сова</string>
     <string name="league_archetype_weekend">Выходной</string>
     <string name="league_archetype_rival">Соперник</string>
+    <string name="league_zone_divider_promote">Выше — повышение</string>
+    <string name="league_zone_divider_demote">Ниже — зона вылета</string>
 
     <string name="duel_title">Блиц-дуэль</string>
     <string name="duel_you">Ты</string>
@@ -363,6 +365,10 @@
     <string name="duel_score_summary">Ты: %1$d · %2$s: %3$d</string>
     <string name="duel_again">Ещё раз</string>
     <string name="duel_empty">Словарь пока не загружен.</string>
+    <string name="duel_live_lead">Ты впереди!</string>
+    <string name="duel_live_tie">Ничья!</string>
+    <string name="duel_live_behind">Соперник впереди</string>
+    <string name="duel_progress_label">Вопрос %1$d</string>
 
     <string name="quests_title">Ежедневные квесты</string>
     <string name="quest_claim">Забрать +%1$d</string>
@@ -391,6 +397,11 @@
     <string name="shop_unequip">Снять</string>
     <string name="shop_theme_default">Классический лён (по умолчанию)</string>
     <string name="shop_theme_default_desc">Тёплый янтарь и балтийский хвойный</string>
+    <string name="shop_section_perks">Усилители и защита</string>
+    <string name="shop_section_themes">Темы оформления</string>
+    <string name="shop_section_accessories">Аксессуары Kalbukas</string>
+    <string name="shop_mascot_preview">Твой Kalbukas</string>
+    <string name="shop_mascot_none">Надень аксессуар, чтобы примерить</string>
     <string name="shop_booster_active">Бустер ×2 XP активен (до %1$d мин)</string>
     <string name="shop_err_balance">Недостаточно Gintarai</string>
     <string name="shop_err_max">Достигнут лимит</string>

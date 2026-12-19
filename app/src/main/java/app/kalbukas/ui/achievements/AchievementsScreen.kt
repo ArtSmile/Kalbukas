@@ -1,7 +1,9 @@
 package app.kalbukas.ui.achievements
 
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -15,6 +17,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -29,6 +32,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -46,6 +50,8 @@ import app.kalbukas.domain.model.AchievementStatus
 import app.kalbukas.domain.model.ThemeMode
 import app.kalbukas.domain.repository.GamificationRepository
 import app.kalbukas.ui.components.TintedPill
+import app.kalbukas.ui.components.rememberKalbukasHaptics
+import app.kalbukas.ui.theme.KalbukasMotion
 import app.kalbukas.ui.theme.KalbukasTheme
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.SharingStarted
@@ -78,7 +84,14 @@ fun AchievementsRoute(
     viewModel: AchievementsViewModel = hiltViewModel(),
 ) {
     val items by viewModel.achievements.collectAsStateWithLifecycle()
-    AchievementsScreen(items, onBack)
+    val haptics = rememberKalbukasHaptics()
+    AchievementsScreen(
+        items = items,
+        onBack = {
+            haptics.tap()
+            onBack()
+        },
+    )
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -89,6 +102,14 @@ fun AchievementsScreen(
     modifier: Modifier = Modifier,
 ) {
     val unlocked = items.count { it.tierReached > 0 }
+    val totalMedals = items.sumOf { it.tierReached }
+    val maxMedals = items.sumOf { it.maxTier }
+    val ratio by animateFloatAsState(
+        targetValue = if (maxMedals == 0) 0f else totalMedals.toFloat() / maxMedals,
+        animationSpec = KalbukasMotion.gentleSpring(),
+        label = "ach-summary-ratio",
+    )
+
     Scaffold(
         modifier = modifier,
         containerColor = MaterialTheme.colorScheme.background,
@@ -103,14 +124,6 @@ fun AchievementsScreen(
                         )
                     }
                 },
-                actions = {
-                    TintedPill(
-                        text = stringResource(R.string.achievements_summary, unlocked, items.size),
-                        containerColor = MaterialTheme.colorScheme.primaryContainer,
-                        contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
-                        modifier = Modifier.padding(end = 16.dp),
-                    )
-                },
             )
         },
     ) { padding ->
@@ -119,6 +132,50 @@ fun AchievementsScreen(
             contentPadding = PaddingValues(16.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
+            if (items.isNotEmpty()) {
+                item(key = "summary") {
+                    Surface(
+                        shape = MaterialTheme.shapes.large,
+                        color = KalbukasTheme.colors.unitBanner,
+                        contentColor = KalbukasTheme.colors.onUnitBanner,
+                        modifier = Modifier.fillMaxWidth().padding(bottom = 4.dp),
+                    ) {
+                        Row(
+                            modifier = Modifier.padding(18.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(16.dp),
+                        ) {
+                            Box(contentAlignment = Alignment.Center, modifier = Modifier.size(62.dp)) {
+                                CircularProgressIndicator(
+                                    progress = { ratio },
+                                    modifier = Modifier.size(62.dp),
+                                    color = MaterialTheme.colorScheme.primary,
+                                    trackColor = KalbukasTheme.colors.onUnitBanner.copy(alpha = 0.22f),
+                                    strokeWidth = 6.dp,
+                                    strokeCap = StrokeCap.Round,
+                                )
+                                Text(
+                                    "$totalMedals/$maxMedals",
+                                    style = MaterialTheme.typography.labelLarge,
+                                    fontWeight = FontWeight.Bold,
+                                    color = KalbukasTheme.colors.onUnitBanner,
+                                )
+                            }
+                            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                                Text(
+                                    stringResource(R.string.achievements_title),
+                                    style = MaterialTheme.typography.titleLarge,
+                                )
+                                Text(
+                                    stringResource(R.string.achievements_summary, unlocked, items.size),
+                                    style = MaterialTheme.typography.bodyMedium,
+                                    color = KalbukasTheme.colors.onUnitBanner.copy(alpha = 0.85f),
+                                )
+                            }
+                        }
+                    }
+                }
+            }
             items(items, key = { it.definition.id }) { status ->
                 AchievementCard(status)
             }
@@ -132,7 +189,12 @@ private fun AchievementCard(status: AchievementStatus) {
     val baltic = KalbukasTheme.colors
     val def = status.definition
     val target = status.nextTarget ?: def.tiers.lastOrNull() ?: 1
-    val progress = (status.value.toFloat() / target.coerceAtLeast(1)).coerceIn(0f, 1f)
+    val progressTarget = (status.value.toFloat() / target.coerceAtLeast(1)).coerceIn(0f, 1f)
+    val progress by animateFloatAsState(
+        progressTarget,
+        KalbukasMotion.gentleSpring(),
+        label = "ach-prog-${def.id}",
+    )
     val reward = def.rewardGintarai.getOrNull(status.tierReached) ?: def.rewardGintarai.lastOrNull() ?: 0
     val tierLabel =
         stringResource(
@@ -143,12 +205,12 @@ private fun AchievementCard(status: AchievementStatus) {
                 else -> R.string.achievements_tier_0
             },
         )
-    val tierColor =
+    val medalColor =
         when (status.tierReached) {
-            3 -> baltic.gintarai
-            2 -> scheme.tertiary
-            1 -> baltic.streak
-            else -> scheme.onSurfaceVariant
+            3 -> baltic.gold
+            2 -> baltic.silver
+            1 -> baltic.bronze
+            else -> scheme.outlineVariant
         }
 
     Surface(
@@ -156,35 +218,68 @@ private fun AchievementCard(status: AchievementStatus) {
         color = scheme.surface,
         border =
             BorderStroke(
-                1.dp,
                 if (status.tierReached >
                     0
                 ) {
-                    tierColor.copy(alpha = 0.5f)
+                    1.5.dp
                 } else {
-                    scheme.outlineVariant
+                    1.dp
                 },
+                if (status.tierReached > 0) medalColor.copy(alpha = 0.55f) else scheme.outlineVariant,
             ),
+        shadowElevation = if (status.tierReached > 0) 1.5.dp else 0.5.dp,
         modifier = Modifier.fillMaxWidth(),
     ) {
         Row(
             modifier = Modifier.padding(14.dp),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(12.dp),
+            horizontalArrangement = Arrangement.spacedBy(14.dp),
         ) {
+            // Metallic Bronze/Silver/Gold Baltic medallion
             Box(
                 contentAlignment = Alignment.Center,
-                modifier = Modifier.size(46.dp).background(tierColor.copy(alpha = 0.16f), CircleShape),
+                modifier =
+                    Modifier
+                        .size(54.dp)
+                        .background(medalColor.copy(alpha = 0.16f), CircleShape)
+                        .border(
+                            2.dp,
+                            medalColor.copy(
+                                alpha =
+                                    if (status.tierReached >
+                                        0
+                                    ) {
+                                        0.75f
+                                    } else {
+                                        0.45f
+                                    },
+                            ),
+                            CircleShape,
+                        ),
             ) {
-                Icon(
-                    painterResource(if (status.tierReached > 0) R.drawable.ic_star else R.drawable.ic_tab_league),
-                    contentDescription = null,
-                    tint = tierColor,
-                    modifier = Modifier.size(24.dp),
-                )
+                Box(
+                    contentAlignment = Alignment.Center,
+                    modifier =
+                        Modifier
+                            .size(38.dp)
+                            .background(
+                                if (status.tierReached > 0) medalColor else scheme.surfaceContainerHigh,
+                                CircleShape,
+                            ),
+                ) {
+                    Icon(
+                        painterResource(if (status.tierReached > 0) R.drawable.ic_star else R.drawable.ic_lock),
+                        contentDescription = null,
+                        tint = if (status.tierReached > 0) Color.White else scheme.onSurfaceVariant,
+                        modifier = Modifier.size(20.dp),
+                    )
+                }
             }
-            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(5.dp)) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
                     Text(
                         def.titleRu,
                         style = MaterialTheme.typography.titleSmall,
@@ -193,8 +288,8 @@ private fun AchievementCard(status: AchievementStatus) {
                     )
                     TintedPill(
                         text = tierLabel,
-                        containerColor = tierColor.copy(alpha = 0.16f),
-                        contentColor = tierColor,
+                        containerColor = medalColor.copy(alpha = 0.18f),
+                        contentColor = if (status.tierReached > 0) medalColor else scheme.onSurfaceVariant,
                     )
                 }
                 def.descriptionRu?.let { desc ->
@@ -203,6 +298,30 @@ private fun AchievementCard(status: AchievementStatus) {
                         style = MaterialTheme.typography.bodySmall,
                         color = scheme.onSurfaceVariant,
                     )
+                }
+                // 3-tier medal pips (Bronze / Silver / Gold)
+                Row(
+                    horizontalArrangement = Arrangement.spacedBy(5.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    val tierColors = listOf(baltic.bronze, baltic.silver, baltic.gold)
+                    repeat(status.maxTier) { idx ->
+                        val earned = idx < status.tierReached
+                        Box(
+                            Modifier
+                                .size(9.dp)
+                                .background(
+                                    if (earned) {
+                                        tierColors.getOrElse(
+                                            idx,
+                                        ) { baltic.gold }
+                                    } else {
+                                        scheme.surfaceContainerHighest
+                                    },
+                                    CircleShape,
+                                ),
+                        )
+                    }
                 }
                 LinearProgressIndicator(
                     progress = { progress },
@@ -246,14 +365,29 @@ private val previewAchievements =
                 listOf(20, 60, 200),
                 "flame",
             ),
-            value = 12,
-            tierReached = 1,
+            value = 35,
+            tierReached = 2,
+            unlockedAt = null,
+        ),
+        AchievementStatus(
+            AchievementDefinition(
+                "ach.cempionas",
+                1,
+                "Чемпион лиги",
+                "Займи 1-е место в лиге {n} раз",
+                AchievementMetric.LEAGUE_FIRST_PLACES,
+                listOf(1, 3, 10),
+                listOf(30, 80, 200),
+                "trophy",
+            ),
+            value = 10,
+            tierReached = 3,
             unlockedAt = null,
         ),
         AchievementStatus(
             AchievementDefinition(
                 "ach.xp",
-                1,
+                2,
                 "Коллекционер XP",
                 "Набери {n} XP",
                 AchievementMetric.TOTAL_XP,

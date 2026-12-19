@@ -1,24 +1,36 @@
 package app.kalbukas.ui.league
 
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.RepeatMode
+import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.rememberInfiniteTransition
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -31,6 +43,10 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.draw.scale
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
@@ -55,9 +71,12 @@ import app.kalbukas.domain.model.LeagueTier
 import app.kalbukas.domain.model.LeagueZone
 import app.kalbukas.domain.model.ThemeMode
 import app.kalbukas.domain.repository.LeagueRepository
+import app.kalbukas.ui.components.BotAvatarBadge
+import app.kalbukas.ui.components.KalbukasMascot
 import app.kalbukas.ui.components.ScreenHeader
 import app.kalbukas.ui.components.TintedPill
 import app.kalbukas.ui.components.rememberKalbukasHaptics
+import app.kalbukas.ui.theme.KalbukasMotion
 import app.kalbukas.ui.theme.KalbukasTheme
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.delay
@@ -166,8 +185,25 @@ fun LeagueScreen(
         item(key = "legend") {
             ZoneLegend(snapshot.promoteTop, snapshot.demoteBottom)
         }
-        items(snapshot.standings, key = { it.memberId }) { standing ->
-            StandingRow(standing)
+        itemsIndexed(snapshot.standings, key = { _, item -> item.memberId }) { index, standing ->
+            val prevZone = snapshot.standings.getOrNull(index - 1)?.zone
+            Column(
+                modifier = Modifier.animateItem(placementSpec = KalbukasMotion.gentleSpring()),
+                verticalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                if (prevZone == LeagueZone.PROMOTE && standing.zone != LeagueZone.PROMOTE) {
+                    ZoneDivider(
+                        label = stringResource(R.string.league_zone_divider_promote),
+                        color = KalbukasTheme.colors.success,
+                    )
+                } else if (prevZone != null && prevZone != LeagueZone.DEMOTE && standing.zone == LeagueZone.DEMOTE) {
+                    ZoneDivider(
+                        label = stringResource(R.string.league_zone_divider_demote),
+                        color = MaterialTheme.colorScheme.error,
+                    )
+                }
+                StandingRow(standing)
+            }
         }
         if (snapshot.history.isNotEmpty()) {
             item(key = "history-header") {
@@ -208,21 +244,23 @@ private fun FinalizedBanner(
                 LeagueOutcome.DEMOTED -> R.string.league_outcome_demoted
             },
         )
-    val bg =
+    val (bg, accent) =
         when (entry.outcome) {
-            LeagueOutcome.PROMOTED -> baltic.successContainer
-            LeagueOutcome.DEMOTED -> MaterialTheme.colorScheme.errorContainer
-            LeagueOutcome.STAYED -> MaterialTheme.colorScheme.secondaryContainer
+            LeagueOutcome.PROMOTED -> baltic.successContainer to baltic.success
+            LeagueOutcome.DEMOTED -> MaterialTheme.colorScheme.errorContainer to MaterialTheme.colorScheme.error
+            LeagueOutcome.STAYED -> MaterialTheme.colorScheme.secondaryContainer to MaterialTheme.colorScheme.secondary
         }
     Surface(
         shape = MaterialTheme.shapes.large,
         color = bg,
+        border = BorderStroke(1.dp, accent.copy(alpha = 0.45f)),
         modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp),
     ) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
             Text(
                 stringResource(R.string.league_finalized_title, entry.weekId),
                 style = MaterialTheme.typography.titleMedium,
+                color = accent,
             )
             Text(
                 stringResource(R.string.league_finalized_body, entry.rank, entry.playerXp, outcomeText),
@@ -232,6 +270,7 @@ private fun FinalizedBanner(
                 Text(
                     stringResource(R.string.league_finalized_reward, rewardGintarai),
                     style = MaterialTheme.typography.labelLarge,
+                    fontWeight = FontWeight.Bold,
                     color = MaterialTheme.colorScheme.primary,
                 )
             }
@@ -247,17 +286,50 @@ private fun LeagueBanner(
 ) {
     val scheme = MaterialTheme.colorScheme
     val baltic = KalbukasTheme.colors
+    val waveTint = baltic.onUnitBanner.copy(alpha = 0.08f)
+    val pulseTransition = rememberInfiniteTransition(label = "league-timer")
+    val dotScale by pulseTransition.animateFloat(
+        initialValue = 0.78f,
+        targetValue = 1.18f,
+        animationSpec = infiniteRepeatable(tween(KalbukasMotion.PULSE_MS), RepeatMode.Reverse),
+        label = "league-dot-scale",
+    )
+
     Surface(
         shape = MaterialTheme.shapes.large,
         color = baltic.unitBanner,
         contentColor = baltic.onUnitBanner,
+        shadowElevation = 2.dp,
         modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp),
     ) {
-        Column(Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        Column(
+            modifier =
+                Modifier
+                    .fillMaxWidth()
+                    .drawBehind {
+                        val wave =
+                            Path().apply {
+                                moveTo(0f, size.height * 0.74f)
+                                cubicTo(
+                                    size.width * 0.30f,
+                                    size.height * 0.50f,
+                                    size.width * 0.68f,
+                                    size.height * 0.94f,
+                                    size.width,
+                                    size.height * 0.62f,
+                                )
+                                lineTo(size.width, size.height)
+                                lineTo(0f, size.height)
+                                close()
+                            }
+                        drawPath(wave, color = waveTint)
+                    }.padding(18.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 Box(
                     contentAlignment = Alignment.Center,
-                    modifier = Modifier.size(48.dp).background(scheme.primary, CircleShape),
+                    modifier = Modifier.size(50.dp).background(scheme.primary, CircleShape),
                 ) {
                     Icon(
                         painterResource(R.drawable.ic_tab_league),
@@ -266,7 +338,7 @@ private fun LeagueBanner(
                         modifier = Modifier.size(26.dp),
                     )
                 }
-                Column(Modifier.weight(1f)) {
+                Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                     Text(snapshot.currentTier.name, style = MaterialTheme.typography.titleLarge)
                     Text(
                         "${snapshot.currentTier.nameRu} · #${snapshot.playerRank} · ${snapshot.playerXp} XP",
@@ -275,15 +347,32 @@ private fun LeagueBanner(
                     )
                 }
             }
-            Text(
-                timerText,
-                style = MaterialTheme.typography.labelMedium,
-                color = baltic.onUnitBanner.copy(alpha = 0.85f),
-            )
+            Surface(
+                shape = CircleShape,
+                color = baltic.onUnitBanner.copy(alpha = 0.14f),
+            ) {
+                Row(
+                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    Box(
+                        Modifier
+                            .size(8.dp)
+                            .scale(dotScale)
+                            .background(scheme.primary, CircleShape),
+                    )
+                    Text(
+                        timerText,
+                        style = MaterialTheme.typography.labelMedium,
+                        color = baltic.onUnitBanner,
+                    )
+                }
+            }
             Button(
                 onClick = onOpenDuel,
                 shape = MaterialTheme.shapes.medium,
-                modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
+                modifier = Modifier.fillMaxWidth().heightIn(min = 50.dp),
             ) {
                 Icon(painterResource(R.drawable.ic_star), contentDescription = null, Modifier.size(18.dp))
                 Spacer(Modifier.width(8.dp))
@@ -317,6 +406,27 @@ private fun ZoneLegend(
 }
 
 @Composable
+private fun ZoneDivider(
+    label: String,
+    color: Color,
+) {
+    Row(
+        modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 4.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(10.dp),
+    ) {
+        HorizontalDivider(Modifier.weight(1f), color = color.copy(alpha = 0.45f))
+        Text(
+            label,
+            style = MaterialTheme.typography.labelSmall,
+            fontWeight = FontWeight.SemiBold,
+            color = color,
+        )
+        HorizontalDivider(Modifier.weight(1f), color = color.copy(alpha = 0.45f))
+    }
+}
+
+@Composable
 private fun StandingRow(standing: LeagueStanding) {
     val scheme = MaterialTheme.colorScheme
     val baltic = KalbukasTheme.colors
@@ -324,83 +434,144 @@ private fun StandingRow(standing: LeagueStanding) {
         when (standing.zone) {
             LeagueZone.PROMOTE -> baltic.success
             LeagueZone.DEMOTE -> scheme.error
-            LeagueZone.STAY -> scheme.outlineVariant
+            LeagueZone.STAY -> Color.Transparent
         }
-    val container = if (standing.isPlayer) scheme.primaryContainer else scheme.surface
-    val border = if (standing.isPlayer) scheme.primary else scheme.outlineVariant
+    val rankColor =
+        when (standing.rank) {
+            1 -> baltic.gold
+            2 -> baltic.silver
+            3 -> baltic.bronze
+            else -> if (standing.zone == LeagueZone.STAY) scheme.onSurfaceVariant else zoneColor
+        }
+    val container by animateColorAsState(
+        targetValue = if (standing.isPlayer) scheme.primaryContainer else scheme.surface,
+        animationSpec = tween(KalbukasMotion.SHORT_MS),
+        label = "standing-bg-${standing.memberId}",
+    )
+    val borderColor = if (standing.isPlayer) scheme.primary else scheme.outlineVariant
+    val xpScale by animateFloatAsState(
+        targetValue = if (standing.isPlayer) 1.04f else 1f,
+        animationSpec = KalbukasMotion.gentleSpring(),
+        label = "xp-scale-${standing.memberId}",
+    )
 
     Surface(
         shape = MaterialTheme.shapes.medium,
         color = container,
-        border = BorderStroke(if (standing.isPlayer) 1.5.dp else 1.dp, border),
+        border = BorderStroke(if (standing.isPlayer) 1.5.dp else 1.dp, borderColor),
+        shadowElevation = if (standing.isPlayer) 2.dp else 0.5.dp,
         modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp),
     ) {
         Row(
-            modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 10.dp),
+            modifier = Modifier.fillMaxWidth().height(IntrinsicSize.Min),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(10.dp),
         ) {
-            Box(
-                contentAlignment = Alignment.Center,
-                modifier = Modifier.size(30.dp).background(zoneColor.copy(alpha = 0.2f), CircleShape),
+            Box(Modifier.width(4.dp).fillMaxHeight().background(zoneColor))
+            Row(
+                modifier = Modifier.weight(1f).padding(horizontal = 10.dp, vertical = 10.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(10.dp),
             ) {
-                Text(
-                    "${standing.rank}",
-                    style = MaterialTheme.typography.labelLarge,
-                    fontWeight = FontWeight.Bold,
-                    color = if (standing.zone == LeagueZone.STAY) scheme.onSurfaceVariant else zoneColor,
-                )
-            }
-            Column(Modifier.weight(1f)) {
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(6.dp),
+                Box(
+                    contentAlignment = Alignment.Center,
+                    modifier =
+                        Modifier
+                            .size(30.dp)
+                            .background(
+                                if (standing.rank <= 3) rankColor.copy(alpha = 0.2f) else scheme.surfaceContainerHigh,
+                                CircleShape,
+                            ),
                 ) {
                     Text(
-                        standing.name,
-                        style = MaterialTheme.typography.titleSmall,
-                        fontWeight = if (standing.isPlayer) FontWeight.Bold else FontWeight.Medium,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
+                        "${standing.rank}",
+                        style = MaterialTheme.typography.labelLarge,
+                        fontWeight = FontWeight.Bold,
+                        color = rankColor,
                     )
-                    if (standing.isPlayer) {
-                        TintedPill(
-                            text = stringResource(R.string.league_you_badge),
-                            containerColor = scheme.primary,
-                            contentColor = scheme.onPrimary,
+                }
+                if (standing.isPlayer) {
+                    KalbukasMascot(equippedIds = emptySet(), size = 36.dp)
+                } else {
+                    BotAvatarBadge(name = standing.name, avatarKey = standing.avatar, size = 34.dp)
+                }
+                Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(1.dp)) {
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(6.dp),
+                    ) {
+                        Text(
+                            standing.name,
+                            style = MaterialTheme.typography.titleSmall,
+                            fontWeight = if (standing.isPlayer) FontWeight.Bold else FontWeight.Medium,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                        )
+                        if (standing.isPlayer) {
+                            TintedPill(
+                                text = stringResource(R.string.league_you_badge),
+                                containerColor = scheme.primary,
+                                contentColor = scheme.onPrimary,
+                            )
+                        }
+                    }
+                    standing.archetype?.let { arch ->
+                        Text(
+                            stringResource(arch.labelRes()),
+                            style = MaterialTheme.typography.labelSmall,
+                            color = scheme.onSurfaceVariant,
                         )
                     }
                 }
-                standing.archetype?.let { arch ->
+                Surface(
+                    shape = CircleShape,
+                    color =
+                        if (standing.isPlayer) {
+                            scheme.primary.copy(alpha = 0.14f)
+                        } else {
+                            scheme.surfaceContainerLow
+                        },
+                    modifier = Modifier.scale(xpScale),
+                ) {
                     Text(
-                        stringResource(arch.labelRes()),
-                        style = MaterialTheme.typography.labelSmall,
-                        color = scheme.onSurfaceVariant,
+                        stringResource(R.string.league_xp_value, standing.xp),
+                        style = MaterialTheme.typography.labelMedium,
+                        fontWeight = FontWeight.Bold,
+                        color = if (standing.isPlayer) scheme.primary else scheme.onSurface,
+                        maxLines = 1,
+                        softWrap = false,
+                        modifier = Modifier.padding(horizontal = 9.dp, vertical = 4.dp),
                     )
                 }
             }
-            Text(
-                stringResource(R.string.league_xp_value, standing.xp),
-                style = MaterialTheme.typography.labelLarge,
-                fontWeight = FontWeight.Bold,
-                color = if (standing.isPlayer) scheme.primary else scheme.onSurface,
-                maxLines = 1,
-                softWrap = false,
-            )
         }
     }
 }
 
 @Composable
 private fun HistoryRow(entry: LeagueHistoryEntry) {
-    val outcomeText =
-        stringResource(
-            when (entry.outcome) {
-                LeagueOutcome.PROMOTED -> R.string.league_outcome_promoted
-                LeagueOutcome.STAYED -> R.string.league_outcome_stayed
-                LeagueOutcome.DEMOTED -> R.string.league_outcome_demoted
-            },
-        )
+    val baltic = KalbukasTheme.colors
+    val (outcomeText, container, content) =
+        when (entry.outcome) {
+            LeagueOutcome.PROMOTED -> {
+                Triple(R.string.league_outcome_promoted, baltic.successContainer, baltic.onSuccessContainer)
+            }
+
+            LeagueOutcome.DEMOTED -> {
+                Triple(
+                    R.string.league_outcome_demoted,
+                    MaterialTheme.colorScheme.errorContainer,
+                    MaterialTheme.colorScheme.onErrorContainer,
+                )
+            }
+
+            LeagueOutcome.STAYED -> {
+                Triple(
+                    R.string.league_outcome_stayed,
+                    MaterialTheme.colorScheme.surfaceContainerHigh,
+                    MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+        }
     Surface(
         shape = MaterialTheme.shapes.medium,
         color = MaterialTheme.colorScheme.surface,
@@ -410,13 +581,14 @@ private fun HistoryRow(entry: LeagueHistoryEntry) {
         Row(
             modifier = Modifier.padding(horizontal = 14.dp, vertical = 12.dp),
             verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             Text(
                 stringResource(R.string.league_history_row, entry.weekId, entry.tier, entry.rank, entry.playerXp),
                 style = MaterialTheme.typography.bodyMedium,
                 modifier = Modifier.weight(1f),
             )
-            TintedPill(text = outcomeText)
+            TintedPill(text = stringResource(outcomeText), containerColor = container, contentColor = content)
         }
     }
 }
@@ -430,20 +602,35 @@ private fun TierChipRow(
     Surface(
         shape = MaterialTheme.shapes.medium,
         color = if (isCurrent) scheme.primaryContainer else scheme.surface,
-        border = BorderStroke(1.dp, if (isCurrent) scheme.primary else scheme.outlineVariant),
+        border =
+            BorderStroke(
+                if (isCurrent) 1.5.dp else 1.dp,
+                if (isCurrent) scheme.primary else scheme.outlineVariant,
+            ),
         modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp),
     ) {
         Row(
-            Modifier.padding(horizontal = 14.dp, vertical = 10.dp),
+            Modifier.padding(horizontal = 14.dp, vertical = 12.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            Text(
-                "${tier.tier}",
-                style = MaterialTheme.typography.titleMedium,
-                fontWeight = FontWeight.Bold,
-                color = if (isCurrent) scheme.primary else scheme.onSurfaceVariant,
-            )
+            Box(
+                contentAlignment = Alignment.Center,
+                modifier =
+                    Modifier
+                        .size(34.dp)
+                        .background(
+                            if (isCurrent) scheme.primary else scheme.surfaceContainerHigh,
+                            CircleShape,
+                        ),
+            ) {
+                Text(
+                    "${tier.tier}",
+                    style = MaterialTheme.typography.titleSmall,
+                    fontWeight = FontWeight.Bold,
+                    color = if (isCurrent) scheme.onPrimary else scheme.onSurfaceVariant,
+                )
+            }
             Column(Modifier.weight(1f)) {
                 Text(tier.name, style = MaterialTheme.typography.titleSmall)
                 Text(tier.nameRu, style = MaterialTheme.typography.bodySmall, color = scheme.onSurfaceVariant)
@@ -470,7 +657,7 @@ private fun BotArchetype.labelRes(): Int =
 
 private val previewSnapshot =
     LeagueSnapshot(
-        currentTier = LeagueDefinition(1, "GINTARO", "Gintaro lyga", "Янтарная", 20, 90),
+        currentTier = LeagueDefinition(2, "AZUOLO", "Ąžuolo lyga", "Дубовая", 30, 120),
         allTiers =
             listOf(
                 LeagueTier(1, "GINTARO", "Gintaro lyga", "Янтарная"),
@@ -483,12 +670,14 @@ private val previewSnapshot =
                 LeagueStanding(1, "bot.0", "Jonas", "bear", false, BotArchetype.SPRINTER, 240, LeagueZone.PROMOTE),
                 LeagueStanding(2, "player", "Ты", "kalbukas", true, null, 210, LeagueZone.PROMOTE),
                 LeagueStanding(3, "bot.1", "Rūta", "stork", false, BotArchetype.RIVAL, 195, LeagueZone.PROMOTE),
+                LeagueStanding(4, "bot.2", "Mantas", "lynx", false, BotArchetype.STEADY, 120, LeagueZone.STAY),
+                LeagueStanding(5, "bot.3", "Eglė", "owl", false, BotArchetype.NIGHT_OWL, 40, LeagueZone.DEMOTE),
             ),
         playerRank = 2,
         playerXp = 210,
-        promoteTop = 5,
-        demoteBottom = 3,
-        history = listOf(LeagueHistoryEntry("2026-W50", 1, 6, 120, LeagueOutcome.STAYED)),
+        promoteTop = 3,
+        demoteBottom = 1,
+        history = listOf(LeagueHistoryEntry("2026-W50", 1, 2, 180, LeagueOutcome.PROMOTED)),
     )
 
 @Preview(name = "Light 360dp", widthDp = 360, showBackground = true)

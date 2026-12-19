@@ -1,7 +1,16 @@
 package app.kalbukas.ui.shop
 
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.expandVertically
+import androidx.compose.animation.fadeIn
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -12,6 +21,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilledTonalButton
@@ -31,9 +41,12 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.scale
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
@@ -52,8 +65,10 @@ import app.kalbukas.domain.model.UserSettings
 import app.kalbukas.domain.repository.GamificationRepository
 import app.kalbukas.domain.repository.SettingsRepository
 import app.kalbukas.domain.repository.ShopRepository
+import app.kalbukas.ui.components.KalbukasMascot
 import app.kalbukas.ui.components.TintedPill
 import app.kalbukas.ui.components.rememberKalbukasHaptics
+import app.kalbukas.ui.theme.KalbukasMotion
 import app.kalbukas.ui.theme.KalbukasTheme
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.channels.Channel
@@ -169,9 +184,18 @@ fun ShopRoute(
         boosterMinutes = state.activeBoosterUntil?.let(viewModel::remainingBoosterMinutes),
         snackbarHostState = snackbar,
         onBuy = viewModel::buy,
-        onEquipTheme = viewModel::equipTheme,
-        onToggleAccessory = viewModel::toggleAccessory,
-        onBack = onBack,
+        onEquipTheme = {
+            haptics.tap()
+            viewModel.equipTheme(it)
+        },
+        onToggleAccessory = {
+            haptics.tap()
+            viewModel.toggleAccessory(it)
+        },
+        onBack = {
+            haptics.tap()
+            onBack()
+        },
     )
 }
 
@@ -187,6 +211,16 @@ fun ShopScreen(
     onBack: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    val perks =
+        state.items.filter {
+            it.item.kind == ShopItemKind.STREAK_FREEZE ||
+                it.item.kind == ShopItemKind.XP_BOOST ||
+                it.item.kind == ShopItemKind.HEART_REFILL
+        }
+    val themes = state.items.filter { it.item.kind == ShopItemKind.THEME }
+    val accessories = state.items.filter { it.item.kind == ShopItemKind.MASCOT_ACCESSORY }
+    val equippedAccessories = accessories.filter { it.equipped }.map { it.item.id }.toSet()
+
     Scaffold(
         modifier = modifier,
         snackbarHost = { SnackbarHost(snackbarHostState) },
@@ -205,7 +239,7 @@ fun ShopScreen(
                 actions = {
                     val balanceLabel = stringResource(R.string.shop_balance, state.balance)
                     Surface(
-                        shape = MaterialTheme.shapes.small,
+                        shape = CircleShape,
                         color = MaterialTheme.colorScheme.primaryContainer,
                         modifier =
                             Modifier
@@ -213,7 +247,7 @@ fun ShopScreen(
                                 .semantics(mergeDescendants = true) { contentDescription = balanceLabel },
                     ) {
                         Row(
-                            modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp),
+                            modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
                             verticalAlignment = Alignment.CenterVertically,
                             horizontalArrangement = Arrangement.spacedBy(4.dp),
                         ) {
@@ -240,73 +274,181 @@ fun ShopScreen(
             contentPadding = PaddingValues(16.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
-            if (boosterMinutes != null) {
-                item(key = "booster-banner") {
-                    Surface(
-                        shape = MaterialTheme.shapes.medium,
-                        color = KalbukasTheme.colors.warningContainer,
-                        border = BorderStroke(1.dp, KalbukasTheme.colors.warning.copy(alpha = 0.45f)),
-                        modifier = Modifier.fillMaxWidth(),
-                    ) {
-                        Text(
-                            stringResource(R.string.shop_booster_active, boosterMinutes.toInt()),
-                            style = MaterialTheme.typography.titleSmall,
-                            color = KalbukasTheme.colors.onWarningContainer,
-                            modifier = Modifier.padding(14.dp),
-                        )
-                    }
-                }
+            item(key = "hero") {
+                ShopHeroCard(state.balance, equippedAccessories)
             }
-            item(key = "default-theme") {
-                val active = state.activeTheme == UserSettings.DEFAULT_COLOR_THEME
-                Surface(
-                    shape = MaterialTheme.shapes.large,
-                    color = MaterialTheme.colorScheme.surface,
-                    border =
-                        BorderStroke(
-                            1.dp,
-                            if (active) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outlineVariant,
-                        ),
-                    modifier = Modifier.fillMaxWidth(),
+            item(key = "booster-banner") {
+                AnimatedVisibility(
+                    visible = boosterMinutes != null,
+                    enter = expandVertically() + fadeIn(),
                 ) {
-                    Row(
-                        modifier = Modifier.padding(16.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(12.dp),
-                    ) {
-                        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                            Text(
-                                stringResource(R.string.shop_theme_default),
-                                style = MaterialTheme.typography.titleSmall,
-                            )
-                            Text(
-                                stringResource(R.string.shop_theme_default_desc),
-                                style = MaterialTheme.typography.bodySmall,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            )
-                        }
-                        if (active) {
-                            TintedPill(
-                                text = stringResource(R.string.shop_equipped),
-                                containerColor = KalbukasTheme.colors.successContainer,
-                                contentColor = KalbukasTheme.colors.onSuccessContainer,
-                            )
-                        } else {
-                            OutlinedButton(onClick = { onEquipTheme(UserSettings.DEFAULT_COLOR_THEME) }) {
-                                Text(stringResource(R.string.shop_equip))
+                    boosterMinutes?.let { mins ->
+                        Surface(
+                            shape = MaterialTheme.shapes.medium,
+                            color = KalbukasTheme.colors.warningContainer,
+                            border = BorderStroke(1.dp, KalbukasTheme.colors.warning.copy(alpha = 0.45f)),
+                            modifier = Modifier.fillMaxWidth(),
+                        ) {
+                            Row(
+                                Modifier.padding(14.dp),
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(10.dp),
+                            ) {
+                                Icon(
+                                    painterResource(R.drawable.ic_flame),
+                                    contentDescription = null,
+                                    tint = KalbukasTheme.colors.warning,
+                                    modifier = Modifier.size(20.dp),
+                                )
+                                Text(
+                                    stringResource(R.string.shop_booster_active, mins.toInt()),
+                                    style = MaterialTheme.typography.titleSmall,
+                                    color = KalbukasTheme.colors.onWarningContainer,
+                                )
                             }
                         }
                     }
                 }
             }
-            items(state.items, key = { it.item.id }) { catalog ->
+            if (perks.isNotEmpty()) {
+                item(key = "sec-perks") { SectionTitle(stringResource(R.string.shop_section_perks)) }
+                items(perks, key = { it.item.id }) { catalog ->
+                    ShopItemCard(
+                        catalog = catalog,
+                        canAfford = state.balance >= catalog.item.price,
+                        onBuy = { onBuy(catalog.item.id) },
+                        onEquipTheme = {},
+                        onToggleAccessory = {},
+                    )
+                }
+            }
+            item(key = "sec-themes") { SectionTitle(stringResource(R.string.shop_section_themes)) }
+            item(key = "default-theme") {
+                DefaultThemeCard(
+                    active = state.activeTheme == UserSettings.DEFAULT_COLOR_THEME,
+                    onEquip = { onEquipTheme(UserSettings.DEFAULT_COLOR_THEME) },
+                )
+            }
+            items(themes, key = { it.item.id }) { catalog ->
                 ShopItemCard(
                     catalog = catalog,
                     canAfford = state.balance >= catalog.item.price,
                     onBuy = { onBuy(catalog.item.id) },
                     onEquipTheme = { onEquipTheme(catalog.item.id) },
-                    onToggleAccessory = { onToggleAccessory(catalog.item.id) },
+                    onToggleAccessory = {},
                 )
+            }
+            if (accessories.isNotEmpty()) {
+                item(key = "sec-acc") { SectionTitle(stringResource(R.string.shop_section_accessories)) }
+                items(accessories, key = { it.item.id }) { catalog ->
+                    ShopItemCard(
+                        catalog = catalog,
+                        canAfford = state.balance >= catalog.item.price,
+                        onBuy = { onBuy(catalog.item.id) },
+                        onEquipTheme = {},
+                        onToggleAccessory = { onToggleAccessory(catalog.item.id) },
+                    )
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun ShopHeroCard(
+    balance: Int,
+    equippedIds: Set<String>,
+) {
+    val scheme = MaterialTheme.colorScheme
+    val baltic = KalbukasTheme.colors
+    Surface(
+        shape = MaterialTheme.shapes.large,
+        color = baltic.unitBanner,
+        contentColor = baltic.onUnitBanner,
+        modifier = Modifier.fillMaxWidth(),
+    ) {
+        Row(
+            modifier = Modifier.padding(18.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(16.dp),
+        ) {
+            Box(
+                contentAlignment = Alignment.Center,
+                modifier =
+                    Modifier
+                        .size(80.dp)
+                        .background(baltic.onUnitBanner.copy(alpha = 0.14f), CircleShape)
+                        .border(1.5.dp, baltic.onUnitBanner.copy(alpha = 0.35f), CircleShape),
+            ) {
+                KalbukasMascot(equippedIds = equippedIds, size = 68.dp)
+            }
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                Text(stringResource(R.string.shop_mascot_preview), style = MaterialTheme.typography.titleLarge)
+                Text(
+                    stringResource(R.string.shop_balance, balance),
+                    style = MaterialTheme.typography.titleSmall,
+                    color = scheme.primary,
+                )
+                if (equippedIds.isEmpty()) {
+                    Text(
+                        stringResource(R.string.shop_mascot_none),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = baltic.onUnitBanner.copy(alpha = 0.8f),
+                    )
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun SectionTitle(title: String) {
+    Text(
+        title,
+        style = MaterialTheme.typography.titleMedium,
+        color = MaterialTheme.colorScheme.onBackground,
+        modifier = Modifier.padding(start = 4.dp, top = 8.dp, bottom = 2.dp).semantics { heading() },
+    )
+}
+
+@Composable
+private fun DefaultThemeCard(
+    active: Boolean,
+    onEquip: () -> Unit,
+) {
+    val swatch = KalbukasTheme.colors.themeDefaultSwatch
+    Surface(
+        shape = MaterialTheme.shapes.large,
+        color = MaterialTheme.colorScheme.surface,
+        border =
+            BorderStroke(
+                if (active) 1.5.dp else 1.dp,
+                if (active) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outlineVariant,
+            ),
+        modifier = Modifier.fillMaxWidth(),
+    ) {
+        Row(
+            modifier = Modifier.padding(16.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            Box(Modifier.size(36.dp).background(swatch, CircleShape))
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                Text(stringResource(R.string.shop_theme_default), style = MaterialTheme.typography.titleSmall)
+                Text(
+                    stringResource(R.string.shop_theme_default_desc),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+            if (active) {
+                TintedPill(
+                    text = stringResource(R.string.shop_equipped),
+                    containerColor = KalbukasTheme.colors.successContainer,
+                    contentColor = KalbukasTheme.colors.onSuccessContainer,
+                )
+            } else {
+                OutlinedButton(onClick = onEquip) { Text(stringResource(R.string.shop_equip)) }
             }
         }
     }
@@ -323,14 +465,28 @@ private fun ShopItemCard(
     val item = catalog.item
     val scheme = MaterialTheme.colorScheme
     val baltic = KalbukasTheme.colors
+    val interactionSource = remember { MutableInteractionSource() }
+    val pressed by interactionSource.collectIsPressedAsState()
+    val scale by animateFloatAsState(
+        targetValue = if (pressed) 0.985f else 1f,
+        animationSpec = KalbukasMotion.snappySpring(),
+        label = "shop-card-${item.id}",
+    )
+
     Surface(
         shape = MaterialTheme.shapes.large,
         color = scheme.surface,
-        border = BorderStroke(1.dp, if (catalog.equipped) scheme.primary else scheme.outlineVariant),
-        modifier = Modifier.fillMaxWidth(),
+        border =
+            BorderStroke(
+                if (catalog.equipped) 1.5.dp else 1.dp,
+                if (catalog.equipped) scheme.primary else scheme.outlineVariant,
+            ),
+        shadowElevation = if (pressed) 0.dp else 1.dp,
+        modifier = Modifier.fillMaxWidth().scale(scale),
     ) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                ShopItemLeading(item)
                 Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                     Text(item.titleRu, style = MaterialTheme.typography.titleMedium)
                     item.descriptionRu?.let {
@@ -359,7 +515,7 @@ private fun ShopItemCard(
                             }
                         }
                     } else {
-                        BuyButton(item.price, canAfford, onBuy)
+                        BuyButton(item.price, canAfford, interactionSource, onBuy)
                     }
                 }
 
@@ -372,17 +528,17 @@ private fun ShopItemCard(
                             Text(stringResource(if (catalog.equipped) R.string.shop_unequip else R.string.shop_equip))
                         }
                     } else {
-                        BuyButton(item.price, canAfford, onBuy)
+                        BuyButton(item.price, canAfford, interactionSource, onBuy)
                     }
                 }
 
                 ShopItemKind.STREAK_FREEZE -> {
                     val maxed = catalog.ownedCount >= (item.maxOwned ?: 2)
-                    if (!maxed) BuyButton(item.price, canAfford, onBuy)
+                    if (!maxed) BuyButton(item.price, canAfford, interactionSource, onBuy)
                 }
 
                 ShopItemKind.XP_BOOST, ShopItemKind.HEART_REFILL -> {
-                    BuyButton(item.price, canAfford, onBuy)
+                    BuyButton(item.price, canAfford, interactionSource, onBuy)
                 }
             }
         }
@@ -390,14 +546,67 @@ private fun ShopItemCard(
 }
 
 @Composable
+private fun ShopItemLeading(item: ShopItem) {
+    val scheme = MaterialTheme.colorScheme
+    val baltic = KalbukasTheme.colors
+    when (item.kind) {
+        ShopItemKind.THEME -> {
+            val swatch: Color =
+                when (item.id) {
+                    "theme.baltic_night" -> baltic.themeNightSwatch
+                    "theme.linen_meadow" -> baltic.themeMeadowSwatch
+                    else -> baltic.themeDefaultSwatch
+                }
+            Box(Modifier.size(38.dp).background(swatch, CircleShape))
+        }
+
+        ShopItemKind.MASCOT_ACCESSORY -> {
+            Box(
+                contentAlignment = Alignment.Center,
+                modifier = Modifier.size(44.dp).background(scheme.primaryContainer.copy(alpha = 0.55f), CircleShape),
+            ) {
+                KalbukasMascot(equippedIds = setOf(item.id), size = 38.dp)
+            }
+        }
+
+        ShopItemKind.STREAK_FREEZE -> {
+            IconBadge(R.drawable.ic_lock, scheme.tertiary)
+        }
+
+        ShopItemKind.XP_BOOST -> {
+            IconBadge(R.drawable.ic_flame, baltic.streak)
+        }
+
+        ShopItemKind.HEART_REFILL -> {
+            IconBadge(R.drawable.ic_heart, scheme.error)
+        }
+    }
+}
+
+@Composable
+private fun IconBadge(
+    iconRes: Int,
+    accent: Color,
+) {
+    Box(
+        contentAlignment = Alignment.Center,
+        modifier = Modifier.size(40.dp).background(accent.copy(alpha = 0.14f), CircleShape),
+    ) {
+        Icon(painterResource(iconRes), contentDescription = null, tint = accent, modifier = Modifier.size(22.dp))
+    }
+}
+
+@Composable
 private fun BuyButton(
     price: Int,
     canAfford: Boolean,
+    interactionSource: MutableInteractionSource,
     onBuy: () -> Unit,
 ) {
     Button(
         onClick = onBuy,
         enabled = canAfford,
+        interactionSource = interactionSource,
         shape = MaterialTheme.shapes.medium,
         modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
     ) {
@@ -423,6 +632,22 @@ private val previewShop =
                         null,
                     ),
                     ownedCount = 1,
+                    activeUntil = null,
+                    equipped = false,
+                ),
+                ShopCatalogItem(
+                    ShopItem(
+                        "theme.baltic_night",
+                        ShopItemKind.THEME,
+                        300,
+                        "Тема «Балтийская ночь»",
+                        "Глубокие синие тона",
+                        null,
+                        null,
+                        null,
+                        null,
+                    ),
+                    ownedCount = 0,
                     activeUntil = null,
                     equipped = false,
                 ),
