@@ -4,7 +4,6 @@ import android.content.Context
 import android.media.AudioAttributes
 import android.media.MediaDataSource
 import android.media.MediaPlayer
-import android.media.PlaybackParams
 import android.speech.tts.TextToSpeech
 import android.speech.tts.UtteranceProgressListener
 import androidx.annotation.MainThread
@@ -112,8 +111,10 @@ class CascadingSpeechOutput
                     true
                 }
                 mp.prepare()
-                runCatching {
-                    mp.playbackParams = PlaybackParams().setSpeed(speed).setPitch(1.0f)
+                if (speed != 1.0f) {
+                    runCatching {
+                        mp.playbackParams = mp.playbackParams.setSpeed(speed).setPitch(1.0f)
+                    }
                 }
                 if (!mp.isPlaying) mp.start()
                 speakingState.value = text

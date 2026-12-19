@@ -29,4 +29,10 @@ class LtNormalizerTest {
         assertThat(LtNormalizer.foldDiacritics("ąčęėįšųūž")).isEqualTo("aceeisuuz")
         assertThat(LtNormalizer.normalize("Ёлка")).isEqualTo("елка")
     }
+
+    @Test
+    fun `collapses unicode whitespace and punctuation`() {
+        assertThat(LtNormalizer.normalize("\u00A0Labas,\u00A0\t\nrytas!\u202F")).isEqualTo("labas rytas")
+        assertThat(LtNormalizer.normalize("  — , !  ")).isEmpty()
+    }
 }

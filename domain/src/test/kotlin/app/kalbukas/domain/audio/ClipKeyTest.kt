@@ -27,4 +27,11 @@ class ClipKeyTest {
     fun `path is sharded by the first two digits`() {
         assertThat(ClipKey.path("ab12cd34ef567890")).isEqualTo("clips/ab/ab12cd34ef567890.ogg")
     }
+
+    @Test
+    fun `collapses unicode whitespace identically to spaces`() {
+        val expected = ClipKey.of("Labas rytas!")
+        assertThat(ClipKey.of("\u00A0Labas\u00A0\u2007\u202F\t\n\rrytas!\u00A0")).isEqualTo(expected)
+        assertThat(ClipKey.normalize("   \u00A0\t ")).isEmpty()
+    }
 }
