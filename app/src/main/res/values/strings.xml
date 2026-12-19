@@ -32,6 +32,8 @@
     <string name="learn_lesson_completed">Урок «%1$s» пройден</string>
     <string name="learn_lesson_available">Урок «%1$s», можно начать</string>
     <string name="learn_lesson_locked">Урок «%1$s» закрыт</string>
+    <string name="learn_start_badge">Начать</string>
+    <string name="learn_perfect_badge">Без ошибок</string>
     <string name="learn_empty">Уроков пока нет</string>
 
     <!-- Review -->
@@ -81,6 +83,8 @@
     <string name="lesson_progress">Пройдено %1$d%%</string>
     <string name="lesson_hearts">Сердца: %1$d</string>
     <string name="lesson_combo">Комбо ×%1$d</string>
+    <string name="lesson_combo_short">×%1$d</string>
+    <string name="lesson_combo_bonus">Комбо ×%1$d · +1 XP</string>
     <string name="lesson_repeat_badge">Повторим</string>
     <string name="lesson_check">Проверить</string>
     <string name="lesson_continue">Продолжить</string>
@@ -153,6 +157,10 @@
     <string name="audio_play">Прослушать по-литовски</string>
     <string name="audio_no_voice">Нет голоса</string>
 
+    <!-- Diacritic bar -->
+    <string name="diacritic_letter_description">Буква %1$s, долгое нажатие — %2$s</string>
+    <string name="diacritic_hint">Удерживай для заглавной</string>
+
     <!-- Lesson summary -->
     <string name="summary_title_lesson">Урок пройден!</string>
     <string name="summary_title_perfect">Без единой ошибки!</string>
@@ -167,6 +175,7 @@
     <string name="summary_breakdown_combo">Комбо</string>
     <string name="summary_breakdown_mistakes">За исправленные ошибки</string>
     <string name="summary_breakdown_multiplier">Множитель ×%1$s</string>
+    <string name="summary_breakdown_total">Итого</string>
     <string name="summary_done">Продолжить</string>
     <string name="out_of_hearts_title">Сердца закончились</string>
     <string name="out_of_hearts_body">В режиме вызова урок прерывается без XP. Одно сердце восстанавливается каждые 30 минут — или выключи режим вызова в настройках.</string>

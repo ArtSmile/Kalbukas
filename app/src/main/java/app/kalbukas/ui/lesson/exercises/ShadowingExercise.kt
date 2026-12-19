@@ -5,13 +5,23 @@ import android.content.pm.PackageManager
 import android.os.Build
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.animation.core.RepeatMode
+import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.rememberInfiniteTransition
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.FilledTonalButton
@@ -31,6 +41,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.scale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -41,7 +52,9 @@ import app.kalbukas.R
 import app.kalbukas.domain.model.ShadowingExercise
 import app.kalbukas.platform.speech.RecognitionEvent
 import app.kalbukas.platform.speech.SpeakingMode
+import app.kalbukas.ui.components.rememberKalbukasHaptics
 import app.kalbukas.ui.lesson.CurrentExercise
+import app.kalbukas.ui.theme.KalbukasMotion
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 
@@ -59,9 +72,19 @@ fun ShadowingContent(
 ) {
     ExerciseScaffold(instruction = stringResource(R.string.exercise_shadowing), showCheck = false) {
         val shown = exercise.ltStress?.takeIf { env.prefs.showStress } ?: env.prefs.display(exercise.lt)
-        Text(shown, style = MaterialTheme.typography.headlineMedium, modifier = Modifier.fillMaxWidth())
-        Text(exercise.ru, color = MaterialTheme.colorScheme.outline)
-        ListenButtons(exercise.lt, env)
+        PromptCard {
+            Text(
+                text = shown,
+                style = MaterialTheme.typography.headlineSmall,
+                modifier = Modifier.fillMaxWidth(),
+            )
+            Text(
+                text = exercise.ru,
+                style = MaterialTheme.typography.bodyLarge,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            ListenButtons(exercise.lt, env, modifier = Modifier.padding(top = 6.dp))
+        }
         if (!env.locked) {
             when {
                 !env.prefs.speakingEnabled -> {
@@ -113,8 +136,15 @@ private fun SpeakingPanel(
 
         else -> {
             Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                Text(stringResource(R.string.speaking_permission_rationale))
-                Button(onClick = { launcher.launch(Manifest.permission.RECORD_AUDIO) }) {
+                Text(
+                    stringResource(R.string.speaking_permission_rationale),
+                    style = MaterialTheme.typography.bodyMedium,
+                )
+                Button(
+                    onClick = { launcher.launch(Manifest.permission.RECORD_AUDIO) },
+                    shape = MaterialTheme.shapes.medium,
+                    modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp),
+                ) {
                     Text(stringResource(R.string.speaking_permission_grant))
                 }
                 SkipButton(env)
@@ -131,24 +161,32 @@ private fun RecognitionPanel(
     exercise: ShadowingExercise,
     env: ExerciseEnv,
 ) {
+    val haptics = rememberKalbukasHaptics()
     var status by rememberSaveable(current.key) { mutableStateOf(RecognitionUi.IDLE) }
     var heard by rememberSaveable(current.key) { mutableStateOf<String?>(null) }
     val scope = rememberCoroutineScope()
     var job by remember { mutableStateOf<Job?>(null) }
     DisposableEffect(current.key) { onDispose { job?.cancel() } }
 
+    val pulseTransition = rememberInfiniteTransition(label = "mic-pulse")
+    val pulse by pulseTransition.animateFloat(
+        initialValue = 1f,
+        targetValue = 1.18f,
+        animationSpec = infiniteRepeatable(tween(KalbukasMotion.LONG_MS), RepeatMode.Reverse),
+        label = "mic-pulse-scale",
+    )
+
     fun start() {
         job?.cancel()
         heard = null
         status = RecognitionUi.LISTENING
+        haptics.tap()
         job =
             scope.launch {
                 @Suppress("NewApi") // guarded by the caller: only shown on API 31+
                 env.actions.listen().collect { event ->
                     when (event) {
-                        RecognitionEvent.Ready -> {
-                            Unit
-                        }
+                        RecognitionEvent.Ready -> {}
 
                         is RecognitionEvent.Partial -> {
                             heard = event.text
@@ -159,6 +197,7 @@ private fun RecognitionPanel(
                             if (env.actions.matchesSpeech(event.alternatives)) {
                                 env.actions.submitSpeaking(true)
                             } else {
+                                haptics.reject()
                                 status = RecognitionUi.NOT_MATCHED
                             }
                         }
@@ -180,15 +219,45 @@ private fun RecognitionPanel(
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        LargeFloatingActionButton(
-            onClick = { if (status == RecognitionUi.LISTENING) job?.cancel() else start() },
-            containerColor = MaterialTheme.colorScheme.primary,
-        ) {
-            Icon(
-                painterResource(if (status == RecognitionUi.LISTENING) R.drawable.ic_stop else R.drawable.ic_mic),
-                contentDescription = stringResource(R.string.speaking_tap_to_speak),
-                modifier = Modifier.size(36.dp),
-            )
+        Box(contentAlignment = Alignment.Center, modifier = Modifier.size(116.dp)) {
+            if (status == RecognitionUi.LISTENING) {
+                Box(
+                    Modifier
+                        .size(96.dp)
+                        .scale(pulse)
+                        .border(3.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.35f), CircleShape),
+                )
+            }
+            LargeFloatingActionButton(
+                onClick = {
+                    if (status == RecognitionUi.LISTENING) {
+                        haptics.tap()
+                        job?.cancel()
+                        status = RecognitionUi.IDLE
+                    } else {
+                        start()
+                    }
+                },
+                shape = CircleShape,
+                containerColor =
+                    if (status == RecognitionUi.LISTENING) {
+                        MaterialTheme.colorScheme.error
+                    } else {
+                        MaterialTheme.colorScheme.primary
+                    },
+                contentColor =
+                    if (status == RecognitionUi.LISTENING) {
+                        MaterialTheme.colorScheme.onError
+                    } else {
+                        MaterialTheme.colorScheme.onPrimary
+                    },
+            ) {
+                Icon(
+                    painterResource(if (status == RecognitionUi.LISTENING) R.drawable.ic_stop else R.drawable.ic_mic),
+                    contentDescription = stringResource(R.string.speaking_tap_to_speak),
+                    modifier = Modifier.size(36.dp),
+                )
+            }
         }
         Text(
             stringResource(
@@ -199,8 +268,15 @@ private fun RecognitionPanel(
                 },
             ),
             textAlign = TextAlign.Center,
+            style = MaterialTheme.typography.bodyLarge,
         )
-        heard?.let { Text(stringResource(R.string.speaking_heard, it), color = MaterialTheme.colorScheme.outline) }
+        heard?.let {
+            Text(
+                stringResource(R.string.speaking_heard, it),
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                textAlign = TextAlign.Center,
+            )
+        }
         if (status == RecognitionUi.NOT_MATCHED) {
             OutlinedButton(onClick = { env.actions.submitSpeaking(false) }) {
                 Text(stringResource(R.string.lesson_continue))
@@ -210,21 +286,28 @@ private fun RecognitionPanel(
     }
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun SelfCheckPanel(
     current: CurrentExercise,
     exercise: ShadowingExercise,
     env: ExerciseEnv,
 ) {
+    val haptics = rememberKalbukasHaptics()
     var recording by remember(current.key) { mutableStateOf(false) }
     var hasRecording by rememberSaveable(current.key) { mutableStateOf(false) }
     var micError by remember(current.key) { mutableStateOf(false) }
     DisposableEffect(current.key) { onDispose { if (recording) env.actions.stopRecording() } }
 
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        Text(stringResource(R.string.speaking_self_check_intro), style = MaterialTheme.typography.bodyMedium)
+        Text(
+            stringResource(R.string.speaking_self_check_intro),
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
         Button(
             onClick = {
+                haptics.tap()
                 if (recording) {
                     env.actions.stopRecording()
                     recording = false
@@ -234,9 +317,13 @@ private fun SelfCheckPanel(
                     recording = !micError
                 }
             },
+            shape = MaterialTheme.shapes.medium,
             colors =
                 if (recording) {
-                    ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.error)
+                    ButtonDefaults.buttonColors(
+                        containerColor = MaterialTheme.colorScheme.error,
+                        contentColor = MaterialTheme.colorScheme.onError,
+                    )
                 } else {
                     ButtonDefaults.buttonColors()
                 },
@@ -251,23 +338,53 @@ private fun SelfCheckPanel(
         if (recording) Text(stringResource(R.string.speaking_recording), color = MaterialTheme.colorScheme.error)
         if (micError) Text(stringResource(R.string.speaking_mic_error), color = MaterialTheme.colorScheme.error)
         if (hasRecording && !recording) {
-            Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                FilledTonalButton(onClick = { env.actions.playRecording {} }) {
+            FlowRow(
+                horizontalArrangement = Arrangement.spacedBy(10.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                FilledTonalButton(
+                    onClick = {
+                        haptics.tap()
+                        env.actions.playRecording {}
+                    },
+                    modifier = Modifier.heightIn(min = 48.dp),
+                ) {
                     Text(stringResource(R.string.speaking_play_mine))
                 }
-                FilledTonalButton(onClick = { env.actions.speak(exercise.lt, false) }) {
+                FilledTonalButton(
+                    onClick = {
+                        haptics.tap()
+                        env.actions.speak(exercise.lt, false)
+                    },
+                    modifier = Modifier.heightIn(min = 48.dp),
+                ) {
                     Text(stringResource(R.string.speaking_play_reference))
                 }
             }
             Text(stringResource(R.string.speaking_rate_title), style = MaterialTheme.typography.titleMedium)
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            FlowRow(
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
                 Button(
                     onClick = { env.actions.submitSpeaking(true) },
-                ) { Text(stringResource(R.string.speaking_rate_good)) }
-                FilledTonalButton(onClick = { env.actions.submitSpeaking(true) }) {
+                    contentPadding = PaddingValues(horizontal = 16.dp, vertical = 12.dp),
+                    modifier = Modifier.heightIn(min = 48.dp),
+                ) {
+                    Text(stringResource(R.string.speaking_rate_good))
+                }
+                FilledTonalButton(
+                    onClick = { env.actions.submitSpeaking(true) },
+                    contentPadding = PaddingValues(horizontal = 16.dp, vertical = 12.dp),
+                    modifier = Modifier.heightIn(min = 48.dp),
+                ) {
                     Text(stringResource(R.string.speaking_rate_almost))
                 }
-                OutlinedButton(onClick = { env.actions.submitSpeaking(false) }) {
+                OutlinedButton(
+                    onClick = { env.actions.submitSpeaking(false) },
+                    contentPadding = PaddingValues(horizontal = 16.dp, vertical = 12.dp),
+                    modifier = Modifier.heightIn(min = 48.dp),
+                ) {
                     Text(stringResource(R.string.speaking_rate_bad))
                 }
             }
@@ -278,7 +395,15 @@ private fun SelfCheckPanel(
 
 @Composable
 private fun SkipButton(env: ExerciseEnv) {
-    TextButton(onClick = { env.actions.submitSpeaking(false) }) { Text(stringResource(R.string.speaking_skip)) }
+    val haptics = rememberKalbukasHaptics()
+    TextButton(
+        onClick = {
+            haptics.tap()
+            env.actions.submitSpeaking(false)
+        },
+    ) {
+        Text(stringResource(R.string.speaking_skip))
+    }
 }
 
 @Composable
@@ -287,7 +412,13 @@ private fun SkipOnly(
     onContinue: () -> Unit,
 ) {
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        Text(message, color = MaterialTheme.colorScheme.outline)
-        Button(onClick = onContinue) { Text(stringResource(R.string.lesson_continue)) }
+        Text(message, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Button(
+            onClick = onContinue,
+            shape = MaterialTheme.shapes.medium,
+            modifier = Modifier.heightIn(min = 48.dp),
+        ) {
+            Text(stringResource(R.string.lesson_continue))
+        }
     }
 }

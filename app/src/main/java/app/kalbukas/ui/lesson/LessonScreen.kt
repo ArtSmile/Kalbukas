@@ -3,6 +3,8 @@ package app.kalbukas.ui.lesson
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.SizeTransform
+import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
@@ -14,6 +16,8 @@ import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.animation.slideOutVertically
 import androidx.compose.animation.togetherWith
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -24,8 +28,10 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
@@ -33,7 +39,6 @@ import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -41,16 +46,21 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.scale
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.StrokeCap
-import androidx.compose.ui.hapticfeedback.HapticFeedbackType
-import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
@@ -58,7 +68,9 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -77,6 +89,7 @@ import app.kalbukas.domain.model.TranslateExercise
 import app.kalbukas.domain.model.WordBankExercise
 import app.kalbukas.ui.components.AudioButton
 import app.kalbukas.ui.components.PlaceholderContent
+import app.kalbukas.ui.components.rememberKalbukasHaptics
 import app.kalbukas.ui.lesson.exercises.ClozeChoiceContent
 import app.kalbukas.ui.lesson.exercises.ClozeTypeContent
 import app.kalbukas.ui.lesson.exercises.DialogueContent
@@ -149,7 +162,7 @@ fun LessonScreen(
     val inProgress = state.current != null && state.finished == null && state.outOfHeartsMinutes == null
     BackHandler(enabled = inProgress) { confirmExit = true }
 
-    Surface(modifier.fillMaxSize()) {
+    Surface(modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
         when {
             state.loading -> {
                 Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { CircularProgressIndicator() }
@@ -208,11 +221,11 @@ private fun ActiveLesson(
     onClose: () -> Unit,
 ) {
     val current = state.current ?: return
-    val haptics = LocalHapticFeedback.current
+    val haptics = rememberKalbukasHaptics()
     LaunchedEffect(state.feedback) {
         when (state.feedback?.grade) {
-            Grade.CORRECT -> haptics.performHapticFeedback(HapticFeedbackType.Confirm)
-            Grade.WRONG -> haptics.performHapticFeedback(HapticFeedbackType.Reject)
+            Grade.CORRECT -> haptics.confirm()
+            Grade.WRONG -> haptics.reject()
             else -> Unit
         }
     }
@@ -235,8 +248,25 @@ private fun ActiveLesson(
                 targetState = current,
                 contentKey = { it.key },
                 transitionSpec = {
-                    (slideInHorizontally(tween(KalbukasMotion.MEDIUM_MS)) { it / 3 } + fadeIn()) togetherWith
-                        (slideOutHorizontally(tween(KalbukasMotion.MEDIUM_MS)) { -it / 3 } + fadeOut())
+                    val enter =
+                        slideInHorizontally(
+                            tween(KalbukasMotion.MEDIUM_MS, easing = KalbukasMotion.EmphasizedDecel),
+                        ) { it / 4 } +
+                            fadeIn(tween(KalbukasMotion.MEDIUM_MS)) +
+                            scaleIn(
+                                initialScale = 0.97f,
+                                animationSpec =
+                                    tween(
+                                        KalbukasMotion.MEDIUM_MS,
+                                        easing = KalbukasMotion.EmphasizedDecel,
+                                    ),
+                            )
+                    val exit =
+                        slideOutHorizontally(
+                            tween(KalbukasMotion.SHORT_MS, easing = KalbukasMotion.EmphasizedAccel),
+                        ) { -it / 5 } +
+                            fadeOut(tween(KalbukasMotion.SHORT_MS))
+                    (enter togetherWith exit).using(SizeTransform(clip = false))
                 },
                 label = "exercise",
             ) { shown ->
@@ -250,18 +280,14 @@ private fun ActiveLesson(
                     )
                 Column {
                     if (shown.attempt > 0) {
-                        Text(
-                            stringResource(R.string.lesson_repeat_badge),
-                            style = MaterialTheme.typography.labelLarge,
-                            color = MaterialTheme.colorScheme.tertiary,
-                            modifier = Modifier.padding(start = 20.dp, top = 8.dp),
-                        )
+                        RepeatBadge(Modifier.padding(start = 20.dp, top = 6.dp))
                     }
                     ExerciseContent(shown, env, state)
                 }
             }
             FeedbackOverlay(
                 feedback = state.feedback,
+                combo = state.combo,
                 speakingText = speakingText,
                 actions = actions,
                 onContinue = onContinue,
@@ -272,8 +298,27 @@ private fun ActiveLesson(
 }
 
 @Composable
+private fun RepeatBadge(modifier: Modifier = Modifier) {
+    val accent = MaterialTheme.colorScheme.tertiary
+    Surface(
+        modifier = modifier,
+        shape = CircleShape,
+        color = accent.copy(alpha = 0.14f),
+        border = BorderStroke(1.dp, accent.copy(alpha = 0.35f)),
+    ) {
+        Text(
+            text = stringResource(R.string.lesson_repeat_badge),
+            style = MaterialTheme.typography.labelMedium,
+            color = accent,
+            modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp),
+        )
+    }
+}
+
+@Composable
 private fun FeedbackOverlay(
     feedback: Feedback?,
+    combo: Int,
     speakingText: String?,
     actions: ExerciseActions,
     onContinue: () -> Unit,
@@ -281,14 +326,22 @@ private fun FeedbackOverlay(
 ) {
     // Keeps the last feedback while the panel slides out.
     var shown by remember { mutableStateOf(feedback) }
-    if (feedback != null) shown = feedback
+    var shownCombo by remember { mutableIntStateOf(combo) }
+    if (feedback != null) {
+        shown = feedback
+        shownCombo = combo
+    }
     AnimatedVisibility(
         visible = feedback != null,
-        enter = slideInVertically { it } + fadeIn(),
-        exit = slideOutVertically { it } + fadeOut(),
+        enter =
+            slideInVertically(tween(KalbukasMotion.MEDIUM_MS, easing = KalbukasMotion.EmphasizedDecel)) { it } +
+                fadeIn(tween(KalbukasMotion.SHORT_MS)),
+        exit =
+            slideOutVertically(tween(KalbukasMotion.SHORT_MS, easing = KalbukasMotion.EmphasizedAccel)) { it } +
+                fadeOut(tween(KalbukasMotion.FAST_MS)),
         modifier = modifier,
     ) {
-        shown?.let { FeedbackPanel(it, speakingText, actions, onContinue) }
+        shown?.let { FeedbackPanel(it, shownCombo, speakingText, actions, onContinue) }
     }
 }
 
@@ -312,9 +365,7 @@ private fun ExerciseContent(
         }
 
         is ListenExercise -> {
-            if (e.mode ==
-                ListenMode.ASSEMBLE
-            ) {
+            if (e.mode == ListenMode.ASSEMBLE) {
                 ListenAssembleContent(current, e, env)
             } else {
                 ListenTypeContent(current, e, env)
@@ -340,123 +391,373 @@ private fun LessonTopBar(
     state: LessonUiState,
     onClose: () -> Unit,
 ) {
-    val progress by animateFloatAsState(
-        state.progress,
-        animationSpec = tween(KalbukasMotion.MEDIUM_MS, easing = KalbukasMotion.Emphasized),
-        label = "lesson-progress",
-    )
-    val percent = (state.progress * PERCENT).toInt()
+    val haptics = rememberKalbukasHaptics()
     Row(
-        Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 8.dp),
+        Modifier.fillMaxWidth().padding(start = 8.dp, end = 16.dp, top = 8.dp, bottom = 6.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
-        IconButton(onClick = onClose) {
+        IconButton(
+            onClick = {
+                haptics.tap()
+                onClose()
+            },
+        ) {
             Icon(painterResource(R.drawable.ic_close), contentDescription = stringResource(R.string.lesson_close))
         }
-        val progressLabel = stringResource(R.string.lesson_progress, percent)
-        LinearProgressIndicator(
-            progress = { progress },
-            modifier =
-                Modifier
-                    .weight(1f)
-                    .height(12.dp)
-                    .semantics { contentDescription = progressLabel },
-            strokeCap = StrokeCap.Round,
-            gapSize = 0.dp,
-            drawStopIndicator = {},
+        BalticProgressBar(
+            progress = state.progress,
+            modifier = Modifier.weight(1f),
         )
-        AnimatedVisibility(
-            visible = state.combo >= COMBO_VISIBLE,
-            enter = scaleIn() + fadeIn(),
-            exit = scaleOut() + fadeOut(),
-        ) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Icon(
-                    painterResource(R.drawable.ic_flame),
-                    contentDescription = null,
-                    tint = KalbukasTheme.colors.streak,
-                    modifier = Modifier.size(20.dp),
-                )
-                Text(
-                    stringResource(R.string.lesson_combo, state.combo),
-                    style = MaterialTheme.typography.labelLarge,
-                    color = KalbukasTheme.colors.streak,
+        ComboBadge(combo = state.combo)
+        state.hearts?.let { hearts ->
+            HeartsBadge(hearts = hearts)
+        }
+    }
+}
+
+@Composable
+private fun BalticProgressBar(
+    progress: Float,
+    modifier: Modifier = Modifier,
+) {
+    val clamped = progress.coerceIn(0f, 1f)
+    val animatedProgress by animateFloatAsState(
+        targetValue = clamped,
+        animationSpec = KalbukasMotion.gentleSpring(),
+        label = "lesson-progress",
+    )
+    var lastProgress by remember { mutableFloatStateOf(clamped) }
+    val sheen = remember { Animatable(0f) }
+    LaunchedEffect(clamped) {
+        if (clamped > lastProgress) {
+            sheen.snapTo(0f)
+            sheen.animateTo(1f, tween(KalbukasMotion.LONG_MS, easing = KalbukasMotion.Emphasized))
+        }
+        lastProgress = clamped
+    }
+
+    val percent = (clamped * PERCENT).toInt()
+    val progressLabel = stringResource(R.string.lesson_progress, percent)
+    val trackColor = MaterialTheme.colorScheme.surfaceContainerHighest
+    val fillStart = MaterialTheme.colorScheme.primary
+    val fillEnd = KalbukasTheme.colors.gintarai
+    val shineColor = MaterialTheme.colorScheme.onPrimary
+
+    Canvas(
+        modifier =
+            modifier
+                .height(12.dp)
+                .clip(CircleShape)
+                .semantics { contentDescription = progressLabel },
+    ) {
+        val radius = CornerRadius(size.height / 2f, size.height / 2f)
+        drawRoundRect(color = trackColor, cornerRadius = radius)
+        val fillWidth = (size.width * animatedProgress).coerceAtLeast(0f)
+        if (fillWidth > 0f) {
+            drawRoundRect(
+                brush = Brush.horizontalGradient(listOf(fillStart, fillEnd), endX = fillWidth.coerceAtLeast(1f)),
+                size = Size(fillWidth, size.height),
+                cornerRadius = radius,
+            )
+            // Soft upper edge highlight gives the bar a calm amber-stone depth.
+            val inset = size.height * 0.22f
+            if (fillWidth > inset * 3f) {
+                drawRoundRect(
+                    color = shineColor.copy(alpha = 0.22f),
+                    topLeft = Offset(inset, size.height * 0.18f),
+                    size = Size(fillWidth - inset * 2f, size.height * 0.24f),
+                    cornerRadius = radius,
                 )
             }
-        }
-        state.hearts?.let { hearts ->
-            val label = stringResource(R.string.lesson_hearts, hearts)
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                modifier = Modifier.semantics(mergeDescendants = true) { contentDescription = label },
-            ) {
-                Icon(
-                    painterResource(R.drawable.ic_heart),
-                    contentDescription = null,
-                    tint = MaterialTheme.colorScheme.error,
-                    modifier = Modifier.size(20.dp),
+            // Brief subtle gleam wave sweeping across when progress advances.
+            if (sheen.value > 0f && sheen.value < 1f) {
+                val band = (fillWidth * 0.35f).coerceAtLeast(16.dp.toPx())
+                val sweepX = -band + (fillWidth + band) * sheen.value
+                drawRoundRect(
+                    brush =
+                        Brush.horizontalGradient(
+                            colors = listOf(Color.Transparent, shineColor.copy(alpha = 0.32f), Color.Transparent),
+                            startX = sweepX,
+                            endX = sweepX + band,
+                        ),
+                    size = Size(fillWidth, size.height),
+                    cornerRadius = radius,
                 )
-                Text("$hearts", style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold)
             }
         }
     }
 }
 
 @Composable
+private fun ComboBadge(combo: Int) {
+    val haptics = rememberKalbukasHaptics()
+    var lastCombo by remember { mutableIntStateOf(combo) }
+    val pop = remember { Animatable(1f) }
+    LaunchedEffect(combo) {
+        if (combo >= COMBO_VISIBLE && combo > lastCombo) {
+            if (combo in COMBO_MILESTONES) haptics.longPress()
+            pop.snapTo(1f)
+            pop.animateTo(1.22f, tween(KalbukasMotion.FAST_MS, easing = KalbukasMotion.EmphasizedDecel))
+            pop.animateTo(1f, KalbukasMotion.snappySpring())
+        }
+        lastCombo = combo
+    }
+
+    val label = stringResource(R.string.lesson_combo, combo)
+    AnimatedVisibility(
+        visible = combo >= COMBO_VISIBLE,
+        enter = scaleIn(KalbukasMotion.snappySpring()) + fadeIn(tween(KalbukasMotion.SHORT_MS)),
+        exit = scaleOut(tween(KalbukasMotion.SHORT_MS)) + fadeOut(tween(KalbukasMotion.SHORT_MS)),
+    ) {
+        Surface(
+            shape = CircleShape,
+            color = KalbukasTheme.colors.warningContainer,
+            border = BorderStroke(1.dp, KalbukasTheme.colors.streak.copy(alpha = 0.45f)),
+            modifier =
+                Modifier
+                    .scale(pop.value)
+                    .semantics(mergeDescendants = true) { contentDescription = label },
+        ) {
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(3.dp),
+                modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
+            ) {
+                Icon(
+                    painterResource(R.drawable.ic_flame),
+                    contentDescription = null,
+                    tint = KalbukasTheme.colors.streak,
+                    modifier = Modifier.size(16.dp),
+                )
+                AnimatedContent(
+                    targetState = combo,
+                    transitionSpec = {
+                        (slideInVertically { -it / 2 } + fadeIn(tween(KalbukasMotion.SHORT_MS))) togetherWith
+                            (slideOutVertically { it / 2 } + fadeOut(tween(KalbukasMotion.FAST_MS)))
+                    },
+                    label = "combo-count",
+                ) { shown ->
+                    Text(
+                        stringResource(R.string.lesson_combo_short, shown),
+                        style = MaterialTheme.typography.labelMedium,
+                        fontWeight = FontWeight.Bold,
+                        color = KalbukasTheme.colors.streak,
+                        maxLines = 1,
+                        softWrap = false,
+                    )
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun HeartsBadge(hearts: Int) {
+    var lastHearts by remember { mutableIntStateOf(hearts) }
+    val shake = remember { Animatable(0f) }
+    LaunchedEffect(hearts) {
+        if (hearts < lastHearts) {
+            listOf(-6f, 6f, -3f, 3f, 0f).forEach { target ->
+                shake.animateTo(target, tween(HEART_SHAKE_MS))
+            }
+        }
+        lastHearts = hearts
+    }
+    val label = stringResource(R.string.lesson_hearts, hearts)
+    Surface(
+        shape = CircleShape,
+        color = MaterialTheme.colorScheme.errorContainer,
+        modifier =
+            Modifier
+                .offset { IntOffset(shake.value.dp.roundToPx(), 0) }
+                .semantics(mergeDescendants = true) { contentDescription = label },
+    ) {
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(4.dp),
+            modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
+        ) {
+            Icon(
+                painterResource(R.drawable.ic_heart),
+                contentDescription = null,
+                tint = MaterialTheme.colorScheme.error,
+                modifier = Modifier.size(16.dp),
+            )
+            Text(
+                "$hearts",
+                style = MaterialTheme.typography.labelMedium,
+                fontWeight = FontWeight.Bold,
+                color = MaterialTheme.colorScheme.onErrorContainer,
+            )
+        }
+    }
+}
+
+private data class FeedbackPalette(
+    val container: Color,
+    val content: Color,
+    val accent: Color,
+    val buttonContent: Color,
+    val iconRes: Int,
+)
+
+@Composable
 private fun FeedbackPanel(
     feedback: Feedback,
+    combo: Int,
     speakingText: String?,
     actions: ExerciseActions,
     onContinue: () -> Unit,
 ) {
-    val good = feedback.grade != Grade.WRONG
-    val accent = if (good) KalbukasTheme.colors.success else MaterialTheme.colorScheme.error
-    val container = if (good) accent.copy(alpha = 0.14f) else MaterialTheme.colorScheme.errorContainer
+    val haptics = rememberKalbukasHaptics()
+    val scheme = MaterialTheme.colorScheme
+    val baltic = KalbukasTheme.colors
+    val softWarning =
+        feedback.grade == Grade.CORRECT &&
+            (feedback.verdict == VerdictKind.CORRECT_DIACRITICS || feedback.verdict == VerdictKind.CORRECT_TYPO)
+    val palette =
+        when {
+            feedback.grade == Grade.WRONG -> {
+                FeedbackPalette(
+                    container = scheme.errorContainer,
+                    content = scheme.onErrorContainer,
+                    accent = scheme.error,
+                    buttonContent = scheme.onError,
+                    iconRes = R.drawable.ic_wrong,
+                )
+            }
+
+            softWarning -> {
+                FeedbackPalette(
+                    container = baltic.warningContainer,
+                    content = baltic.onWarningContainer,
+                    accent = baltic.warning,
+                    buttonContent = baltic.onWarning,
+                    iconRes = R.drawable.ic_check,
+                )
+            }
+
+            feedback.grade == Grade.NEUTRAL -> {
+                FeedbackPalette(
+                    container = scheme.surfaceContainerHigh,
+                    content = scheme.onSurface,
+                    accent = scheme.secondary,
+                    buttonContent = scheme.onSecondary,
+                    iconRes = R.drawable.ic_check,
+                )
+            }
+
+            else -> {
+                FeedbackPalette(
+                    container = baltic.successContainer,
+                    content = baltic.onSuccessContainer,
+                    accent = baltic.success,
+                    buttonContent = baltic.onSuccess,
+                    iconRes = R.drawable.ic_check,
+                )
+            }
+        }
+    val shape = RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp)
+
     Surface(
-        color = MaterialTheme.colorScheme.surface,
-        shadowElevation = 8.dp,
-        shape = RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp),
+        color = palette.container,
+        contentColor = palette.content,
+        shadowElevation = 10.dp,
+        shape = shape,
+        border = BorderStroke(1.dp, palette.accent.copy(alpha = 0.28f)),
         modifier = Modifier.fillMaxWidth(),
     ) {
         Column(
             Modifier
-                .background(container)
-                .padding(20.dp)
+                .padding(horizontal = 20.dp, vertical = 18.dp)
                 .semantics { liveRegion = LiveRegionMode.Polite },
-            verticalArrangement = Arrangement.spacedBy(8.dp),
+            verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                Icon(
-                    painterResource(if (good) R.drawable.ic_check else R.drawable.ic_wrong),
-                    contentDescription = null,
-                    tint = accent,
-                )
+                Box(
+                    contentAlignment = Alignment.Center,
+                    modifier = Modifier.size(30.dp).background(palette.accent, CircleShape),
+                ) {
+                    Icon(
+                        painterResource(palette.iconRes),
+                        contentDescription = null,
+                        tint = palette.buttonContent,
+                        modifier = Modifier.size(18.dp),
+                    )
+                }
                 Text(
                     feedbackTitle(feedback),
                     style = MaterialTheme.typography.titleLarge,
-                    color = accent,
+                    color = palette.accent,
                     modifier = Modifier.weight(1f),
                 )
+                if (feedback.grade == Grade.CORRECT && combo >= COMBO_VISIBLE) {
+                    Surface(
+                        shape = CircleShape,
+                        color = baltic.warningContainer,
+                        border = BorderStroke(1.dp, baltic.streak.copy(alpha = 0.4f)),
+                    ) {
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(4.dp),
+                            modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp),
+                        ) {
+                            Icon(
+                                painterResource(R.drawable.ic_flame),
+                                contentDescription = null,
+                                tint = baltic.streak,
+                                modifier = Modifier.size(14.dp),
+                            )
+                            Text(
+                                stringResource(R.string.lesson_combo_bonus, combo),
+                                style = MaterialTheme.typography.labelSmall,
+                                fontWeight = FontWeight.SemiBold,
+                                color = baltic.onWarningContainer,
+                                maxLines = 1,
+                                softWrap = false,
+                            )
+                        }
+                    }
+                }
                 feedback.audioText?.let { text ->
                     AudioButton(
                         onClick = { actions.speak(text, false) },
                         playing = speakingText == text,
-                        size = 44.dp,
+                        size = 48.dp,
                         contentDescription = stringResource(R.string.feedback_play_answer),
                     )
                 }
             }
-            feedbackBody(feedback)?.let { Text(it, style = MaterialTheme.typography.bodyLarge) }
-            feedback.expected?.takeIf { feedback.verdict != VerdictKind.CORRECT }?.let {
-                Text(it, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+            feedbackBody(feedback)?.let {
+                Text(it, style = MaterialTheme.typography.bodyMedium, color = palette.content)
             }
-            feedback.pairsToRemember.forEach { Text(it, style = MaterialTheme.typography.titleMedium) }
-            feedback.explanation?.let { Text(it, style = MaterialTheme.typography.bodyMedium) }
+            feedback.expected?.takeIf { feedback.verdict != VerdictKind.CORRECT }?.let {
+                Text(
+                    it,
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.Bold,
+                    color = palette.content,
+                )
+            }
+            feedback.pairsToRemember.forEach {
+                Text(it, style = MaterialTheme.typography.titleMedium, color = palette.content)
+            }
+            feedback.explanation?.let {
+                Text(it, style = MaterialTheme.typography.bodyMedium, color = palette.content.copy(alpha = 0.88f))
+            }
             Button(
-                onClick = onContinue,
-                colors = ButtonDefaults.buttonColors(containerColor = accent, contentColor = Color.White),
-                modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp),
+                onClick = {
+                    haptics.tap()
+                    onContinue()
+                },
+                shape = MaterialTheme.shapes.medium,
+                colors =
+                    ButtonDefaults.buttonColors(
+                        containerColor = palette.accent,
+                        contentColor = palette.buttonContent,
+                    ),
+                modifier = Modifier.fillMaxWidth().padding(top = 4.dp).heightIn(min = 54.dp),
             ) {
                 Text(stringResource(R.string.lesson_continue), style = MaterialTheme.typography.titleMedium)
             }
@@ -507,7 +808,7 @@ private fun MessageScreen(
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         PlaceholderContent(icon = R.drawable.ic_mistakes, title = title, body = body.orEmpty())
-        Button(onClick = onClose, modifier = Modifier.padding(top = 24.dp)) {
+        Button(onClick = onClose, shape = MaterialTheme.shapes.medium, modifier = Modifier.padding(top = 24.dp)) {
             Text(stringResource(R.string.action_back))
         }
     }
@@ -523,30 +824,56 @@ private fun OutOfHeartsScreen(
         verticalArrangement = Arrangement.spacedBy(16.dp, Alignment.CenterVertically),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        Icon(
-            painterResource(R.drawable.ic_heart),
-            contentDescription = null,
-            tint = MaterialTheme.colorScheme.error,
-            modifier = Modifier.size(72.dp),
+        Box(
+            contentAlignment = Alignment.Center,
+            modifier = Modifier.size(92.dp).background(MaterialTheme.colorScheme.errorContainer, CircleShape),
+        ) {
+            Icon(
+                painterResource(R.drawable.ic_heart),
+                contentDescription = null,
+                tint = MaterialTheme.colorScheme.error,
+                modifier = Modifier.size(48.dp),
+            )
+        }
+        Text(
+            stringResource(R.string.out_of_hearts_title),
+            style = MaterialTheme.typography.headlineSmall,
+            textAlign = TextAlign.Center,
         )
-        Text(stringResource(R.string.out_of_hearts_title), style = MaterialTheme.typography.headlineSmall)
-        Text(stringResource(R.string.out_of_hearts_body), style = MaterialTheme.typography.bodyLarge)
-        Text(stringResource(R.string.out_of_hearts_next, minutes.toInt()), style = MaterialTheme.typography.titleMedium)
-        Button(onClick = onClose) { Text(stringResource(R.string.action_back)) }
+        Text(
+            stringResource(R.string.out_of_hearts_body),
+            style = MaterialTheme.typography.bodyLarge,
+            textAlign = TextAlign.Center,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+        Text(
+            stringResource(R.string.out_of_hearts_next, minutes.toInt()),
+            style = MaterialTheme.typography.titleMedium,
+            color = MaterialTheme.colorScheme.primary,
+        )
+        Button(
+            onClick = onClose,
+            shape = MaterialTheme.shapes.medium,
+            modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp),
+        ) {
+            Text(stringResource(R.string.action_back))
+        }
     }
 }
 
 private val PRAISE = listOf(R.string.feedback_correct, R.string.feedback_correct_alt, R.string.feedback_correct_alt2)
+private val COMBO_MILESTONES = setOf(3, 5, 8, 10)
 private const val PERCENT = 100
 private const val COMBO_VISIBLE = 3
+private const val HEART_SHAKE_MS = 50
 
-@Preview(name = "Light")
+@Preview(name = "Light 360dp", widthDp = 360)
 @Composable
 private fun LessonScreenLightPreview() {
     KalbukasTheme(ThemeMode.LIGHT) { LessonScreen(previewState, null, ExerciseActions.Preview, {}, {}) }
 }
 
-@Preview(name = "Dark")
+@Preview(name = "Dark 360dp Feedback", widthDp = 360)
 @Composable
 private fun LessonScreenDarkPreview() {
     KalbukasTheme(ThemeMode.DARK) {
@@ -562,16 +889,17 @@ private val previewState =
                 WordBankExercise(
                     "p.e1",
                     Direction.RU_LT,
-                    "Я пью кофе.",
-                    listOf("Aš", "geriu", "kavą"),
-                    distractors = listOf("kava"),
+                    "Я пью кофе с молоком.",
+                    listOf("Aš", "geriu", "kavą", "su", "pienu"),
+                    distractors = listOf("kava", "pienas"),
                 ),
                 attempt = 0,
-                tiles = listOf("kavą", "Aš", "kava", "geriu"),
+                tiles = listOf("kavą", "Aš", "pienu", "kava", "geriu", "su", "pienas"),
             ),
-        progress = 0.4f,
-        combo = 3,
+        progress = 0.45f,
+        combo = 4,
+        hearts = 5,
     )
 
 private val previewFeedback =
-    Feedback(grade = Grade.CORRECT, verdict = VerdictKind.CORRECT_DIACRITICS, expected = "Aš geriu kavą.")
+    Feedback(grade = Grade.CORRECT, verdict = VerdictKind.CORRECT_DIACRITICS, expected = "Aš geriu kavą su pienu.")

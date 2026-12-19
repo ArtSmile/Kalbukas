@@ -25,9 +25,31 @@ internal object Palette {
     val Mist = Color(0xFFE7E3DA)
     val MistMuted = Color(0xFFB2ADA3)
     val Error = Color(0xFFB3261E)
+    val ErrorContainer = Color(0xFFF9E5E3)
+    val OnErrorContainer = Color(0xFF5A120E)
     val ErrorDark = Color(0xFFF2B8B5)
+    val ErrorContainerDark = Color(0xFF4C1F1D)
+    val OnErrorContainerDark = Color(0xFFF9D8D6)
     val Success = Color(0xFF2E7D4F)
+    val SuccessContainer = Color(0xFFE3F2E9)
+    val OnSuccessContainer = Color(0xFF103A22)
     val SuccessDark = Color(0xFF7DD3A0)
+    val SuccessContainerDark = Color(0xFF1A3A29)
+    val OnSuccessContainerDark = Color(0xFFC4F1D6)
+    val Warning = Color(0xFFB66A0C)
+    val WarningContainer = Color(0xFFFDF1DC)
+    val OnWarningContainer = Color(0xFF472800)
+    val WarningDark = Color(0xFFF4BA66)
+    val WarningContainerDark = Color(0xFF443011)
+    val OnWarningContainerDark = Color(0xFFFCE2B8)
+    val PathTrack = Color(0xFFD8CEBC)
+    val PathTrackDark = Color(0xFF3A4348)
+    val AmberRimLight = Color(0xFFB06B10)
+    val AmberRimDark = Color(0xFFB67E2B)
+    val PineRimLight = Color(0xFF133E31)
+    val PineRimDark = Color(0xFF0A2C22)
+    val LockedRimLight = Color(0xFFBFB5A3)
+    val LockedRimDark = Color(0xFF293035)
 }
 
 internal val LightColors =
@@ -57,6 +79,8 @@ internal val LightColors =
         outlineVariant = Color(0xFFD6CDBC),
         error = Palette.Error,
         onError = Color.White,
+        errorContainer = Palette.ErrorContainer,
+        onErrorContainer = Palette.OnErrorContainer,
     )
 
 internal val DarkColors =
@@ -86,4 +110,6 @@ internal val DarkColors =
         outlineVariant = Color(0xFF41494E),
         error = Palette.ErrorDark,
         onError = Color(0xFF601410),
+        errorContainer = Palette.ErrorContainerDark,
+        onErrorContainer = Palette.OnErrorContainerDark,
     )

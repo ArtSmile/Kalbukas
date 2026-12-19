@@ -1,5 +1,6 @@
 package app.kalbukas.ui.lesson.exercises
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
@@ -12,6 +13,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -91,6 +93,7 @@ fun ExerciseScaffold(
             Text(
                 instruction,
                 style = MaterialTheme.typography.titleLarge,
+                color = MaterialTheme.colorScheme.onBackground,
                 modifier = Modifier.semantics { heading() },
             )
             body()
@@ -100,11 +103,33 @@ fun ExerciseScaffold(
             Button(
                 onClick = onCheck,
                 enabled = checkEnabled,
-                modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 12.dp).heightIn(min = 52.dp),
+                shape = MaterialTheme.shapes.medium,
+                modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 12.dp).heightIn(min = 54.dp),
             ) {
                 Text(stringResource(R.string.lesson_check), style = MaterialTheme.typography.titleMedium)
             }
         }
+    }
+}
+
+/** Calm Baltic framing card for exercise prompts (linen in light mode, slate in dark mode). */
+@Composable
+fun PromptCard(
+    modifier: Modifier = Modifier,
+    content: @Composable ColumnScope.() -> Unit,
+) {
+    Surface(
+        modifier = modifier.fillMaxWidth(),
+        shape = MaterialTheme.shapes.large,
+        color = MaterialTheme.colorScheme.surface,
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+        shadowElevation = 1.dp,
+    ) {
+        Column(
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 18.dp, vertical = 18.dp),
+            verticalArrangement = Arrangement.spacedBy(10.dp),
+            content = content,
+        )
     }
 }
 
@@ -116,21 +141,24 @@ fun ListenButtons(
     modifier: Modifier = Modifier,
     large: Boolean = true,
 ) {
+    val scheme = MaterialTheme.colorScheme
     Row(
         modifier = modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.spacedBy(16.dp, Alignment.CenterHorizontally),
+        horizontalArrangement = Arrangement.spacedBy(18.dp, Alignment.CenterHorizontally),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         AudioButton(
             onClick = { env.actions.speak(text, false) },
             playing = env.speakingText == text,
-            size = if (large) 72.dp else 48.dp,
+            size = if (large) 70.dp else 48.dp,
             contentDescription = stringResource(R.string.exercise_listen_again),
         )
         AudioButton(
             onClick = { env.actions.speak(text, true) },
-            size = if (large) 52.dp else 40.dp,
+            size = if (large) 52.dp else 42.dp,
             icon = R.drawable.ic_volume_slow,
+            containerColor = scheme.secondaryContainer,
+            contentColor = scheme.onSecondaryContainer,
             contentDescription = stringResource(R.string.exercise_listen_slow),
         )
     }
@@ -144,12 +172,20 @@ fun SpokenLine(
     modifier: Modifier = Modifier,
     secondary: String? = null,
 ) {
-    Row(modifier, verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-        AudioButton(onClick = { env.actions.speak(lt, false) }, playing = env.speakingText == lt, size = 44.dp)
-        Column {
+    Row(
+        modifier = modifier.fillMaxWidth(),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
+        AudioButton(onClick = { env.actions.speak(lt, false) }, playing = env.speakingText == lt, size = 48.dp)
+        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
             Text(env.prefs.display(lt), style = MaterialTheme.typography.headlineSmall)
             if (secondary != null) {
-                Text(secondary, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.outline)
+                Text(
+                    secondary,
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
             }
         }
     }

@@ -5,14 +5,27 @@ import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
 import app.kalbukas.domain.model.GrammaticalCase
 
-/** Colors outside the Material scheme: answer feedback and the seven case colors (SPEC.md §3.1). */
+/** Colors outside the Material scheme: answer feedback, Baltic path surfaces and the seven case colors (SPEC.md §3.1). */
 @Immutable
 data class KalbukasColors(
     val success: Color,
     val onSuccess: Color,
+    val successContainer: Color,
+    val onSuccessContainer: Color,
+    val warning: Color,
+    val onWarning: Color,
+    val warningContainer: Color,
+    val onWarningContainer: Color,
     val streak: Color,
     val gintarai: Color,
     val lockedNode: Color,
+    val pathTrack: Color,
+    val pathTrackDone: Color,
+    val unitBanner: Color,
+    val onUnitBanner: Color,
+    val amberRim: Color,
+    val pineRim: Color,
+    val lockedRim: Color,
     private val cases: Map<GrammaticalCase, Color>,
 ) {
     fun case(case: GrammaticalCase): Color = cases.getValue(case)
@@ -22,9 +35,22 @@ internal val LightKalbukasColors =
     KalbukasColors(
         success = Palette.Success,
         onSuccess = Color.White,
+        successContainer = Palette.SuccessContainer,
+        onSuccessContainer = Palette.OnSuccessContainer,
+        warning = Palette.Warning,
+        onWarning = Color.White,
+        warningContainer = Palette.WarningContainer,
+        onWarningContainer = Palette.OnWarningContainer,
         streak = Color(0xFFE0661B),
         gintarai = Palette.Amber,
         lockedNode = Color(0xFFD9D1C2),
+        pathTrack = Palette.PathTrack,
+        pathTrackDone = Palette.Pine,
+        unitBanner = Palette.Pine,
+        onUnitBanner = Color.White,
+        amberRim = Palette.AmberRimLight,
+        pineRim = Palette.PineRimLight,
+        lockedRim = Palette.LockedRimLight,
         cases =
             mapOf(
                 GrammaticalCase.NOMINATIVE to Color(0xFF3B6EA8),
@@ -41,9 +67,22 @@ internal val DarkKalbukasColors =
     KalbukasColors(
         success = Palette.SuccessDark,
         onSuccess = Color(0xFF003919),
+        successContainer = Palette.SuccessContainerDark,
+        onSuccessContainer = Palette.OnSuccessContainerDark,
+        warning = Palette.WarningDark,
+        onWarning = Color(0xFF3E2400),
+        warningContainer = Palette.WarningContainerDark,
+        onWarningContainer = Palette.OnWarningContainerDark,
         streak = Color(0xFFFF9A52),
         gintarai = Palette.AmberLight,
         lockedNode = Color(0xFF3C454B),
+        pathTrack = Palette.PathTrackDark,
+        pathTrackDone = Palette.PineLight,
+        unitBanner = Palette.PineContainerDark,
+        onUnitBanner = Palette.PineContainer,
+        amberRim = Palette.AmberRimDark,
+        pineRim = Palette.PineRimDark,
+        lockedRim = Palette.LockedRimDark,
         cases =
             mapOf(
                 GrammaticalCase.NOMINATIVE to Color(0xFF8DB4E2),

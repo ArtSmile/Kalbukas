@@ -17,6 +17,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.scale
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.Dp
@@ -36,8 +37,11 @@ fun AudioButton(
     available: Boolean = true,
     size: Dp = 56.dp,
     icon: Int = R.drawable.ic_volume,
+    containerColor: Color = MaterialTheme.colorScheme.secondary,
+    contentColor: Color = MaterialTheme.colorScheme.onSecondary,
     contentDescription: String = stringResource(R.string.audio_play),
 ) {
+    val haptics = rememberKalbukasHaptics()
     val transition = rememberInfiniteTransition(label = "audio-pulse")
     val pulse by transition.animateFloat(
         initialValue = 1f,
@@ -47,13 +51,16 @@ fun AudioButton(
     )
     Column(modifier, horizontalAlignment = Alignment.CenterHorizontally) {
         FilledIconButton(
-            onClick = onClick,
+            onClick = {
+                haptics.tap()
+                onClick()
+            },
             enabled = available,
             modifier = Modifier.size(size).scale(if (playing) pulse else 1f),
             colors =
                 IconButtonDefaults.filledIconButtonColors(
-                    containerColor = MaterialTheme.colorScheme.secondary,
-                    contentColor = MaterialTheme.colorScheme.onSecondary,
+                    containerColor = containerColor,
+                    contentColor = contentColor,
                 ),
         ) {
             Icon(painterResource(icon), contentDescription = contentDescription, Modifier.size(size * 0.5f))

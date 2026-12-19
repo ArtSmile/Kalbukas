@@ -1,16 +1,19 @@
 package app.kalbukas.ui.cheatsheet
 
+import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.pager.HorizontalPager
@@ -56,6 +59,8 @@ import app.kalbukas.domain.model.GrammaticalCase
 import app.kalbukas.domain.model.ThemeMode
 import app.kalbukas.ui.components.AudioButton
 import app.kalbukas.ui.components.PlaceholderContent
+import app.kalbukas.ui.components.rememberKalbukasHaptics
+import app.kalbukas.ui.theme.KalbukasMotion
 import app.kalbukas.ui.theme.KalbukasTheme
 import kotlinx.coroutines.launch
 
@@ -126,6 +131,7 @@ private fun Pages(
 ) {
     val pager = rememberPagerState { sheet.pages.size }
     val scope = rememberCoroutineScope()
+    val haptics = rememberKalbukasHaptics()
     Column(modifier.fillMaxSize()) {
         HorizontalPager(pager, Modifier.weight(1f)) { index ->
             PageContent(sheet.pages[index], speakingText, onSpeak)
@@ -138,13 +144,21 @@ private fun Pages(
             Row(
                 Modifier.weight(1f).semantics { contentDescription = label },
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalAlignment = Alignment.CenterVertically,
             ) {
                 repeat(sheet.pages.size) { i ->
+                    val active = i == pager.currentPage
+                    val width by animateDpAsState(
+                        targetValue = if (active) 22.dp else 8.dp,
+                        animationSpec = KalbukasMotion.snappySpring(),
+                        label = "dot-$i",
+                    )
                     Box(
                         Modifier
-                            .size(if (i == pager.currentPage) 12.dp else 8.dp)
+                            .width(width)
+                            .height(8.dp)
                             .background(
-                                if (i == pager.currentPage) {
+                                if (active) {
                                     MaterialTheme.colorScheme.primary
                                 } else {
                                     MaterialTheme.colorScheme.outlineVariant
@@ -156,7 +170,11 @@ private fun Pages(
             }
             val last = pager.currentPage == sheet.pages.lastIndex
             Button(
-                onClick = { if (last) onDone() else scope.launch { pager.animateScrollToPage(pager.currentPage + 1) } },
+                onClick = {
+                    haptics.tap()
+                    if (last) onDone() else scope.launch { pager.animateScrollToPage(pager.currentPage + 1) }
+                },
+                shape = MaterialTheme.shapes.medium,
                 modifier = Modifier.heightIn(min = 48.dp),
             ) {
                 Text(stringResource(if (last) R.string.cheat_sheet_done else R.string.cheat_sheet_next))
@@ -230,11 +248,19 @@ private fun ExampleRow(
                 rest = rest.substring(hit.first + hit.second.length)
             }
         }
-    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-        AudioButton(onClick = onPlay, playing = playing, size = 44.dp)
-        Column {
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
+        AudioButton(onClick = onPlay, playing = playing, size = 48.dp)
+        Column(Modifier.weight(1f)) {
             Text(text, style = MaterialTheme.typography.titleLarge)
-            Text(example.ru, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.outline)
+            Text(
+                example.ru,
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
         }
     }
 }
@@ -243,9 +269,9 @@ private fun ExampleRow(
 private fun TableBlock(table: CheatSheetBlock.Table) {
     val case = table.case
     Card(Modifier.fillMaxWidth()) {
-        Row {
+        Row(Modifier.height(IntrinsicSize.Min)) {
             if (case != null) {
-                Box(Modifier.width(6.dp).heightIn(min = 48.dp).background(KalbukasTheme.colors.case(case)))
+                Box(Modifier.width(6.dp).fillMaxHeight().background(KalbukasTheme.colors.case(case)))
             }
             Column(Modifier.horizontalScroll(rememberScrollState()).padding(12.dp)) {
                 if (case != null) {

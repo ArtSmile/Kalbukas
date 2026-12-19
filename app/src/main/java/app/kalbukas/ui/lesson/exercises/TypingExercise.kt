@@ -1,10 +1,16 @@
 package app.kalbukas.ui.lesson.exercises
 
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.slideOutVertically
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -12,10 +18,10 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
-import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
@@ -47,10 +53,12 @@ fun TranslateContent(
         lithuanianInput = toLithuanian,
         env = env,
     ) {
-        if (toLithuanian) {
-            Text(exercise.prompt, style = MaterialTheme.typography.headlineSmall)
-        } else {
-            SpokenLine(exercise.prompt, env)
+        PromptCard {
+            if (toLithuanian) {
+                Text(exercise.prompt, style = MaterialTheme.typography.headlineSmall)
+            } else {
+                SpokenLine(exercise.prompt, env)
+            }
         }
     }
 }
@@ -63,8 +71,17 @@ fun ListenTypeContent(
     env: ExerciseEnv,
 ) {
     TypingBoard(current.key, stringResource(R.string.exercise_listen_type), lithuanianInput = true, env = env) {
-        ListenButtons(exercise.lt, env)
-        if (env.locked) Text(exercise.ru, color = MaterialTheme.colorScheme.outline)
+        PromptCard {
+            ListenButtons(exercise.lt, env)
+            if (env.locked) {
+                Text(
+                    exercise.ru,
+                    style = MaterialTheme.typography.bodyLarge,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.align(Alignment.CenterHorizontally),
+                )
+            }
+        }
     }
 }
 
@@ -76,10 +93,20 @@ fun ClozeTypeContent(
     env: ExerciseEnv,
 ) {
     TypingBoard(current.key, stringResource(R.string.exercise_cloze), lithuanianInput = true, env = env) {
-        ClozeSentence(exercise, filled = null, env = env)
-        Text(exercise.ru, color = MaterialTheme.colorScheme.outline)
-        exercise.hint?.let {
-            Text(stringResource(R.string.exercise_hint, it), style = MaterialTheme.typography.bodySmall)
+        PromptCard {
+            ClozeSentence(exercise, filled = null, env = env)
+            Text(
+                exercise.ru,
+                style = MaterialTheme.typography.bodyLarge,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            exercise.hint?.let {
+                Text(
+                    stringResource(R.string.exercise_hint, it),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.secondary,
+                )
+            }
         }
     }
 }
@@ -93,20 +120,26 @@ private fun TypingBoard(
     prompt: @Composable () -> Unit,
 ) {
     var value by rememberSaveable(key, stateSaver = TextFieldValue.Saver) { mutableStateOf(TextFieldValue()) }
-    var focused by remember(key) { mutableStateOf(false) }
     val focusRequester = remember(key) { FocusRequester() }
     val canCheck = value.text.isNotBlank() && !env.locked
+    val scheme = MaterialTheme.colorScheme
     ExerciseScaffold(
         instruction = instruction,
         checkEnabled = canCheck,
         showCheck = !env.locked,
         onCheck = { env.actions.submitText(value.text) },
         footer = {
-            if (lithuanianInput && focused && !env.locked) {
-                DiacriticBar(onInsert = {
-                    value = value.insert(it)
-                    focusRequester.requestFocus()
-                })
+            AnimatedVisibility(
+                visible = lithuanianInput && !env.locked,
+                enter = slideInVertically { it / 2 } + fadeIn(),
+                exit = slideOutVertically { it / 2 } + fadeOut(),
+            ) {
+                DiacriticBar(
+                    onInsert = {
+                        value = value.insert(it)
+                        focusRequester.requestFocus()
+                    },
+                )
             }
         },
     ) {
@@ -115,7 +148,28 @@ private fun TypingBoard(
             value = value,
             onValueChange = { value = it },
             enabled = !env.locked,
+            shape = MaterialTheme.shapes.medium,
+            maxLines = 4,
             label = { Text(stringResource(R.string.exercise_answer_hint)) },
+            supportingText =
+                if (lithuanianInput && !env.locked) {
+                    {
+                        Text(
+                            stringResource(R.string.diacritic_hint),
+                            style = MaterialTheme.typography.labelSmall,
+                            color = scheme.onSurfaceVariant,
+                        )
+                    }
+                } else {
+                    null
+                },
+            colors =
+                OutlinedTextFieldDefaults.colors(
+                    focusedContainerColor = scheme.surface,
+                    unfocusedContainerColor = scheme.surface,
+                    focusedBorderColor = scheme.primary,
+                    unfocusedBorderColor = scheme.outlineVariant,
+                ),
             keyboardOptions =
                 KeyboardOptions(
                     capitalization = KeyboardCapitalization.Sentences,
@@ -127,8 +181,7 @@ private fun TypingBoard(
             modifier =
                 Modifier
                     .fillMaxWidth()
-                    .focusRequester(focusRequester)
-                    .onFocusChanged { focused = it.isFocused },
+                    .focusRequester(focusRequester),
         )
     }
 }
