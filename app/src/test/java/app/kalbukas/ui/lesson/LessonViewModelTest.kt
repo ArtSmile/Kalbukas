@@ -9,10 +9,13 @@ import app.kalbukas.data.content.AndroidAssetSource
 import app.kalbukas.data.content.ContentImporter
 import app.kalbukas.data.db.KalbukasDatabase
 import app.kalbukas.data.repository.CaseLabRepositoryImpl
+import app.kalbukas.data.repository.GamificationRepositoryImpl
+import app.kalbukas.data.repository.LeagueRepositoryImpl
 import app.kalbukas.data.repository.LessonRepositoryImpl
 import app.kalbukas.data.repository.MistakeRepositoryImpl
 import app.kalbukas.data.repository.ProgressRepositoryImpl
 import app.kalbukas.data.repository.ReviewRepositoryImpl
+import app.kalbukas.domain.engine.gamification.DomainEventBus
 import app.kalbukas.domain.engine.lesson.HeartsState
 import app.kalbukas.domain.engine.lesson.SessionMode
 import app.kalbukas.domain.model.ClozeExercise
@@ -22,11 +25,13 @@ import app.kalbukas.domain.model.ListenExercise
 import app.kalbukas.domain.model.ListenMode
 import app.kalbukas.domain.model.MatchPairsExercise
 import app.kalbukas.domain.model.ShadowingExercise
+import app.kalbukas.domain.model.StreakState
 import app.kalbukas.domain.model.TranslateExercise
 import app.kalbukas.domain.model.UserSettings
 import app.kalbukas.domain.model.WordBankExercise
 import app.kalbukas.domain.repository.HeartsRepository
 import app.kalbukas.domain.repository.SettingsRepository
+import app.kalbukas.domain.repository.StreakRepository
 import app.kalbukas.inMemoryDatabase
 import app.kalbukas.platform.audio.SpeechOutput
 import app.kalbukas.platform.audio.SystemTtsStatus
@@ -96,6 +101,16 @@ class LessonViewModelTest {
         caseLab = CaseLabRepositoryImpl(db.contentDao()),
         settingsRepository = FakeSettings(settings),
         heartsRepository = FakeHearts(),
+        gamification =
+            GamificationRepositoryImpl(
+                db = db,
+                streakRepo = FakeStreak(),
+                settingsRepo = FakeSettings(settings),
+                heartsRepo = FakeHearts(),
+                eventBus = DomainEventBus(),
+                clock = clock,
+            ),
+        league = LeagueRepositoryImpl(db, clock, DomainEventBus()),
         speech = FakeSpeech(spoken),
         recognition = SpeechRecognition(context),
         recorder = VoiceRecorder(context),
@@ -342,6 +357,15 @@ class LessonViewModelTest {
 
         override suspend fun save(state: HeartsState) {
             this.state = state
+        }
+    }
+
+    private class FakeStreak : StreakRepository {
+        private val flow = MutableStateFlow(StreakState())
+        override val streak = flow
+
+        override suspend fun update(transform: (StreakState) -> StreakState) {
+            flow.value = transform(flow.value)
         }
     }
 

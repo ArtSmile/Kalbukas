@@ -5,6 +5,7 @@ import app.kalbukas.domain.engine.answer.VerdictKind
 import app.kalbukas.domain.engine.lesson.Grade
 import app.kalbukas.domain.engine.lesson.SessionMode
 import app.kalbukas.domain.engine.lesson.SessionSummary
+import app.kalbukas.domain.model.DailyQuest
 import app.kalbukas.domain.model.Exercise
 import app.kalbukas.platform.speech.SpeakingMode
 
@@ -42,6 +43,9 @@ data class FinishedUi(
     val summary: SessionSummary,
     /** New words this lesson put into the review deck. */
     val newCards: Int = 0,
+    val leagueRank: Int? = null,
+    val leagueTierName: String? = null,
+    val quests: List<DailyQuest> = emptyList(),
 )
 
 data class LessonUiState(

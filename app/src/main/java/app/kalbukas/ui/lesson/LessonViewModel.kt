@@ -33,7 +33,9 @@ import app.kalbukas.domain.model.UserSettings
 import app.kalbukas.domain.model.WordBankExercise
 import app.kalbukas.domain.model.toExercise
 import app.kalbukas.domain.repository.CaseLabRepository
+import app.kalbukas.domain.repository.GamificationRepository
 import app.kalbukas.domain.repository.HeartsRepository
+import app.kalbukas.domain.repository.LeagueRepository
 import app.kalbukas.domain.repository.LessonRepository
 import app.kalbukas.domain.repository.MistakeRepository
 import app.kalbukas.domain.repository.ProgressRepository
@@ -72,6 +74,8 @@ class LessonViewModel
         private val caseLab: CaseLabRepository,
         private val settingsRepository: SettingsRepository,
         private val heartsRepository: HeartsRepository,
+        private val gamification: GamificationRepository,
+        private val league: LeagueRepository,
         private val speech: SpeechOutput,
         private val recognition: SpeechRecognition,
         private val recorder: VoiceRecorder,
@@ -168,10 +172,16 @@ class LessonViewModel
                 mutableState.update { it.copy(loading = false, outOfHeartsMinutes = minutesToNextHeart(hearts)) }
                 return
             }
+            val boosterActive = gamification.observeActiveBoosterUntil().first() != null
             val engine =
                 LessonSession(
                     exercises,
-                    SessionConfig(mode = mode, challengeMode = challenge, startHearts = hearts?.hearts ?: 0),
+                    SessionConfig(
+                        mode = mode,
+                        challengeMode = challenge,
+                        startHearts = hearts?.hearts ?: 0,
+                        boosterActive = boosterActive,
+                    ),
                 )
             session = engine
             render(engine.state)
@@ -427,6 +437,18 @@ class LessonViewModel
                     }
                 mistakes.markFixed(fixed, now)
                 heartsBefore?.let { heartsRepository.save(HeartsPolicy.afterSession(it, summary.heartsLeft ?: 0, now)) }
+                val snapshot = league.sync(now)
+                val questList = gamification.observeQuestBoard().first().quests
+                mutableState.update { state ->
+                    state.copy(
+                        finished =
+                            state.finished?.copy(
+                                leagueRank = snapshot.playerRank,
+                                leagueTierName = snapshot.currentTier.nameRu,
+                                quests = questList,
+                            ),
+                    )
+                }
             }
         }
 

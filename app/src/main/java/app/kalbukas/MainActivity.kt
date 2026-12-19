@@ -31,8 +31,9 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             val themeMode by viewModel.themeMode.collectAsStateWithLifecycle()
+            val colorTheme by viewModel.colorTheme.collectAsStateWithLifecycle()
             val startup by viewModel.startup.collectAsStateWithLifecycle()
-            KalbukasTheme(themeMode) {
+            KalbukasTheme(themeMode, colorTheme) {
                 Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
                     when (val s = startup) {
                         StartupState.Loading -> StartupLoading()

@@ -30,6 +30,15 @@ interface LessonProgressDao {
     @Query("SELECT * FROM lesson_progress WHERE lessonId = :lessonId")
     suspend fun get(lessonId: String): LessonProgressEntity?
 
+    @Query("SELECT COUNT(*) FROM lesson_progress WHERE status = 'COMPLETED'")
+    suspend fun countCompleted(): Int
+
+    @Query("SELECT COUNT(*) FROM lesson_progress WHERE status = 'COMPLETED'")
+    fun observeCompletedCount(): Flow<Int>
+
+    @Query("SELECT COUNT(*) FROM lesson_progress WHERE status = 'COMPLETED' AND bestAccuracy >= 0.999")
+    suspend fun countPerfect(): Int
+
     @Upsert
     suspend fun upsert(progress: LessonProgressEntity)
 }
@@ -81,6 +90,18 @@ interface FsrsDao {
     @Query("SELECT COUNT(*) FROM fsrs_card")
     fun observeCardCount(): Flow<Int>
 
+    @Query("SELECT COUNT(*) FROM fsrs_card WHERE state != 'NEW'")
+    suspend fun countLearned(): Int
+
+    @Query("SELECT COUNT(*) FROM fsrs_card WHERE state != 'NEW'")
+    fun observeLearnedCount(): Flow<Int>
+
+    @Query("SELECT COUNT(*) FROM fsrs_review_log")
+    suspend fun countReviewLogs(): Int
+
+    @Query("SELECT * FROM fsrs_card WHERE state != 'NEW'")
+    suspend fun getSeenCards(): List<FsrsCardEntity>
+
     @Insert
     suspend fun insertLog(log: FsrsReviewLogEntity)
 }
@@ -105,6 +126,9 @@ interface MistakeDao {
     @Query("UPDATE mistake SET fixedAt = :at, fixCount = fixCount + 1 WHERE id = :id")
     suspend fun markFixed(id: Long, at: Long)
 
+    @Query("SELECT COUNT(*) FROM mistake WHERE fixedAt IS NOT NULL")
+    suspend fun countFixed(): Int
+
     @Query("UPDATE mistake SET fixedAt = :at, fixCount = fixCount + 1 WHERE fixedAt IS NULL AND exerciseId IN (:ids)")
     suspend fun markFixedForExercises(ids: List<String>, at: Long)
 }
@@ -117,8 +141,20 @@ interface XpDao {
     @Query("SELECT COALESCE(SUM(amount), 0) FROM xp_event")
     fun observeTotalXp(): Flow<Int>
 
+    @Query("SELECT COALESCE(SUM(amount), 0) FROM xp_event")
+    suspend fun getTotalXp(): Int
+
     @Query("SELECT COALESCE(SUM(amount), 0) FROM xp_event WHERE weekId = :weekId")
     fun observeWeekXp(weekId: String): Flow<Int>
+
+    @Query("SELECT COALESCE(SUM(amount), 0) FROM xp_event WHERE weekId = :weekId")
+    suspend fun getWeekXp(weekId: String): Int
+
+    @Query("SELECT MAX(at) FROM xp_event WHERE weekId = :weekId")
+    suspend fun getLastXpAtInWeek(weekId: String): Long?
+
+    @Query("SELECT COALESCE(SUM(amount), 0) FROM xp_event WHERE localDate = :localDate")
+    fun observeDayXp(localDate: String): Flow<Int>
 
     @Upsert
     suspend fun upsertDay(day: ActivityDayEntity)
@@ -138,11 +174,20 @@ interface WalletDao {
     @Query("SELECT COALESCE(SUM(delta), 0) FROM wallet_tx")
     fun observeBalance(): Flow<Int>
 
+    @Query("SELECT COALESCE(SUM(delta), 0) FROM wallet_tx")
+    suspend fun getBalance(): Int
+
+    @Query("SELECT COUNT(*) FROM wallet_tx WHERE reason = :reason AND refId = :refId")
+    suspend fun countTx(reason: String, refId: String): Int
+
     @Upsert
     suspend fun upsertInventory(item: InventoryEntity)
 
     @Query("SELECT * FROM inventory")
     fun observeInventory(): Flow<List<InventoryEntity>>
+
+    @Query("SELECT * FROM inventory")
+    suspend fun getInventory(): List<InventoryEntity>
 
     @Query("SELECT * FROM inventory WHERE itemId = :itemId")
     suspend fun getInventoryItem(itemId: String): InventoryEntity?
@@ -153,11 +198,17 @@ interface LeagueDao {
     @Query("SELECT * FROM league_state WHERE id = 1")
     suspend fun getState(): LeagueStateEntity?
 
+    @Query("SELECT * FROM league_state WHERE id = 1")
+    fun observeState(): Flow<LeagueStateEntity?>
+
     @Upsert
     suspend fun upsertState(state: LeagueStateEntity)
 
     @Upsert
     suspend fun upsertMembers(members: List<LeagueMemberEntity>)
+
+    @Query("SELECT * FROM league_member WHERE weekId = :weekId ORDER BY xp DESC")
+    suspend fun getMembers(weekId: String): List<LeagueMemberEntity>
 
     @Query("SELECT * FROM league_member WHERE weekId = :weekId ORDER BY xp DESC")
     fun observeMembers(weekId: String): Flow<List<LeagueMemberEntity>>
@@ -167,6 +218,15 @@ interface LeagueDao {
 
     @Query("SELECT * FROM league_history ORDER BY weekId DESC")
     fun observeHistory(): Flow<List<LeagueHistoryEntity>>
+
+    @Query("SELECT * FROM league_history ORDER BY weekId DESC")
+    suspend fun getHistory(): List<LeagueHistoryEntity>
+
+    @Query("SELECT COUNT(*) FROM league_history WHERE rank = 1")
+    suspend fun countFirstPlaces(): Int
+
+    @Query("SELECT MAX(tier) FROM league_history")
+    suspend fun maxHistoryTier(): Int?
 }
 
 @Dao
@@ -175,10 +235,19 @@ interface GamificationDao {
     suspend fun upsertQuests(quests: List<DailyQuestEntity>)
 
     @Query("SELECT * FROM daily_quest WHERE localDate = :localDate ORDER BY slot")
+    suspend fun getQuests(localDate: String): List<DailyQuestEntity>
+
+    @Query("SELECT * FROM daily_quest WHERE localDate = :localDate ORDER BY slot")
     fun observeQuests(localDate: String): Flow<List<DailyQuestEntity>>
 
     @Upsert
     suspend fun upsertAchievement(progress: AchievementProgressEntity)
+
+    @Query("SELECT * FROM achievement_progress WHERE achievementId = :id")
+    suspend fun getAchievement(id: String): AchievementProgressEntity?
+
+    @Query("SELECT * FROM achievement_progress")
+    suspend fun getAchievements(): List<AchievementProgressEntity>
 
     @Query("SELECT * FROM achievement_progress")
     fun observeAchievements(): Flow<List<AchievementProgressEntity>>
@@ -188,12 +257,21 @@ interface GamificationDao {
 
     @Query("SELECT COUNT(*) FROM duel_result WHERE won = 1")
     fun observeDuelsWon(): Flow<Int>
+
+    @Query("SELECT COUNT(*) FROM duel_result WHERE won = 1")
+    suspend fun countDuelsWon(): Int
 }
 
 @Dao
 interface StoryProgressDao {
     @Query("SELECT * FROM story_progress")
     fun observeAll(): Flow<List<StoryProgressEntity>>
+
+    @Query("SELECT COUNT(*) FROM story_progress")
+    suspend fun countCompleted(): Int
+
+    @Query("SELECT COUNT(*) FROM story_progress")
+    fun observeCompletedCount(): Flow<Int>
 
     @Query("SELECT * FROM story_progress WHERE storyId = :storyId")
     suspend fun get(storyId: String): StoryProgressEntity?

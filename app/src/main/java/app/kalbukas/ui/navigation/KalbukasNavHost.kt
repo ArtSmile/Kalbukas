@@ -32,12 +32,15 @@ import app.kalbukas.ui.profile.ProfileScreenRoute
 import app.kalbukas.ui.review.ReviewScreenRoute
 import app.kalbukas.ui.stories.StoriesScreenRoute
 import app.kalbukas.ui.about.AboutRoute as AboutScreenRoute
+import app.kalbukas.ui.achievements.AchievementsRoute as AchievementsScreenRoute
 import app.kalbukas.ui.caselab.CaseRoute as CaseScreenRoute
 import app.kalbukas.ui.cheatsheet.CheatSheetRoute as CheatSheetScreenRoute
+import app.kalbukas.ui.duel.DuelRoute as DuelScreenRoute
 import app.kalbukas.ui.learn.LearnRoute as LearnScreenRoute
 import app.kalbukas.ui.lesson.LessonRoute as LessonScreenRoute
 import app.kalbukas.ui.review.ReviewSessionRoute as ReviewSessionScreenRoute
 import app.kalbukas.ui.settings.SettingsRoute as SettingsScreenRoute
+import app.kalbukas.ui.shop.ShopRoute as ShopScreenRoute
 import app.kalbukas.ui.story.StoryRoute as StoryScreenRoute
 
 @Composable
@@ -110,28 +113,12 @@ fun KalbukasApp(navController: NavHostController = rememberNavController()) {
             }
             composable<CaseDrillRoute> { LessonScreenRoute(onClose = { navController.popBackStack() }) }
             composable<ReviewSessionRoute> { ReviewSessionScreenRoute(onClose = { navController.popBackStack() }) }
-            stub<DuelRoute>(navController, R.string.stub_duel, R.string.stub_duel_body)
-            stub<AchievementsRoute>(navController, R.string.profile_achievements, R.string.stub_achievements_body)
-            stub<ShopRoute>(navController, R.string.profile_shop, R.string.stub_shop_body)
+            composable<DuelRoute> { DuelScreenRoute(onBack = { navController.popBackStack() }) }
+            composable<AchievementsRoute> { AchievementsScreenRoute(onBack = { navController.popBackStack() }) }
+            composable<ShopRoute> { ShopScreenRoute(onBack = { navController.popBackStack() }) }
             composable<SettingsRoute> { SettingsScreenRoute(onBack = { navController.popBackStack() }) }
             composable<AboutRoute> { AboutScreenRoute(onBack = { navController.popBackStack() }) }
         }
-    }
-}
-
-private inline fun <reified T : Any> androidx.navigation.NavGraphBuilder.stub(
-    navController: NavHostController,
-    title: Int,
-    body: Int,
-    noinline detail: (androidx.navigation.NavBackStackEntry) -> String? = { null },
-) {
-    composable<T> { entry ->
-        StubScreen(
-            title = stringResource(title),
-            body = stringResource(body),
-            detail = detail(entry),
-            onBack = { navController.popBackStack() },
-        )
     }
 }
 

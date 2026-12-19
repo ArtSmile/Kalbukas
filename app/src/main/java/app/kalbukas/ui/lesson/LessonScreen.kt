@@ -181,7 +181,14 @@ fun LessonScreen(
             }
 
             state.finished != null -> {
-                LessonSummaryScreen(state.finished.summary, onDone = onClose, newCards = state.finished.newCards)
+                LessonSummaryScreen(
+                    summary = state.finished.summary,
+                    onDone = onClose,
+                    newCards = state.finished.newCards,
+                    leagueRank = state.finished.leagueRank,
+                    leagueTierName = state.finished.leagueTierName,
+                    quests = state.finished.quests,
+                )
             }
 
             state.outOfHeartsMinutes != null -> {

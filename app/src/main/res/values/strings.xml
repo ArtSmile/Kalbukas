@@ -61,7 +61,6 @@
     <string name="league_subtitle">Шесть лиг, 15 соперников, неделя с понедельника</string>
     <string name="league_current">Твоя лига</string>
     <string name="league_duel">Блиц-дуэль 1 на 1</string>
-    <string name="league_tier">Уровень %1$d</string>
 
     <!-- Profile -->
     <string name="profile_subtitle">Статистика, достижения и настройки</string>
@@ -332,10 +331,86 @@
     <string name="grammar_mood_IMP">повелит. накл.</string>
     <string name="grammar_mood_COND">условн. накл.</string>
 
+    <!-- Phase 4: League, Duel, Quests, Achievements, Shop, Profile -->
+    <string name="summary_league_place">Место в лиге: #%1$d · %2$s</string>
+    <string name="league_zone_promote">Зона повышения · топ-%1$d</string>
+    <string name="league_zone_demote">Зона вылета · последние %1$d</string>
+    <string name="league_time_left">До конца недели: %1$d д %2$d ч %3$d мин</string>
+    <string name="league_time_left_short">До конца недели: %1$d ч %2$d мин</string>
+    <string name="league_history_title">История лиг</string>
+    <string name="league_history_row">%1$s · Лига %2$d · #%3$d · %4$d XP</string>
+    <string name="league_outcome_promoted">Повышение</string>
+    <string name="league_outcome_stayed">Сохранена</string>
+    <string name="league_outcome_demoted">Понижение</string>
+    <string name="league_finalized_title">Итоги недели %1$s</string>
+    <string name="league_finalized_body">Место #%1$d (%2$d XP). %3$s</string>
+    <string name="league_finalized_reward" xmlns:tools="http://schemas.android.com/tools" tools:ignore="PluralsCandidate">Награда: +%1$d Gintarai</string>
+    <string name="league_you_badge">Ты</string>
+    <string name="league_tiers_title">Все 6 лиг</string>
+    <string name="league_xp_value">%1$d XP</string>
+    <string name="league_archetype_sprinter">Спринтер</string>
+    <string name="league_archetype_steady">Ровный темп</string>
+    <string name="league_archetype_night_owl">Сова</string>
+    <string name="league_archetype_weekend">Выходной</string>
+    <string name="league_archetype_rival">Соперник</string>
+
+    <string name="duel_title">Блиц-дуэль</string>
+    <string name="duel_you">Ты</string>
+    <string name="duel_seconds">%1$d с</string>
+    <string name="duel_prompt">Выбери верный перевод</string>
+    <string name="duel_win_title">Победа!</string>
+    <string name="duel_loss_title">В следующий раз повезёт</string>
+    <string name="duel_score_summary">Ты: %1$d · %2$s: %3$d</string>
+    <string name="duel_again">Ещё раз</string>
+    <string name="duel_empty">Словарь пока не загружен.</string>
+
+    <string name="quests_title">Ежедневные квесты</string>
+    <string name="quest_claim">Забрать +%1$d</string>
+    <string name="quest_claimed">Получено</string>
+    <string name="quest_all_bonus" xmlns:tools="http://schemas.android.com/tools" tools:ignore="PluralsCandidate">Бонус за все 3 квеста: +%1$d Gintarai</string>
+    <string name="quest_all_bonus_claimed">Бонус за все 3 квеста получен!</string>
+    <string name="quest_difficulty_easy">Лёгкий</string>
+    <string name="quest_difficulty_medium">Средний</string>
+    <string name="quest_difficulty_hard">Сложный</string>
+
+    <string name="achievements_title">Достижения</string>
+    <string name="achievements_tier_0">Закрыто</string>
+    <string name="achievements_tier_1">Бронза</string>
+    <string name="achievements_tier_2">Серебро</string>
+    <string name="achievements_tier_3">Золото</string>
+    <string name="achievements_progress">%1$d / %2$d</string>
+    <string name="achievements_reward" xmlns:tools="http://schemas.android.com/tools" tools:ignore="PluralsCandidate">+%1$d Gintarai</string>
+    <string name="achievements_summary">Открыто: %1$d из %2$d</string>
+
+    <string name="shop_title">Магазин Gintarai</string>
+    <string name="shop_balance" xmlns:tools="http://schemas.android.com/tools" tools:ignore="PluralsCandidate">Баланс: %1$d Gintarai</string>
+    <string name="shop_buy">Купить · %1$d</string>
+    <string name="shop_owned_count">Есть: %1$d / %2$d</string>
+    <string name="shop_equip">Надеть</string>
+    <string name="shop_equipped">Активно</string>
+    <string name="shop_unequip">Снять</string>
+    <string name="shop_theme_default">Классический лён (по умолчанию)</string>
+    <string name="shop_theme_default_desc">Тёплый янтарь и балтийский хвойный</string>
+    <string name="shop_booster_active">Бустер ×2 XP активен (до %1$d мин)</string>
+    <string name="shop_err_balance">Недостаточно Gintarai</string>
+    <string name="shop_err_max">Достигнут лимит</string>
+    <string name="shop_err_owned">Уже куплено</string>
+    <string name="shop_err_hearts">Сердца уже полные</string>
+    <string name="shop_purchased">Покупка выполнена!</string>
+
+    <string name="profile_stat_xp">Всего XP</string>
+    <string name="profile_stat_streak">Серия</string>
+    <string name="profile_stat_gintarai">Gintarai</string>
+    <string name="profile_stat_cards">Карточки</string>
+    <string name="profile_stat_duels">Дуэли</string>
+    <string name="profile_stat_freezes">Заморозки: %1$d</string>
+    <string name="profile_stat_longest">Рекорд серии: %1$d дн</string>
+    <string name="profile_today_goal">Цель дня: %1$d / %2$d XP</string>
+    <string name="profile_calendar_title">Активность (28 дней)</string>
+    <string name="profile_calendar_legend">Занятие · Заморозка</string>
+    <string name="profile_hearts_status">Режим вызова: %1$d / %2$d сердец</string>
+    <string name="profile_hearts_refill">Следующее сердце через %1$d мин</string>
+
     <!-- Stub screens -->
     <string name="stub_title">Скоро</string>
-    <string name="stub_duel">Блиц-дуэль</string>
-    <string name="stub_duel_body">Двухминутный раунд против призрака соперника — в Фазе 4.</string>
-    <string name="stub_achievements_body">Медали за серию, словарь, лиги и дуэли — в Фазе 4.</string>
-    <string name="stub_shop_body">Заморозки серии, бустеры и украшения для Kalbukas — в Фазе 4.</string>
 </resources>

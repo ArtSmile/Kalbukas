@@ -131,6 +131,9 @@ interface ContentDao {
     @Query("SELECT * FROM vocab_item WHERE id IN (:ids)")
     suspend fun getVocabByIds(ids: List<String>): List<VocabItemEntity>
 
+    @Query("SELECT * FROM vocab_item ORDER BY id")
+    suspend fun getAllVocab(): List<VocabItemEntity>
+
     @Query("SELECT * FROM cheat_sheet WHERE unitId = :unitId")
     suspend fun getCheatSheet(unitId: String): CheatSheetEntity?
 
@@ -212,6 +215,9 @@ interface ContentDao {
     @Query("DELETE FROM bot_profile")
     suspend fun clearBots()
 
+    @Query("SELECT * FROM bot_profile ORDER BY id")
+    suspend fun getAllBots(): List<BotProfileEntity>
+
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertLeagues(leagues: List<LeagueDefEntity>)
 
@@ -221,11 +227,20 @@ interface ContentDao {
     @Query("SELECT * FROM league_def ORDER BY tier")
     fun observeLeagues(): Flow<List<LeagueDefEntity>>
 
+    @Query("SELECT * FROM league_def ORDER BY tier")
+    suspend fun getAllLeagues(): List<LeagueDefEntity>
+
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertAchievements(items: List<AchievementDefEntity>)
 
     @Query("DELETE FROM achievement_def")
     suspend fun clearAchievements()
+
+    @Query("SELECT * FROM achievement_def ORDER BY sort_order")
+    fun observeAchievements(): Flow<List<AchievementDefEntity>>
+
+    @Query("SELECT * FROM achievement_def ORDER BY sort_order")
+    suspend fun getAllAchievements(): List<AchievementDefEntity>
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertQuestTemplates(items: List<QuestTemplateEntity>)
@@ -233,11 +248,23 @@ interface ContentDao {
     @Query("DELETE FROM quest_template")
     suspend fun clearQuestTemplates()
 
+    @Query("SELECT * FROM quest_template")
+    suspend fun getAllQuestTemplates(): List<QuestTemplateEntity>
+
+    @Query("SELECT * FROM quest_template")
+    fun observeQuestTemplates(): Flow<List<QuestTemplateEntity>>
+
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertShopItems(items: List<ShopItemEntity>)
 
     @Query("DELETE FROM shop_item")
     suspend fun clearShopItems()
+
+    @Query("SELECT * FROM shop_item ORDER BY sort_order")
+    fun observeShopItems(): Flow<List<ShopItemEntity>>
+
+    @Query("SELECT * FROM shop_item WHERE id = :id")
+    suspend fun getShopItem(id: String): ShopItemEntity?
 
     @Upsert
     suspend fun upsertConfig(config: ContentConfigEntity)

@@ -3,6 +3,9 @@ package app.kalbukas.ui.main
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import app.kalbukas.domain.model.ThemeMode
+import app.kalbukas.domain.model.UserSettings
+import app.kalbukas.domain.repository.GamificationRepository
+import app.kalbukas.domain.repository.LeagueRepository
 import app.kalbukas.domain.repository.SettingsRepository
 import app.kalbukas.domain.usecase.SyncContentUseCase
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -14,6 +17,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
+import java.time.Clock
 import javax.inject.Inject
 
 sealed interface StartupState {
@@ -30,6 +34,9 @@ class MainViewModel
     @Inject
     constructor(
         private val syncContent: SyncContentUseCase,
+        private val gamification: GamificationRepository,
+        private val league: LeagueRepository,
+        private val clock: Clock,
         settings: SettingsRepository,
     ) : ViewModel() {
         private val _startup = MutableStateFlow<StartupState>(StartupState.Loading)
@@ -39,6 +46,11 @@ class MainViewModel
             settings.settings
                 .map { it.themeMode }
                 .stateIn(viewModelScope, SharingStarted.Eagerly, ThemeMode.SYSTEM)
+
+        val colorTheme: StateFlow<String> =
+            settings.settings
+                .map { it.colorTheme }
+                .stateIn(viewModelScope, SharingStarted.Eagerly, UserSettings.DEFAULT_COLOR_THEME)
 
         init {
             sync()
@@ -50,6 +62,9 @@ class MainViewModel
                 _startup.value =
                     try {
                         syncContent()
+                        val now = clock.instant()
+                        gamification.refreshDaily(now)
+                        league.sync(now)
                         StartupState.Ready
                     } catch (e: CancellationException) {
                         throw e

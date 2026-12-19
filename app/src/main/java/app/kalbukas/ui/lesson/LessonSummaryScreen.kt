@@ -56,6 +56,7 @@ import app.kalbukas.domain.engine.lesson.SessionMode
 import app.kalbukas.domain.engine.lesson.SessionSummary
 import app.kalbukas.domain.engine.lesson.XpBreakdown
 import app.kalbukas.domain.engine.random.SplitMix64
+import app.kalbukas.domain.model.DailyQuest
 import app.kalbukas.domain.model.ThemeMode
 import app.kalbukas.ui.components.rememberKalbukasHaptics
 import app.kalbukas.ui.theme.KalbukasMotion
@@ -72,6 +73,9 @@ fun LessonSummaryScreen(
     onDone: () -> Unit,
     modifier: Modifier = Modifier,
     newCards: Int = 0,
+    leagueRank: Int? = null,
+    leagueTierName: String? = null,
+    quests: List<DailyQuest> = emptyList(),
 ) {
     val haptics = rememberKalbukasHaptics()
     val crestScale = remember { Animatable(0.55f) }
@@ -157,6 +161,36 @@ fun LessonSummaryScreen(
                         textAlign = TextAlign.Center,
                         modifier = Modifier.fillMaxWidth(),
                     )
+                }
+                if (leagueRank != null && leagueTierName != null) {
+                    Surface(
+                        shape = MaterialTheme.shapes.medium,
+                        color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.45f),
+                        border = BorderStroke(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.35f)),
+                        modifier = Modifier.fillMaxWidth(),
+                    ) {
+                        Row(
+                            modifier = Modifier.padding(horizontal = 16.dp, vertical = 12.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(10.dp),
+                        ) {
+                            Icon(
+                                painterResource(R.drawable.ic_tab_league),
+                                contentDescription = null,
+                                tint = MaterialTheme.colorScheme.primary,
+                                modifier = Modifier.size(22.dp),
+                            )
+                            Text(
+                                text = stringResource(R.string.summary_league_place, leagueRank, leagueTierName),
+                                style = MaterialTheme.typography.titleSmall,
+                                color = MaterialTheme.colorScheme.onSurface,
+                                modifier = Modifier.weight(1f),
+                            )
+                        }
+                    }
+                }
+                if (quests.isNotEmpty()) {
+                    SummaryQuestsCard(quests)
                 }
                 Spacer(Modifier.height(4.dp))
                 Button(
@@ -358,6 +392,47 @@ private fun BreakdownCard(summary: SessionSummary) {
                     fontWeight = FontWeight.Bold,
                     color = MaterialTheme.colorScheme.primary,
                 )
+            }
+        }
+    }
+}
+
+@Composable
+private fun SummaryQuestsCard(quests: List<DailyQuest>) {
+    Surface(
+        modifier = Modifier.fillMaxWidth(),
+        shape = MaterialTheme.shapes.large,
+        color = MaterialTheme.colorScheme.surface,
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+    ) {
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Text(stringResource(R.string.quests_title), style = MaterialTheme.typography.titleSmall)
+            quests.forEach { quest ->
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    Text(
+                        quest.titleRu,
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.weight(1f),
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                    Text(
+                        "${quest.progress}/${quest.target}",
+                        style = MaterialTheme.typography.labelMedium,
+                        fontWeight = FontWeight.Bold,
+                        color =
+                            if (quest.completed) {
+                                KalbukasTheme.colors.success
+                            } else {
+                                MaterialTheme.colorScheme.onSurface
+                            },
+                    )
+                }
             }
         }
     }

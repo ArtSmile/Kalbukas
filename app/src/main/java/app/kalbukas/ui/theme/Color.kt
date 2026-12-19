@@ -113,3 +113,60 @@ internal val DarkColors =
         errorContainer = Palette.ErrorContainerDark,
         onErrorContainer = Palette.OnErrorContainerDark,
     )
+
+// Purchased theme: "theme.baltic_night" (deep Baltic sea blue accents).
+internal val BalticNightLightColors =
+    LightColors.copy(
+        primary = Color(0xFF28558A),
+        onPrimary = Color.White,
+        primaryContainer = Color(0xFFD6E4FA),
+        onPrimaryContainer = Color(0xFF0A2444),
+        secondary = Color(0xFF1F4E5F),
+        onSecondary = Color.White,
+        secondaryContainer = Color(0xFFC8E6EF),
+        onSecondaryContainer = Color(0xFF052733),
+        background = Color(0xFFF1F5F9),
+        surface = Color(0xFFFAFBFD),
+    )
+
+internal val BalticNightDarkColors =
+    DarkColors.copy(
+        primary = Color(0xFF8AB8F0),
+        onPrimary = Color(0xFF002854),
+        primaryContainer = Color(0xFF173D6A),
+        onPrimaryContainer = Color(0xFFD6E4FA),
+        secondary = Color(0xFF72C0D4),
+        onSecondary = Color(0xFF003543),
+        secondaryContainer = Color(0xFF144554),
+        onSecondaryContainer = Color(0xFFC8E6EF),
+        background = Color(0xFF111923),
+        surface = Color(0xFF18222F),
+        surfaceVariant = Color(0xFF243242),
+    )
+
+// Purchased theme: "theme.linen_meadow" (light linen with cornflower blue accents).
+internal val LinenMeadowLightColors =
+    LightColors.copy(
+        primary = Color(0xFF3E6CB5),
+        onPrimary = Color.White,
+        primaryContainer = Color(0xFFDCE8FC),
+        onPrimaryContainer = Color(0xFF0B2752),
+        secondary = Color(0xFF3E7B4F),
+        onSecondary = Color.White,
+        secondaryContainer = Color(0xFFCFEAD5),
+        onSecondaryContainer = Color(0xFF0B3017),
+        background = Color(0xFFF8F6EE),
+        surface = Color(0xFFFFFDF7),
+    )
+
+internal val LinenMeadowDarkColors =
+    DarkColors.copy(
+        primary = Color(0xFF9CBDF4),
+        onPrimary = Color(0xFF0B2959),
+        primaryContainer = Color(0xFF234782),
+        onPrimaryContainer = Color(0xFFDCE8FC),
+        secondary = Color(0xFF8BD19B),
+        onSecondary = Color(0xFF0C361A),
+        secondaryContainer = Color(0xFF1E4C2B),
+        onSecondaryContainer = Color(0xFFCFEAD5),
+    )

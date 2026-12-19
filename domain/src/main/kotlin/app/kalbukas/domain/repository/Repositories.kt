@@ -4,13 +4,19 @@ import app.kalbukas.domain.engine.fsrs.FsrsCard
 import app.kalbukas.domain.engine.fsrs.ReviewLog
 import app.kalbukas.domain.engine.lesson.HeartsState
 import app.kalbukas.domain.engine.lesson.SessionSummary
+import app.kalbukas.domain.model.AchievementStatus
+import app.kalbukas.domain.model.BotArchetype
+import app.kalbukas.domain.model.BotProfile
 import app.kalbukas.domain.model.CaseDrill
 import app.kalbukas.domain.model.CaseInfo
 import app.kalbukas.domain.model.CheatSheet
 import app.kalbukas.domain.model.ContentSyncReport
 import app.kalbukas.domain.model.DeckStats
+import app.kalbukas.domain.model.DuelOutcome
+import app.kalbukas.domain.model.DuelQuestion
 import app.kalbukas.domain.model.Exercise
 import app.kalbukas.domain.model.GrammaticalCase
+import app.kalbukas.domain.model.LeagueSnapshot
 import app.kalbukas.domain.model.LeagueTier
 import app.kalbukas.domain.model.LearningUnit
 import app.kalbukas.domain.model.LessonContent
@@ -19,7 +25,11 @@ import app.kalbukas.domain.model.LessonSummary
 import app.kalbukas.domain.model.Mistake
 import app.kalbukas.domain.model.NewCard
 import app.kalbukas.domain.model.NewMistake
+import app.kalbukas.domain.model.ProfileStats
+import app.kalbukas.domain.model.PurchaseResult
+import app.kalbukas.domain.model.QuestBoard
 import app.kalbukas.domain.model.ReviewCard
+import app.kalbukas.domain.model.ShopCatalogItem
 import app.kalbukas.domain.model.Story
 import app.kalbukas.domain.model.StoryProgress
 import app.kalbukas.domain.model.StorySummary
@@ -172,4 +182,66 @@ interface StreakRepository {
     val streak: Flow<StreakState>
 
     suspend fun update(transform: (StreakState) -> StreakState)
+}
+
+/** Weekly leagues and deterministic bot simulation (SPEC.md §5.4). */
+interface LeagueRepository {
+    /** Catches up bot simulation to [now], finalizes ended weeks, and creates the current week group if needed. */
+    suspend fun sync(now: Instant): LeagueSnapshot
+
+    fun observeSnapshot(): Flow<LeagueSnapshot?>
+}
+
+/** Blitz duel 1v1 against a bot ghost (SPEC.md §5.4). */
+interface DuelRepository {
+    suspend fun pickOpponent(preferredBotId: String?): Pair<BotProfile, Pair<Int, BotArchetype>>
+
+    suspend fun generateQuestions(
+        seed: Long,
+        count: Int = 30,
+    ): List<DuelQuestion>
+
+    suspend fun recordResult(
+        outcome: DuelOutcome,
+        at: Instant,
+    )
+}
+
+/** Daily quests, achievements, streak, wallet, and profile stats (SPEC.md §5.5). */
+interface GamificationRepository {
+    /** Evaluates streak freezes/resets for today and ensures today's 3 daily quests exist. */
+    suspend fun refreshDaily(now: Instant)
+
+    fun observeBalance(): Flow<Int>
+
+    fun observeActiveBoosterUntil(): Flow<Instant?>
+
+    fun observeQuestBoard(): Flow<QuestBoard>
+
+    /** Claims a completed quest slot; returns Gintarai rewarded (including all-3 bonus if triggered). */
+    suspend fun claimQuest(
+        slot: Int,
+        now: Instant,
+    ): Int
+
+    fun observeAchievements(): Flow<List<AchievementStatus>>
+
+    /** Recomputes all 14 achievement metrics and grants rewards for newly crossed tiers. */
+    suspend fun evaluateAchievements(now: Instant)
+
+    fun observeProfileStats(): Flow<ProfileStats>
+}
+
+/** Gintarai shop and inventory (SPEC.md §3.8). */
+interface ShopRepository {
+    fun observeCatalog(): Flow<List<ShopCatalogItem>>
+
+    suspend fun buy(
+        itemId: String,
+        now: Instant,
+    ): PurchaseResult
+
+    suspend fun equipTheme(itemId: String)
+
+    suspend fun toggleAccessory(itemId: String)
 }

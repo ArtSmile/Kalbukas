@@ -4,8 +4,10 @@ import androidx.room.withTransaction
 import app.kalbukas.data.db.KalbukasDatabase
 import app.kalbukas.data.db.entity.LessonProgressEntity
 import app.kalbukas.data.db.entity.WalletTxEntity
+import app.kalbukas.domain.engine.gamification.DomainEventBus
 import app.kalbukas.domain.engine.lesson.SessionMode
 import app.kalbukas.domain.engine.lesson.SessionSummary
+import app.kalbukas.domain.model.DomainEvent
 import app.kalbukas.domain.model.LessonProgress
 import app.kalbukas.domain.model.LessonStatus
 import app.kalbukas.domain.model.XpSource
@@ -21,6 +23,7 @@ class ProgressRepositoryImpl
     constructor(
         private val db: KalbukasDatabase,
         private val clock: Clock,
+        private val eventBus: DomainEventBus = DomainEventBus(),
     ) : ProgressRepository {
         private val lessonDao = db.lessonProgressDao()
         private val walletDao = db.walletDao()
@@ -71,6 +74,36 @@ class ProgressRepositoryImpl
                     lessons = if (isLesson) 1 else 0,
                 )
             }
+            if (summary.xp.total > 0) {
+                eventBus.publish(DomainEvent.XpGained(summary.xp.total, source, at))
+            }
+            when (summary.mode) {
+                SessionMode.LESSON -> {
+                    if (lessonId != null) {
+                        eventBus.publish(
+                            DomainEvent.LessonCompleted(
+                                lessonId = lessonId,
+                                perfect = summary.perfect,
+                                maxCombo = summary.maxCombo,
+                                shadowingCount = 0,
+                                at = at,
+                            ),
+                        )
+                    }
+                }
+
+                SessionMode.MISTAKES -> {
+                    if (summary.fixedExerciseIds.isNotEmpty()) {
+                        eventBus.publish(DomainEvent.MistakesFixed(summary.fixedExerciseIds.size, at))
+                    }
+                }
+
+                SessionMode.DRILL -> {
+                    if (summary.firstTryCorrect > 0) {
+                        eventBus.publish(DomainEvent.DrillAnswered(summary.firstTryCorrect, summary.maxCombo, at))
+                    }
+                }
+            }
         }
 
         override suspend fun recordXp(
@@ -80,6 +113,8 @@ class ProgressRepositoryImpl
             reviews: Int,
         ) {
             db.withTransaction { ledger.add(source, amount, 1.0, at, clock.zone, reviews = reviews) }
+            if (amount > 0) eventBus.publish(DomainEvent.XpGained(amount, source, at))
+            if (reviews > 0) eventBus.publish(DomainEvent.CardReviewed(reviews, at))
         }
 
         private companion object {

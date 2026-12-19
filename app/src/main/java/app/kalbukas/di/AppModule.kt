@@ -24,20 +24,29 @@ import app.kalbukas.data.prefs.SettingsStore
 import app.kalbukas.data.prefs.StreakStore
 import app.kalbukas.data.repository.CaseLabRepositoryImpl
 import app.kalbukas.data.repository.CurriculumRepositoryImpl
+import app.kalbukas.data.repository.DuelRepositoryImpl
+import app.kalbukas.data.repository.GamificationRepositoryImpl
+import app.kalbukas.data.repository.LeagueRepositoryImpl
 import app.kalbukas.data.repository.LessonRepositoryImpl
 import app.kalbukas.data.repository.MistakeRepositoryImpl
 import app.kalbukas.data.repository.ProgressRepositoryImpl
 import app.kalbukas.data.repository.ReviewRepositoryImpl
+import app.kalbukas.data.repository.ShopRepositoryImpl
 import app.kalbukas.data.repository.StoryRepositoryImpl
+import app.kalbukas.domain.engine.gamification.DomainEventBus
 import app.kalbukas.domain.repository.CaseLabRepository
 import app.kalbukas.domain.repository.ContentSync
 import app.kalbukas.domain.repository.CurriculumRepository
+import app.kalbukas.domain.repository.DuelRepository
+import app.kalbukas.domain.repository.GamificationRepository
 import app.kalbukas.domain.repository.HeartsRepository
+import app.kalbukas.domain.repository.LeagueRepository
 import app.kalbukas.domain.repository.LessonRepository
 import app.kalbukas.domain.repository.MistakeRepository
 import app.kalbukas.domain.repository.ProgressRepository
 import app.kalbukas.domain.repository.ReviewRepository
 import app.kalbukas.domain.repository.SettingsRepository
+import app.kalbukas.domain.repository.ShopRepository
 import app.kalbukas.domain.repository.StoryRepository
 import app.kalbukas.domain.repository.StreakRepository
 import app.kalbukas.platform.audio.CascadingSpeechOutput
@@ -59,6 +68,10 @@ object AppModule {
     @Provides
     @Singleton
     fun clock(): Clock = Clock.systemDefaultZone()
+
+    @Provides
+    @Singleton
+    fun eventBus(): DomainEventBus = DomainEventBus()
 
     @Provides
     @IoDispatcher
@@ -131,6 +144,14 @@ abstract class BindingsModule {
     @Binds abstract fun stories(impl: StoryRepositoryImpl): StoryRepository
 
     @Binds abstract fun caseLab(impl: CaseLabRepositoryImpl): CaseLabRepository
+
+    @Binds abstract fun league(impl: LeagueRepositoryImpl): LeagueRepository
+
+    @Binds abstract fun duel(impl: DuelRepositoryImpl): DuelRepository
+
+    @Binds abstract fun gamification(impl: GamificationRepositoryImpl): GamificationRepository
+
+    @Binds abstract fun shop(impl: ShopRepositoryImpl): ShopRepository
 
     @Binds abstract fun hearts(impl: HeartsStore): HeartsRepository
 

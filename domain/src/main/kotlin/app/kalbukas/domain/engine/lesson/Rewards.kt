@@ -17,6 +17,8 @@ object Rewards {
     const val REVIEW_CARD_XP = 1
     const val REVIEW_MAX_XP = 20
     const val STORY_XP = 10
+    const val DUEL_WIN_XP = 15
+    const val DUEL_LOSS_XP = 5
     const val LESSON_GINTARAI = 5
     const val PERFECT_BONUS_GINTARAI = 5
 
