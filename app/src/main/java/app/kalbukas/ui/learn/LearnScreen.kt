@@ -594,8 +594,8 @@ private fun BreathingAmberRing(color: Color) {
     val alpha = 0.34f - pulse * 0.24f
     Box(
         Modifier
-            .size(NODE_OUTER_SIZE)
             .scale(scale)
+            .size(NODE_HALO_BASE_SIZE)
             .border(3.dp, color.copy(alpha = alpha), CircleShape),
     )
 }
@@ -611,7 +611,8 @@ private val LABEL_RESERVED_WIDTH = 196.dp
 private val LABEL_MAX_WIDTH = 176.dp
 private val MAX_ZIGZAG_OFFSET = 64.dp
 private val CONNECTOR_HEIGHT = 28.dp
-private val NODE_OUTER_SIZE = 82.dp
+private val NODE_OUTER_SIZE = 92.dp
+private val NODE_HALO_BASE_SIZE = 76.dp
 private val NODE_DISC_SIZE = 68.dp
 private const val PERFECT_ACCURACY = 0.999f
 

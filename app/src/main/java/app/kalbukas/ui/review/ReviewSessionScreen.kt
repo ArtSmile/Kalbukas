@@ -657,23 +657,28 @@ private fun FinishedContent(
     ) {
         Box(
             contentAlignment = Alignment.Center,
-            modifier =
-                Modifier
-                    .scale(crestScale.value)
-                    .size(96.dp)
-                    .background(baltic.successContainer, CircleShape)
-                    .border(2.dp, baltic.success.copy(alpha = 0.45f), CircleShape),
+            modifier = Modifier.size(112.dp),
         ) {
             Box(
                 contentAlignment = Alignment.Center,
-                modifier = Modifier.size(68.dp).background(baltic.success, CircleShape),
+                modifier =
+                    Modifier
+                        .scale(crestScale.value)
+                        .size(96.dp)
+                        .background(baltic.successContainer, CircleShape)
+                        .border(2.dp, baltic.success.copy(alpha = 0.45f), CircleShape),
             ) {
-                Icon(
-                    painterResource(R.drawable.ic_check),
-                    contentDescription = null,
-                    tint = baltic.onSuccess,
-                    modifier = Modifier.size(36.dp),
-                )
+                Box(
+                    contentAlignment = Alignment.Center,
+                    modifier = Modifier.size(68.dp).background(baltic.success, CircleShape),
+                ) {
+                    Icon(
+                        painterResource(R.drawable.ic_check),
+                        contentDescription = null,
+                        tint = baltic.onSuccess,
+                        modifier = Modifier.size(36.dp),
+                    )
+                }
             }
         }
         Text(

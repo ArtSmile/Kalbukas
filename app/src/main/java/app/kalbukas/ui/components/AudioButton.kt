@@ -5,8 +5,10 @@ import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.FilledIconButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButtonDefaults
@@ -16,8 +18,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.scale
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.Dp
@@ -42,28 +44,47 @@ fun AudioButton(
     contentDescription: String = stringResource(R.string.audio_play),
 ) {
     val haptics = rememberKalbukasHaptics()
-    val transition = rememberInfiniteTransition(label = "audio-pulse")
-    val pulse by transition.animateFloat(
-        initialValue = 1f,
-        targetValue = 1.08f,
-        animationSpec = infiniteRepeatable(tween(KalbukasMotion.LONG_MS), RepeatMode.Reverse),
-        label = "audio-pulse-scale",
-    )
+    val pulse =
+        if (playing) {
+            val transition = rememberInfiniteTransition(label = "audio-pulse")
+            val animated by transition.animateFloat(
+                initialValue = 1f,
+                targetValue = MAX_PULSE_SCALE,
+                animationSpec = infiniteRepeatable(tween(KalbukasMotion.LONG_MS), RepeatMode.Reverse),
+                label = "audio-pulse-scale",
+            )
+            animated
+        } else {
+            1f
+        }
+    // Reserve headroom around the circle so scaling up never exceeds the container and clips into a square.
+    val outerSize = size + (size * PULSE_HEADROOM_FRACTION).coerceAtLeast(MIN_PULSE_HEADROOM)
     Column(modifier, horizontalAlignment = Alignment.CenterHorizontally) {
-        FilledIconButton(
-            onClick = {
-                haptics.tap()
-                onClick()
-            },
-            enabled = available,
-            modifier = Modifier.size(size).scale(if (playing) pulse else 1f),
-            colors =
-                IconButtonDefaults.filledIconButtonColors(
-                    containerColor = containerColor,
-                    contentColor = contentColor,
-                ),
+        Box(
+            contentAlignment = Alignment.Center,
+            modifier = Modifier.size(outerSize),
         ) {
-            Icon(painterResource(icon), contentDescription = contentDescription, Modifier.size(size * 0.5f))
+            FilledIconButton(
+                onClick = {
+                    haptics.tap()
+                    onClick()
+                },
+                enabled = available,
+                shape = CircleShape,
+                modifier =
+                    Modifier
+                        .graphicsLayer {
+                            scaleX = pulse
+                            scaleY = pulse
+                        }.size(size),
+                colors =
+                    IconButtonDefaults.filledIconButtonColors(
+                        containerColor = containerColor,
+                        contentColor = contentColor,
+                    ),
+            ) {
+                Icon(painterResource(icon), contentDescription = contentDescription, Modifier.size(size * 0.5f))
+            }
         }
         if (!available) {
             Text(
@@ -74,3 +95,7 @@ fun AudioButton(
         }
     }
 }
+
+private const val MAX_PULSE_SCALE = 1.08f
+private const val PULSE_HEADROOM_FRACTION = 0.16f
+private val MIN_PULSE_HEADROOM = 8.dp

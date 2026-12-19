@@ -357,11 +357,16 @@ private fun LeagueBanner(
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
                     Box(
-                        Modifier
-                            .size(8.dp)
-                            .scale(dotScale)
-                            .background(scheme.primary, CircleShape),
-                    )
+                        contentAlignment = Alignment.Center,
+                        modifier = Modifier.size(12.dp),
+                    ) {
+                        Box(
+                            Modifier
+                                .scale(dotScale)
+                                .size(8.dp)
+                                .background(scheme.primary, CircleShape),
+                        )
+                    }
                     Text(
                         timerText,
                         style = MaterialTheme.typography.labelMedium,

@@ -327,26 +327,37 @@ private fun DuelTimerBadge(
 ) {
     val urgent = secondsLeft <= 15
     val scheme = MaterialTheme.colorScheme
-    val pulseTransition = rememberInfiniteTransition(label = "duel-timer")
-    val pulse by pulseTransition.animateFloat(
-        initialValue = 1f,
-        targetValue = 1.09f,
-        animationSpec = infiniteRepeatable(tween(420), RepeatMode.Reverse),
-        label = "duel-timer-scale",
-    )
-    Surface(
-        shape = CircleShape,
-        color = if (urgent) scheme.errorContainer else scheme.primaryContainer,
-        border = BorderStroke(1.dp, if (urgent) scheme.error else scheme.primary.copy(alpha = 0.4f)),
-        modifier = modifier.scale(if (urgent) pulse else 1f),
+    val pulse =
+        if (urgent) {
+            val pulseTransition = rememberInfiniteTransition(label = "duel-timer")
+            val animated by pulseTransition.animateFloat(
+                initialValue = 1f,
+                targetValue = 1.09f,
+                animationSpec = infiniteRepeatable(tween(420), RepeatMode.Reverse),
+                label = "duel-timer-scale",
+            )
+            animated
+        } else {
+            1f
+        }
+    Box(
+        contentAlignment = Alignment.Center,
+        modifier = modifier.padding(horizontal = 4.dp, vertical = 3.dp),
     ) {
-        Text(
-            stringResource(R.string.duel_seconds, secondsLeft),
-            style = MaterialTheme.typography.labelLarge,
-            fontWeight = FontWeight.Bold,
-            color = if (urgent) scheme.onErrorContainer else scheme.onPrimaryContainer,
-            modifier = Modifier.padding(horizontal = 12.dp, vertical = 5.dp),
-        )
+        Surface(
+            shape = CircleShape,
+            color = if (urgent) scheme.errorContainer else scheme.primaryContainer,
+            border = BorderStroke(1.dp, if (urgent) scheme.error else scheme.primary.copy(alpha = 0.4f)),
+            modifier = Modifier.scale(pulse),
+        ) {
+            Text(
+                stringResource(R.string.duel_seconds, secondsLeft),
+                style = MaterialTheme.typography.labelLarge,
+                fontWeight = FontWeight.Bold,
+                color = if (urgent) scheme.onErrorContainer else scheme.onPrimaryContainer,
+                modifier = Modifier.padding(horizontal = 12.dp, vertical = 5.dp),
+            )
+        }
     }
 }
 
@@ -617,19 +628,24 @@ private fun DuelOutcomeView(
         ) {
             Box(
                 contentAlignment = Alignment.Center,
-                modifier =
-                    Modifier
-                        .scale(crestScale.value)
-                        .size(96.dp)
-                        .background(accent.copy(alpha = 0.16f), CircleShape)
-                        .border(2.dp, accent.copy(alpha = 0.45f), CircleShape),
+                modifier = Modifier.size(112.dp),
             ) {
-                Icon(
-                    painterResource(if (outcome.won) R.drawable.ic_star else R.drawable.ic_tab_league),
-                    contentDescription = null,
-                    tint = accent,
-                    modifier = Modifier.size(44.dp),
-                )
+                Box(
+                    contentAlignment = Alignment.Center,
+                    modifier =
+                        Modifier
+                            .scale(crestScale.value)
+                            .size(96.dp)
+                            .background(accent.copy(alpha = 0.16f), CircleShape)
+                            .border(2.dp, accent.copy(alpha = 0.45f), CircleShape),
+                ) {
+                    Icon(
+                        painterResource(if (outcome.won) R.drawable.ic_star else R.drawable.ic_tab_league),
+                        contentDescription = null,
+                        tint = accent,
+                        modifier = Modifier.size(44.dp),
+                    )
+                }
             }
             Text(
                 stringResource(if (outcome.won) R.string.duel_win_title else R.string.duel_loss_title),

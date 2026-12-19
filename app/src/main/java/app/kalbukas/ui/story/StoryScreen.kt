@@ -458,11 +458,16 @@ private fun PlayingBanner() {
             horizontalArrangement = Arrangement.spacedBy(10.dp),
         ) {
             Box(
-                Modifier
-                    .size(9.dp)
-                    .scale(pulse)
-                    .background(MaterialTheme.colorScheme.primary, CircleShape),
-            )
+                contentAlignment = Alignment.Center,
+                modifier = Modifier.size(14.dp),
+            ) {
+                Box(
+                    Modifier
+                        .scale(pulse)
+                        .size(9.dp)
+                        .background(MaterialTheme.colorScheme.primary, CircleShape),
+                )
+            }
             Text(
                 stringResource(R.string.story_playing_now),
                 style = MaterialTheme.typography.labelMedium,
@@ -500,13 +505,19 @@ private fun LineCard(
         animationSpec = KalbukasMotion.snappySpring(),
         label = "line-stripe-${line.id}",
     )
-    val audioPulseTransition = rememberInfiniteTransition(label = "line-audio-pulse")
-    val audioScale by audioPulseTransition.animateFloat(
-        initialValue = 1f,
-        targetValue = 1.14f,
-        animationSpec = infiniteRepeatable(tween(KalbukasMotion.LONG_MS), RepeatMode.Reverse),
-        label = "line-audio-scale",
-    )
+    val audioScale =
+        if (playing) {
+            val audioPulseTransition = rememberInfiniteTransition(label = "line-audio-pulse")
+            val animated by audioPulseTransition.animateFloat(
+                initialValue = 1f,
+                targetValue = 1.10f,
+                animationSpec = infiniteRepeatable(tween(KalbukasMotion.LONG_MS), RepeatMode.Reverse),
+                label = "line-audio-scale",
+            )
+            animated
+        } else {
+            1f
+        }
 
     Surface(
         color = container,
@@ -559,8 +570,8 @@ private fun LineCard(
                             contentAlignment = Alignment.Center,
                             modifier =
                                 Modifier
-                                    .size(34.dp)
-                                    .scale(if (playing) audioScale else 1f)
+                                    .scale(audioScale)
+                                    .size(32.dp)
                                     .background(
                                         if (playing) scheme.primary else scheme.surface.copy(alpha = 0f),
                                         CircleShape,

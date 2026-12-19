@@ -121,10 +121,15 @@ fun LessonSummaryScreen(
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(18.dp, Alignment.CenterVertically),
         ) {
-            TriumphCrest(
-                perfect = summary.perfect && summary.mode == SessionMode.LESSON,
-                modifier = Modifier.scale(crestScale.value),
-            )
+            Box(
+                contentAlignment = Alignment.Center,
+                modifier = Modifier.size(116.dp),
+            ) {
+                TriumphCrest(
+                    perfect = summary.perfect && summary.mode == SessionMode.LESSON,
+                    modifier = Modifier.scale(crestScale.value),
+                )
+            }
             Text(
                 text = stringResource(title),
                 style = MaterialTheme.typography.headlineMedium,

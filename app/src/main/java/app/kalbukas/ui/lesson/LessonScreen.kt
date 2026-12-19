@@ -517,42 +517,47 @@ private fun ComboBadge(combo: Int) {
         enter = scaleIn(KalbukasMotion.snappySpring()) + fadeIn(tween(KalbukasMotion.SHORT_MS)),
         exit = scaleOut(tween(KalbukasMotion.SHORT_MS)) + fadeOut(tween(KalbukasMotion.SHORT_MS)),
     ) {
-        Surface(
-            shape = CircleShape,
-            color = KalbukasTheme.colors.warningContainer,
-            border = BorderStroke(1.dp, KalbukasTheme.colors.streak.copy(alpha = 0.45f)),
-            modifier =
-                Modifier
-                    .scale(pop.value)
-                    .semantics(mergeDescendants = true) { contentDescription = label },
+        Box(
+            contentAlignment = Alignment.Center,
+            modifier = Modifier.padding(horizontal = 6.dp, vertical = 4.dp),
         ) {
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(3.dp),
-                modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
+            Surface(
+                shape = CircleShape,
+                color = KalbukasTheme.colors.warningContainer,
+                border = BorderStroke(1.dp, KalbukasTheme.colors.streak.copy(alpha = 0.45f)),
+                modifier =
+                    Modifier
+                        .scale(pop.value)
+                        .semantics(mergeDescendants = true) { contentDescription = label },
             ) {
-                Icon(
-                    painterResource(R.drawable.ic_flame),
-                    contentDescription = null,
-                    tint = KalbukasTheme.colors.streak,
-                    modifier = Modifier.size(16.dp),
-                )
-                AnimatedContent(
-                    targetState = combo,
-                    transitionSpec = {
-                        (slideInVertically { -it / 2 } + fadeIn(tween(KalbukasMotion.SHORT_MS))) togetherWith
-                            (slideOutVertically { it / 2 } + fadeOut(tween(KalbukasMotion.FAST_MS)))
-                    },
-                    label = "combo-count",
-                ) { shown ->
-                    Text(
-                        stringResource(R.string.lesson_combo_short, shown),
-                        style = MaterialTheme.typography.labelMedium,
-                        fontWeight = FontWeight.Bold,
-                        color = KalbukasTheme.colors.streak,
-                        maxLines = 1,
-                        softWrap = false,
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(3.dp),
+                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
+                ) {
+                    Icon(
+                        painterResource(R.drawable.ic_flame),
+                        contentDescription = null,
+                        tint = KalbukasTheme.colors.streak,
+                        modifier = Modifier.size(16.dp),
                     )
+                    AnimatedContent(
+                        targetState = combo,
+                        transitionSpec = {
+                            (slideInVertically { -it / 2 } + fadeIn(tween(KalbukasMotion.SHORT_MS))) togetherWith
+                                (slideOutVertically { it / 2 } + fadeOut(tween(KalbukasMotion.FAST_MS)))
+                        },
+                        label = "combo-count",
+                    ) { shown ->
+                        Text(
+                            stringResource(R.string.lesson_combo_short, shown),
+                            style = MaterialTheme.typography.labelMedium,
+                            fontWeight = FontWeight.Bold,
+                            color = KalbukasTheme.colors.streak,
+                            maxLines = 1,
+                            softWrap = false,
+                        )
+                    }
                 }
             }
         }

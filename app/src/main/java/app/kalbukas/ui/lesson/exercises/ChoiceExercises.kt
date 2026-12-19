@@ -4,6 +4,10 @@ import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
+import androidx.compose.animation.expandHorizontally
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.shrinkHorizontally
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -150,7 +154,11 @@ fun ClozeSentence(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        AnimatedVisibility(visible = env.locked) {
+        AnimatedVisibility(
+            visible = env.locked,
+            enter = fadeIn(tween(KalbukasMotion.SHORT_MS)) + expandHorizontally(clip = false),
+            exit = fadeOut(tween(KalbukasMotion.FAST_MS)) + shrinkHorizontally(clip = false),
+        ) {
             AudioButton(
                 onClick = { env.actions.speak(exercise.solved, false) },
                 playing = env.speakingText == exercise.solved,

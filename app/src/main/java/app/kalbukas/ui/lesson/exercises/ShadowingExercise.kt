@@ -168,13 +168,19 @@ private fun RecognitionPanel(
     var job by remember { mutableStateOf<Job?>(null) }
     DisposableEffect(current.key) { onDispose { job?.cancel() } }
 
-    val pulseTransition = rememberInfiniteTransition(label = "mic-pulse")
-    val pulse by pulseTransition.animateFloat(
-        initialValue = 1f,
-        targetValue = 1.18f,
-        animationSpec = infiniteRepeatable(tween(KalbukasMotion.LONG_MS), RepeatMode.Reverse),
-        label = "mic-pulse-scale",
-    )
+    val pulse =
+        if (status == RecognitionUi.LISTENING) {
+            val pulseTransition = rememberInfiniteTransition(label = "mic-pulse")
+            val animated by pulseTransition.animateFloat(
+                initialValue = 1f,
+                targetValue = 1.18f,
+                animationSpec = infiniteRepeatable(tween(KalbukasMotion.LONG_MS), RepeatMode.Reverse),
+                label = "mic-pulse-scale",
+            )
+            animated
+        } else {
+            1f
+        }
 
     fun start() {
         job?.cancel()
@@ -219,12 +225,12 @@ private fun RecognitionPanel(
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        Box(contentAlignment = Alignment.Center, modifier = Modifier.size(116.dp)) {
+        Box(contentAlignment = Alignment.Center, modifier = Modifier.size(124.dp)) {
             if (status == RecognitionUi.LISTENING) {
                 Box(
                     Modifier
-                        .size(96.dp)
                         .scale(pulse)
+                        .size(96.dp)
                         .border(3.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.35f), CircleShape),
                 )
             }
