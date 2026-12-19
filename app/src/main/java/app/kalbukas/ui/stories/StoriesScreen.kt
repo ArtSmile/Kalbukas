@@ -15,7 +15,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
@@ -32,9 +32,11 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontStyle
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -50,6 +52,7 @@ import app.kalbukas.ui.components.ScreenHeader
 import app.kalbukas.ui.components.rememberKalbukasHaptics
 import app.kalbukas.ui.theme.KalbukasMotion
 import app.kalbukas.ui.theme.KalbukasTheme
+import app.kalbukas.ui.theme.ModernUi
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -109,8 +112,13 @@ fun StoriesScreen(
         item(key = "header") {
             ScreenHeader(stringResource(R.string.tab_stories), subtitle = stringResource(R.string.stories_subtitle))
         }
-        items(stories, key = { it.id }) { story ->
-            StoryListCard(story = story, completed = story.id in read, onClick = { onOpenStory(story.id) })
+        itemsIndexed(stories, key = { _, story -> story.id }) { index, story ->
+            StoryListCard(
+                story = story,
+                index = index,
+                completed = story.id in read,
+                onClick = { onOpenStory(story.id) },
+            )
         }
     }
 }
@@ -118,11 +126,29 @@ fun StoriesScreen(
 @Composable
 private fun StoryListCard(
     story: StorySummary,
+    index: Int,
     completed: Boolean,
     onClick: () -> Unit,
 ) {
     val scheme = MaterialTheme.colorScheme
     val baltic = KalbukasTheme.colors
+    val modern = KalbukasTheme.isModern
+    val cardSlot = index % 3
+    val isDarkCard = modern && cardSlot == 2
+    val cardBg =
+        when {
+            isDarkCard -> baltic.darkCardBg
+            modern && cardSlot == 1 -> baltic.grayCardBg
+            else -> scheme.surface
+        }
+    val cardFg = if (isDarkCard) baltic.darkCardFg else scheme.onSurface
+    val cardMuted = if (isDarkCard) baltic.darkCardMuted else scheme.onSurfaceVariant
+    val cardBorder =
+        when {
+            isDarkCard -> baltic.darkCardBorder
+            completed -> baltic.success.copy(alpha = 0.45f)
+            else -> scheme.outlineVariant
+        }
     val interactionSource = remember { MutableInteractionSource() }
     val pressed by interactionSource.collectIsPressedAsState()
     val scale by animateFloatAsState(
@@ -135,9 +161,10 @@ private fun StoryListCard(
         onClick = onClick,
         interactionSource = interactionSource,
         shape = MaterialTheme.shapes.large,
-        color = scheme.surface,
-        border = BorderStroke(1.dp, if (completed) baltic.success.copy(alpha = 0.4f) else scheme.outlineVariant),
-        shadowElevation = if (pressed) 0.dp else 1.dp,
+        color = cardBg,
+        contentColor = cardFg,
+        border = BorderStroke(1.dp, cardBorder),
+        shadowElevation = ModernUi.cardElevation(if (pressed) 0.dp else 1.dp),
         modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp).scale(scale),
     ) {
         Row(
@@ -151,21 +178,31 @@ private fun StoryListCard(
                     Modifier
                         .size(48.dp)
                         .background(
-                            if (completed) baltic.successContainer else scheme.primaryContainer,
-                            RoundedCornerShape(14.dp),
+                            when {
+                                completed -> baltic.pillGreenBg
+                                isDarkCard -> baltic.unitBanner
+                                else -> scheme.primaryContainer
+                            },
+                            RoundedCornerShape(if (modern) 16.dp else 14.dp),
                         ),
             ) {
                 Icon(
                     painterResource(if (completed) R.drawable.ic_check else R.drawable.ic_tab_stories),
                     contentDescription = null,
-                    tint = if (completed) baltic.success else scheme.onPrimaryContainer,
+                    tint =
+                        when {
+                            completed -> baltic.pillGreenFg
+                            isDarkCard -> baltic.onUnitBanner
+                            else -> scheme.onPrimaryContainer
+                        },
                     modifier = Modifier.size(24.dp),
                 )
             }
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
                 Text(
                     story.titleRu,
-                    style = MaterialTheme.typography.titleMedium,
+                    style = if (modern) MaterialTheme.typography.titleLarge else MaterialTheme.typography.titleMedium,
+                    color = cardFg,
                     maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
                 )
@@ -173,7 +210,7 @@ private fun StoryListCard(
                     story.title,
                     style = MaterialTheme.typography.bodyMedium,
                     fontStyle = FontStyle.Italic,
-                    color = scheme.onSurfaceVariant,
+                    color = cardMuted,
                     maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
                 )
@@ -185,14 +222,30 @@ private fun StoryListCard(
                     Text(
                         pluralStringResource(R.plurals.stories_line_count, story.lineCount, story.lineCount),
                         style = MaterialTheme.typography.labelSmall,
-                        color = scheme.onSurfaceVariant,
+                        color = if (isDarkCard) baltic.bannerAccent else cardMuted,
                     )
                     if (completed) {
-                        Surface(shape = CircleShape, color = baltic.successContainer) {
+                        Surface(
+                            shape = CircleShape,
+                            color = if (modern) baltic.pillGreenBg else baltic.successContainer,
+                        ) {
                             Text(
-                                stringResource(R.string.story_read),
-                                style = MaterialTheme.typography.labelSmall,
-                                color = baltic.onSuccessContainer,
+                                text =
+                                    if (modern) {
+                                        stringResource(R.string.story_read).uppercase()
+                                    } else {
+                                        stringResource(R.string.story_read)
+                                    },
+                                style =
+                                    if (modern) {
+                                        MaterialTheme.typography.labelSmall.copy(
+                                            fontWeight = FontWeight.Bold,
+                                            letterSpacing = 0.6.sp,
+                                        )
+                                    } else {
+                                        MaterialTheme.typography.labelSmall
+                                    },
+                                color = if (modern) baltic.pillGreenFg else baltic.onSuccessContainer,
                                 modifier = Modifier.padding(horizontal = 8.dp, vertical = 2.dp),
                             )
                         }

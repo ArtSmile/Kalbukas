@@ -42,3 +42,12 @@ built, with the voices below. The voice models themselves are not part of the ap
 
 - Piper TTS (`piper-tts` 1.9.2, GPL-3.0-or-later) with its built-in Lithuanian phonemizer and
   espeak-ng; Supertonic 3 Python SDK (`supertonic` 1.3.1); Opus encoding with ffmpeg/libopus.
+
+## Fonts (Modern theme)
+
+- **Playfair Display** (variable font) — The Playfair Display Project Authors
+  (https://github.com/google/fonts/tree/main/ofl/playfairdisplay).
+  Licence: SIL Open Font License 1.1 (OFL-1.1).
+- **Onest** (variable font) — The Onest Project Authors
+  (https://github.com/simpals/onest).
+  Licence: SIL Open Font License 1.1 (OFL-1.1).

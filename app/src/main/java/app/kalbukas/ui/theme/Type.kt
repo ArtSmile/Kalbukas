@@ -1,10 +1,14 @@
 package app.kalbukas.ui.theme
 
 import androidx.compose.material3.Typography
+import androidx.compose.ui.text.ExperimentalTextApi
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontVariation
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
+import app.kalbukas.R
 
 // System sans-serif (Roboto / Noto): reliable rendering of Lithuanian diacritics and stress marks (SPEC.md §6.2).
 // Generous line heights give vertical headroom for ogoneks (ą ę į ų) and combining stress accents (ė́, ū̃).
@@ -28,9 +32,50 @@ internal val KalbukasTypography =
         labelSmall = Base.copy(fontWeight = FontWeight.Medium, fontSize = 11.sp, lineHeight = 16.sp),
     )
 
-// Editorial serif display + crisp sans body inspired by ArtSmile/CV (Fraunces + Outfit),
-// using system fonts so Lithuanian diacritics and stress marks stay crisp offline.
-private val ModernDisplay = TextStyle(fontFamily = FontFamily.Serif)
+// Bundled OFL 1.1 variable fonts matching ArtSmile/CV (Playfair Display editorial serif + Onest geometric grotesk).
+// Body styles stay on system sans-serif so Lithuanian combining stress accents (ė́, ū̃) remain 100% crisp.
+@OptIn(ExperimentalTextApi::class)
+val PlayfairDisplayFamily: FontFamily =
+    FontFamily(
+        Font(
+            resId = R.font.playfair_display,
+            weight = FontWeight.Bold,
+            variationSettings = FontVariation.Settings(FontVariation.weight(700)),
+        ),
+        Font(
+            resId = R.font.playfair_display,
+            weight = FontWeight.ExtraBold,
+            variationSettings = FontVariation.Settings(FontVariation.weight(800)),
+        ),
+    )
+
+@OptIn(ExperimentalTextApi::class)
+val OnestFamily: FontFamily =
+    FontFamily(
+        Font(
+            resId = R.font.onest,
+            weight = FontWeight.Normal,
+            variationSettings = FontVariation.Settings(FontVariation.weight(400)),
+        ),
+        Font(
+            resId = R.font.onest,
+            weight = FontWeight.Medium,
+            variationSettings = FontVariation.Settings(FontVariation.weight(500)),
+        ),
+        Font(
+            resId = R.font.onest,
+            weight = FontWeight.SemiBold,
+            variationSettings = FontVariation.Settings(FontVariation.weight(600)),
+        ),
+        Font(
+            resId = R.font.onest,
+            weight = FontWeight.Bold,
+            variationSettings = FontVariation.Settings(FontVariation.weight(700)),
+        ),
+    )
+
+private val ModernDisplay = TextStyle(fontFamily = PlayfairDisplayFamily)
+private val ModernUiFont = TextStyle(fontFamily = OnestFamily)
 
 internal val ModernTypography =
     KalbukasTypography.copy(
@@ -39,41 +84,72 @@ internal val ModernTypography =
                 fontWeight = FontWeight.ExtraBold,
                 fontSize = 40.sp,
                 lineHeight = 46.sp,
-                letterSpacing = (-1.0).sp,
+                letterSpacing = (-1.2).sp,
             ),
         displaySmall =
             ModernDisplay.copy(
                 fontWeight = FontWeight.ExtraBold,
                 fontSize = 34.sp,
                 lineHeight = 40.sp,
-                letterSpacing = (-0.8).sp,
+                letterSpacing = (-1.0).sp,
             ),
         headlineLarge =
             ModernDisplay.copy(
                 fontWeight = FontWeight.ExtraBold,
                 fontSize = 30.sp,
                 lineHeight = 36.sp,
-                letterSpacing = (-0.7).sp,
+                letterSpacing = (-0.8).sp,
             ),
         headlineMedium =
             ModernDisplay.copy(
-                fontWeight = FontWeight.Bold,
-                fontSize = 26.sp,
-                lineHeight = 32.sp,
-                letterSpacing = (-0.6).sp,
+                fontWeight = FontWeight.ExtraBold,
+                fontSize = 27.sp,
+                lineHeight = 33.sp,
+                letterSpacing = (-0.7).sp,
             ),
         headlineSmall =
             ModernDisplay.copy(
                 fontWeight = FontWeight.Bold,
-                fontSize = 22.sp,
-                lineHeight = 28.sp,
-                letterSpacing = (-0.5).sp,
+                fontSize = 23.sp,
+                lineHeight = 29.sp,
+                letterSpacing = (-0.6).sp,
             ),
         titleLarge =
             ModernDisplay.copy(
                 fontWeight = FontWeight.Bold,
-                fontSize = 20.sp,
-                lineHeight = 26.sp,
-                letterSpacing = (-0.4).sp,
+                fontSize = 21.sp,
+                lineHeight = 27.sp,
+                letterSpacing = (-0.5).sp,
+            ),
+        titleMedium =
+            ModernUiFont.copy(
+                fontWeight = FontWeight.SemiBold,
+                fontSize = 16.sp,
+                lineHeight = 23.sp,
+                letterSpacing = (-0.1).sp,
+            ),
+        titleSmall =
+            ModernUiFont.copy(
+                fontWeight = FontWeight.SemiBold,
+                fontSize = 14.sp,
+                lineHeight = 20.sp,
+            ),
+        labelLarge =
+            ModernUiFont.copy(
+                fontWeight = FontWeight.SemiBold,
+                fontSize = 14.sp,
+                lineHeight = 20.sp,
+            ),
+        labelMedium =
+            ModernUiFont.copy(
+                fontWeight = FontWeight.Medium,
+                fontSize = 12.sp,
+                lineHeight = 16.sp,
+            ),
+        labelSmall =
+            ModernUiFont.copy(
+                fontWeight = FontWeight.Medium,
+                fontSize = 11.sp,
+                lineHeight = 15.sp,
             ),
     )

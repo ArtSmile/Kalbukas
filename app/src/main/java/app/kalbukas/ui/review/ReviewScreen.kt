@@ -23,7 +23,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
@@ -63,6 +63,7 @@ import app.kalbukas.ui.components.ScreenHeader
 import app.kalbukas.ui.components.rememberKalbukasHaptics
 import app.kalbukas.ui.theme.KalbukasMotion
 import app.kalbukas.ui.theme.KalbukasTheme
+import app.kalbukas.ui.theme.ModernUi
 
 @Composable
 fun ReviewScreenRoute(
@@ -133,8 +134,8 @@ fun ReviewScreen(
         item(key = "mixed-drill") {
             MixedDrillCard(onMixedDrill)
         }
-        items(cases, key = { it.case.code }) { info ->
-            CaseRow(info, onClick = { onOpenCase(info.case.code) })
+        itemsIndexed(cases, key = { _, info -> info.case.code }) { index, info ->
+            CaseRow(info, index = index, onClick = { onOpenCase(info.case.code) })
         }
     }
 }
@@ -146,33 +147,54 @@ private fun DeckCard(
 ) {
     val scheme = MaterialTheme.colorScheme
     val baltic = KalbukasTheme.colors
+    val modern = KalbukasTheme.isModern
+    val cardBg = if (modern) baltic.darkCardBg else scheme.surface
+    val cardFg = if (modern) baltic.darkCardFg else scheme.onSurface
+    val cardMuted = if (modern) baltic.darkCardMuted else scheme.onSurfaceVariant
+    val cardBorder = if (modern) baltic.darkCardBorder else scheme.outlineVariant
     Surface(
         modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp),
         shape = MaterialTheme.shapes.large,
-        color = scheme.surface,
-        border = BorderStroke(1.dp, scheme.outlineVariant),
-        shadowElevation = 1.dp,
+        color = cardBg,
+        contentColor = cardFg,
+        border = BorderStroke(1.dp, cardBorder),
+        shadowElevation = ModernUi.cardElevation(1.dp),
     ) {
         Column(Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
                 Box(
                     contentAlignment = Alignment.Center,
-                    modifier = Modifier.size(48.dp).background(scheme.primaryContainer, RoundedCornerShape(14.dp)),
+                    modifier =
+                        Modifier
+                            .size(48.dp)
+                            .background(
+                                if (modern) baltic.unitBanner else scheme.primaryContainer,
+                                RoundedCornerShape(14.dp),
+                            ),
                 ) {
                     Icon(
                         painterResource(R.drawable.ic_tab_review),
                         contentDescription = null,
-                        tint = scheme.onPrimaryContainer,
+                        tint = if (modern) baltic.onUnitBanner else scheme.onPrimaryContainer,
                         modifier = Modifier.size(26.dp),
                     )
                 }
                 Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                    Text(stringResource(R.string.review_fsrs_title), style = MaterialTheme.typography.titleMedium)
+                    Text(
+                        stringResource(R.string.review_fsrs_title),
+                        style =
+                            if (modern) {
+                                MaterialTheme.typography.titleLarge
+                            } else {
+                                MaterialTheme.typography.titleMedium
+                            },
+                        color = cardFg,
+                    )
                     if (stats != null && stats.total == 0) {
                         Text(
                             stringResource(R.string.review_deck_empty),
                             style = MaterialTheme.typography.bodyMedium,
-                            color = scheme.onSurfaceVariant,
+                            color = cardMuted,
                         )
                     }
                 }
@@ -190,26 +212,29 @@ private fun DeckCard(
                     DeckMetricTile(
                         value = "${stats.due}",
                         label = stringResource(R.string.review_stat_due),
-                        accent = scheme.primary,
+                        accent = if (modern) baltic.bannerAccent else scheme.primary,
+                        darkSurface = modern,
                         modifier = Modifier.weight(1f),
                     )
                     DeckMetricTile(
                         value = "${stats.newAvailable}",
                         label = stringResource(R.string.review_stat_new),
-                        accent = scheme.secondary,
+                        accent = if (modern) baltic.cvPurple else scheme.secondary,
+                        darkSurface = modern,
                         modifier = Modifier.weight(1f),
                     )
                     DeckMetricTile(
                         value = "${stats.total}",
                         label = stringResource(R.string.review_stat_total),
-                        accent = scheme.onSurfaceVariant,
+                        accent = cardMuted,
+                        darkSurface = modern,
                         modifier = Modifier.weight(1f),
                     )
                 }
                 if (stats.sessionSize > 0) {
                     Button(
                         onClick = onStartReview,
-                        shape = MaterialTheme.shapes.medium,
+                        shape = ModernUi.pillButtonShape(),
                         modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp),
                     ) {
                         Icon(painterResource(R.drawable.ic_play), contentDescription = null, Modifier.size(18.dp))
@@ -256,12 +281,29 @@ private fun DeckMetricTile(
     label: String,
     accent: Color,
     modifier: Modifier = Modifier,
+    darkSurface: Boolean = false,
 ) {
+    val tokens = KalbukasTheme.colors
     Surface(
         modifier = modifier,
-        shape = MaterialTheme.shapes.medium,
-        color = MaterialTheme.colorScheme.surfaceContainerLow,
-        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.7f)),
+        shape = if (darkSurface) CircleShape else MaterialTheme.shapes.medium,
+        color =
+            if (darkSurface) {
+                tokens.darkCardFg.copy(
+                    alpha = 0.12f,
+                )
+            } else {
+                MaterialTheme.colorScheme.surfaceContainerLow
+            },
+        border =
+            BorderStroke(
+                1.dp,
+                if (darkSurface) {
+                    tokens.darkCardFg.copy(alpha = 0.24f)
+                } else {
+                    MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.7f)
+                },
+            ),
     ) {
         Column(
             modifier = Modifier.padding(horizontal = 8.dp, vertical = 10.dp),
@@ -279,7 +321,7 @@ private fun DeckMetricTile(
             Text(
                 text = label,
                 style = MaterialTheme.typography.labelSmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                color = if (darkSurface) tokens.darkCardMuted else MaterialTheme.colorScheme.onSurfaceVariant,
                 textAlign = TextAlign.Center,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
@@ -291,6 +333,8 @@ private fun DeckMetricTile(
 @Composable
 private fun MixedDrillCard(onMixedDrill: () -> Unit) {
     val scheme = MaterialTheme.colorScheme
+    val tokens = KalbukasTheme.colors
+    val modern = KalbukasTheme.isModern
     val interactionSource = remember { MutableInteractionSource() }
     val pressed by interactionSource.collectIsPressedAsState()
     val scale by animateFloatAsState(
@@ -302,9 +346,10 @@ private fun MixedDrillCard(onMixedDrill: () -> Unit) {
         onClick = onMixedDrill,
         interactionSource = interactionSource,
         shape = MaterialTheme.shapes.large,
-        color = scheme.secondaryContainer,
-        contentColor = scheme.onSecondaryContainer,
-        border = BorderStroke(1.dp, scheme.secondary.copy(alpha = 0.3f)),
+        color = if (modern) tokens.grayCardBg else scheme.secondaryContainer,
+        contentColor = if (modern) scheme.onSurface else scheme.onSecondaryContainer,
+        border = BorderStroke(1.dp, if (modern) scheme.outlineVariant else scheme.secondary.copy(alpha = 0.3f)),
+        shadowElevation = ModernUi.cardElevation(0.dp),
         modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp).scale(scale),
     ) {
         Row(
@@ -314,12 +359,15 @@ private fun MixedDrillCard(onMixedDrill: () -> Unit) {
         ) {
             Box(
                 contentAlignment = Alignment.Center,
-                modifier = Modifier.size(46.dp).background(scheme.secondary, CircleShape),
+                modifier =
+                    Modifier
+                        .size(46.dp)
+                        .background(if (modern) tokens.pillInkBg else scheme.secondary, CircleShape),
             ) {
                 Icon(
                     painterResource(R.drawable.ic_play),
                     contentDescription = null,
-                    tint = scheme.onSecondary,
+                    tint = if (modern) tokens.pillInkFg else scheme.onSecondary,
                     modifier = Modifier.size(24.dp),
                 )
             }
@@ -328,7 +376,12 @@ private fun MixedDrillCard(onMixedDrill: () -> Unit) {
                 Text(
                     stringResource(R.string.review_mixed_body),
                     style = MaterialTheme.typography.bodySmall,
-                    color = scheme.onSecondaryContainer.copy(alpha = 0.82f),
+                    color =
+                        if (modern) {
+                            scheme.onSurfaceVariant
+                        } else {
+                            scheme.onSecondaryContainer.copy(alpha = 0.82f)
+                        },
                 )
                 Spacer(Modifier.height(2.dp))
                 CaseSpectrumDots()
@@ -336,7 +389,7 @@ private fun MixedDrillCard(onMixedDrill: () -> Unit) {
             Icon(
                 painterResource(R.drawable.ic_chevron_right),
                 contentDescription = null,
-                tint = scheme.onSecondaryContainer,
+                tint = if (modern) scheme.onSurface else scheme.onSecondaryContainer,
             )
         }
     }
@@ -348,10 +401,13 @@ private const val SESSION_LIMIT = 20
 @Composable
 private fun CaseRow(
     info: CaseInfo,
+    index: Int,
     onClick: () -> Unit,
 ) {
     val scheme = MaterialTheme.colorScheme
-    val caseColor = KalbukasTheme.colors.case(info.case)
+    val tokens = KalbukasTheme.colors
+    val modern = KalbukasTheme.isModern
+    val caseColor = tokens.case(info.case)
     val interactionSource = remember { MutableInteractionSource() }
     val pressed by interactionSource.collectIsPressedAsState()
     val scale by animateFloatAsState(
@@ -364,9 +420,9 @@ private fun CaseRow(
         onClick = onClick,
         interactionSource = interactionSource,
         shape = MaterialTheme.shapes.medium,
-        color = scheme.surface,
+        color = if (modern && index % 2 == 1) tokens.grayCardBg else scheme.surface,
         border = BorderStroke(1.dp, scheme.outlineVariant),
-        shadowElevation = if (pressed) 0.dp else 1.dp,
+        shadowElevation = ModernUi.cardElevation(if (pressed) 0.dp else 1.dp),
         modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp).scale(scale),
     ) {
         Row(

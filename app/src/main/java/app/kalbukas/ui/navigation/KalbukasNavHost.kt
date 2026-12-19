@@ -39,12 +39,14 @@ import androidx.navigation.toRoute
 import app.kalbukas.R
 import app.kalbukas.domain.update.ReleaseInfo
 import app.kalbukas.domain.update.UpdateState
+import app.kalbukas.ui.components.ModernFloatingNavBar
 import app.kalbukas.ui.league.LeagueScreenRoute
 import app.kalbukas.ui.placeholder.StubScreen
 import app.kalbukas.ui.profile.ProfileScreenRoute
 import app.kalbukas.ui.review.ReviewScreenRoute
 import app.kalbukas.ui.stories.StoriesScreenRoute
 import app.kalbukas.ui.theme.KalbukasMotion
+import app.kalbukas.ui.theme.KalbukasTheme
 import app.kalbukas.ui.update.UpdateAvailableBanner
 import app.kalbukas.ui.update.UpdateDetailsDialog
 import app.kalbukas.ui.update.rememberApkInstallLauncher
@@ -110,14 +112,21 @@ fun KalbukasApp(
         snackbarHost = { SnackbarHost(snackbarHostState) },
         bottomBar = {
             if (showBottomBar) {
-                NavigationBar {
-                    TopLevelDestination.entries.forEach { destination ->
-                        NavigationBarItem(
-                            selected = currentDestination.isOn(destination),
-                            onClick = { navController.navigateToTab(destination) },
-                            icon = { Icon(painterResource(destination.icon), contentDescription = null) },
-                            label = { Text(stringResource(destination.label)) },
-                        )
+                if (KalbukasTheme.isModern) {
+                    ModernFloatingNavBar(
+                        isSelected = { currentDestination.isOn(it) },
+                        onSelect = { navController.navigateToTab(it) },
+                    )
+                } else {
+                    NavigationBar {
+                        TopLevelDestination.entries.forEach { destination ->
+                            NavigationBarItem(
+                                selected = currentDestination.isOn(destination),
+                                onClick = { navController.navigateToTab(destination) },
+                                icon = { Icon(painterResource(destination.icon), contentDescription = null) },
+                                label = { Text(stringResource(destination.label)) },
+                            )
+                        }
                     }
                 }
             }

@@ -67,12 +67,14 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontStyle
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.kalbukas.R
@@ -88,6 +90,8 @@ import app.kalbukas.ui.components.ScreenHeader
 import app.kalbukas.ui.components.rememberKalbukasHaptics
 import app.kalbukas.ui.theme.KalbukasMotion
 import app.kalbukas.ui.theme.KalbukasTheme
+import app.kalbukas.ui.theme.ModernUi
+import app.kalbukas.ui.theme.ModernUi.drawCvWaveAccents
 import kotlinx.coroutines.launch
 
 @Composable
@@ -188,6 +192,8 @@ private fun LearnTopHeader(
     onOpenMistakes: () -> Unit,
 ) {
     val hasMistakes = openMistakes > 0
+    val modern = KalbukasTheme.isModern
+    val tokens = KalbukasTheme.colors
     Row(
         verticalAlignment = Alignment.CenterVertically,
         modifier = Modifier.fillMaxWidth().padding(end = 16.dp),
@@ -199,15 +205,40 @@ private fun LearnTopHeader(
         )
         FilledTonalButton(
             onClick = onOpenMistakes,
+            shape = ModernUi.pillButtonShape(),
+            border =
+                if (modern && !hasMistakes) {
+                    BorderStroke(1.dp, MaterialTheme.colorScheme.onBackground)
+                } else {
+                    null
+                },
             contentPadding = PaddingValues(horizontal = 14.dp, vertical = 10.dp),
             colors =
-                if (hasMistakes) {
-                    ButtonDefaults.filledTonalButtonColors(
-                        containerColor = KalbukasTheme.colors.warningContainer,
-                        contentColor = KalbukasTheme.colors.onWarningContainer,
-                    )
-                } else {
-                    ButtonDefaults.filledTonalButtonColors()
+                when {
+                    modern && hasMistakes -> {
+                        ButtonDefaults.filledTonalButtonColors(
+                            containerColor = tokens.pillOrangeBg,
+                            contentColor = tokens.pillOrangeFg,
+                        )
+                    }
+
+                    modern -> {
+                        ButtonDefaults.filledTonalButtonColors(
+                            containerColor = Color.Transparent,
+                            contentColor = MaterialTheme.colorScheme.onBackground,
+                        )
+                    }
+
+                    hasMistakes -> {
+                        ButtonDefaults.filledTonalButtonColors(
+                            containerColor = tokens.warningContainer,
+                            contentColor = tokens.onWarningContainer,
+                        )
+                    }
+
+                    else -> {
+                        ButtonDefaults.filledTonalButtonColors()
+                    }
                 },
             modifier = Modifier.heightIn(min = 48.dp),
         ) {
@@ -241,39 +272,54 @@ private fun UnitHeader(
         animationSpec = tween(KalbukasMotion.MEDIUM_MS, easing = KalbukasMotion.Emphasized),
         label = "unit-progress-${unit.id}",
     )
-    val bannerContainer = KalbukasTheme.colors.unitBanner
-    val bannerContent = KalbukasTheme.colors.onUnitBanner
+    val modern = KalbukasTheme.isModern
+    val tokens = KalbukasTheme.colors
+    val isDarkCard = modern && unit.order % 2 == 0
+    val bannerContainer = if (isDarkCard) tokens.darkCardBg else tokens.unitBanner
+    val bannerContent = if (isDarkCard) tokens.darkCardFg else tokens.onUnitBanner
+    val bannerBorder = if (isDarkCard) BorderStroke(1.dp, tokens.darkCardBorder) else null
     val waveTint = bannerContent.copy(alpha = 0.08f)
 
     Card(
         modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 14.dp),
         shape = MaterialTheme.shapes.large,
+        border = bannerBorder,
         colors = CardDefaults.cardColors(containerColor = bannerContainer, contentColor = bannerContent),
-        elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),
+        elevation = CardDefaults.cardElevation(defaultElevation = ModernUi.cardElevation(2.dp)),
     ) {
         Column(
             modifier =
                 Modifier
                     .fillMaxWidth()
-                    .drawBehind {
-                        // Subtle Baltic dune contour across the lower half of the banner.
-                        val wave =
-                            Path().apply {
-                                moveTo(0f, size.height * 0.72f)
-                                cubicTo(
-                                    size.width * 0.30f,
-                                    size.height * 0.48f,
-                                    size.width * 0.68f,
-                                    size.height * 0.94f,
-                                    size.width,
-                                    size.height * 0.62f,
-                                )
-                                lineTo(size.width, size.height)
-                                lineTo(0f, size.height)
-                                close()
+                    .then(
+                        if (modern) {
+                            Modifier.drawCvWaveAccents(
+                                color1 = bannerContent.copy(alpha = 0.06f),
+                                color2 = tokens.bannerAccent.copy(alpha = 0.14f),
+                                color3 = tokens.cvPurple.copy(alpha = 0.12f),
+                            )
+                        } else {
+                            Modifier.drawBehind {
+                                // Subtle Baltic dune contour across the lower half of the banner.
+                                val wave =
+                                    Path().apply {
+                                        moveTo(0f, size.height * 0.72f)
+                                        cubicTo(
+                                            size.width * 0.30f,
+                                            size.height * 0.48f,
+                                            size.width * 0.68f,
+                                            size.height * 0.94f,
+                                            size.width,
+                                            size.height * 0.62f,
+                                        )
+                                        lineTo(size.width, size.height)
+                                        lineTo(0f, size.height)
+                                        close()
+                                    }
+                                drawPath(wave, color = waveTint)
                             }
-                        drawPath(wave, color = waveTint)
-                    }.padding(18.dp),
+                        },
+                    ).padding(18.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             Row(
@@ -302,7 +348,7 @@ private fun UnitHeader(
             LinearProgressIndicator(
                 progress = { animatedProgress },
                 modifier = Modifier.fillMaxWidth().height(8.dp).clip(CircleShape),
-                color = MaterialTheme.colorScheme.primary,
+                color = tokens.bannerAccent,
                 trackColor = bannerContent.copy(alpha = 0.22f),
                 strokeCap = StrokeCap.Round,
                 gapSize = 0.dp,
@@ -313,14 +359,50 @@ private fun UnitHeader(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.SpaceBetween,
             ) {
-                Text(
-                    pluralStringResource(R.plurals.learn_unit_progress, total, pathUnit.completedCount, total),
-                    style = MaterialTheme.typography.labelMedium,
-                    color = bannerContent.copy(alpha = 0.88f),
-                    modifier = Modifier.weight(1f).padding(end = 12.dp),
-                )
+                if (modern) {
+                    Surface(
+                        shape = CircleShape,
+                        color = bannerContent.copy(alpha = 0.14f),
+                        border = BorderStroke(1.dp, bannerContent.copy(alpha = 0.28f)),
+                        modifier = Modifier.weight(1f, fill = false).padding(end = 10.dp),
+                    ) {
+                        Row(
+                            modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(6.dp),
+                        ) {
+                            Text(
+                                text = "${pathUnit.completedCount}/$total",
+                                style = MaterialTheme.typography.titleSmall,
+                                fontWeight = FontWeight.Bold,
+                                color = tokens.bannerAccent,
+                            )
+                            Text(
+                                text =
+                                    pluralStringResource(
+                                        R.plurals.learn_unit_progress,
+                                        total,
+                                        pathUnit.completedCount,
+                                        total,
+                                    ),
+                                style = MaterialTheme.typography.labelSmall,
+                                color = bannerContent.copy(alpha = 0.92f),
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                            )
+                        }
+                    }
+                } else {
+                    Text(
+                        pluralStringResource(R.plurals.learn_unit_progress, total, pathUnit.completedCount, total),
+                        style = MaterialTheme.typography.labelMedium,
+                        color = bannerContent.copy(alpha = 0.88f),
+                        modifier = Modifier.weight(1f).padding(end = 12.dp),
+                    )
+                }
                 OutlinedButton(
                     onClick = onOpenCheatSheet,
+                    shape = ModernUi.pillButtonShape(),
                     border = BorderStroke(1.dp, bannerContent.copy(alpha = 0.55f)),
                     contentPadding = PaddingValues(horizontal = 14.dp, vertical = 8.dp),
                     modifier = Modifier.heightIn(min = 48.dp),
@@ -428,19 +510,23 @@ private fun LessonNode(
     val lesson = pathLesson.lesson
     val scheme = MaterialTheme.colorScheme
     val baltic = KalbukasTheme.colors
+    val modern = KalbukasTheme.isModern
     val (container, rim, content, iconRes) =
         when (pathLesson.status) {
             LessonStatus.COMPLETED -> {
-                NodeColors(
-                    scheme.secondary,
-                    baltic.pineRim,
-                    scheme.onSecondary,
-                    R.drawable.ic_check,
-                )
+                if (modern) {
+                    NodeColors(baltic.success, baltic.pineRim, baltic.onSuccess, R.drawable.ic_check)
+                } else {
+                    NodeColors(scheme.secondary, baltic.pineRim, scheme.onSecondary, R.drawable.ic_check)
+                }
             }
 
             LessonStatus.AVAILABLE -> {
-                NodeColors(scheme.primary, baltic.amberRim, scheme.onPrimary, R.drawable.ic_play)
+                if (modern) {
+                    NodeColors(baltic.pillInkBg, baltic.bannerAccent, baltic.pillInkFg, R.drawable.ic_play)
+                } else {
+                    NodeColors(scheme.primary, baltic.amberRim, scheme.onPrimary, R.drawable.ic_play)
+                }
             }
 
             LessonStatus.LOCKED -> {
@@ -480,14 +566,32 @@ private fun LessonNode(
         if (isCurrentFocus) {
             Surface(
                 shape = CircleShape,
-                color = scheme.primaryContainer,
-                border = BorderStroke(1.dp, scheme.primary.copy(alpha = 0.45f)),
+                color = if (modern) baltic.pillYellowBg else scheme.primaryContainer,
+                border =
+                    if (modern) {
+                        null
+                    } else {
+                        BorderStroke(1.dp, scheme.primary.copy(alpha = 0.45f))
+                    },
                 modifier = Modifier.padding(bottom = 6.dp),
             ) {
                 Text(
-                    stringResource(R.string.learn_start_badge),
-                    style = MaterialTheme.typography.labelSmall,
-                    color = scheme.onPrimaryContainer,
+                    text =
+                        if (modern) {
+                            stringResource(R.string.learn_start_badge).uppercase()
+                        } else {
+                            stringResource(R.string.learn_start_badge)
+                        },
+                    style =
+                        if (modern) {
+                            MaterialTheme.typography.labelSmall.copy(
+                                fontWeight = FontWeight.Bold,
+                                letterSpacing = 0.6.sp,
+                            )
+                        } else {
+                            MaterialTheme.typography.labelSmall
+                        },
+                    color = if (modern) baltic.pillYellowFg else scheme.onPrimaryContainer,
                     modifier = Modifier.padding(horizontal = 10.dp, vertical = 3.dp),
                 )
             }
@@ -517,7 +621,11 @@ private fun LessonNode(
                         .background(container, CircleShape)
                         .then(
                             if (pathLesson.status == LessonStatus.AVAILABLE) {
-                                Modifier.border(2.5.dp, scheme.primaryContainer, CircleShape)
+                                Modifier.border(
+                                    2.5.dp,
+                                    if (modern) baltic.bannerAccent else scheme.primaryContainer,
+                                    CircleShape,
+                                )
                             } else {
                                 Modifier
                             },

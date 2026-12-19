@@ -22,6 +22,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
@@ -67,6 +68,7 @@ import app.kalbukas.ui.components.TintedPill
 import app.kalbukas.ui.components.rememberKalbukasHaptics
 import app.kalbukas.ui.theme.KalbukasMotion
 import app.kalbukas.ui.theme.KalbukasTheme
+import app.kalbukas.ui.theme.ModernUi
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.SharingStarted
@@ -327,10 +329,15 @@ private fun ShopHeroCard(
 ) {
     val scheme = MaterialTheme.colorScheme
     val baltic = KalbukasTheme.colors
+    val modern = KalbukasTheme.isModern
+    val bannerBg = if (modern) baltic.darkCardBg else baltic.unitBanner
+    val bannerFg = if (modern) baltic.darkCardFg else baltic.onUnitBanner
+    val bannerMuted = if (modern) baltic.darkCardMuted else baltic.onUnitBanner.copy(alpha = 0.8f)
     Surface(
         shape = MaterialTheme.shapes.large,
-        color = baltic.unitBanner,
-        contentColor = baltic.onUnitBanner,
+        color = bannerBg,
+        contentColor = bannerFg,
+        border = if (modern) BorderStroke(1.dp, baltic.darkCardBorder) else null,
         modifier = Modifier.fillMaxWidth(),
     ) {
         Row(
@@ -343,8 +350,20 @@ private fun ShopHeroCard(
                 modifier =
                     Modifier
                         .size(80.dp)
-                        .background(baltic.onUnitBanner.copy(alpha = 0.14f), CircleShape)
-                        .border(1.5.dp, baltic.onUnitBanner.copy(alpha = 0.35f), CircleShape),
+                        .background(
+                            if (modern) baltic.unitBanner else baltic.onUnitBanner.copy(alpha = 0.14f),
+                            if (modern) RoundedCornerShape(20.dp) else CircleShape,
+                        ).border(
+                            1.5.dp,
+                            if (modern) {
+                                baltic.bannerAccent.copy(
+                                    alpha = 0.45f,
+                                )
+                            } else {
+                                baltic.onUnitBanner.copy(alpha = 0.35f)
+                            },
+                            if (modern) RoundedCornerShape(20.dp) else CircleShape,
+                        ),
             ) {
                 KalbukasMascot(equippedIds = equippedIds, size = 68.dp, animated = true)
             }
@@ -353,13 +372,13 @@ private fun ShopHeroCard(
                 Text(
                     stringResource(R.string.shop_balance, balance),
                     style = MaterialTheme.typography.titleSmall,
-                    color = scheme.primary,
+                    color = if (modern) baltic.bannerAccent else scheme.primary,
                 )
                 if (equippedIds.isEmpty()) {
                     Text(
                         stringResource(R.string.shop_mascot_none),
                         style = MaterialTheme.typography.bodySmall,
-                        color = baltic.onUnitBanner.copy(alpha = 0.8f),
+                        color = bannerMuted,
                     )
                 }
             }
@@ -403,7 +422,7 @@ private fun ShopItemCard(
                 if (catalog.equipped) 1.5.dp else 1.dp,
                 if (catalog.equipped) scheme.primary else scheme.outlineVariant,
             ),
-        shadowElevation = if (pressed) 0.dp else 1.dp,
+        shadowElevation = ModernUi.cardElevation(if (pressed) 0.dp else 1.dp),
         modifier = Modifier.fillMaxWidth().scale(scale),
     ) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -504,7 +523,8 @@ private fun BuyButton(
         onClick = onBuy,
         enabled = canAfford,
         interactionSource = interactionSource,
-        shape = MaterialTheme.shapes.medium,
+        shape = ModernUi.pillButtonShape(),
+        colors = ModernUi.primaryPillColors(),
         modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
     ) {
         Text(stringResource(R.string.shop_buy, price))

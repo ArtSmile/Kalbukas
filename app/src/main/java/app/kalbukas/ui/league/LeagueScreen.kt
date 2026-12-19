@@ -78,6 +78,8 @@ import app.kalbukas.ui.components.TintedPill
 import app.kalbukas.ui.components.rememberKalbukasHaptics
 import app.kalbukas.ui.theme.KalbukasMotion
 import app.kalbukas.ui.theme.KalbukasTheme
+import app.kalbukas.ui.theme.ModernUi
+import app.kalbukas.ui.theme.ModernUi.drawCvWaveAccents
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -286,6 +288,7 @@ private fun LeagueBanner(
 ) {
     val scheme = MaterialTheme.colorScheme
     val baltic = KalbukasTheme.colors
+    val modern = KalbukasTheme.isModern
     val waveTint = baltic.onUnitBanner.copy(alpha = 0.08f)
     val pulseTransition = rememberInfiniteTransition(label = "league-timer")
     val dotScale by pulseTransition.animateFloat(
@@ -299,42 +302,55 @@ private fun LeagueBanner(
         shape = MaterialTheme.shapes.large,
         color = baltic.unitBanner,
         contentColor = baltic.onUnitBanner,
-        shadowElevation = 2.dp,
+        shadowElevation = ModernUi.cardElevation(2.dp),
         modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp),
     ) {
         Column(
             modifier =
                 Modifier
                     .fillMaxWidth()
-                    .drawBehind {
-                        val wave =
-                            Path().apply {
-                                moveTo(0f, size.height * 0.74f)
-                                cubicTo(
-                                    size.width * 0.30f,
-                                    size.height * 0.50f,
-                                    size.width * 0.68f,
-                                    size.height * 0.94f,
-                                    size.width,
-                                    size.height * 0.62f,
-                                )
-                                lineTo(size.width, size.height)
-                                lineTo(0f, size.height)
-                                close()
+                    .then(
+                        if (modern) {
+                            Modifier.drawCvWaveAccents(
+                                color1 = baltic.onUnitBanner.copy(alpha = 0.06f),
+                                color2 = baltic.bannerAccent.copy(alpha = 0.14f),
+                                color3 = baltic.cvPurple.copy(alpha = 0.12f),
+                            )
+                        } else {
+                            Modifier.drawBehind {
+                                val wave =
+                                    Path().apply {
+                                        moveTo(0f, size.height * 0.74f)
+                                        cubicTo(
+                                            size.width * 0.30f,
+                                            size.height * 0.50f,
+                                            size.width * 0.68f,
+                                            size.height * 0.94f,
+                                            size.width,
+                                            size.height * 0.62f,
+                                        )
+                                        lineTo(size.width, size.height)
+                                        lineTo(0f, size.height)
+                                        close()
+                                    }
+                                drawPath(wave, color = waveTint)
                             }
-                        drawPath(wave, color = waveTint)
-                    }.padding(18.dp),
+                        },
+                    ).padding(18.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 Box(
                     contentAlignment = Alignment.Center,
-                    modifier = Modifier.size(50.dp).background(scheme.primary, CircleShape),
+                    modifier =
+                        Modifier
+                            .size(50.dp)
+                            .background(if (modern) baltic.bannerAccent else scheme.primary, CircleShape),
                 ) {
                     Icon(
                         painterResource(R.drawable.ic_tab_league),
                         contentDescription = null,
-                        tint = scheme.onPrimary,
+                        tint = if (modern) baltic.pillYellowFg else scheme.onPrimary,
                         modifier = Modifier.size(26.dp),
                     )
                 }
@@ -350,6 +366,7 @@ private fun LeagueBanner(
             Surface(
                 shape = CircleShape,
                 color = baltic.onUnitBanner.copy(alpha = 0.14f),
+                border = if (modern) BorderStroke(1.dp, baltic.onUnitBanner.copy(alpha = 0.28f)) else null,
             ) {
                 Row(
                     modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
@@ -364,7 +381,7 @@ private fun LeagueBanner(
                             Modifier
                                 .scale(dotScale)
                                 .size(8.dp)
-                                .background(scheme.primary, CircleShape),
+                                .background(if (modern) baltic.bannerAccent else scheme.primary, CircleShape),
                         )
                     }
                     Text(
@@ -376,7 +393,17 @@ private fun LeagueBanner(
             }
             Button(
                 onClick = onOpenDuel,
-                shape = MaterialTheme.shapes.medium,
+                shape = ModernUi.pillButtonShape(),
+                colors =
+                    if (modern) {
+                        androidx.compose.material3.ButtonDefaults.buttonColors(
+                            containerColor = baltic.bannerActionBg,
+                            contentColor = baltic.bannerActionFg,
+                        )
+                    } else {
+                        androidx.compose.material3.ButtonDefaults
+                            .buttonColors()
+                    },
                 modifier = Modifier.fillMaxWidth().heightIn(min = 50.dp),
             ) {
                 Icon(painterResource(R.drawable.ic_star), contentDescription = null, Modifier.size(18.dp))
@@ -453,7 +480,12 @@ private fun StandingRow(standing: LeagueStanding) {
         animationSpec = tween(KalbukasMotion.SHORT_MS),
         label = "standing-bg-${standing.memberId}",
     )
-    val borderColor = if (standing.isPlayer) scheme.primary else scheme.outlineVariant
+    val borderColor =
+        when {
+            standing.isPlayer && KalbukasTheme.isModern -> scheme.onBackground
+            standing.isPlayer -> scheme.primary
+            else -> scheme.outlineVariant
+        }
     val xpScale by animateFloatAsState(
         targetValue = if (standing.isPlayer) 1.04f else 1f,
         animationSpec = KalbukasMotion.gentleSpring(),
@@ -463,8 +495,16 @@ private fun StandingRow(standing: LeagueStanding) {
     Surface(
         shape = MaterialTheme.shapes.medium,
         color = container,
-        border = BorderStroke(if (standing.isPlayer) 1.5.dp else 1.dp, borderColor),
-        shadowElevation = if (standing.isPlayer) 2.dp else 0.5.dp,
+        border =
+            BorderStroke(
+                when {
+                    standing.isPlayer && KalbukasTheme.isModern -> 2.dp
+                    standing.isPlayer -> 1.5.dp
+                    else -> 1.dp
+                },
+                borderColor,
+            ),
+        shadowElevation = ModernUi.cardElevation(if (standing.isPlayer) 2.dp else 0.5.dp),
         modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp),
     ) {
         Row(

@@ -19,6 +19,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import app.kalbukas.domain.model.GrammaticalCase
 import app.kalbukas.ui.theme.KalbukasTheme
 
@@ -124,17 +125,31 @@ fun TintedPill(
     contentColor: Color = MaterialTheme.colorScheme.onSurfaceVariant,
     borderColor: Color? = null,
 ) {
+    val modern = KalbukasTheme.isModern
+    val resolvedBorder = borderColor ?: if (modern) contentColor.copy(alpha = 0.25f) else null
     Surface(
         modifier = modifier,
         shape = CircleShape,
         color = containerColor,
-        border = borderColor?.let { BorderStroke(1.dp, it) },
+        border = resolvedBorder?.let { BorderStroke(1.dp, it) },
     ) {
         Text(
-            text = text,
-            style = MaterialTheme.typography.labelMedium,
+            text = if (modern) text.uppercase() else text,
+            style =
+                if (modern) {
+                    MaterialTheme.typography.labelSmall.copy(
+                        fontWeight = FontWeight.SemiBold,
+                        letterSpacing = 0.5.sp,
+                    )
+                } else {
+                    MaterialTheme.typography.labelMedium
+                },
             color = contentColor,
-            modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp),
+            modifier =
+                Modifier.padding(
+                    horizontal = if (modern) 12.dp else 10.dp,
+                    vertical = if (modern) 5.dp else 5.dp,
+                ),
         )
     }
 }

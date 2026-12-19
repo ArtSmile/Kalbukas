@@ -79,6 +79,8 @@ import app.kalbukas.ui.components.TintedPill
 import app.kalbukas.ui.components.rememberKalbukasHaptics
 import app.kalbukas.ui.theme.KalbukasMotion
 import app.kalbukas.ui.theme.KalbukasTheme
+import app.kalbukas.ui.theme.ModernUi
+import app.kalbukas.ui.theme.PlayfairDisplayFamily
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -268,25 +270,72 @@ fun ProfileScreen(
                         baltic.modernPreviewAccent,
                     ),
                 selected = activeStyle == AppThemeStyle.MODERN,
+                useModernTitleFont = true,
                 onClick = { onColorThemeChange(AppThemeStyle.MODERN.id) },
                 modifier = Modifier.weight(1f),
             )
         }
-        HorizontalDivider(Modifier.padding(vertical = 16.dp))
-        ProfileEntry(
-            icon = R.drawable.ic_tab_league,
-            title = stringResource(R.string.profile_achievements),
-            trailing = stats?.let { "${it.achievementsUnlocked}/${it.achievementsTotal}" },
-            onClick = onOpenAchievements,
-        )
-        ProfileEntry(
-            icon = R.drawable.ic_star,
-            title = stringResource(R.string.profile_shop),
-            trailing = stats?.let { "${it.gintarai}" },
-            onClick = onOpenShop,
-        )
-        ProfileEntry(R.drawable.ic_construction, stringResource(R.string.profile_settings), onClick = onOpenSettings)
-        ProfileEntry(R.drawable.ic_notes, stringResource(R.string.profile_about), onClick = onOpenAbout)
+        if (KalbukasTheme.isModern) {
+            Surface(
+                shape = MaterialTheme.shapes.large,
+                color = MaterialTheme.colorScheme.surface,
+                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+                modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 18.dp),
+            ) {
+                Column {
+                    ProfileEntry(
+                        icon = R.drawable.ic_tab_league,
+                        title = stringResource(R.string.profile_achievements),
+                        trailing = stats?.let { "${it.achievementsUnlocked}/${it.achievementsTotal}" },
+                        onClick = onOpenAchievements,
+                    )
+                    HorizontalDivider(
+                        modifier = Modifier.padding(horizontal = 16.dp),
+                        color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.7f),
+                    )
+                    ProfileEntry(
+                        icon = R.drawable.ic_star,
+                        title = stringResource(R.string.profile_shop),
+                        trailing = stats?.let { "${it.gintarai}" },
+                        onClick = onOpenShop,
+                    )
+                    HorizontalDivider(
+                        modifier = Modifier.padding(horizontal = 16.dp),
+                        color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.7f),
+                    )
+                    ProfileEntry(
+                        R.drawable.ic_construction,
+                        stringResource(R.string.profile_settings),
+                        onClick = onOpenSettings,
+                    )
+                    HorizontalDivider(
+                        modifier = Modifier.padding(horizontal = 16.dp),
+                        color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.7f),
+                    )
+                    ProfileEntry(R.drawable.ic_notes, stringResource(R.string.profile_about), onClick = onOpenAbout)
+                }
+            }
+        } else {
+            HorizontalDivider(Modifier.padding(vertical = 16.dp))
+            ProfileEntry(
+                icon = R.drawable.ic_tab_league,
+                title = stringResource(R.string.profile_achievements),
+                trailing = stats?.let { "${it.achievementsUnlocked}/${it.achievementsTotal}" },
+                onClick = onOpenAchievements,
+            )
+            ProfileEntry(
+                icon = R.drawable.ic_star,
+                title = stringResource(R.string.profile_shop),
+                trailing = stats?.let { "${it.gintarai}" },
+                onClick = onOpenShop,
+            )
+            ProfileEntry(
+                R.drawable.ic_construction,
+                stringResource(R.string.profile_settings),
+                onClick = onOpenSettings,
+            )
+            ProfileEntry(R.drawable.ic_notes, stringResource(R.string.profile_about), onClick = onOpenAbout)
+        }
     }
 }
 
@@ -294,6 +343,7 @@ fun ProfileScreen(
 private fun ProfileHeroCard(stats: ProfileStats) {
     val scheme = MaterialTheme.colorScheme
     val baltic = KalbukasTheme.colors
+    val modern = KalbukasTheme.isModern
     val equippedIds = stats.equippedAccessories.map { it.id }.toSet()
     val goalTarget = (stats.todayXp.toFloat() / stats.dailyGoalXp.coerceAtLeast(1)).coerceIn(0f, 1f)
     val goalProgress by animateFloatAsState(goalTarget, KalbukasMotion.gentleSpring(), label = "daily-goal")
@@ -302,7 +352,7 @@ private fun ProfileHeroCard(stats: ProfileStats) {
         shape = MaterialTheme.shapes.large,
         color = scheme.surface,
         border = BorderStroke(1.dp, scheme.outlineVariant),
-        shadowElevation = 1.dp,
+        shadowElevation = ModernUi.cardElevation(1.dp),
         modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp),
     ) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -312,8 +362,18 @@ private fun ProfileHeroCard(stats: ProfileStats) {
                     modifier =
                         Modifier
                             .size(72.dp)
-                            .background(scheme.primaryContainer.copy(alpha = 0.55f), CircleShape)
-                            .border(1.5.dp, scheme.primary.copy(alpha = 0.35f), CircleShape),
+                            .background(
+                                if (modern) baltic.unitBanner else scheme.primaryContainer.copy(alpha = 0.55f),
+                                if (modern) RoundedCornerShape(20.dp) else CircleShape,
+                            ).border(
+                                1.5.dp,
+                                if (modern) {
+                                    baltic.darkCardBorder.copy(alpha = 0.2f)
+                                } else {
+                                    scheme.primary.copy(alpha = 0.35f)
+                                },
+                                if (modern) RoundedCornerShape(20.dp) else CircleShape,
+                            ),
                 ) {
                     KalbukasMascot(equippedIds = equippedIds, size = 60.dp, animated = true)
                 }
@@ -326,8 +386,8 @@ private fun ProfileHeroCard(stats: ProfileStats) {
                     stats.currentTier?.let { tier ->
                         TintedPill(
                             text = "${tier.name} · ${tier.nameRu}",
-                            containerColor = scheme.secondaryContainer,
-                            contentColor = scheme.onSecondaryContainer,
+                            containerColor = if (modern) baltic.pillInkBg else scheme.secondaryContainer,
+                            contentColor = if (modern) baltic.pillInkFg else scheme.onSecondaryContainer,
                         )
                     }
                     Text(
@@ -357,11 +417,12 @@ private fun ProfileStatsCard(
 ) {
     val scheme = MaterialTheme.colorScheme
     val baltic = KalbukasTheme.colors
+    val modern = KalbukasTheme.isModern
     Surface(
         shape = MaterialTheme.shapes.large,
-        color = scheme.surface,
+        color = if (modern) baltic.grayCardBg else scheme.surface,
         border = BorderStroke(1.dp, scheme.outlineVariant),
-        shadowElevation = 0.5.dp,
+        shadowElevation = ModernUi.cardElevation(0.5.dp),
         modifier = modifier.fillMaxWidth().padding(horizontal = 16.dp),
     ) {
         Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -419,8 +480,13 @@ private fun MiniStat(
     Surface(
         modifier = modifier,
         shape = MaterialTheme.shapes.medium,
-        color = MaterialTheme.colorScheme.surfaceContainerLow,
-        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f)),
+        color =
+            if (KalbukasTheme.isModern) {
+                MaterialTheme.colorScheme.surface
+            } else {
+                MaterialTheme.colorScheme.surfaceContainerLow
+            },
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.65f)),
     ) {
         Column(
             modifier = Modifier.padding(horizontal = 6.dp, vertical = 10.dp),
@@ -429,7 +495,12 @@ private fun MiniStat(
         ) {
             Text(
                 value,
-                style = MaterialTheme.typography.titleMedium,
+                style =
+                    if (KalbukasTheme.isModern) {
+                        MaterialTheme.typography.titleLarge
+                    } else {
+                        MaterialTheme.typography.titleMedium
+                    },
                 fontWeight = FontWeight.Bold,
                 color = color,
                 maxLines = 1,
@@ -500,7 +571,7 @@ private fun StreakCalendarCard(
         shape = MaterialTheme.shapes.large,
         color = scheme.surface,
         border = BorderStroke(1.dp, scheme.outlineVariant),
-        shadowElevation = 0.5.dp,
+        shadowElevation = ModernUi.cardElevation(0.5.dp),
         modifier = modifier.fillMaxWidth().padding(horizontal = 16.dp),
     ) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -593,7 +664,7 @@ private fun DailyQuestsSection(
         shape = MaterialTheme.shapes.large,
         color = scheme.surface,
         border = BorderStroke(1.dp, scheme.outlineVariant),
-        shadowElevation = 0.5.dp,
+        shadowElevation = ModernUi.cardElevation(0.5.dp),
         modifier = modifier.fillMaxWidth().padding(horizontal = 16.dp),
     ) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -841,6 +912,7 @@ private fun ThemeStyleCard(
     selected: Boolean,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
+    useModernTitleFont: Boolean = false,
 ) {
     val scheme = MaterialTheme.colorScheme
     Surface(
@@ -853,7 +925,7 @@ private fun ThemeStyleCard(
             ),
         modifier =
             modifier
-                .heightIn(min = 84.dp)
+                .heightIn(min = 88.dp)
                 .clip(MaterialTheme.shapes.medium)
                 .selectable(selected = selected, role = Role.RadioButton, onClick = onClick),
     ) {
@@ -878,8 +950,16 @@ private fun ThemeStyleCard(
             Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
                 Text(
                     text = title,
-                    style = MaterialTheme.typography.titleSmall,
-                    fontWeight = if (selected) FontWeight.Bold else FontWeight.SemiBold,
+                    style =
+                        if (useModernTitleFont) {
+                            MaterialTheme.typography.titleMedium.copy(
+                                fontFamily = PlayfairDisplayFamily,
+                                fontWeight = FontWeight.ExtraBold,
+                            )
+                        } else {
+                            MaterialTheme.typography.titleSmall
+                        },
+                    fontWeight = if (selected || useModernTitleFont) FontWeight.Bold else FontWeight.SemiBold,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )

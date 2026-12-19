@@ -5,9 +5,12 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.ReadOnlyComposable
+import androidx.compose.runtime.staticCompositionLocalOf
 import app.kalbukas.domain.model.AppThemeStyle
 import app.kalbukas.domain.model.ThemeMode
 import app.kalbukas.domain.model.UserSettings
+
+internal val LocalThemeStyle = staticCompositionLocalOf { AppThemeStyle.CLASSIC }
 
 @Composable
 fun KalbukasTheme(
@@ -42,7 +45,10 @@ fun KalbukasTheme(
             AppThemeStyle.CLASSIC -> KalbukasShapes
             AppThemeStyle.MODERN -> ModernShapes
         }
-    CompositionLocalProvider(LocalKalbukasColors provides extraColors) {
+    CompositionLocalProvider(
+        LocalKalbukasColors provides extraColors,
+        LocalThemeStyle provides style,
+    ) {
         MaterialTheme(
             colorScheme = scheme,
             typography = typography,
@@ -57,4 +63,14 @@ object KalbukasTheme {
         @Composable
         @ReadOnlyComposable
         get() = LocalKalbukasColors.current
+
+    val style: AppThemeStyle
+        @Composable
+        @ReadOnlyComposable
+        get() = LocalThemeStyle.current
+
+    val isModern: Boolean
+        @Composable
+        @ReadOnlyComposable
+        get() = LocalThemeStyle.current == AppThemeStyle.MODERN
 }
