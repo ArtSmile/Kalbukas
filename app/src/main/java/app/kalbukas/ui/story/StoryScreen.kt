@@ -6,6 +6,7 @@ import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
@@ -22,11 +23,9 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
-import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -62,7 +61,13 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.draw.scale
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -490,8 +495,9 @@ private fun LineCard(
     val scheme = MaterialTheme.colorScheme
     val haptics = rememberKalbukasHaptics()
     val isNarrator = line.speaker == NARRATOR_SPEAKER
+    val activeContainer = lerp(scheme.surface, scheme.primaryContainer, 0.52f)
     val container by animateColorAsState(
-        targetValue = if (playing) scheme.primaryContainer.copy(alpha = 0.55f) else scheme.surface,
+        targetValue = if (playing) activeContainer else scheme.surface,
         animationSpec = tween(KalbukasMotion.MEDIUM_MS),
         label = "line-bg-${line.id}",
     )
@@ -500,11 +506,22 @@ private fun LineCard(
         animationSpec = tween(KalbukasMotion.MEDIUM_MS),
         label = "line-border-${line.id}",
     )
-    val accentWidth by animateDpAsState(
-        targetValue = if (playing) 4.dp else 0.dp,
-        animationSpec = KalbukasMotion.snappySpring(),
-        label = "line-stripe-${line.id}",
+    val borderWidth by animateDpAsState(
+        targetValue = if (playing) 1.75.dp else 1.dp,
+        animationSpec = tween(KalbukasMotion.MEDIUM_MS),
+        label = "line-border-w-${line.id}",
     )
+    val elevation by animateDpAsState(
+        targetValue = if (playing) 2.dp else 0.5.dp,
+        animationSpec = tween(KalbukasMotion.MEDIUM_MS),
+        label = "line-elev-${line.id}",
+    )
+    val accentAlpha by animateFloatAsState(
+        targetValue = if (playing) 1f else 0f,
+        animationSpec = tween(KalbukasMotion.MEDIUM_MS),
+        label = "line-accent-${line.id}",
+    )
+    val accentColor = scheme.primary
     val audioScale =
         if (playing) {
             val audioPulseTransition = rememberInfiniteTransition(label = "line-audio-pulse")
@@ -522,100 +539,116 @@ private fun LineCard(
     Surface(
         color = container,
         shape = MaterialTheme.shapes.medium,
-        border = BorderStroke(if (playing) 1.5.dp else 1.dp, borderColor),
-        shadowElevation = if (playing) 2.dp else 0.5.dp,
+        border = BorderStroke(borderWidth, borderColor),
+        shadowElevation = elevation,
         modifier = Modifier.fillMaxWidth(),
     ) {
-        Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min)) {
-            if (accentWidth > 0.dp) {
-                Box(Modifier.width(accentWidth).fillMaxHeight().background(scheme.primary))
-            }
-            Column(Modifier.weight(1f).padding(start = 14.dp, top = 12.dp, bottom = 10.dp, end = 4.dp)) {
-                if (showSpeaker) {
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(6.dp),
-                        modifier = Modifier.padding(bottom = 2.dp),
-                    ) {
-                        if (!isNarrator) {
-                            Box(Modifier.size(7.dp).background(scheme.secondary, CircleShape))
+        Column(
+            modifier =
+                Modifier
+                    .fillMaxWidth()
+                    .drawBehind {
+                        if (accentAlpha > 0.01f) {
+                            val pillWidth = 3.dp.toPx()
+                            val verticalInset = 12.dp.toPx()
+                            val pillHeight = (size.height - verticalInset * 2f).coerceAtLeast(0f)
+                            if (pillHeight > 0f) {
+                                drawRoundRect(
+                                    color = accentColor.copy(alpha = accentAlpha),
+                                    topLeft = Offset(x = 6.dp.toPx(), y = verticalInset),
+                                    size = Size(width = pillWidth, height = pillHeight),
+                                    cornerRadius = CornerRadius(pillWidth / 2f, pillWidth / 2f),
+                                )
+                            }
                         }
-                        Text(
-                            text = line.speaker,
-                            style = MaterialTheme.typography.labelMedium,
-                            fontStyle = if (isNarrator) FontStyle.Italic else FontStyle.Normal,
-                            fontWeight = if (isNarrator) FontWeight.Medium else FontWeight.SemiBold,
-                            color = if (isNarrator) scheme.onSurfaceVariant else scheme.secondary,
-                        )
+                    }.padding(start = 16.dp, top = 12.dp, bottom = 10.dp, end = 4.dp),
+        ) {
+            if (showSpeaker) {
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(6.dp),
+                    modifier = Modifier.padding(bottom = 2.dp),
+                ) {
+                    if (!isNarrator) {
+                        Box(Modifier.size(7.dp).background(scheme.secondary, CircleShape))
                     }
-                }
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    InteractiveLine(
-                        line = line,
-                        lineIndex = lineIndex,
-                        state = state,
-                        onSelectWord = { lIdx, tIdx ->
-                            haptics.tap()
-                            actions.onSelectWord(lIdx, tIdx)
-                        },
-                        modifier = Modifier.weight(1f),
+                    Text(
+                        text = line.speaker,
+                        style = MaterialTheme.typography.labelMedium,
+                        fontStyle = if (isNarrator) FontStyle.Italic else FontStyle.Normal,
+                        fontWeight = if (isNarrator) FontWeight.Medium else FontWeight.SemiBold,
+                        color = if (isNarrator) scheme.onSurfaceVariant else scheme.secondary,
                     )
-                    IconButton(
-                        onClick = {
-                            haptics.tap()
-                            actions.onPlayLine(line)
-                        },
-                    ) {
-                        Box(
-                            contentAlignment = Alignment.Center,
-                            modifier =
-                                Modifier
-                                    .scale(audioScale)
-                                    .size(32.dp)
-                                    .background(
-                                        if (playing) scheme.primary else scheme.surface.copy(alpha = 0f),
-                                        CircleShape,
-                                    ),
-                        ) {
-                            Icon(
-                                painterResource(R.drawable.ic_volume),
-                                contentDescription = stringResource(R.string.audio_play),
-                                tint = if (playing) scheme.onPrimary else scheme.onSurfaceVariant,
-                                modifier = Modifier.size(20.dp),
-                            )
-                        }
-                    }
-                    IconButton(
-                        onClick = {
-                            haptics.tap()
-                            actions.onToggleTranslation(line.id)
-                        },
+                }
+            }
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                InteractiveLine(
+                    line = line,
+                    lineIndex = lineIndex,
+                    state = state,
+                    onSelectWord = { lIdx, tIdx ->
+                        haptics.tap()
+                        actions.onSelectWord(lIdx, tIdx)
+                    },
+                    modifier = Modifier.weight(1f),
+                )
+                IconButton(
+                    onClick = {
+                        haptics.tap()
+                        actions.onPlayLine(line)
+                    },
+                ) {
+                    Box(
+                        contentAlignment = Alignment.Center,
+                        modifier =
+                            Modifier
+                                .graphicsLayer {
+                                    scaleX = audioScale
+                                    scaleY = audioScale
+                                }.size(32.dp)
+                                .background(
+                                    if (playing) scheme.primary else scheme.surface.copy(alpha = 0f),
+                                    CircleShape,
+                                ),
                     ) {
                         Icon(
-                            painterResource(R.drawable.ic_translate),
-                            contentDescription = stringResource(R.string.story_line_translation),
-                            tint = if (showTranslation) scheme.primary else scheme.onSurfaceVariant,
+                            painterResource(R.drawable.ic_volume),
+                            contentDescription = stringResource(R.string.audio_play),
+                            tint = if (playing) scheme.onPrimary else scheme.onSurfaceVariant,
                             modifier = Modifier.size(20.dp),
                         )
                     }
                 }
-                AnimatedVisibility(
-                    visible = showTranslation,
-                    enter = expandVertically(KalbukasMotion.gentleSpring()) + fadeIn(tween(KalbukasMotion.SHORT_MS)),
-                    exit = shrinkVertically(KalbukasMotion.gentleSpring()) + fadeOut(tween(KalbukasMotion.FAST_MS)),
+                IconButton(
+                    onClick = {
+                        haptics.tap()
+                        actions.onToggleTranslation(line.id)
+                    },
                 ) {
-                    Column(Modifier.padding(end = 12.dp, top = 6.dp, bottom = 2.dp)) {
-                        HorizontalDivider(
-                            color = scheme.outlineVariant.copy(alpha = 0.6f),
-                            modifier = Modifier.padding(bottom = 6.dp),
-                        )
-                        Text(
-                            line.ru,
-                            style = MaterialTheme.typography.bodyMedium,
-                            fontStyle = FontStyle.Italic,
-                            color = scheme.onSurfaceVariant,
-                        )
-                    }
+                    Icon(
+                        painterResource(R.drawable.ic_translate),
+                        contentDescription = stringResource(R.string.story_line_translation),
+                        tint = if (showTranslation) scheme.primary else scheme.onSurfaceVariant,
+                        modifier = Modifier.size(20.dp),
+                    )
+                }
+            }
+            AnimatedVisibility(
+                visible = showTranslation,
+                enter = expandVertically(KalbukasMotion.gentleSpring()) + fadeIn(tween(KalbukasMotion.SHORT_MS)),
+                exit = shrinkVertically(KalbukasMotion.gentleSpring()) + fadeOut(tween(KalbukasMotion.FAST_MS)),
+            ) {
+                Column(Modifier.padding(end = 12.dp, top = 6.dp, bottom = 2.dp)) {
+                    HorizontalDivider(
+                        color = scheme.outlineVariant.copy(alpha = 0.6f),
+                        modifier = Modifier.padding(bottom = 6.dp),
+                    )
+                    Text(
+                        line.ru,
+                        style = MaterialTheme.typography.bodyMedium,
+                        fontStyle = FontStyle.Italic,
+                        color = scheme.onSurfaceVariant,
+                    )
                 }
             }
         }
