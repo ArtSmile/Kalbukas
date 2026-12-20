@@ -21,14 +21,20 @@ import javax.inject.Inject
 import javax.inject.Singleton
 import kotlin.coroutines.resume
 
-/** How the speaking exercise can work on this device (SPEC.md ADR-4). */
+/** How the speaking exercise can work on this device. */
 enum class SpeakingMode {
-    /** Lithuanian speech recognition that runs on the device. */
+    /** Lithuanian speech recognition that runs locally on the device. */
     ON_DEVICE_RECOGNITION,
+
+    /** System SpeechRecognizer (supports lt-LT via Google/Android Speech Services). */
+    SYSTEM_RECOGNITION,
 
     /** Listen → record yourself → compare → rate yourself. */
     SELF_CHECK,
 }
+
+val SpeakingMode.supportsRecognition: Boolean
+    get() = this != SpeakingMode.SELF_CHECK
 
 sealed interface RecognitionEvent {
     data object Ready : RecognitionEvent
@@ -37,14 +43,20 @@ sealed interface RecognitionEvent {
 
     data class Result(val alternatives: List<String>) : RecognitionEvent
 
-    /** @property languageUnavailable the recognizer has no Lithuanian model: switch to self-check. */
-    data class Error(val code: Int, val languageUnavailable: Boolean) : RecognitionEvent
+    /** @property languageUnavailable the recognizer has no Lithuanian model: fall back to the next mode. */
+    data class Error(
+        val code: Int,
+        val languageUnavailable: Boolean,
+        val networkError: Boolean = false,
+        val noSpeech: Boolean = false,
+    ) : RecognitionEvent
 }
 
 /**
- * Lithuanian recognition strictly on the device: the voice never leaves the phone. API 31+ only
- * ([SpeechRecognizer.createOnDeviceSpeechRecognizer]); on API 33+ we also check that lt-LT is installed. Older
- * devices and devices without the language use [SpeakingMode.SELF_CHECK].
+ * Lithuanian speech recognition with graceful fallback:
+ * 1. On-device recognition (API 31+, plus installed `lt-LT` check on API 33+).
+ * 2. System [SpeechRecognizer] (works online on API 26+ when Speech Services are available).
+ * 3. [SpeakingMode.SELF_CHECK] when no recognizer is available.
  */
 @Singleton
 class SpeechRecognition
@@ -58,43 +70,45 @@ class SpeechRecognition
             cachedMode?.let { return it }
             val mode =
                 when {
-                    Build.VERSION.SDK_INT < Build.VERSION_CODES.S -> {
-                        SpeakingMode.SELF_CHECK
-                    }
-
-                    !SpeechRecognizer.isOnDeviceRecognitionAvailable(context) -> {
-                        SpeakingMode.SELF_CHECK
-                    }
-
-                    Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
-                        withTimeoutOrNull(SUPPORT_CHECK_TIMEOUT_MS) { hasLithuanianModel() } != true -> {
-                        SpeakingMode.SELF_CHECK
-                    }
-
-                    else -> {
-                        SpeakingMode.ON_DEVICE_RECOGNITION
-                    }
+                    hasOnDeviceLithuanian() -> SpeakingMode.ON_DEVICE_RECOGNITION
+                    SpeechRecognizer.isRecognitionAvailable(context) -> SpeakingMode.SYSTEM_RECOGNITION
+                    else -> SpeakingMode.SELF_CHECK
                 }
             cachedMode = mode
             return mode
         }
 
-        /** Remembers that recognition failed for lack of a language model, so the next exercises self-check. */
-        fun markUnavailable() {
-            cachedMode = SpeakingMode.SELF_CHECK
+        /** Moves to the next available mode after a language-unavailable error. */
+        fun fallbackMode(): SpeakingMode {
+            val next =
+                if (cachedMode == SpeakingMode.ON_DEVICE_RECOGNITION &&
+                    SpeechRecognizer.isRecognitionAvailable(context)
+                ) {
+                    SpeakingMode.SYSTEM_RECOGNITION
+                } else {
+                    SpeakingMode.SELF_CHECK
+                }
+            cachedMode = next
+            return next
         }
 
         /** One recognition attempt; collect it on the main thread. Cancelling the collection stops listening. */
-        @RequiresApi(Build.VERSION_CODES.S)
-        fun listen(): Flow<RecognitionEvent> =
+        fun listen(mode: SpeakingMode): Flow<RecognitionEvent> =
             callbackFlow {
+                val useOnDevice =
+                    mode == SpeakingMode.ON_DEVICE_RECOGNITION && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
                 val recognizer =
-                    runCatching { SpeechRecognizer.createOnDeviceSpeechRecognizer(context) }
-                        .getOrElse {
-                            trySend(RecognitionEvent.Error(SpeechRecognizer.ERROR_CLIENT, languageUnavailable = true))
-                            close()
-                            return@callbackFlow
+                    runCatching {
+                        if (useOnDevice) {
+                            SpeechRecognizer.createOnDeviceSpeechRecognizer(context)
+                        } else {
+                            SpeechRecognizer.createSpeechRecognizer(context)
                         }
+                    }.getOrElse {
+                        trySend(RecognitionEvent.Error(SpeechRecognizer.ERROR_CLIENT, languageUnavailable = true))
+                        close()
+                        return@callbackFlow
+                    }
                 recognizer.setRecognitionListener(
                     object : RecognitionListener {
                         override fun onReadyForSpeech(params: Bundle?) {
@@ -112,9 +126,25 @@ class SpeechRecognition
 
                         override fun onError(error: Int) {
                             val missing =
-                                error == SpeechRecognizer.ERROR_LANGUAGE_NOT_SUPPORTED ||
-                                    error == SpeechRecognizer.ERROR_LANGUAGE_UNAVAILABLE
-                            trySend(RecognitionEvent.Error(error, missing))
+                                Build.VERSION.SDK_INT >= Build.VERSION_CODES.S &&
+                                    (
+                                        error == SpeechRecognizer.ERROR_LANGUAGE_NOT_SUPPORTED ||
+                                            error == SpeechRecognizer.ERROR_LANGUAGE_UNAVAILABLE
+                                    )
+                            val networkError =
+                                error == SpeechRecognizer.ERROR_NETWORK ||
+                                    error == SpeechRecognizer.ERROR_NETWORK_TIMEOUT
+                            val noSpeech =
+                                error == SpeechRecognizer.ERROR_NO_MATCH ||
+                                    error == SpeechRecognizer.ERROR_SPEECH_TIMEOUT
+                            trySend(
+                                RecognitionEvent.Error(
+                                    code = error,
+                                    languageUnavailable = missing,
+                                    networkError = networkError,
+                                    noSpeech = noSpeech,
+                                ),
+                            )
                             close()
                         }
 
@@ -132,7 +162,7 @@ class SpeechRecognition
                         ) = Unit
                     },
                 )
-                runCatching { recognizer.startListening(recognizerIntent()) }
+                runCatching { recognizer.startListening(recognizerIntent(preferOffline = useOnDevice)) }
                     .onFailure {
                         trySend(RecognitionEvent.Error(SpeechRecognizer.ERROR_CLIENT, languageUnavailable = true))
                         close()
@@ -142,6 +172,16 @@ class SpeechRecognition
                     runCatching { recognizer.destroy() }
                 }
             }
+
+        private suspend fun hasOnDeviceLithuanian(): Boolean {
+            if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S) return false
+            if (!SpeechRecognizer.isOnDeviceRecognitionAvailable(context)) return false
+            return if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                withTimeoutOrNull(SUPPORT_CHECK_TIMEOUT_MS) { hasLithuanianModel() } == true
+            } else {
+                true
+            }
+        }
 
         @RequiresApi(Build.VERSION_CODES.TIRAMISU)
         private suspend fun hasLithuanianModel(): Boolean =
@@ -159,7 +199,7 @@ class SpeechRecognition
                 val direct = Executor { it.run() }
                 runCatching {
                     recognizer.checkRecognitionSupport(
-                        recognizerIntent(),
+                        recognizerIntent(preferOffline = true),
                         direct,
                         object : RecognitionSupportCallback {
                             override fun onSupportResult(recognitionSupport: RecognitionSupport) {
@@ -177,11 +217,12 @@ class SpeechRecognition
                 cont.invokeOnCancellation { runCatching { recognizer.destroy() } }
             }
 
-        private fun recognizerIntent(): Intent =
+        private fun recognizerIntent(preferOffline: Boolean): Intent =
             Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH)
                 .putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
                 .putExtra(RecognizerIntent.EXTRA_LANGUAGE, LANGUAGE_TAG)
-                .putExtra(RecognizerIntent.EXTRA_PREFER_OFFLINE, true)
+                .putExtra(RecognizerIntent.EXTRA_LANGUAGE_PREFERENCE, LANGUAGE_TAG)
+                .putExtra(RecognizerIntent.EXTRA_PREFER_OFFLINE, preferOffline)
                 .putExtra(RecognizerIntent.EXTRA_PARTIAL_RESULTS, true)
                 .putExtra(RecognizerIntent.EXTRA_MAX_RESULTS, MAX_RESULTS)
 
@@ -194,7 +235,7 @@ class SpeechRecognition
             const val LANGUAGE_TAG = "lt-LT"
             const val MAX_RESULTS = 5
 
-            /** Some recognizers never answer the support check; then we self-check instead of waiting. */
+            /** Some recognizers never answer the support check; then we fall back instead of waiting. */
             const val SUPPORT_CHECK_TIMEOUT_MS = 2_000L
         }
     }

@@ -107,6 +107,20 @@ data class ShadowingExercise(
     override val grammarTag: String? = null,
 ) : Exercise
 
+/** One vocabulary item introduced before a lesson's exercises. */
+data class LessonVocab(
+    val id: String,
+    val lt: String,
+    val ltStress: String? = null,
+    val ru: String,
+    val pos: String? = null,
+    val gender: String? = null,
+    val forms: Map<String, String> = emptyMap(),
+    val exampleLt: String? = null,
+    val exampleRu: String? = null,
+    val exampleHighlight: List<String> = emptyList(),
+)
+
 /** Everything the lesson screen needs to run one lesson. */
 data class LessonContent(
     val id: String,
@@ -116,4 +130,7 @@ data class LessonContent(
     val exercises: List<Exercise>,
     /** Plain Lithuanian form → form with stress marks, for the "show stress" setting. */
     val stressMarks: Map<String, String> = emptyMap(),
+    val order: Int = 1,
+    val newVocab: List<LessonVocab> = emptyList(),
+    val cheatSheet: CheatSheet? = null,
 )

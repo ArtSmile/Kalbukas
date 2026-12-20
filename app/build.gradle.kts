@@ -26,12 +26,12 @@ android {
             providers
                 .gradleProperty("kalbukas.versionCode")
                 .map(String::toInt)
-                .orElse(906)
+                .orElse(10000)
                 .get()
         versionName =
             providers
                 .gradleProperty("kalbukas.versionName")
-                .orElse("0.9.6")
+                .orElse("1.0.0")
                 .get()
         buildConfigField("String", "UPDATE_REPO", "\"ArtSmile/Kalbukas\"")
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"

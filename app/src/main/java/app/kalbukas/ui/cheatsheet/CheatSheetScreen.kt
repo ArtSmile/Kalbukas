@@ -3,7 +3,6 @@ package app.kalbukas.ui.cheatsheet
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
-import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -14,7 +13,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.rememberScrollState
@@ -23,7 +21,6 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -39,12 +36,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.SpanStyle
-import androidx.compose.ui.text.buildAnnotatedString
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
@@ -55,9 +47,7 @@ import app.kalbukas.domain.model.CheatSheetBlock
 import app.kalbukas.domain.model.CheatSheetPage
 import app.kalbukas.domain.model.GrammaticalCase
 import app.kalbukas.domain.model.ThemeMode
-import app.kalbukas.ui.components.AudioButton
-import app.kalbukas.ui.components.CaseTagPill
-import app.kalbukas.ui.components.KalbukasCard
+import app.kalbukas.ui.components.CheatSheetPageBody
 import app.kalbukas.ui.components.PlaceholderContent
 import app.kalbukas.ui.components.rememberKalbukasHaptics
 import app.kalbukas.ui.theme.KalbukasMotion
@@ -189,135 +179,17 @@ private fun PageContent(
     speakingText: String?,
     onSpeak: (String) -> Unit,
 ) {
-    Column(
-        Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 20.dp, vertical = 8.dp),
-        verticalArrangement = Arrangement.spacedBy(16.dp),
-    ) {
-        Text(page.title, style = MaterialTheme.typography.headlineSmall, modifier = Modifier.semantics { heading() })
-        page.blocks.forEach { block ->
-            when (block) {
-                is CheatSheetBlock.Text -> Text(block.ru, style = MaterialTheme.typography.bodyLarge)
-                is CheatSheetBlock.Tip -> TipCard(block.ru)
-                is CheatSheetBlock.Example -> ExampleRow(block, speakingText == block.lt) { onSpeak(block.lt) }
-                is CheatSheetBlock.Table -> TableBlock(block)
-            }
-        }
-    }
+    CheatSheetPageBody(
+        page = page,
+        speakingText = speakingText,
+        onSpeak = onSpeak,
+        modifier =
+            Modifier
+                .fillMaxSize()
+                .verticalScroll(rememberScrollState())
+                .padding(horizontal = 20.dp, vertical = 8.dp),
+    )
 }
-
-@Composable
-private fun TipCard(text: String) {
-    val scheme = MaterialTheme.colorScheme
-    KalbukasCard(
-        modifier = Modifier.fillMaxWidth(),
-        containerColor = scheme.secondaryContainer,
-        contentColor = scheme.onSecondaryContainer,
-    ) {
-        Column(Modifier.padding(16.dp)) {
-            Text(
-                stringResource(R.string.cheat_sheet_tip),
-                style = MaterialTheme.typography.labelLarge,
-                color = scheme.onSecondaryContainer,
-            )
-            Text(
-                text,
-                style = MaterialTheme.typography.bodyMedium,
-                color = scheme.onSecondaryContainer,
-            )
-        }
-    }
-}
-
-@Composable
-private fun ExampleRow(
-    example: CheatSheetBlock.Example,
-    playing: Boolean,
-    onPlay: () -> Unit,
-) {
-    val accent = MaterialTheme.colorScheme.primary
-    val text =
-        buildAnnotatedString {
-            var rest = example.lt
-            // Bold every highlighted fragment, in order of appearance.
-            while (rest.isNotEmpty()) {
-                val hit =
-                    example.highlight
-                        .mapNotNull { h -> rest.indexOf(h).takeIf { it >= 0 }?.let { it to h } }
-                        .minByOrNull { it.first }
-                if (hit == null) {
-                    append(rest)
-                    break
-                }
-                append(rest.substring(0, hit.first))
-                withStyle(SpanStyle(color = accent, fontWeight = FontWeight.Bold)) { append(hit.second) }
-                rest = rest.substring(hit.first + hit.second.length)
-            }
-        }
-    Row(
-        modifier = Modifier.fillMaxWidth(),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(12.dp),
-    ) {
-        AudioButton(onClick = onPlay, playing = playing, size = 48.dp)
-        Column(Modifier.weight(1f)) {
-            Text(text, style = MaterialTheme.typography.titleLarge)
-            Text(
-                example.ru,
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-        }
-    }
-}
-
-@Composable
-private fun TableBlock(table: CheatSheetBlock.Table) {
-    val case = table.case
-    val scheme = MaterialTheme.colorScheme
-    KalbukasCard(modifier = Modifier.fillMaxWidth()) {
-        Column(Modifier.horizontalScroll(rememberScrollState()).padding(14.dp)) {
-            if (case != null) {
-                CaseTagPill(
-                    case = case,
-                    label = case.displayName(),
-                    modifier = Modifier.padding(bottom = 8.dp),
-                )
-            }
-            TableRow(table.header, header = true)
-            HorizontalDivider(color = scheme.outlineVariant)
-            table.rows.forEach { TableRow(it, header = false) }
-        }
-    }
-}
-
-@Composable
-private fun TableRow(
-    cells: List<String>,
-    header: Boolean,
-) {
-    Row(Modifier.padding(vertical = 6.dp)) {
-        cells.forEach { cell ->
-            Text(
-                cell,
-                style = if (header) MaterialTheme.typography.labelLarge else MaterialTheme.typography.bodyMedium,
-                fontWeight = if (header) FontWeight.Bold else FontWeight.Normal,
-                modifier = Modifier.widthIn(min = 96.dp, max = 180.dp).padding(end = 12.dp),
-            )
-        }
-    }
-}
-
-/** The case name is always printed next to its color (SPEC.md §6.4). */
-private fun GrammaticalCase.displayName(): String =
-    when (this) {
-        GrammaticalCase.NOMINATIVE -> "Vardininkas"
-        GrammaticalCase.GENITIVE -> "Kilmininkas"
-        GrammaticalCase.DATIVE -> "Naudininkas"
-        GrammaticalCase.ACCUSATIVE -> "Galininkas"
-        GrammaticalCase.INSTRUMENTAL -> "Įnagininkas"
-        GrammaticalCase.LOCATIVE -> "Vietininkas"
-        GrammaticalCase.VOCATIVE -> "Šauksmininkas"
-    }
 
 private val previewState =
     CheatSheetUiState(

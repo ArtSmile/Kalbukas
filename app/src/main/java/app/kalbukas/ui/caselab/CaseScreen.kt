@@ -44,12 +44,9 @@ import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.Hyphens
-import androidx.compose.ui.text.style.LineBreak
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
@@ -62,6 +59,7 @@ import app.kalbukas.domain.model.GrammaticalCase
 import app.kalbukas.domain.model.ThemeMode
 import app.kalbukas.domain.repository.CaseLabRepository
 import app.kalbukas.ui.components.KalbukasCard
+import app.kalbukas.ui.components.KalbukasTable
 import app.kalbukas.ui.components.PlaceholderContent
 import app.kalbukas.ui.components.SectionHeading
 import app.kalbukas.ui.components.TintedPill
@@ -299,57 +297,26 @@ private fun EndingsTable(
     endings: List<CaseEnding>,
     color: Color,
 ) {
-    val scheme = MaterialTheme.colorScheme
-    KalbukasCard(modifier = Modifier.fillMaxWidth()) {
-        Column(Modifier.fillMaxWidth()) {
-            Box(Modifier.fillMaxWidth().background(color.copy(alpha = 0.12f))) {
-                EndingHeaderRow()
-            }
-            endings.forEachIndexed { index, ending ->
-                HorizontalDivider(color = scheme.outlineVariant.copy(alpha = 0.6f))
-                val rowBg = if (index % 2 == 1) scheme.surfaceContainerLow else scheme.surface
-                Box(Modifier.fillMaxWidth().background(rowBg)) {
-                    EndingDataRow(ending, color)
-                }
-            }
-        }
-    }
-}
-
-@Composable
-private fun EndingHeaderRow() {
-    val style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.SemiBold)
-    Row(
-        modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 10.dp),
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
-    ) {
-        Text(stringResource(R.string.case_column_paradigm), style = style, modifier = Modifier.weight(1.15f))
-        Text(stringResource(R.string.case_column_singular), style = style, modifier = Modifier.weight(1f))
-        Text(stringResource(R.string.case_column_plural), style = style, modifier = Modifier.weight(1f))
-    }
-}
-
-@Composable
-private fun EndingDataRow(
-    ending: CaseEnding,
-    color: Color,
-) {
-    val cellStyle =
-        MaterialTheme.typography.bodySmall.copy(
-            fontSize = 13.sp,
-            lineHeight = 18.sp,
-            hyphens = Hyphens.Auto,
-            lineBreak = LineBreak.Heading,
+    val headers =
+        listOf(
+            stringResource(R.string.case_column_paradigm),
+            stringResource(R.string.case_column_singular),
+            stringResource(R.string.case_column_plural),
         )
-    Row(
-        modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 10.dp),
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
-        verticalAlignment = Alignment.Top,
-    ) {
-        Text(ending.paradigm, style = cellStyle, modifier = Modifier.weight(1.15f))
-        Text(formatEnding(ending.singular, color), style = cellStyle, modifier = Modifier.weight(1f))
-        Text(formatEnding(ending.plural, color), style = cellStyle, modifier = Modifier.weight(1f))
-    }
+    val rows =
+        endings.map { ending ->
+            listOf(
+                AnnotatedString(ending.paradigm),
+                formatEnding(ending.singular, color),
+                formatEnding(ending.plural, color),
+            )
+        }
+    KalbukasTable(
+        headers = headers,
+        rows = rows,
+        accentColor = color,
+        columnWeights = listOf(1.15f, 1f, 1f),
+    )
 }
 
 /** Highlights the ending prefix (before " (") in the case color so suffix patterns stand out immediately. */

@@ -155,6 +155,60 @@ class LessonViewModelTest {
         }
 
     @Test
+    fun `first-time lesson opens in THEORY and navigates THEORY - VOCAB - PRACTICE and back`() =
+        runBlocking<Unit> {
+            val vm = viewModel("u01.l01")
+            awaitState(vm) { !it.loading }
+
+            val initial = vm.state.value
+            assertThat(initial.stage).isEqualTo(LessonStage.THEORY)
+            assertThat(initial.cheatSheet).isNotNull()
+            assertThat(initial.cheatSheet!!.pages).isNotEmpty()
+            assertThat(initial.newVocab).isNotEmpty()
+            assertThat(initial.exerciseCount).isGreaterThan(0)
+
+            vm.nextPrepStep()
+            assertThat(vm.state.value.stage).isEqualTo(LessonStage.VOCAB)
+
+            vm.previousPrepStep()
+            assertThat(vm.state.value.stage).isEqualTo(LessonStage.THEORY)
+
+            vm.nextPrepStep()
+            vm.nextPrepStep()
+            assertThat(vm.state.value.stage).isEqualTo(LessonStage.PRACTICE)
+        }
+
+    @Test
+    fun `startPractice skips directly from THEORY to PRACTICE`() =
+        runBlocking<Unit> {
+            val vm = viewModel("u01.l01")
+            awaitState(vm) { !it.loading }
+            assertThat(vm.state.value.stage).isEqualTo(LessonStage.THEORY)
+
+            vm.startPractice()
+            assertThat(vm.state.value.stage).isEqualTo(LessonStage.PRACTICE)
+        }
+
+    @Test
+    fun `completed lesson opens directly in PRACTICE while keeping reference data loaded`() =
+        runBlocking<Unit> {
+            val vm1 = viewModel("u01.l01")
+            awaitState(vm1) { !it.loading }
+            vm1.startPractice()
+            while (vm1.state.value.finished == null) {
+                answerRight(vm1, vm1.state.value.current!!)
+                vm1.continueNext()
+            }
+            awaitDb { db.lessonProgressDao().get("u01.l01") != null }
+
+            val vm2 = viewModel("u01.l01")
+            awaitState(vm2) { !it.loading }
+            assertThat(vm2.state.value.stage).isEqualTo(LessonStage.PRACTICE)
+            assertThat(vm2.state.value.cheatSheet).isNotNull()
+            assertThat(vm2.state.value.newVocab).isNotEmpty()
+        }
+
+    @Test
     fun `a case drill session uses the case drills, gives drill XP and logs drill mistakes`() =
         runBlocking<Unit> {
             val vm = viewModel(lessonId = null, caseCode = "LOC")

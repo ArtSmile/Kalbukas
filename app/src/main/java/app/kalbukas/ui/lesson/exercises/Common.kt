@@ -23,6 +23,7 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import app.kalbukas.R
+import app.kalbukas.domain.engine.answer.SpeechMatchResult
 import app.kalbukas.domain.engine.lesson.Grade
 import app.kalbukas.platform.speech.RecognitionEvent
 import app.kalbukas.ui.components.AudioButton
@@ -37,7 +38,7 @@ class ExerciseActions(
     val submitDialogue: (Int) -> Unit,
     val submitMatch: (Set<Int>) -> Unit,
     val submitSpeaking: (Boolean) -> Unit,
-    val matchesSpeech: (List<String>) -> Boolean,
+    val evaluateSpeech: (expectedDisplay: String, alternatives: List<String>) -> SpeechMatchResult,
     val listen: () -> Flow<RecognitionEvent>,
     val onRecognitionUnavailable: () -> Unit,
     val startRecording: () -> Boolean,
@@ -54,7 +55,7 @@ class ExerciseActions(
                 submitDialogue = {},
                 submitMatch = {},
                 submitSpeaking = {},
-                matchesSpeech = { false },
+                evaluateSpeech = { _, _ -> SpeechMatchResult(false, "", emptyList(), 0, 0) },
                 listen = { kotlinx.coroutines.flow.emptyFlow() },
                 onRecognitionUnavailable = {},
                 startRecording = { false },

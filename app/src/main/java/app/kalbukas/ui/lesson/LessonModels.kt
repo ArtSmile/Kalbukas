@@ -5,9 +5,14 @@ import app.kalbukas.domain.engine.answer.VerdictKind
 import app.kalbukas.domain.engine.lesson.Grade
 import app.kalbukas.domain.engine.lesson.SessionMode
 import app.kalbukas.domain.engine.lesson.SessionSummary
+import app.kalbukas.domain.model.CheatSheet
 import app.kalbukas.domain.model.DailyQuest
 import app.kalbukas.domain.model.Exercise
+import app.kalbukas.domain.model.LessonVocab
 import app.kalbukas.platform.speech.SpeakingMode
+
+/** Step inside a lesson session: prep theory → prep vocabulary → exercises. */
+enum class LessonStage { THEORY, VOCAB, PRACTICE }
 
 /**
  * The exercise on screen with its seeded shuffles already applied, so tiles and options keep their order across
@@ -64,6 +69,11 @@ data class LessonUiState(
     val outOfHeartsMinutes: Long? = null,
     val prefs: LessonPrefs = LessonPrefs(),
     val speakingMode: SpeakingMode? = null,
+    val stage: LessonStage = LessonStage.PRACTICE,
+    val cheatSheet: CheatSheet? = null,
+    val initialTheoryPage: Int = 0,
+    val newVocab: List<LessonVocab> = emptyList(),
+    val exerciseCount: Int = 0,
 )
 
 data class LessonPrefs(

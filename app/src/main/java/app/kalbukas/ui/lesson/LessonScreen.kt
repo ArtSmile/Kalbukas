@@ -120,16 +120,8 @@ fun LessonRoute(
                 submitDialogue = viewModel::submitDialogue,
                 submitMatch = viewModel::submitMatch,
                 submitSpeaking = viewModel::submitSpeaking,
-                matchesSpeech = { alternatives ->
-                    val exercise =
-                        viewModel.state.value.current
-                            ?.exercise as? ShadowingExercise
-                    exercise != null && viewModel.matchesSpeech(exercise, alternatives)
-                },
-                listen = {
-                    @Suppress("NewApi") // the speaking panel only offers recognition on API 31+
-                    viewModel.listen()
-                },
+                evaluateSpeech = viewModel::evaluateSpeech,
+                listen = viewModel::listen,
                 onRecognitionUnavailable = viewModel::onRecognitionUnavailable,
                 startRecording = viewModel::startRecording,
                 stopRecording = viewModel::stopRecording,
@@ -145,6 +137,10 @@ fun LessonRoute(
             viewModel.stopAudio()
             onClose()
         },
+        onNextPrep = viewModel::nextPrepStep,
+        onPreviousPrep = viewModel::previousPrepStep,
+        onStartPractice = viewModel::startPractice,
+        onStopAudio = viewModel::stopAudio,
     )
 }
 
@@ -156,10 +152,28 @@ fun LessonScreen(
     onContinue: () -> Unit,
     onClose: () -> Unit,
     modifier: Modifier = Modifier,
+    onNextPrep: () -> Unit = {},
+    onPreviousPrep: () -> Unit = {},
+    onStartPractice: () -> Unit = {},
+    onStopAudio: () -> Unit = {},
 ) {
     var confirmExit by rememberSaveable { mutableStateOf(false) }
     val inProgress = state.current != null && state.finished == null && state.outOfHeartsMinutes == null
-    BackHandler(enabled = inProgress) { confirmExit = true }
+    BackHandler(enabled = inProgress) {
+        when (state.stage) {
+            LessonStage.THEORY -> {
+                onClose()
+            }
+
+            LessonStage.VOCAB -> {
+                if (state.cheatSheet?.pages?.isNotEmpty() == true) onPreviousPrep() else onClose()
+            }
+
+            LessonStage.PRACTICE -> {
+                confirmExit = true
+            }
+        }
+    }
 
     Surface(modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
         when {
@@ -194,8 +208,27 @@ fun LessonScreen(
                 OutOfHeartsScreen(state.outOfHeartsMinutes, onClose)
             }
 
+            state.current != null && state.stage != LessonStage.PRACTICE -> {
+                LessonPrepScreen(
+                    state = state,
+                    speakingText = speakingText,
+                    onSpeak = actions.speak,
+                    onNextStep = onNextPrep,
+                    onPreviousStep = onPreviousPrep,
+                    onSkipToPractice = onStartPractice,
+                    onClose = onClose,
+                )
+            }
+
             state.current != null -> {
-                ActiveLesson(state, speakingText, actions, onContinue, onClose = { confirmExit = true })
+                ActiveLesson(
+                    state,
+                    speakingText,
+                    actions,
+                    onContinue,
+                    onClose = { confirmExit = true },
+                    onStopAudio = onStopAudio,
+                )
             }
         }
     }
@@ -225,9 +258,12 @@ private fun ActiveLesson(
     actions: ExerciseActions,
     onContinue: () -> Unit,
     onClose: () -> Unit,
+    onStopAudio: () -> Unit,
 ) {
     val current = state.current ?: return
     val haptics = rememberKalbukasHaptics()
+    var showReference by rememberSaveable { mutableStateOf(false) }
+    val hasReference = state.cheatSheet?.pages?.isNotEmpty() == true || state.newVocab.isNotEmpty()
     LaunchedEffect(state.feedback) {
         when (state.feedback?.grade) {
             Grade.CORRECT -> haptics.confirm()
@@ -248,7 +284,15 @@ private fun ActiveLesson(
     }
 
     Column(Modifier.fillMaxSize().imePadding()) {
-        LessonTopBar(state, onClose)
+        LessonTopBar(
+            state = state,
+            showReferenceButton = hasReference,
+            onOpenReference = {
+                haptics.tap()
+                showReference = true
+            },
+            onClose = onClose,
+        )
         Box(Modifier.weight(1f)) {
             AnimatedContent(
                 targetState = current,
@@ -300,6 +344,17 @@ private fun ActiveLesson(
                 modifier = Modifier.align(Alignment.BottomCenter),
             )
         }
+    }
+    if (showReference) {
+        LessonReferenceSheet(
+            state = state,
+            speakingText = speakingText,
+            onSpeak = { text -> actions.speak(text, false) },
+            onDismiss = {
+                onStopAudio()
+                showReference = false
+            },
+        )
     }
 }
 
@@ -395,11 +450,13 @@ private fun ExerciseContent(
 @Composable
 private fun LessonTopBar(
     state: LessonUiState,
+    showReferenceButton: Boolean,
+    onOpenReference: () -> Unit,
     onClose: () -> Unit,
 ) {
     val haptics = rememberKalbukasHaptics()
     Row(
-        Modifier.fillMaxWidth().padding(start = 8.dp, end = 16.dp, top = 8.dp, bottom = 6.dp),
+        Modifier.fillMaxWidth().padding(start = 8.dp, end = 12.dp, top = 8.dp, bottom = 6.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
@@ -418,6 +475,15 @@ private fun LessonTopBar(
         ComboBadge(combo = state.combo)
         state.hearts?.let { hearts ->
             HeartsBadge(hearts = hearts)
+        }
+        if (showReferenceButton) {
+            IconButton(onClick = onOpenReference) {
+                Icon(
+                    painterResource(R.drawable.ic_tab_learn),
+                    contentDescription = stringResource(R.string.lesson_ref_open),
+                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
         }
     }
 }

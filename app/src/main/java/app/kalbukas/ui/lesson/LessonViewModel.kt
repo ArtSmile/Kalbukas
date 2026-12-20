@@ -1,12 +1,12 @@
 package app.kalbukas.ui.lesson
 
-import android.os.Build
-import androidx.annotation.RequiresApi
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import app.kalbukas.domain.engine.answer.AnswerChecker
 import app.kalbukas.domain.engine.answer.AnswerVerdict
+import app.kalbukas.domain.engine.answer.SpeechMatchResult
+import app.kalbukas.domain.engine.answer.SpeechMatcher
 import app.kalbukas.domain.engine.lesson.Grade
 import app.kalbukas.domain.engine.lesson.HeartsPolicy
 import app.kalbukas.domain.engine.lesson.HeartsState
@@ -17,11 +17,13 @@ import app.kalbukas.domain.engine.lesson.SessionMode
 import app.kalbukas.domain.engine.lesson.SessionState
 import app.kalbukas.domain.engine.random.SplitMix64
 import app.kalbukas.domain.model.AnswerStrictness
+import app.kalbukas.domain.model.CheatSheet
 import app.kalbukas.domain.model.ClozeExercise
 import app.kalbukas.domain.model.DialogueChoiceExercise
 import app.kalbukas.domain.model.Direction
 import app.kalbukas.domain.model.Exercise
 import app.kalbukas.domain.model.GrammaticalCase
+import app.kalbukas.domain.model.LessonVocab
 import app.kalbukas.domain.model.ListenExercise
 import app.kalbukas.domain.model.ListenMode
 import app.kalbukas.domain.model.LocalCalendar
@@ -31,6 +33,7 @@ import app.kalbukas.domain.model.ShadowingExercise
 import app.kalbukas.domain.model.TranslateExercise
 import app.kalbukas.domain.model.UserSettings
 import app.kalbukas.domain.model.WordBankExercise
+import app.kalbukas.domain.model.selectRelevantCheatSheetPage
 import app.kalbukas.domain.model.toExercise
 import app.kalbukas.domain.repository.CaseLabRepository
 import app.kalbukas.domain.repository.GamificationRepository
@@ -109,6 +112,10 @@ class LessonViewModel
             settings = settingsRepository.settings.first()
             val title: String
             val stress: Map<String, String>
+            var cheatSheet: CheatSheet? = null
+            var initialTheoryPage = 0
+            var newVocab: List<LessonVocab> = emptyList()
+            var initialStage = LessonStage.PRACTICE
             if (lessonId != null) {
                 val lesson = lessons.getLesson(lessonId)
                 if (lesson == null || lesson.exercises.isEmpty()) {
@@ -118,6 +125,17 @@ class LessonViewModel
                 exercises = lesson.exercises
                 title = lesson.titleRu
                 stress = lesson.stressMarks
+                cheatSheet = lesson.cheatSheet
+                newVocab = lesson.newVocab
+                initialTheoryPage =
+                    cheatSheet?.let { selectRelevantCheatSheetPage(lesson.order, lesson.exercises, it) } ?: 0
+                val alreadyCompleted = (progress.observeLessonProgress().first()[lessonId]?.completions ?: 0) > 0
+                initialStage =
+                    when {
+                        !alreadyCompleted && cheatSheet?.pages?.isNotEmpty() == true -> LessonStage.THEORY
+                        !alreadyCompleted && newVocab.isNotEmpty() -> LessonStage.VOCAB
+                        else -> LessonStage.PRACTICE
+                    }
             } else if (caseCode != null) {
                 val case = GrammaticalCase.fromCode(caseCode)
                 val drills = caseLab.drills(case)
@@ -162,7 +180,17 @@ class LessonViewModel
                     speed = settings.ttsSpeed,
                     slowSpeed = settings.slowSpeed,
                 )
-            mutableState.update { it.copy(title = title, prefs = prefs) }
+            mutableState.update {
+                it.copy(
+                    title = title,
+                    prefs = prefs,
+                    stage = initialStage,
+                    cheatSheet = cheatSheet,
+                    initialTheoryPage = initialTheoryPage,
+                    newVocab = newVocab,
+                    exerciseCount = exercises.size,
+                )
+            }
             // Detecting on-device recognition can take a moment; the lesson does not wait for it.
             viewModelScope.launch {
                 val speakingMode = recognition.mode()
@@ -196,6 +224,45 @@ class LessonViewModel
         }
 
         fun stopAudio() = speech.stop()
+
+        fun nextPrepStep() {
+            speech.stop()
+            mutableState.update { current ->
+                val next =
+                    when (current.stage) {
+                        LessonStage.THEORY -> {
+                            if (current.newVocab.isNotEmpty()) LessonStage.VOCAB else LessonStage.PRACTICE
+                        }
+
+                        LessonStage.VOCAB -> {
+                            LessonStage.PRACTICE
+                        }
+
+                        LessonStage.PRACTICE -> {
+                            LessonStage.PRACTICE
+                        }
+                    }
+                current.copy(stage = next)
+            }
+        }
+
+        fun previousPrepStep() {
+            speech.stop()
+            mutableState.update { current ->
+                val previous =
+                    if (current.stage == LessonStage.VOCAB && current.cheatSheet?.pages?.isNotEmpty() == true) {
+                        LessonStage.THEORY
+                    } else {
+                        current.stage
+                    }
+                current.copy(stage = previous)
+            }
+        }
+
+        fun startPractice() {
+            speech.stop()
+            mutableState.update { it.copy(stage = LessonStage.PRACTICE) }
+        }
 
         /** Typed answers: translate, listen (type) and cloze, typed or chosen. */
         fun submitText(answer: String) {
@@ -285,27 +352,22 @@ class LessonViewModel
             applyGrade(current, grade, Feedback(grade = grade), userAnswer = "", expected = "")
         }
 
-        /** Checks recognized speech against the phrase; tolerant like a typed translation. */
-        fun matchesSpeech(
-            exercise: ShadowingExercise,
+        /** Evaluates recognized speech word-by-word against the expected phrase. */
+        fun evaluateSpeech(
+            expectedDisplay: String,
             alternatives: List<String>,
-        ): Boolean =
-            alternatives.any {
-                AnswerChecker
-                    .check(it, listOf(exercise.lt), AnswerStrictness.SOFT, true)
-                    .accepted
-            }
+        ): SpeechMatchResult = SpeechMatcher.evaluate(expectedDisplay, alternatives)
 
         fun onRecognitionUnavailable() {
-            recognition.markUnavailable()
-            mutableState.update { it.copy(speakingMode = SpeakingMode.SELF_CHECK) }
+            val next = recognition.fallbackMode()
+            mutableState.update { it.copy(speakingMode = next) }
         }
 
-        /** One on-device recognition attempt (API 31+, only when [LessonUiState.speakingMode] allows it). */
-        @RequiresApi(Build.VERSION_CODES.S)
+        /** One recognition attempt using the active [LessonUiState.speakingMode]. */
         fun listen(): Flow<RecognitionEvent> {
             speech.stop()
-            return recognition.listen()
+            val mode = state.value.speakingMode ?: SpeakingMode.SYSTEM_RECOGNITION
+            return recognition.listen(mode)
         }
 
         fun startRecording(): Boolean {

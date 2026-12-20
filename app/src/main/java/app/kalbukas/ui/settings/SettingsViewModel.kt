@@ -2,8 +2,6 @@ package app.kalbukas.ui.settings
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import app.kalbukas.data.backup.BackupImportResult
-import app.kalbukas.data.backup.BackupManager
 import app.kalbukas.domain.model.UserSettings
 import app.kalbukas.domain.repository.SettingsRepository
 import app.kalbukas.domain.update.AppUpdateManager
@@ -21,7 +19,6 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
-import java.time.Clock
 import javax.inject.Inject
 
 data class SettingsUiState(
@@ -33,14 +30,6 @@ data class SettingsUiState(
 )
 
 sealed interface SettingsEffect {
-    data object ExportSuccess : SettingsEffect
-
-    data object ImportSuccess : SettingsEffect
-
-    data object ImportInvalid : SettingsEffect
-
-    data class BackupError(val message: String) : SettingsEffect
-
     data class UpdateInstallError(val message: String) : SettingsEffect
 }
 
@@ -51,9 +40,7 @@ class SettingsViewModel
         private val repository: SettingsRepository,
         private val speech: SpeechOutput,
         private val reminders: ReminderScheduler,
-        private val backupManager: BackupManager,
         private val appUpdateManager: AppUpdateManager,
-        private val clock: Clock,
     ) : ViewModel() {
         val state: StateFlow<SettingsUiState> =
             combine(
@@ -95,18 +82,6 @@ class SettingsViewModel
             speech.speak(text, if (slow) s.slowSpeed else s.ttsSpeed)
         }
 
-        fun suggestedBackupFileName(): String = BackupManager.suggestedFileName(clock.instant(), clock.zone)
-
-        suspend fun exportBackupJson(): String = backupManager.exportJson(clock.instant())
-
-        fun notifyExportSuccess() {
-            viewModelScope.launch { _effects.send(SettingsEffect.ExportSuccess) }
-        }
-
-        fun notifyBackupError(message: String) {
-            viewModelScope.launch { _effects.send(SettingsEffect.BackupError(message)) }
-        }
-
         fun checkForUpdates() {
             viewModelScope.launch { appUpdateManager.checkForUpdates(manual = true) }
         }
@@ -117,22 +92,6 @@ class SettingsViewModel
 
         fun notifyInstallError(message: String) {
             viewModelScope.launch { _effects.send(SettingsEffect.UpdateInstallError(message)) }
-        }
-
-        fun importBackupJson(raw: String) {
-            viewModelScope.launch {
-                when (val result = backupManager.importJson(raw)) {
-                    BackupImportResult.Success -> {
-                        val s = repository.settings.first()
-                        reminders.schedule(s.notificationsEnabled, s.reminderMinuteOfDay)
-                        _effects.send(SettingsEffect.ImportSuccess)
-                    }
-
-                    is BackupImportResult.Invalid -> {
-                        _effects.send(SettingsEffect.ImportInvalid)
-                    }
-                }
-            }
         }
 
         override fun onCleared() = speech.stop()

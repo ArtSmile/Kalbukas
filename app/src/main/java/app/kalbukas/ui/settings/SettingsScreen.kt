@@ -17,7 +17,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
@@ -34,14 +33,12 @@ import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -70,9 +67,6 @@ import app.kalbukas.ui.theme.KalbukasTheme
 import app.kalbukas.ui.update.formatMegabytes
 import app.kalbukas.ui.update.rememberApkInstallLauncher
 import app.kalbukas.ui.update.updateErrorMessage
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
 import java.io.File
 import java.util.Locale
 import kotlin.math.roundToInt
@@ -84,17 +78,11 @@ fun SettingsRoute(
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     val context = LocalContext.current
-    val scope = rememberCoroutineScope()
     val snackbar = remember { SnackbarHostState() }
     val haptics = rememberKalbukasHaptics()
     val sample = stringResource(R.string.voice_sample_text)
-    val msgExportOk = stringResource(R.string.settings_backup_export_ok)
-    val msgImportOk = stringResource(R.string.settings_backup_import_ok)
-    val msgInvalid = stringResource(R.string.settings_backup_invalid)
-    val msgErrorFmt = stringResource(R.string.settings_backup_error)
     val msgInstallErrFmt = stringResource(R.string.update_err_install)
 
-    var pendingImportJson by remember { mutableStateOf<String?>(null) }
     var autoInstallAfterDownload by remember { mutableStateOf(false) }
 
     val installLauncher = rememberApkInstallLauncher { viewModel.notifyInstallError(it) }
@@ -111,26 +99,6 @@ fun SettingsRoute(
     LaunchedEffect(viewModel) {
         viewModel.effects.collect { effect ->
             when (effect) {
-                SettingsEffect.ExportSuccess -> {
-                    haptics.confirm()
-                    snackbar.showSnackbar(msgExportOk)
-                }
-
-                SettingsEffect.ImportSuccess -> {
-                    haptics.confirm()
-                    snackbar.showSnackbar(msgImportOk)
-                }
-
-                SettingsEffect.ImportInvalid -> {
-                    haptics.reject()
-                    snackbar.showSnackbar(msgInvalid)
-                }
-
-                is SettingsEffect.BackupError -> {
-                    haptics.reject()
-                    snackbar.showSnackbar(String.format(Locale.ROOT, msgErrorFmt, effect.message))
-                }
-
                 is SettingsEffect.UpdateInstallError -> {
                     haptics.reject()
                     snackbar.showSnackbar(String.format(Locale.ROOT, msgInstallErrFmt, effect.message))
@@ -142,43 +110,6 @@ fun SettingsRoute(
     val notificationPermissionLauncher =
         rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
             viewModel.update { it.copy(notificationsEnabled = granted) }
-        }
-
-    val exportLauncher =
-        rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/json")) { uri ->
-            if (uri == null) return@rememberLauncherForActivityResult
-            scope.launch {
-                runCatching {
-                    val json = viewModel.exportBackupJson()
-                    withContext(Dispatchers.IO) {
-                        context.contentResolver.openOutputStream(uri)?.use { stream ->
-                            stream.write(json.toByteArray(Charsets.UTF_8))
-                        } ?: error("Cannot open output stream")
-                    }
-                }.onSuccess {
-                    viewModel.notifyExportSuccess()
-                }.onFailure {
-                    viewModel.notifyBackupError(it.message ?: "io")
-                }
-            }
-        }
-
-    val importLauncher =
-        rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
-            if (uri == null) return@rememberLauncherForActivityResult
-            scope.launch {
-                runCatching {
-                    withContext(Dispatchers.IO) {
-                        context.contentResolver.openInputStream(uri)?.use { stream ->
-                            stream.bufferedReader(Charsets.UTF_8).readText()
-                        } ?: error("Cannot open input stream")
-                    }
-                }.onSuccess { raw ->
-                    pendingImportJson = raw
-                }.onFailure {
-                    viewModel.notifyBackupError(it.message ?: "io")
-                }
-            }
         }
 
     SettingsScreen(
@@ -195,8 +126,6 @@ fun SettingsRoute(
                 viewModel.update { it.copy(notificationsEnabled = enabled) }
             }
         },
-        onExportBackup = { exportLauncher.launch(viewModel.suggestedBackupFileName()) },
-        onImportBackup = { importLauncher.launch(arrayOf("application/json", "text/plain")) },
         onCheckUpdates = viewModel::checkForUpdates,
         onDownloadUpdate = { release ->
             autoInstallAfterDownload = true
@@ -215,31 +144,9 @@ fun SettingsRoute(
         },
         onBack = onBack,
     )
-
-    if (pendingImportJson != null) {
-        AlertDialog(
-            onDismissRequest = { pendingImportJson = null },
-            title = { Text(stringResource(R.string.settings_backup_confirm_title)) },
-            text = { Text(stringResource(R.string.settings_backup_confirm_body)) },
-            confirmButton = {
-                TextButton(
-                    onClick = {
-                        val raw = pendingImportJson
-                        pendingImportJson = null
-                        if (raw != null) viewModel.importBackupJson(raw)
-                    },
-                ) { Text(stringResource(R.string.settings_backup_confirm_yes)) }
-            },
-            dismissButton = {
-                TextButton(onClick = { pendingImportJson = null }) {
-                    Text(stringResource(R.string.settings_backup_confirm_cancel))
-                }
-            },
-        )
-    }
 }
 
-/** Answer checking, stress marks, voice, reminders and SAF backup (SPEC.md §4, §7, §8). */
+/** Answer checking, stress marks, voice, reminders and OTA updates (SPEC.md §4, §7, §9). */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun SettingsScreen(
@@ -247,8 +154,6 @@ fun SettingsScreen(
     snackbarHostState: SnackbarHostState,
     onUpdate: ((UserSettings) -> UserSettings) -> Unit,
     onToggleNotifications: (Boolean) -> Unit,
-    onExportBackup: () -> Unit,
-    onImportBackup: () -> Unit,
     onCheckUpdates: () -> Unit,
     onDownloadUpdate: (ReleaseInfo) -> Unit,
     onInstallUpdate: (File) -> Unit,
@@ -375,31 +280,6 @@ fun SettingsScreen(
                 s.speakingEnabled,
             ) { v -> onUpdate { it.copy(speakingEnabled = v) } }
             VoiceCard(state, onInstallVoice)
-
-            Section(stringResource(R.string.settings_section_backup))
-            KalbukasCard(Modifier.fillMaxWidth()) {
-                Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                    Text(
-                        stringResource(R.string.settings_backup_body),
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                    Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                        FilledTonalButton(
-                            onClick = onExportBackup,
-                            modifier = Modifier.weight(1f).heightIn(min = 48.dp),
-                        ) {
-                            Text(stringResource(R.string.settings_backup_export), maxLines = 1)
-                        }
-                        OutlinedButton(
-                            onClick = onImportBackup,
-                            modifier = Modifier.weight(1f).heightIn(min = 48.dp),
-                        ) {
-                            Text(stringResource(R.string.settings_backup_import), maxLines = 1)
-                        }
-                    }
-                }
-            }
 
             Section(stringResource(R.string.settings_section_updates))
             SwitchRow(
@@ -659,8 +539,6 @@ private fun SettingsLightPreview() {
             {},
             {},
             {},
-            {},
-            {},
         )
     }
 }
@@ -676,8 +554,6 @@ private fun SettingsDarkPreview() {
                 currentVersion = "0.2.0",
             ),
             SnackbarHostState(),
-            {},
-            {},
             {},
             {},
             {},

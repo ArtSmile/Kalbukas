@@ -2,7 +2,6 @@ package app.kalbukas.data.db
 
 import androidx.room.Database
 import androidx.room.RoomDatabase
-import app.kalbukas.data.db.dao.BackupDao
 import app.kalbukas.data.db.dao.ContentDao
 import app.kalbukas.data.db.dao.FsrsDao
 import app.kalbukas.data.db.dao.GamificationDao
@@ -81,8 +80,6 @@ abstract class KalbukasDatabase : RoomDatabase() {
     abstract fun gamificationDao(): GamificationDao
 
     abstract fun storyProgressDao(): StoryProgressDao
-
-    abstract fun backupDao(): BackupDao
 
     companion object {
         const val NAME = "kalbukas.db"

@@ -136,8 +136,13 @@
     <string name="speaking_listening">Слушаю…</string>
     <string name="speaking_heard">Распознано: «%1$s»</string>
     <string name="speaking_not_matched">Похоже, не совсем. Попробуй ещё раз или продолжай.</string>
+    <string name="speaking_matched_words">Совпало %1$d из %2$d слов. Попробуй ещё раз или продолжай.</string>
+    <string name="speaking_no_match">Не удалось разобрать речь. Попробуй сказать чуть громче и чётче.</string>
+    <string name="speaking_network_error">Нет соединения для распознавания речи. Проверь интернет или проверь себя вручную.</string>
+    <string name="speaking_switch_self_check">Проверить себя вручную</string>
+    <string name="speaking_online_hint">Используется системное распознавание литовской речи</string>
     <string name="speaking_skip">Не могу сейчас говорить</string>
-    <string name="speaking_self_check_intro">Распознавание литовской речи на этом устройстве недоступно без интернета, поэтому проверим себя сами: послушай эталон, запиши себя и сравни.</string>
+    <string name="speaking_self_check_intro">Режим самопроверки: послушай эталон, запиши себя и сравни.</string>
     <string name="speaking_record">Записать себя</string>
     <string name="speaking_stop">Остановить</string>
     <string name="speaking_recording">Идёт запись…</string>
@@ -147,7 +152,7 @@
     <string name="speaking_rate_good">Похоже</string>
     <string name="speaking_rate_almost">Почти</string>
     <string name="speaking_rate_bad">Не похоже</string>
-    <string name="speaking_permission_rationale">Для упражнения на говорение нужен микрофон. Запись остаётся на телефоне и удаляется после урока.</string>
+    <string name="speaking_permission_rationale">Для упражнения на говорение нужен микрофон — для распознавания речи или записи для самопроверки.</string>
     <string name="speaking_permission_grant">Разрешить микрофон</string>
     <string name="speaking_permission_denied">Без микрофона это упражнение пропускаем — без штрафа.</string>
     <string name="speaking_mic_error">Не удалось включить микрофон.</string>
@@ -206,7 +211,7 @@
     <string name="settings_autoplay">Автовоспроизведение</string>
     <string name="settings_autoplay_body">Сразу озвучивать фразы в заданиях.</string>
     <string name="settings_speaking">Упражнения на говорение</string>
-    <string name="settings_speaking_body">Повтори фразу вслух. Распознавание — только на устройстве.</string>
+    <string name="settings_speaking_body">Повтори фразу вслух. Используется локальное или системное распознавание литовской речи.</string>
     <string name="settings_voice_test">Прослушать пример</string>
     <string name="settings_voice_title">Голос Ingutė</string>
     <plurals name="settings_voice_clips">
@@ -438,18 +443,6 @@
     <string name="settings_reminders_enabled">Ежедневное напоминание</string>
     <string name="settings_reminders_body">Только если нет активности или накопились карточки.</string>
     <string name="settings_reminder_time">Время: %1$s</string>
-    <string name="settings_section_backup">Резервная копия</string>
-    <string name="settings_backup_body">Весь прогресс сохраняется в один JSON-файл без интернета.</string>
-    <string name="settings_backup_export">Экспортировать JSON</string>
-    <string name="settings_backup_import">Импортировать JSON</string>
-    <string name="settings_backup_confirm_title">Восстановить резервную копию?</string>
-    <string name="settings_backup_confirm_body">Текущий прогресс, серия, монеты и настройки будут заменены данными из файла.</string>
-    <string name="settings_backup_confirm_yes">Восстановить</string>
-    <string name="settings_backup_confirm_cancel">Отмена</string>
-    <string name="settings_backup_export_ok">Резервная копия сохранена</string>
-    <string name="settings_backup_import_ok">Прогресс восстановлен</string>
-    <string name="settings_backup_error">Ошибка резервной копии: %1$s</string>
-    <string name="settings_backup_invalid">Файл повреждён или формат не поддерживается</string>
 
     <string name="onboarding_title">Sveiki! Это Kalbukas</string>
     <string name="onboarding_body">Учи литовский язык полностью офлайн: короткие уроки, умное повторение FSRS, 7 падежей и мини-истории.</string>
@@ -503,4 +496,65 @@
 
     <!-- Stub screens -->
     <string name="stub_title">Скоро</string>
+
+    <!-- Tables -->
+    <string name="table_scroll_hint_right">Листай таблицу вправо →</string>
+    <string name="table_scroll_hint_both">← Листай таблицу →</string>
+    <string name="table_scroll_hint_left">← В начало таблицы</string>
+
+    <!-- Lesson Prep Flow (Theory → New Words → Practice) & Reference Sheet -->
+    <string name="lesson_prep_skip">Пропустить</string>
+    <string name="lesson_prep_step_theory">Шаг %1$d из %2$d · Теория</string>
+    <string name="lesson_prep_step_vocab">Шаг %1$d из %2$d · Новые слова</string>
+    <string name="lesson_prep_theory_eyebrow">Разберём правило перед практикой</string>
+    <string name="lesson_prep_next_vocab">Далее: новые слова (%1$d)</string>
+    <string name="lesson_prep_start_practice">Начать упражнения (%1$d)</string>
+    <string name="lesson_prep_vocab_title">Новые слова</string>
+    <string name="lesson_prep_vocab_mode_cards">Карточки</string>
+    <string name="lesson_prep_vocab_mode_list">Список</string>
+    <string name="lesson_prep_vocab_prev">Назад</string>
+    <string name="lesson_prep_vocab_next">Дальше (%1$d / %2$d)</string>
+    <string name="lesson_prep_vocab_example">Пример</string>
+    <string name="lesson_ref_open">Теория и слова</string>
+    <string name="lesson_ref_tab_words">Слова (%1$d)</string>
+    <string name="lesson_ref_tab_theory">Теория</string>
+    <string name="vocab_pos_noun">сущ.</string>
+    <string name="vocab_pos_verb">глагол</string>
+    <string name="vocab_pos_adj">прил.</string>
+    <string name="vocab_pos_adv">нареч.</string>
+    <string name="vocab_pos_pron">мест.</string>
+    <string name="vocab_pos_num">числ.</string>
+    <string name="vocab_pos_prep">предлог</string>
+    <string name="vocab_pos_conj">союз</string>
+    <string name="vocab_pos_intj">межд.</string>
+    <string name="vocab_pos_part">част.</string>
+    <string name="vocab_gender_m">м. р.</string>
+    <string name="vocab_gender_f">ж. р.</string>
+    <string name="vocab_form_plural">мн.</string>
+    <string name="vocab_form_nom">Им.</string>
+    <string name="vocab_form_gen">Род.</string>
+    <string name="vocab_form_dat">Дат.</string>
+    <string name="vocab_form_acc">Вин.</string>
+    <string name="vocab_form_ins">Тв.</string>
+    <string name="vocab_form_loc">Мест.</string>
+    <string name="vocab_form_voc">Зв.</string>
+    <string name="vocab_form_inf">инф.</string>
+    <string name="vocab_form_pres1">я (наст.)</string>
+    <string name="vocab_form_pres2">ты (наст.)</string>
+    <string name="vocab_form_pres3">он/она</string>
+    <string name="vocab_form_pres1pl">мы (наст.)</string>
+    <string name="vocab_form_pres2pl">вы (наст.)</string>
+    <string name="vocab_form_neg_pres3">отриц.</string>
+    <string name="vocab_form_past1">я (прош.)</string>
+    <string name="vocab_form_past2pl">вы (прош.)</string>
+    <string name="vocab_form_past3">прош.</string>
+    <string name="vocab_form_past_freq1">раньше (я)</string>
+    <string name="vocab_form_fut1">я (буд.)</string>
+    <string name="vocab_form_fut1pl">мы (буд.)</string>
+    <string name="vocab_form_fut2pl">вы (буд.)</string>
+    <string name="vocab_form_fut3">буд.</string>
+    <string name="vocab_form_imp2">повел.</string>
+    <string name="vocab_form_imp2pl">повел. (вы)</string>
+    <string name="vocab_form_cond1">сосл. (я)</string>
+    <string name="vocab_form_cond2pl">сосл. (вы)</string>
 </resources>
