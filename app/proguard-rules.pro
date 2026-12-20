@@ -1,3 +1,6 @@
+# Keep class and method names readable for Play Protect static analysis while preserving R8 shrinking.
+-dontobfuscate
+
 # kotlinx.serialization: keep generated serializers of content DTOs, backup models, and update DTOs.
 -keepattributes *Annotation*, InnerClasses
 -keepclassmembers class app.kalbukas.data.content.dto.** {
