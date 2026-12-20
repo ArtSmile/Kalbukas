@@ -35,7 +35,7 @@ import androidx.navigation.toRoute
 import app.kalbukas.R
 import app.kalbukas.domain.update.ReleaseInfo
 import app.kalbukas.domain.update.UpdateState
-import app.kalbukas.ui.components.ModernFloatingNavBar
+import app.kalbukas.ui.components.KalbukasFloatingNavBar
 import app.kalbukas.ui.league.LeagueScreenRoute
 import app.kalbukas.ui.placeholder.StubScreen
 import app.kalbukas.ui.profile.ProfileScreenRoute
@@ -107,7 +107,7 @@ fun KalbukasApp(
         snackbarHost = { SnackbarHost(snackbarHostState) },
         bottomBar = {
             if (showBottomBar) {
-                ModernFloatingNavBar(
+                KalbukasFloatingNavBar(
                     isSelected = { currentDestination.isOn(it) },
                     onSelect = { navController.navigateToTab(it) },
                 )

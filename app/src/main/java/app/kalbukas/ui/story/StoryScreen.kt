@@ -65,6 +65,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
@@ -73,7 +74,6 @@ import androidx.compose.ui.text.LinkAnnotation
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.TextLinkStyles
 import androidx.compose.ui.text.buildAnnotatedString
-import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextDecoration
@@ -81,7 +81,6 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.withLink
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.kalbukas.R
@@ -94,14 +93,17 @@ import app.kalbukas.domain.model.StoryToken
 import app.kalbukas.domain.model.ThemeMode
 import app.kalbukas.ui.components.AudioButton
 import app.kalbukas.ui.components.CaseTagPill
+import app.kalbukas.ui.components.GlassPill
+import app.kalbukas.ui.components.KalbukasCard
+import app.kalbukas.ui.components.KalbukasHeroBanner
 import app.kalbukas.ui.components.LevelChip
 import app.kalbukas.ui.components.PlaceholderContent
+import app.kalbukas.ui.components.PrimaryPillButton
 import app.kalbukas.ui.components.TintedPill
 import app.kalbukas.ui.components.rememberKalbukasHaptics
 import app.kalbukas.ui.theme.KalbukasMotion
+import app.kalbukas.ui.theme.KalbukasTextStyles
 import app.kalbukas.ui.theme.KalbukasTheme
-import app.kalbukas.ui.theme.ModernUi
-import app.kalbukas.ui.theme.ModernUi.drawCvWaveAccents
 
 @Composable
 fun StoryRoute(
@@ -358,123 +360,118 @@ private fun StoryHeaderCard(
 ) {
     val tokens = KalbukasTheme.colors
     val haptics = rememberKalbukasHaptics()
-    Surface(
-        shape = MaterialTheme.shapes.large,
-        color = tokens.unitBanner,
-        contentColor = tokens.onUnitBanner,
-        shadowElevation = 0.dp,
+    KalbukasHeroBanner(
         modifier = Modifier.fillMaxWidth().padding(bottom = 4.dp),
-    ) {
-        Column(
-            modifier =
-                Modifier
-                    .fillMaxWidth()
-                    .drawCvWaveAccents(
-                        color1 = tokens.onUnitBanner.copy(alpha = 0.06f),
-                        color2 = tokens.bannerAccent.copy(alpha = 0.14f),
-                        color3 = tokens.cvPurple.copy(alpha = 0.12f),
-                    ).padding(18.dp),
-            verticalArrangement = Arrangement.spacedBy(10.dp),
+        verticalArrangement = Arrangement.spacedBy(10.dp),
+    ) { contentColor ->
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             LevelChip(story.level)
             Text(
-                story.title,
-                style = MaterialTheme.typography.headlineMedium,
-                color = tokens.onUnitBanner,
-                modifier = Modifier.semantics { heading() },
+                pluralStringResource(R.plurals.stories_line_count, story.lines.size, story.lines.size),
+                style = MaterialTheme.typography.labelLarge,
+                color = contentColor.copy(alpha = 0.9f),
             )
-            Text(
-                stringResource(R.string.story_tap_hint),
-                style = MaterialTheme.typography.bodyMedium,
-                color = tokens.onUnitBanner.copy(alpha = 0.85f),
-            )
-            FlowRow(
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-                verticalArrangement = Arrangement.spacedBy(8.dp),
+        }
+        Text(
+            story.title,
+            style = MaterialTheme.typography.headlineMedium,
+            color = contentColor,
+            modifier = Modifier.semantics { heading() },
+        )
+        Text(
+            stringResource(R.string.story_tap_hint),
+            style = MaterialTheme.typography.bodyMedium,
+            color = contentColor.copy(alpha = 0.85f),
+        )
+        FlowRow(
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            FilledTonalButton(
+                onClick = {
+                    haptics.tap()
+                    if (state.playingAll) actions.onStop() else actions.onPlayAll()
+                },
+                shape = CircleShape,
+                colors =
+                    if (state.playingAll) {
+                        ButtonDefaults.filledTonalButtonColors(
+                            containerColor = tokens.pillYellowBg,
+                            contentColor = tokens.pillYellowFg,
+                        )
+                    } else {
+                        ButtonDefaults.filledTonalButtonColors(
+                            containerColor = tokens.bannerActionBg,
+                            contentColor = tokens.bannerActionFg,
+                        )
+                    },
+                modifier = Modifier.heightIn(min = 48.dp),
             ) {
-                FilledTonalButton(
-                    onClick = {
-                        haptics.tap()
-                        if (state.playingAll) actions.onStop() else actions.onPlayAll()
+                Icon(
+                    painterResource(if (state.playingAll) R.drawable.ic_stop else R.drawable.ic_play),
+                    contentDescription = null,
+                    modifier = Modifier.size(18.dp),
+                )
+                Spacer(Modifier.width(6.dp))
+                Text(stringResource(if (state.playingAll) R.string.story_stop else R.string.story_play_all))
+            }
+            OutlinedButton(
+                onClick = {
+                    haptics.tap()
+                    actions.onToggleAllTranslations()
+                },
+                shape = CircleShape,
+                colors =
+                    if (state.showAllTranslations) {
+                        ButtonDefaults.outlinedButtonColors(
+                            containerColor = contentColor,
+                            contentColor = tokens.unitBanner,
+                        )
+                    } else {
+                        ButtonDefaults.outlinedButtonColors(
+                            containerColor = contentColor.copy(alpha = 0.14f),
+                            contentColor = contentColor,
+                        )
                     },
-                    shape = ModernUi.pillButtonShape(),
-                    colors =
-                        if (state.playingAll) {
-                            ButtonDefaults.filledTonalButtonColors(
-                                containerColor = tokens.pillYellowBg,
-                                contentColor = tokens.pillYellowFg,
-                            )
-                        } else {
-                            ButtonDefaults.filledTonalButtonColors(
-                                containerColor = tokens.bannerActionBg,
-                                contentColor = tokens.bannerActionFg,
-                            )
-                        },
-                    modifier = Modifier.heightIn(min = 48.dp),
-                ) {
-                    Icon(
-                        painterResource(if (state.playingAll) R.drawable.ic_stop else R.drawable.ic_play),
-                        contentDescription = null,
-                        modifier = Modifier.size(18.dp),
-                    )
-                    Spacer(Modifier.width(6.dp))
-                    Text(stringResource(if (state.playingAll) R.string.story_stop else R.string.story_play_all))
-                }
-                OutlinedButton(
-                    onClick = {
-                        haptics.tap()
-                        actions.onToggleAllTranslations()
-                    },
-                    shape = ModernUi.pillButtonShape(),
-                    colors =
+                border =
+                    BorderStroke(
+                        1.dp,
                         if (state.showAllTranslations) {
-                            ButtonDefaults.outlinedButtonColors(
-                                containerColor = tokens.onUnitBanner,
-                                contentColor = tokens.unitBanner,
-                            )
+                            contentColor
                         } else {
-                            ButtonDefaults.outlinedButtonColors(
-                                containerColor = tokens.onUnitBanner.copy(alpha = 0.14f),
-                                contentColor = tokens.onUnitBanner,
-                            )
+                            contentColor.copy(alpha = 0.45f)
                         },
-                    border =
-                        BorderStroke(
-                            1.dp,
-                            if (state.showAllTranslations) {
-                                tokens.onUnitBanner
-                            } else {
-                                tokens.onUnitBanner.copy(alpha = 0.45f)
-                            },
-                        ),
-                    modifier = Modifier.heightIn(min = 48.dp),
-                ) {
-                    Icon(
-                        painterResource(R.drawable.ic_translate),
-                        contentDescription = null,
-                        tint = if (state.showAllTranslations) tokens.unitBanner else tokens.onUnitBanner,
-                        modifier = Modifier.size(18.dp),
-                    )
-                    Spacer(Modifier.width(6.dp))
-                    Text(
-                        stringResource(R.string.story_translations_short),
-                        color = if (state.showAllTranslations) tokens.unitBanner else tokens.onUnitBanner,
-                    )
-                }
-            }
-            AnimatedVisibility(
-                visible = state.playingAll,
-                enter = expandVertically() + fadeIn(),
-                exit = shrinkVertically() + fadeOut(),
+                    ),
+                modifier = Modifier.heightIn(min = 48.dp),
             ) {
-                PlayingBanner()
+                Icon(
+                    painterResource(R.drawable.ic_translate),
+                    contentDescription = null,
+                    tint = if (state.showAllTranslations) tokens.unitBanner else contentColor,
+                    modifier = Modifier.size(18.dp),
+                )
+                Spacer(Modifier.width(6.dp))
+                Text(
+                    stringResource(R.string.story_translations_short),
+                    color = if (state.showAllTranslations) tokens.unitBanner else contentColor,
+                )
             }
+        }
+        AnimatedVisibility(
+            visible = state.playingAll,
+            enter = expandVertically() + fadeIn(),
+            exit = shrinkVertically() + fadeOut(),
+        ) {
+            PlayingBanner(contentColor)
         }
     }
 }
 
 @Composable
-private fun PlayingBanner() {
+private fun PlayingBanner(contentColor: Color) {
     val transition = rememberInfiniteTransition(label = "story-playing")
     val pulse by transition.animateFloat(
         initialValue = 0.7f,
@@ -483,12 +480,7 @@ private fun PlayingBanner() {
         label = "story-playing-dot",
     )
     val tokens = KalbukasTheme.colors
-    Surface(
-        shape = CircleShape,
-        color = tokens.onUnitBanner.copy(alpha = 0.16f),
-        border = BorderStroke(1.dp, tokens.onUnitBanner.copy(alpha = 0.28f)),
-        modifier = Modifier.fillMaxWidth(),
-    ) {
+    GlassPill(contentColor = contentColor, modifier = Modifier.fillMaxWidth()) {
         Row(
             modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
             verticalAlignment = Alignment.CenterVertically,
@@ -508,7 +500,7 @@ private fun PlayingBanner() {
             Text(
                 stringResource(R.string.story_playing_now),
                 style = MaterialTheme.typography.labelMedium,
-                color = tokens.onUnitBanner,
+                color = contentColor,
             )
         }
     }
@@ -739,14 +731,7 @@ private fun InteractiveLine(
                 }
             }
         }
-    val lineStyle =
-        MaterialTheme.typography.bodyLarge.copy(
-            fontFamily = FontFamily.SansSerif,
-            fontSize = 18.sp,
-            lineHeight = 27.sp,
-            fontWeight = FontWeight.Medium,
-        )
-    Text(text, style = lineStyle, modifier = modifier.padding(vertical = 4.dp))
+    Text(text, style = KalbukasTextStyles.storyLine, modifier = modifier.padding(vertical = 4.dp))
 }
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
@@ -856,13 +841,11 @@ private fun WordSheet(
                             }
                         }
                     } else {
-                        Button(
+                        PrimaryPillButton(
                             onClick = {
                                 haptics.confirm()
                                 onAdd()
                             },
-                            shape = ModernUi.pillButtonShape(),
-                            colors = ModernUi.primaryPillColors(),
                             modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp),
                         ) {
                             Icon(
@@ -929,13 +912,7 @@ private fun QuestionCard(
     val scheme = MaterialTheme.colorScheme
     val baltic = KalbukasTheme.colors
     val haptics = rememberKalbukasHaptics()
-    Surface(
-        shape = MaterialTheme.shapes.large,
-        color = scheme.surface,
-        border = BorderStroke(1.dp, scheme.outlineVariant),
-        shadowElevation = ModernUi.cardElevation(1.dp),
-        modifier = Modifier.fillMaxWidth(),
-    ) {
+    KalbukasCard(modifier = Modifier.fillMaxWidth()) {
         Column(
             modifier = Modifier.padding(14.dp).selectableGroup(),
             verticalArrangement = Arrangement.spacedBy(8.dp),
@@ -1078,14 +1055,12 @@ private fun QuestionsFooter(
     ) {
         when {
             !state.checked -> {
-                Button(
+                PrimaryPillButton(
                     onClick = {
                         haptics.confirm()
                         actions.onCheck()
                     },
                     enabled = state.allAnswered,
-                    shape = ModernUi.pillButtonShape(),
-                    colors = ModernUi.primaryPillColors(),
                     modifier = Modifier.fillMaxWidth().heightIn(min = 54.dp),
                 ) {
                     Text(stringResource(R.string.story_check), style = MaterialTheme.typography.titleMedium)
@@ -1093,25 +1068,18 @@ private fun QuestionsFooter(
             }
 
             state.finishedXp == null -> {
-                Surface(
-                    shape = MaterialTheme.shapes.large,
-                    color = MaterialTheme.colorScheme.surface,
-                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
-                    modifier = Modifier.fillMaxWidth(),
-                ) {
+                KalbukasCard(modifier = Modifier.fillMaxWidth()) {
                     Text(
                         stringResource(R.string.story_score, state.correctCount, total),
                         style = MaterialTheme.typography.titleMedium,
                         modifier = Modifier.padding(16.dp),
                     )
                 }
-                Button(
+                PrimaryPillButton(
                     onClick = {
                         haptics.confirm()
                         actions.onFinish()
                     },
-                    shape = ModernUi.pillButtonShape(),
-                    colors = ModernUi.primaryPillColors(),
                     modifier = Modifier.fillMaxWidth().heightIn(min = 54.dp),
                 ) {
                     Text(stringResource(R.string.story_finish), style = MaterialTheme.typography.titleMedium)
@@ -1119,10 +1087,9 @@ private fun QuestionsFooter(
             }
 
             else -> {
-                Surface(
-                    shape = MaterialTheme.shapes.large,
-                    color = baltic.successContainer,
-                    border = BorderStroke(1.dp, baltic.success.copy(alpha = 0.4f)),
+                KalbukasCard(
+                    containerColor = baltic.successContainer,
+                    borderColor = baltic.success.copy(alpha = 0.4f),
                     modifier = Modifier.fillMaxWidth(),
                 ) {
                     Column(Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -1163,7 +1130,7 @@ private fun QuestionsFooter(
                         haptics.tap()
                         actions.onBack()
                     },
-                    shape = ModernUi.pillButtonShape(),
+                    shape = CircleShape,
                     modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp),
                 ) {
                     Text(stringResource(R.string.review_done), style = MaterialTheme.typography.titleMedium)
@@ -1232,7 +1199,7 @@ private fun StoryLightPreview() {
     }
 }
 
-@Preview(name = "Dark 360dp", widthDp = 360, showBackground = true, backgroundColor = 0xFF1C2124)
+@Preview(name = "Dark 360dp", widthDp = 360, showBackground = true, backgroundColor = 0xFF0A0B0D)
 @Composable
 private fun StoryDarkPreview() {
     KalbukasTheme(ThemeMode.DARK) {

@@ -1,12 +1,6 @@
 package app.kalbukas.ui.stories
 
-import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.foundation.BorderStroke
-import androidx.compose.foundation.background
-import androidx.compose.foundation.interaction.MutableInteractionSource
-import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -15,28 +9,20 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.itemsIndexed
-import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.scale
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontStyle
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -47,10 +33,11 @@ import app.kalbukas.domain.model.StorySummary
 import app.kalbukas.domain.model.ThemeMode
 import app.kalbukas.domain.repository.CurriculumRepository
 import app.kalbukas.domain.repository.StoryRepository
+import app.kalbukas.ui.components.KalbukasCard
 import app.kalbukas.ui.components.LevelChip
 import app.kalbukas.ui.components.ScreenHeader
+import app.kalbukas.ui.components.TintedPill
 import app.kalbukas.ui.components.rememberKalbukasHaptics
-import app.kalbukas.ui.theme.KalbukasMotion
 import app.kalbukas.ui.theme.KalbukasTheme
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.SharingStarted
@@ -111,10 +98,9 @@ fun StoriesScreen(
         item(key = "header") {
             ScreenHeader(stringResource(R.string.tab_stories), subtitle = stringResource(R.string.stories_subtitle))
         }
-        itemsIndexed(stories, key = { _, story -> story.id }) { index, story ->
+        items(stories, key = { it.id }) { story ->
             StoryListCard(
                 story = story,
-                index = index,
                 completed = story.id in read,
                 onClick = { onOpenStory(story.id) },
             )
@@ -125,112 +111,59 @@ fun StoriesScreen(
 @Composable
 private fun StoryListCard(
     story: StorySummary,
-    @Suppress("UNUSED_PARAMETER") index: Int,
     completed: Boolean,
     onClick: () -> Unit,
 ) {
     val scheme = MaterialTheme.colorScheme
     val baltic = KalbukasTheme.colors
-    val cardBorder =
-        if (completed) {
-            baltic.success.copy(alpha = 0.5f)
-        } else {
-            scheme.outlineVariant
-        }
-    val interactionSource = remember { MutableInteractionSource() }
-    val pressed by interactionSource.collectIsPressedAsState()
-    val scale by animateFloatAsState(
-        targetValue = if (pressed) 0.98f else 1f,
-        animationSpec = KalbukasMotion.snappySpring(),
-        label = "story-card-scale-${story.id}",
-    )
-
-    Surface(
+    KalbukasCard(
         onClick = onClick,
-        interactionSource = interactionSource,
-        shape = MaterialTheme.shapes.large,
-        color = scheme.surface,
-        contentColor = scheme.onSurface,
-        border = BorderStroke(1.dp, cardBorder),
-        shadowElevation = 0.dp,
-        modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp).scale(scale),
+        borderColor = if (completed) baltic.success.copy(alpha = 0.5f) else scheme.outlineVariant,
+        modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp),
     ) {
         Row(
             modifier = Modifier.padding(16.dp),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(14.dp),
+            horizontalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            Box(
-                contentAlignment = Alignment.Center,
-                modifier =
-                    Modifier
-                        .size(48.dp)
-                        .background(
-                            if (completed) baltic.pillGreenBg else baltic.unitBanner,
-                            RoundedCornerShape(16.dp),
-                        ),
-            ) {
-                Icon(
-                    painterResource(if (completed) R.drawable.ic_check else R.drawable.ic_tab_stories),
-                    contentDescription = null,
-                    tint = if (completed) baltic.pillGreenFg else baltic.onUnitBanner,
-                    modifier = Modifier.size(24.dp),
-                )
-            }
-            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    Text(
+                        story.title,
+                        style = MaterialTheme.typography.titleLarge,
+                        color = scheme.onSurface,
+                        maxLines = 2,
+                        overflow = TextOverflow.Ellipsis,
+                        modifier = Modifier.weight(1f, fill = false),
+                    )
+                    LevelChip(story.level)
+                }
                 Text(
                     story.titleRu,
-                    style = MaterialTheme.typography.titleLarge,
-                    color = scheme.onSurface,
-                    maxLines = 2,
-                    overflow = TextOverflow.Ellipsis,
-                )
-                Text(
-                    story.title,
-                    style = MaterialTheme.typography.bodyMedium,
-                    fontStyle = FontStyle.Italic,
+                    style = MaterialTheme.typography.bodySmall,
                     color = scheme.onSurfaceVariant,
                     maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
                 )
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    modifier = Modifier.padding(top = 2.dp),
-                ) {
-                    Text(
-                        pluralStringResource(R.plurals.stories_line_count, story.lineCount, story.lineCount),
-                        style = MaterialTheme.typography.labelSmall,
-                        color = scheme.onSurfaceVariant,
+                if (completed) {
+                    TintedPill(
+                        text = stringResource(R.string.story_read),
+                        containerColor = baltic.pillGreenBg,
+                        contentColor = baltic.pillGreenFg,
+                        borderColor = Color.Transparent,
+                        modifier = Modifier.padding(top = 2.dp),
                     )
-                    if (completed) {
-                        Surface(
-                            shape = CircleShape,
-                            color = baltic.pillGreenBg,
-                        ) {
-                            Text(
-                                text = stringResource(R.string.story_read).uppercase(),
-                                style =
-                                    MaterialTheme.typography.labelSmall.copy(
-                                        fontWeight = FontWeight.Bold,
-                                        letterSpacing = 0.6.sp,
-                                    ),
-                                color = baltic.pillGreenFg,
-                                modifier = Modifier.padding(horizontal = 8.dp, vertical = 2.dp),
-                            )
-                        }
-                    }
                 }
             }
-            Column(horizontalAlignment = Alignment.End, verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                LevelChip(story.level)
-                Icon(
-                    painterResource(R.drawable.ic_chevron_right),
-                    contentDescription = null,
-                    tint = scheme.onSurfaceVariant,
-                    modifier = Modifier.size(18.dp),
-                )
-            }
+            Icon(
+                painterResource(R.drawable.ic_chevron_right),
+                contentDescription = null,
+                tint = scheme.onSurfaceVariant,
+                modifier = Modifier.size(18.dp),
+            )
         }
     }
 }
@@ -248,7 +181,7 @@ private fun StoriesLightPreview() {
     KalbukasTheme(ThemeMode.LIGHT) { StoriesScreen(previewStories, setOf("s01"), {}) }
 }
 
-@Preview(name = "Dark 360dp", widthDp = 360, showBackground = true, backgroundColor = 0xFF1C2124)
+@Preview(name = "Dark 360dp", widthDp = 360, showBackground = true, backgroundColor = 0xFF0A0B0D)
 @Composable
 private fun StoriesDarkPreview() {
     KalbukasTheme(ThemeMode.DARK) { StoriesScreen(previewStories, setOf("s01"), {}) }

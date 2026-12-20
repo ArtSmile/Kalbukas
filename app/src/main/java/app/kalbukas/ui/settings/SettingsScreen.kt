@@ -8,7 +8,6 @@ import android.os.Build
 import android.speech.tts.TextToSpeech
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -33,7 +32,6 @@ import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.Slider
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -66,6 +64,7 @@ import app.kalbukas.domain.model.UserSettings
 import app.kalbukas.domain.update.ReleaseInfo
 import app.kalbukas.domain.update.UpdateState
 import app.kalbukas.platform.audio.SystemTtsStatus
+import app.kalbukas.ui.components.KalbukasCard
 import app.kalbukas.ui.components.rememberKalbukasHaptics
 import app.kalbukas.ui.theme.KalbukasTheme
 import app.kalbukas.ui.update.formatMegabytes
@@ -378,12 +377,7 @@ fun SettingsScreen(
             VoiceCard(state, onInstallVoice)
 
             Section(stringResource(R.string.settings_section_backup))
-            Surface(
-                shape = MaterialTheme.shapes.large,
-                color = MaterialTheme.colorScheme.surface,
-                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
-                modifier = Modifier.fillMaxWidth(),
-            ) {
+            KalbukasCard(Modifier.fillMaxWidth()) {
                 Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     Text(
                         stringResource(R.string.settings_backup_body),
@@ -480,12 +474,7 @@ private fun VoiceCard(
     state: SettingsUiState,
     onInstallVoice: () -> Unit,
 ) {
-    Surface(
-        shape = MaterialTheme.shapes.large,
-        color = MaterialTheme.colorScheme.surface,
-        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
-        modifier = Modifier.fillMaxWidth(),
-    ) {
+    KalbukasCard(Modifier.fillMaxWidth()) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Text(stringResource(R.string.settings_voice_title), style = MaterialTheme.typography.titleMedium)
             Text(pluralStringResource(R.plurals.settings_voice_clips, state.clipCount, state.clipCount))
@@ -524,12 +513,7 @@ private fun UpdatesCard(
     onDownload: (ReleaseInfo) -> Unit,
     onInstall: (File) -> Unit,
 ) {
-    Surface(
-        shape = MaterialTheme.shapes.large,
-        color = MaterialTheme.colorScheme.surface,
-        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
-        modifier = Modifier.fillMaxWidth(),
-    ) {
+    KalbukasCard(Modifier.fillMaxWidth()) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             if (currentVersion.isNotBlank()) {
                 Text(

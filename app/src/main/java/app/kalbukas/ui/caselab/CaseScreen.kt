@@ -61,7 +61,9 @@ import app.kalbukas.domain.model.CaseInfo
 import app.kalbukas.domain.model.GrammaticalCase
 import app.kalbukas.domain.model.ThemeMode
 import app.kalbukas.domain.repository.CaseLabRepository
+import app.kalbukas.ui.components.KalbukasCard
 import app.kalbukas.ui.components.PlaceholderContent
+import app.kalbukas.ui.components.SectionHeading
 import app.kalbukas.ui.components.TintedPill
 import app.kalbukas.ui.components.rememberKalbukasHaptics
 import app.kalbukas.ui.theme.KalbukasTheme
@@ -201,11 +203,23 @@ private fun CaseContent(
             CaseHeroCard(info, color)
         }
         if (info.usageRu.isNotEmpty()) {
-            item(key = "usage-title") { SectionTitle(stringResource(R.string.case_usage)) }
+            item(key = "usage-title") {
+                SectionHeading(
+                    stringResource(R.string.case_usage),
+                    style = MaterialTheme.typography.titleLarge,
+                    modifier = Modifier.padding(horizontal = 4.dp),
+                )
+            }
             item(key = "usage-card") { UsageCard(info.usageRu, color) }
         }
         if (info.endings.isNotEmpty()) {
-            item(key = "endings-title") { SectionTitle(stringResource(R.string.case_endings)) }
+            item(key = "endings-title") {
+                SectionHeading(
+                    stringResource(R.string.case_endings),
+                    style = MaterialTheme.typography.titleLarge,
+                    modifier = Modifier.padding(horizontal = 4.dp),
+                )
+            }
             item(key = "endings-table") { EndingsTable(info.endings, color) }
         }
     }
@@ -217,23 +231,19 @@ private fun CaseHeroCard(
     info: CaseInfo,
     color: Color,
 ) {
-    Surface(
-        shape = MaterialTheme.shapes.large,
-        color = color.copy(alpha = 0.10f),
-        border = BorderStroke(1.dp, color.copy(alpha = 0.35f)),
+    KalbukasCard(
+        containerColor = color.copy(alpha = 0.10f),
+        borderColor = color.copy(alpha = 0.35f),
         modifier = Modifier.fillMaxWidth(),
     ) {
         Column(Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                Box(Modifier.size(12.dp).background(color, CircleShape))
-                Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                    Text(info.name, style = MaterialTheme.typography.headlineSmall, color = color)
-                    Text(
-                        info.nameRu,
-                        style = MaterialTheme.typography.titleMedium,
-                        color = MaterialTheme.colorScheme.onSurface,
-                    )
-                }
+            Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                Text(info.name, style = MaterialTheme.typography.headlineSmall, color = color)
+                Text(
+                    info.nameRu,
+                    style = MaterialTheme.typography.titleMedium,
+                    color = MaterialTheme.colorScheme.onSurface,
+                )
             }
             val questionsLabel =
                 if (info.questions.isNotEmpty()) {
@@ -272,13 +282,7 @@ private fun UsageCard(
     items: List<String>,
     color: Color,
 ) {
-    Surface(
-        shape = MaterialTheme.shapes.large,
-        color = MaterialTheme.colorScheme.surface,
-        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
-        shadowElevation = 1.dp,
-        modifier = Modifier.fillMaxWidth(),
-    ) {
+    KalbukasCard(modifier = Modifier.fillMaxWidth()) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             items.forEach { usage ->
                 Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -291,27 +295,12 @@ private fun UsageCard(
 }
 
 @Composable
-private fun SectionTitle(text: String) {
-    Text(
-        text,
-        style = MaterialTheme.typography.titleLarge,
-        modifier = Modifier.padding(horizontal = 4.dp).semantics { heading() },
-    )
-}
-
-@Composable
 private fun EndingsTable(
     endings: List<CaseEnding>,
     color: Color,
 ) {
     val scheme = MaterialTheme.colorScheme
-    Surface(
-        shape = MaterialTheme.shapes.large,
-        color = scheme.surface,
-        border = BorderStroke(1.dp, scheme.outlineVariant),
-        shadowElevation = 0.dp,
-        modifier = Modifier.fillMaxWidth(),
-    ) {
+    KalbukasCard(modifier = Modifier.fillMaxWidth()) {
         Column(Modifier.fillMaxWidth()) {
             Box(Modifier.fillMaxWidth().background(color.copy(alpha = 0.12f))) {
                 EndingHeaderRow()

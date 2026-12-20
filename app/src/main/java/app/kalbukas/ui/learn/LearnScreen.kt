@@ -34,12 +34,9 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
-import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.SnackbarHostState
@@ -84,13 +81,14 @@ import app.kalbukas.domain.model.LessonSummary
 import app.kalbukas.domain.model.PathLesson
 import app.kalbukas.domain.model.PathUnit
 import app.kalbukas.domain.model.ThemeMode
+import app.kalbukas.ui.components.BannerProgressBar
+import app.kalbukas.ui.components.GlassPill
+import app.kalbukas.ui.components.KalbukasHeroBanner
 import app.kalbukas.ui.components.LevelChip
 import app.kalbukas.ui.components.ScreenHeader
 import app.kalbukas.ui.components.rememberKalbukasHaptics
 import app.kalbukas.ui.theme.KalbukasMotion
 import app.kalbukas.ui.theme.KalbukasTheme
-import app.kalbukas.ui.theme.ModernUi
-import app.kalbukas.ui.theme.ModernUi.drawCvWaveAccents
 import kotlinx.coroutines.launch
 
 @Composable
@@ -203,7 +201,7 @@ private fun LearnTopHeader(
         )
         FilledTonalButton(
             onClick = onOpenMistakes,
-            shape = ModernUi.pillButtonShape(),
+            shape = CircleShape,
             border = if (!hasMistakes) BorderStroke(1.dp, MaterialTheme.colorScheme.onBackground) else null,
             contentPadding = PaddingValues(horizontal = 14.dp, vertical = 10.dp),
             colors =
@@ -251,109 +249,80 @@ private fun UnitHeader(
         label = "unit-progress-${unit.id}",
     )
     val tokens = KalbukasTheme.colors
-    val isDarkCard = unit.order % 2 == 0
-    val bannerContainer = if (isDarkCard) tokens.darkCardBg else tokens.unitBanner
-    val bannerContent = if (isDarkCard) tokens.darkCardFg else tokens.onUnitBanner
-    val bannerBorder = if (isDarkCard) BorderStroke(1.dp, tokens.darkCardBorder) else null
-
-    Card(
+    KalbukasHeroBanner(
+        dark = unit.order % 2 == 0,
         modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 14.dp),
-        shape = MaterialTheme.shapes.large,
-        border = bannerBorder,
-        colors = CardDefaults.cardColors(containerColor = bannerContainer, contentColor = bannerContent),
-        elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
-    ) {
-        Column(
-            modifier =
-                Modifier
-                    .fillMaxWidth()
-                    .drawCvWaveAccents(
-                        color1 = bannerContent.copy(alpha = 0.06f),
-                        color2 = tokens.bannerAccent.copy(alpha = 0.14f),
-                        color3 = tokens.cvPurple.copy(alpha = 0.12f),
-                    ).padding(18.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+    ) { bannerContent ->
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
+            LevelChip(unit.level)
+            Text(
+                stringResource(R.string.learn_unit_number, unit.order),
+                style = MaterialTheme.typography.labelLarge,
+                color = bannerContent.copy(alpha = 0.9f),
+            )
+        }
+        Text(
+            unit.titleRu,
+            style = MaterialTheme.typography.titleLarge,
+            modifier = Modifier.semantics { heading() },
+        )
+        Text(
+            unit.title,
+            style = MaterialTheme.typography.bodyMedium,
+            fontStyle = FontStyle.Italic,
+            color = bannerContent.copy(alpha = 0.82f),
+        )
+        Spacer(Modifier.height(2.dp))
+        BannerProgressBar(progress = animatedProgress, contentColor = bannerContent)
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.SpaceBetween,
+        ) {
+            val progressDesc =
+                pluralStringResource(R.plurals.learn_unit_progress, total, pathUnit.completedCount, total)
+            GlassPill(
+                contentColor = bannerContent,
+                modifier =
+                    Modifier
+                        .weight(1f, fill = false)
+                        .padding(end = 10.dp)
+                        .semantics { contentDescription = progressDesc },
             ) {
-                LevelChip(unit.level)
                 Text(
-                    stringResource(R.string.learn_unit_number, unit.order),
-                    style = MaterialTheme.typography.labelLarge,
-                    color = bannerContent.copy(alpha = 0.9f),
+                    text = stringResource(R.string.learn_unit_progress_short, pathUnit.completedCount, total),
+                    style = MaterialTheme.typography.titleSmall,
+                    fontWeight = FontWeight.Bold,
+                    color = tokens.bannerAccent,
+                    maxLines = 1,
+                    softWrap = false,
+                    modifier = Modifier.padding(horizontal = 14.dp, vertical = 6.dp),
                 )
             }
-            Text(
-                unit.titleRu,
-                style = MaterialTheme.typography.titleLarge,
-                modifier = Modifier.semantics { heading() },
-            )
-            Text(
-                unit.title,
-                style = MaterialTheme.typography.bodyMedium,
-                fontStyle = FontStyle.Italic,
-                color = bannerContent.copy(alpha = 0.82f),
-            )
-            Spacer(Modifier.height(2.dp))
-            LinearProgressIndicator(
-                progress = { animatedProgress },
-                modifier = Modifier.fillMaxWidth().height(8.dp).clip(CircleShape),
-                color = tokens.bannerAccent,
-                trackColor = bannerContent.copy(alpha = 0.22f),
-                strokeCap = StrokeCap.Round,
-                gapSize = 0.dp,
-                drawStopIndicator = {},
-            )
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.SpaceBetween,
+            OutlinedButton(
+                onClick = onOpenCheatSheet,
+                shape = CircleShape,
+                border = BorderStroke(1.dp, bannerContent.copy(alpha = 0.55f)),
+                contentPadding = PaddingValues(horizontal = 14.dp, vertical = 8.dp),
+                modifier = Modifier.heightIn(min = 48.dp),
             ) {
-                val progressDesc =
-                    pluralStringResource(R.plurals.learn_unit_progress, total, pathUnit.completedCount, total)
-                Surface(
-                    shape = CircleShape,
-                    color = bannerContent.copy(alpha = 0.14f),
-                    border = BorderStroke(1.dp, bannerContent.copy(alpha = 0.28f)),
-                    modifier =
-                        Modifier
-                            .weight(1f, fill = false)
-                            .padding(end = 10.dp)
-                            .semantics { contentDescription = progressDesc },
-                ) {
-                    Text(
-                        text = "${pathUnit.completedCount}/$total",
-                        style = MaterialTheme.typography.titleSmall,
-                        fontWeight = FontWeight.Bold,
-                        color = tokens.bannerAccent,
-                        maxLines = 1,
-                        softWrap = false,
-                        modifier = Modifier.padding(horizontal = 14.dp, vertical = 6.dp),
-                    )
-                }
-                OutlinedButton(
-                    onClick = onOpenCheatSheet,
-                    shape = ModernUi.pillButtonShape(),
-                    border = BorderStroke(1.dp, bannerContent.copy(alpha = 0.55f)),
-                    contentPadding = PaddingValues(horizontal = 14.dp, vertical = 8.dp),
-                    modifier = Modifier.heightIn(min = 48.dp),
-                ) {
-                    Icon(
-                        painterResource(R.drawable.ic_notes),
-                        contentDescription = null,
-                        tint = bannerContent,
-                        modifier = Modifier.size(18.dp),
-                    )
-                    Spacer(Modifier.width(6.dp))
-                    Text(
-                        stringResource(R.string.learn_cheat_sheet),
-                        color = bannerContent,
-                        maxLines = 1,
-                        softWrap = false,
-                    )
-                }
+                Icon(
+                    painterResource(R.drawable.ic_notes),
+                    contentDescription = null,
+                    tint = bannerContent,
+                    modifier = Modifier.size(18.dp),
+                )
+                Spacer(Modifier.width(6.dp))
+                Text(
+                    stringResource(R.string.learn_cheat_sheet),
+                    color = bannerContent,
+                    maxLines = 1,
+                    softWrap = false,
+                )
             }
         }
     }
@@ -719,7 +688,7 @@ private fun LearnScreenLightPreview() {
     KalbukasTheme(ThemeMode.LIGHT) { LearnScreen(previewState, {}, {}, {}) }
 }
 
-@Preview(name = "Dark 360dp", widthDp = 360, showBackground = true, backgroundColor = 0xFF1C2124)
+@Preview(name = "Dark 360dp", widthDp = 360, showBackground = true, backgroundColor = 0xFF0A0B0D)
 @Composable
 private fun LearnScreenDarkPreview() {
     KalbukasTheme(ThemeMode.DARK) { LearnScreen(previewState, {}, {}, {}) }

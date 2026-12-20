@@ -41,11 +41,11 @@ import app.kalbukas.ui.theme.KalbukasMotion
 import app.kalbukas.ui.theme.KalbukasTheme
 
 /**
- * Floating full-capsule navigation bar echoing ArtSmile/CV's `.topbar` and `.pill-primary`.
- * Unselected tabs show a centered icon; the active tab expands into a solid ink pill with label.
+ * Floating full-capsule navigation bar. Unselected tabs show a centered icon;
+ * the active tab expands into a solid ink pill with label.
  */
 @Composable
-fun ModernFloatingNavBar(
+fun KalbukasFloatingNavBar(
     isSelected: (TopLevelDestination) -> Boolean,
     onSelect: (TopLevelDestination) -> Unit,
     modifier: Modifier = Modifier,

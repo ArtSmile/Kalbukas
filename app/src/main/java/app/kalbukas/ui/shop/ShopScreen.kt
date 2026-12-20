@@ -46,7 +46,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
@@ -63,12 +62,15 @@ import app.kalbukas.domain.model.ShopItemKind
 import app.kalbukas.domain.model.ThemeMode
 import app.kalbukas.domain.repository.GamificationRepository
 import app.kalbukas.domain.repository.ShopRepository
+import app.kalbukas.ui.components.KalbukasCard
+import app.kalbukas.ui.components.KalbukasHeroBanner
 import app.kalbukas.ui.components.KalbukasMascot
+import app.kalbukas.ui.components.PrimaryPillButton
+import app.kalbukas.ui.components.SectionHeading
 import app.kalbukas.ui.components.TintedPill
 import app.kalbukas.ui.components.rememberKalbukasHaptics
 import app.kalbukas.ui.theme.KalbukasMotion
 import app.kalbukas.ui.theme.KalbukasTheme
-import app.kalbukas.ui.theme.ModernUi
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.SharingStarted
@@ -297,7 +299,12 @@ fun ShopScreen(
                 }
             }
             if (perks.isNotEmpty()) {
-                item(key = "sec-perks") { SectionTitle(stringResource(R.string.shop_section_perks)) }
+                item(key = "sec-perks") {
+                    SectionHeading(
+                        stringResource(R.string.shop_section_perks),
+                        modifier = Modifier.padding(start = 4.dp, top = 8.dp, bottom = 2.dp),
+                    )
+                }
                 items(perks, key = { it.item.id }) { catalog ->
                     ShopItemCard(
                         catalog = catalog,
@@ -308,7 +315,12 @@ fun ShopScreen(
                 }
             }
             if (accessories.isNotEmpty()) {
-                item(key = "sec-acc") { SectionTitle(stringResource(R.string.shop_section_accessories)) }
+                item(key = "sec-acc") {
+                    SectionHeading(
+                        stringResource(R.string.shop_section_accessories),
+                        modifier = Modifier.padding(start = 4.dp, top = 8.dp, bottom = 2.dp),
+                    )
+                }
                 items(accessories, key = { it.item.id }) { catalog ->
                     ShopItemCard(
                         catalog = catalog,
@@ -328,15 +340,8 @@ private fun ShopHeroCard(
     equippedIds: Set<String>,
 ) {
     val baltic = KalbukasTheme.colors
-    Surface(
-        shape = MaterialTheme.shapes.large,
-        color = baltic.darkCardBg,
-        contentColor = baltic.darkCardFg,
-        border = BorderStroke(1.dp, baltic.darkCardBorder),
-        modifier = Modifier.fillMaxWidth(),
-    ) {
+    KalbukasHeroBanner(dark = true, modifier = Modifier.fillMaxWidth()) {
         Row(
-            modifier = Modifier.padding(18.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(16.dp),
         ) {
@@ -370,16 +375,6 @@ private fun ShopHeroCard(
 }
 
 @Composable
-private fun SectionTitle(title: String) {
-    Text(
-        title,
-        style = MaterialTheme.typography.titleMedium,
-        color = MaterialTheme.colorScheme.onBackground,
-        modifier = Modifier.padding(start = 4.dp, top = 8.dp, bottom = 2.dp).semantics { heading() },
-    )
-}
-
-@Composable
 private fun ShopItemCard(
     catalog: ShopCatalogItem,
     canAfford: Boolean,
@@ -397,15 +392,9 @@ private fun ShopItemCard(
         label = "shop-card-${item.id}",
     )
 
-    Surface(
-        shape = MaterialTheme.shapes.large,
-        color = scheme.surface,
-        border =
-            BorderStroke(
-                if (catalog.equipped) 1.5.dp else 1.dp,
-                if (catalog.equipped) scheme.primary else scheme.outlineVariant,
-            ),
-        shadowElevation = ModernUi.cardElevation(if (pressed) 0.dp else 1.dp),
+    KalbukasCard(
+        borderColor = if (catalog.equipped) scheme.primary else scheme.outlineVariant,
+        borderWidth = if (catalog.equipped) 1.5.dp else 1.dp,
         modifier = Modifier.fillMaxWidth().scale(scale),
     ) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -499,16 +488,13 @@ private fun IconBadge(
 private fun BuyButton(
     price: Int,
     canAfford: Boolean,
-    interactionSource: MutableInteractionSource,
+    @Suppress("UNUSED_PARAMETER") interactionSource: MutableInteractionSource,
     onBuy: () -> Unit,
 ) {
-    Button(
+    PrimaryPillButton(
         onClick = onBuy,
         enabled = canAfford,
-        interactionSource = interactionSource,
-        shape = ModernUi.pillButtonShape(),
-        colors = ModernUi.primaryPillColors(),
-        modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
+        modifier = Modifier.fillMaxWidth(),
     ) {
         Text(stringResource(R.string.shop_buy, price))
     }
@@ -562,7 +548,7 @@ private fun ShopLightPreview() {
     }
 }
 
-@Preview(name = "Dark 360dp", widthDp = 360, showBackground = true, backgroundColor = 0xFF1C2124)
+@Preview(name = "Dark 360dp", widthDp = 360, showBackground = true, backgroundColor = 0xFF0A0B0D)
 @Composable
 private fun ShopDarkPreview() {
     KalbukasTheme(ThemeMode.DARK) {

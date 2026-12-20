@@ -29,6 +29,7 @@
         <item quantity="many">%1$d из %2$d уроков</item>
         <item quantity="other">%1$d из %2$d уроков</item>
     </plurals>
+    <string name="learn_unit_progress_short">%1$d/%2$d уроков</string>
     <string name="learn_locked_hint">Сначала пройди предыдущий урок</string>
     <string name="learn_lesson_completed">Урок «%1$s» пройден</string>
     <string name="learn_lesson_available">Урок «%1$s», можно начать</string>

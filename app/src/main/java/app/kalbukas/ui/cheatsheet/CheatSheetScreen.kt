@@ -57,6 +57,7 @@ import app.kalbukas.domain.model.GrammaticalCase
 import app.kalbukas.domain.model.ThemeMode
 import app.kalbukas.ui.components.AudioButton
 import app.kalbukas.ui.components.CaseTagPill
+import app.kalbukas.ui.components.KalbukasCard
 import app.kalbukas.ui.components.PlaceholderContent
 import app.kalbukas.ui.components.rememberKalbukasHaptics
 import app.kalbukas.ui.theme.KalbukasMotion
@@ -207,12 +208,10 @@ private fun PageContent(
 @Composable
 private fun TipCard(text: String) {
     val scheme = MaterialTheme.colorScheme
-    Surface(
+    KalbukasCard(
         modifier = Modifier.fillMaxWidth(),
-        shape = MaterialTheme.shapes.large,
-        color = scheme.secondaryContainer,
+        containerColor = scheme.secondaryContainer,
         contentColor = scheme.onSecondaryContainer,
-        border = BorderStroke(1.dp, scheme.outlineVariant),
     ) {
         Column(Modifier.padding(16.dp)) {
             Text(
@@ -275,13 +274,7 @@ private fun ExampleRow(
 private fun TableBlock(table: CheatSheetBlock.Table) {
     val case = table.case
     val scheme = MaterialTheme.colorScheme
-    Surface(
-        modifier = Modifier.fillMaxWidth(),
-        shape = MaterialTheme.shapes.large,
-        color = scheme.surface,
-        border = BorderStroke(1.dp, scheme.outlineVariant),
-        shadowElevation = 0.dp,
-    ) {
+    KalbukasCard(modifier = Modifier.fillMaxWidth()) {
         Column(Modifier.horizontalScroll(rememberScrollState()).padding(14.dp)) {
             if (case != null) {
                 CaseTagPill(

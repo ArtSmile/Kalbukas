@@ -1,7 +1,6 @@
 package app.kalbukas.ui.achievements
 
 import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -24,7 +23,6 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
@@ -49,6 +47,8 @@ import app.kalbukas.domain.model.AchievementMetric
 import app.kalbukas.domain.model.AchievementStatus
 import app.kalbukas.domain.model.ThemeMode
 import app.kalbukas.domain.repository.GamificationRepository
+import app.kalbukas.ui.components.KalbukasCard
+import app.kalbukas.ui.components.KalbukasHeroBanner
 import app.kalbukas.ui.components.TintedPill
 import app.kalbukas.ui.components.rememberKalbukasHaptics
 import app.kalbukas.ui.theme.KalbukasMotion
@@ -134,14 +134,10 @@ fun AchievementsScreen(
         ) {
             if (items.isNotEmpty()) {
                 item(key = "summary") {
-                    Surface(
-                        shape = MaterialTheme.shapes.large,
-                        color = KalbukasTheme.colors.unitBanner,
-                        contentColor = KalbukasTheme.colors.onUnitBanner,
+                    KalbukasHeroBanner(
                         modifier = Modifier.fillMaxWidth().padding(bottom = 4.dp),
-                    ) {
+                    ) { contentColor ->
                         Row(
-                            modifier = Modifier.padding(18.dp),
                             verticalAlignment = Alignment.CenterVertically,
                             horizontalArrangement = Arrangement.spacedBy(16.dp),
                         ) {
@@ -149,8 +145,8 @@ fun AchievementsScreen(
                                 CircularProgressIndicator(
                                     progress = { ratio },
                                     modifier = Modifier.size(62.dp),
-                                    color = MaterialTheme.colorScheme.primary,
-                                    trackColor = KalbukasTheme.colors.onUnitBanner.copy(alpha = 0.22f),
+                                    color = KalbukasTheme.colors.bannerAccent,
+                                    trackColor = contentColor.copy(alpha = 0.22f),
                                     strokeWidth = 6.dp,
                                     strokeCap = StrokeCap.Round,
                                 )
@@ -158,7 +154,7 @@ fun AchievementsScreen(
                                     "$totalMedals/$maxMedals",
                                     style = MaterialTheme.typography.labelLarge,
                                     fontWeight = FontWeight.Bold,
-                                    color = KalbukasTheme.colors.onUnitBanner,
+                                    color = contentColor,
                                 )
                             }
                             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
@@ -169,7 +165,7 @@ fun AchievementsScreen(
                                 Text(
                                     stringResource(R.string.achievements_summary, unlocked, items.size),
                                     style = MaterialTheme.typography.bodyMedium,
-                                    color = KalbukasTheme.colors.onUnitBanner.copy(alpha = 0.85f),
+                                    color = contentColor.copy(alpha = 0.85f),
                                 )
                             }
                         }
@@ -213,21 +209,9 @@ private fun AchievementCard(status: AchievementStatus) {
             else -> scheme.outlineVariant
         }
 
-    Surface(
-        shape = MaterialTheme.shapes.large,
-        color = scheme.surface,
-        border =
-            BorderStroke(
-                if (status.tierReached >
-                    0
-                ) {
-                    1.5.dp
-                } else {
-                    1.dp
-                },
-                if (status.tierReached > 0) medalColor.copy(alpha = 0.55f) else scheme.outlineVariant,
-            ),
-        shadowElevation = 0.dp,
+    KalbukasCard(
+        borderColor = if (status.tierReached > 0) medalColor.copy(alpha = 0.55f) else scheme.outlineVariant,
+        borderWidth = if (status.tierReached > 0) 1.5.dp else 1.dp,
         modifier = Modifier.fillMaxWidth(),
     ) {
         Row(
@@ -407,7 +391,7 @@ private fun AchievementsLightPreview() {
     KalbukasTheme(ThemeMode.LIGHT) { AchievementsScreen(previewAchievements, {}) }
 }
 
-@Preview(name = "Dark 360dp", widthDp = 360, showBackground = true, backgroundColor = 0xFF1C2124)
+@Preview(name = "Dark 360dp", widthDp = 360, showBackground = true, backgroundColor = 0xFF0A0B0D)
 @Composable
 private fun AchievementsDarkPreview() {
     KalbukasTheme(ThemeMode.DARK) { AchievementsScreen(previewAchievements, {}) }

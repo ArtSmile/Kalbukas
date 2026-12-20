@@ -58,6 +58,7 @@ import app.kalbukas.domain.engine.lesson.XpBreakdown
 import app.kalbukas.domain.engine.random.SplitMix64
 import app.kalbukas.domain.model.DailyQuest
 import app.kalbukas.domain.model.ThemeMode
+import app.kalbukas.ui.components.KalbukasCard
 import app.kalbukas.ui.components.rememberKalbukasHaptics
 import app.kalbukas.ui.theme.KalbukasMotion
 import app.kalbukas.ui.theme.KalbukasTheme
@@ -168,10 +169,9 @@ fun LessonSummaryScreen(
                     )
                 }
                 if (leagueRank != null && leagueTierName != null) {
-                    Surface(
-                        shape = MaterialTheme.shapes.large,
-                        color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.45f),
-                        border = BorderStroke(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.35f)),
+                    KalbukasCard(
+                        containerColor = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.45f),
+                        borderColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.35f),
                         modifier = Modifier.fillMaxWidth(),
                     ) {
                         Row(
@@ -305,13 +305,7 @@ private fun StatCard(
     accent: Color,
     modifier: Modifier = Modifier,
 ) {
-    Surface(
-        modifier = modifier,
-        shape = MaterialTheme.shapes.large,
-        color = MaterialTheme.colorScheme.surface,
-        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
-        shadowElevation = 0.dp,
-    ) {
+    KalbukasCard(modifier = modifier) {
         Column(
             modifier = Modifier.padding(horizontal = 8.dp, vertical = 14.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
@@ -350,13 +344,7 @@ private fun StatCard(
 @Composable
 private fun BreakdownCard(summary: SessionSummary) {
     val xp = summary.xp
-    Surface(
-        modifier = Modifier.fillMaxWidth(),
-        shape = MaterialTheme.shapes.large,
-        color = MaterialTheme.colorScheme.surface,
-        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
-        shadowElevation = 0.dp,
-    ) {
+    KalbukasCard(modifier = Modifier.fillMaxWidth()) {
         Column(Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             if (summary.mode == SessionMode.LESSON) {
                 BreakdownLine(stringResource(R.string.summary_breakdown_base), "+${xp.base} XP")
@@ -404,12 +392,7 @@ private fun BreakdownCard(summary: SessionSummary) {
 
 @Composable
 private fun SummaryQuestsCard(quests: List<DailyQuest>) {
-    Surface(
-        modifier = Modifier.fillMaxWidth(),
-        shape = MaterialTheme.shapes.large,
-        color = MaterialTheme.colorScheme.surface,
-        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
-    ) {
+    KalbukasCard(modifier = Modifier.fillMaxWidth()) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text(stringResource(R.string.quests_title), style = MaterialTheme.typography.titleSmall)
             quests.forEach { quest ->
@@ -575,7 +558,7 @@ private fun SummaryLightPreview() {
     KalbukasTheme(ThemeMode.LIGHT) { LessonSummaryScreen(previewSummary, onDone = {}) }
 }
 
-@Preview(name = "Dark 360dp", widthDp = 360, showBackground = true, backgroundColor = 0xFF1C2124)
+@Preview(name = "Dark 360dp", widthDp = 360, showBackground = true, backgroundColor = 0xFF0A0B0D)
 @Composable
 private fun SummaryDarkPreview() {
     KalbukasTheme(ThemeMode.DARK) { LessonSummaryScreen(previewSummary, onDone = {}) }

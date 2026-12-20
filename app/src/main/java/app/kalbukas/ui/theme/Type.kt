@@ -156,3 +156,30 @@ internal val KalbukasTypography =
                 lineHeight = 15.sp,
             ),
     )
+
+/** Reusable domain text styles derived from the unified typography tokens. */
+object KalbukasTextStyles {
+    val pillLabel: TextStyle =
+        UiFont.copy(
+            fontWeight = FontWeight.Bold,
+            fontSize = 11.sp,
+            lineHeight = 15.sp,
+            letterSpacing = 0.7.sp,
+        )
+
+    val storyLine: TextStyle =
+        BodyBase.copy(
+            fontSize = 18.sp,
+            lineHeight = 27.sp,
+            fontWeight = FontWeight.Medium,
+        )
+
+    fun statNumber(compact: Boolean): TextStyle =
+        Display.copy(
+            fontFeatureSettings = "lnum, tnum",
+            fontWeight = FontWeight.ExtraBold,
+            fontSize = if (compact) 24.sp else 28.sp,
+            lineHeight = 30.sp,
+            letterSpacing = (-0.5).sp,
+        )
+}

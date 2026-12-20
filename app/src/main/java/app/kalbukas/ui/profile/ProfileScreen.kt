@@ -47,14 +47,11 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.PlatformTextStyle
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.LineHeightStyle
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.LifecycleResumeEffect
@@ -72,14 +69,16 @@ import app.kalbukas.domain.model.StreakState
 import app.kalbukas.domain.model.ThemeMode
 import app.kalbukas.domain.repository.GamificationRepository
 import app.kalbukas.domain.repository.SettingsRepository
+import app.kalbukas.ui.components.BannerProgressBar
+import app.kalbukas.ui.components.KalbukasCard
+import app.kalbukas.ui.components.KalbukasHeroBanner
 import app.kalbukas.ui.components.KalbukasMascot
 import app.kalbukas.ui.components.ScreenHeader
 import app.kalbukas.ui.components.TintedPill
 import app.kalbukas.ui.components.rememberKalbukasHaptics
 import app.kalbukas.ui.theme.KalbukasMotion
+import app.kalbukas.ui.theme.KalbukasTextStyles
 import app.kalbukas.ui.theme.KalbukasTheme
-import app.kalbukas.ui.theme.ModernUi.drawCvWaveAccents
-import app.kalbukas.ui.theme.PlayfairDisplayFamily
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -218,10 +217,7 @@ fun ProfileScreen(
                 ) { Text(stringResource(label)) }
             }
         }
-        Surface(
-            shape = MaterialTheme.shapes.large,
-            color = MaterialTheme.colorScheme.surface,
-            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+        KalbukasCard(
             modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 18.dp),
         ) {
             Column {
@@ -267,66 +263,43 @@ private fun ProfileHeroCard(stats: ProfileStats) {
     val goalTarget = (stats.todayXp.toFloat() / stats.dailyGoalXp.coerceAtLeast(1)).coerceIn(0f, 1f)
     val goalProgress by animateFloatAsState(goalTarget, KalbukasMotion.gentleSpring(), label = "daily-goal")
 
-    Surface(
-        shape = MaterialTheme.shapes.large,
-        color = baltic.unitBanner,
-        contentColor = baltic.onUnitBanner,
-        shadowElevation = 0.dp,
+    KalbukasHeroBanner(
         modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp),
-    ) {
-        Column(
-            modifier =
-                Modifier
-                    .fillMaxWidth()
-                    .drawCvWaveAccents(
-                        color1 = baltic.onUnitBanner.copy(alpha = 0.06f),
-                        color2 = baltic.bannerAccent.copy(alpha = 0.14f),
-                        color3 = baltic.cvPurple.copy(alpha = 0.12f),
-                    ).padding(18.dp),
-            verticalArrangement = Arrangement.spacedBy(14.dp),
-        ) {
-            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
-                Box(
-                    contentAlignment = Alignment.Center,
-                    modifier =
-                        Modifier
-                            .size(72.dp)
-                            .background(baltic.onUnitBanner.copy(alpha = 0.14f), CircleShape)
-                            .border(1.dp, baltic.onUnitBanner.copy(alpha = 0.28f), CircleShape),
-                ) {
-                    KalbukasMascot(equippedIds = equippedIds, size = 60.dp, animated = true)
-                }
-                Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                    Text(
-                        text = stringResource(R.string.app_name),
-                        style = MaterialTheme.typography.titleLarge,
-                        fontWeight = FontWeight.Bold,
-                        color = baltic.onUnitBanner,
-                    )
-                    stats.currentTier?.let { tier ->
-                        TintedPill(
-                            text = "${tier.name} · ${tier.nameRu}",
-                            containerColor = baltic.bannerActionBg,
-                            contentColor = baltic.bannerActionFg,
-                        )
-                    }
-                    Text(
-                        text = stringResource(R.string.profile_today_goal, stats.todayXp, stats.dailyGoalXp),
-                        style = MaterialTheme.typography.labelMedium,
-                        color = baltic.onUnitBanner.copy(alpha = 0.88f),
-                    )
-                }
+        verticalArrangement = Arrangement.spacedBy(14.dp),
+    ) { contentColor ->
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+            Box(
+                contentAlignment = Alignment.Center,
+                modifier =
+                    Modifier
+                        .size(72.dp)
+                        .background(contentColor.copy(alpha = 0.14f), CircleShape)
+                        .border(1.dp, contentColor.copy(alpha = 0.28f), CircleShape),
+            ) {
+                KalbukasMascot(equippedIds = equippedIds, size = 60.dp, animated = true)
             }
-            LinearProgressIndicator(
-                progress = { goalProgress },
-                modifier = Modifier.fillMaxWidth().height(9.dp).clip(CircleShape),
-                color = if (goalProgress >= 1f) baltic.pillGreenBg else baltic.bannerAccent,
-                trackColor = baltic.onUnitBanner.copy(alpha = 0.22f),
-                strokeCap = StrokeCap.Round,
-                gapSize = 0.dp,
-                drawStopIndicator = {},
-            )
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                Text(
+                    text = stringResource(R.string.app_name),
+                    style = MaterialTheme.typography.titleLarge,
+                    fontWeight = FontWeight.Bold,
+                    color = contentColor,
+                )
+                stats.currentTier?.let { tier ->
+                    TintedPill(
+                        text = "${tier.name} · ${tier.nameRu}",
+                        containerColor = baltic.bannerActionBg,
+                        contentColor = baltic.bannerActionFg,
+                    )
+                }
+                Text(
+                    text = stringResource(R.string.profile_today_goal, stats.todayXp, stats.dailyGoalXp),
+                    style = MaterialTheme.typography.labelMedium,
+                    color = contentColor.copy(alpha = 0.88f),
+                )
+            }
         }
+        BannerProgressBar(progress = goalProgress, contentColor = contentColor)
     }
 }
 
@@ -337,11 +310,8 @@ private fun ProfileStatsCard(
 ) {
     val scheme = MaterialTheme.colorScheme
     val baltic = KalbukasTheme.colors
-    Surface(
-        shape = MaterialTheme.shapes.large,
-        color = baltic.grayCardBg,
-        border = BorderStroke(1.dp, scheme.outlineVariant),
-        shadowElevation = 0.dp,
+    KalbukasCard(
+        containerColor = baltic.grayCardBg,
         modifier = modifier.fillMaxWidth().padding(horizontal = 16.dp),
     ) {
         Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -409,22 +379,7 @@ private fun MiniStat(
         ) {
             Text(
                 value,
-                style =
-                    MaterialTheme.typography.headlineSmall.copy(
-                        fontFamily = PlayfairDisplayFamily,
-                        fontFeatureSettings = "lnum, tnum",
-                        fontWeight = FontWeight.ExtraBold,
-                        fontSize = if (value.length >= 5) 24.sp else 28.sp,
-                        lineHeight = 30.sp,
-                        letterSpacing = (-0.5).sp,
-                        platformStyle = PlatformTextStyle(includeFontPadding = false),
-                        lineHeightStyle =
-                            LineHeightStyle(
-                                alignment = LineHeightStyle.Alignment.Center,
-                                trim = LineHeightStyle.Trim.Both,
-                            ),
-                    ),
-                fontWeight = FontWeight.ExtraBold,
+                style = KalbukasTextStyles.statNumber(compact = value.length >= 5),
                 color = color,
                 maxLines = 1,
                 softWrap = false,
@@ -447,10 +402,9 @@ private fun HeartsStatusCard(
     stats: ProfileStats,
     modifier: Modifier = Modifier,
 ) {
-    Surface(
-        shape = MaterialTheme.shapes.large,
-        color = MaterialTheme.colorScheme.errorContainer,
-        border = BorderStroke(1.dp, MaterialTheme.colorScheme.error.copy(alpha = 0.35f)),
+    KalbukasCard(
+        containerColor = MaterialTheme.colorScheme.errorContainer,
+        borderColor = MaterialTheme.colorScheme.error.copy(alpha = 0.35f),
         modifier = modifier.fillMaxWidth().padding(horizontal = 16.dp),
     ) {
         Row(
@@ -491,11 +445,7 @@ private fun StreakCalendarCard(
 ) {
     val scheme = MaterialTheme.colorScheme
     val baltic = KalbukasTheme.colors
-    Surface(
-        shape = MaterialTheme.shapes.large,
-        color = scheme.surface,
-        border = BorderStroke(1.dp, scheme.outlineVariant),
-        shadowElevation = 0.dp,
+    KalbukasCard(
         modifier = modifier.fillMaxWidth().padding(horizontal = 16.dp),
     ) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -584,11 +534,7 @@ private fun DailyQuestsSection(
 ) {
     val scheme = MaterialTheme.colorScheme
     val baltic = KalbukasTheme.colors
-    Surface(
-        shape = MaterialTheme.shapes.large,
-        color = scheme.surface,
-        border = BorderStroke(1.dp, scheme.outlineVariant),
-        shadowElevation = 0.dp,
+    KalbukasCard(
         modifier = modifier.fillMaxWidth().padding(horizontal = 16.dp),
     ) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
