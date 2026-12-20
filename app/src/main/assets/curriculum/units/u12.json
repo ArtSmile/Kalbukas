@@ -1,0 +1,1985 @@
+{
+  "id": "u12",
+  "version": 1,
+  "order": 8,
+  "level": "A1",
+  "title": "Kelionės, šalys ir egzaminas",
+  "titleRu": "Путешествия, страны, сравнение и экзамен A1",
+  "icon": "flight",
+  "cheatSheet": {
+    "id": "u12.cs",
+    "pages": [
+      {
+        "title": "Местный падеж мн. ч. и города Литвы",
+        "blocks": [
+          {
+            "type": "text",
+            "ru": "На экзамене спрашивают: Kuriose šalyse / kokiuose miestuose jūs buvote? Некоторые города Литвы имеют форму только множественного числа (Trakai, Šiauliai, Druskininkai), поэтому в Vietininkas у них окончание -uose."
+          },
+          {
+            "type": "table",
+            "case": "LOC",
+            "header": [
+              "Именительный",
+              "Где? (Vietininkas)",
+              "Тип"
+            ],
+            "rows": [
+              [
+                "šalys (страны)",
+                "šalyse",
+                "LOC.PL (ж. р.)"
+              ],
+              [
+                "miestai (города)",
+                "miestuose",
+                "LOC.PL (м. р.)"
+              ],
+              [
+                "Klaipėda / Palanga / Nida",
+                "Klaipėdoje / Palangoje / Nidoje",
+                "LOC.SG (-oje)"
+              ],
+              [
+                "Trakai / Šiauliai / Druskininkai",
+                "Trakuose / Šiauliuose / Druskininkuose",
+                "LOC.PL (-uose)"
+              ]
+            ]
+          },
+          {
+            "type": "example",
+            "lt": "Aš buvau Trakuose, Klaipėdoje ir Palangoje, taip pat Italijoje.",
+            "ru": "Я был в Тракай, Клайпеде и Паланге, а также в Италии.",
+            "highlight": [
+              "Trakuose",
+              "Klaipėdoje",
+              "Italijoje"
+            ]
+          },
+          {
+            "type": "tip",
+            "ru": "«Со своей страной» = su savo šalimi (INS.SG). Слово savo не меняется ни по роду, ни по числу, ни по падежу!"
+          }
+        ]
+      },
+      {
+        "title": "Сравнение стран и сослагательное наклонение",
+        "blocks": [
+          {
+            "type": "text",
+            "ru": "Для сравнения используют суффикс -esnis / -esnė и союз nei («чем»): Italija yra šiltesnė nei Lietuva. Чтобы вежливо сказать «я хотел бы посетить», ставьте norėčiau + инфинитив (aplankyti)."
+          },
+          {
+            "type": "table",
+            "case": "INS",
+            "header": [
+              "Конструкция",
+              "Перевод",
+              "Пример"
+            ],
+            "rows": [
+              [
+                "palyginti su savo šalimi",
+                "сравнить со своей страной",
+                "su + INS"
+              ],
+              [
+                "didesnis / mažesnis nei",
+                "больше / меньше, чем",
+                "Lietuva mažesnė nei Ispanija."
+              ],
+              [
+                "šiltesnis / ramesnis",
+                "теплее / спокойнее",
+                "Nida ramesnė nei Vilnius."
+              ],
+              [
+                "Norėčiau aplankyti…",
+                "Я хотел(а) бы посетить…",
+                "Norėčiau aplankyti Prancūziją."
+              ]
+            ]
+          },
+          {
+            "type": "example",
+            "lt": "Kitais metais norėčiau aplankyti Ispaniją, nes ji šiltesnė nei Lietuva.",
+            "ru": "В следующем году я хотел бы посетить Испанию, потому что она теплее Литвы.",
+            "highlight": [
+              "Kitais metais",
+              "norėčiau aplankyti",
+              "šiltesnė"
+            ]
+          },
+          {
+            "type": "tip",
+            "ru": "«В следующем году» — kitais metais (Įnagininkas мн. ч.), «этим летом» — šią vasarą (Galininkas)."
+          }
+        ]
+      },
+      {
+        "title": "Профессия и формула полного ответа на экзамене A1",
+        "blocks": [
+          {
+            "type": "text",
+            "ru": "Обратите внимание на разницу падежей: Kas jūs esate pagal specialybę? — Aš esu buhalterė / dizaineris (Vardininkas). Но: Kuo jūs dirbate? — Aš dirbu vadybininku / programuotoju (Įnagininkas)."
+          },
+          {
+            "type": "table",
+            "case": "INS",
+            "header": [
+              "Вопрос экзаменатора",
+              "Структура полного ответа"
+            ],
+            "rows": [
+              [
+                "Kuo jūs dirbate?",
+                "Aš dirbu + INS (vadybininku / dizaineriu)."
+              ],
+              [
+                "Kas esate pagal specialybę?",
+                "Pagal specialybę esu + NOM (buhalterė)."
+              ],
+              [
+                "Papasakokite apie savo šalį.",
+                "Sostinė, gyventojai, kalnai/upė, oras."
+              ],
+              [
+                "Ką darysite po egzamino?",
+                "Po egzamino + будущее время (švęsiu su draugais)."
+              ]
+            ]
+          },
+          {
+            "type": "example",
+            "lt": "Pagal specialybę aš esu dizaineris, o dabar dirbu tarptautinėje įmonėje iš namų.",
+            "ru": "По специальности я дизайнер, а сейчас работаю в международной компании из дома.",
+            "highlight": [
+              "Pagal specialybę",
+              "įmonėje",
+              "iš namų"
+            ]
+          },
+          {
+            "type": "tip",
+            "ru": "На устном экзамене всегда отвечайте полным предложением, добавляя 1–2 детали (почему, где, с кем)."
+          }
+        ]
+      }
+    ]
+  },
+  "vocabulary": [
+    {
+      "id": "v.salis",
+      "lt": "šalis",
+      "ru": "страна",
+      "pos": "NOUN",
+      "gender": "F",
+      "forms": {
+        "GEN.SG": "šalies",
+        "ACC.SG": "šalį",
+        "INS.SG": "šalimi",
+        "LOC.PL": "šalyse"
+      },
+      "example": {
+        "lt": "Kuriose šalyse jūs buvote?",
+        "ru": "В каких странах вы побывали?",
+        "highlight": [
+          "šalyse"
+        ]
+      }
+    },
+    {
+      "id": "v.keliauti",
+      "lt": "keliauti",
+      "ru": "путешествовать",
+      "pos": "VERB",
+      "forms": {
+        "PRES.1SG": "keliauju",
+        "FUT.1PL": "keliausime"
+      },
+      "example": {
+        "lt": "Aš labai mėgstu keliauti.",
+        "ru": "Я очень люблю путешествовать.",
+        "highlight": [
+          "keliauti"
+        ]
+      }
+    },
+    {
+      "id": "v.klaipeda",
+      "lt": "Klaipėda",
+      "ru": "Клайпеда",
+      "pos": "NOUN",
+      "gender": "F",
+      "forms": {
+        "LOC.SG": "Klaipėdoje"
+      },
+      "example": {
+        "lt": "Buvau Klaipėdoje prie jūros.",
+        "ru": "Я был в Клайпеде у моря.",
+        "highlight": [
+          "Klaipėdoje"
+        ]
+      }
+    },
+    {
+      "id": "v.trakai",
+      "lt": "Trakai",
+      "ru": "Тракай",
+      "pos": "NOUN",
+      "gender": "M",
+      "forms": {
+        "LOC.PL": "Trakuose"
+      },
+      "example": {
+        "lt": "Trakuose yra graži pilis.",
+        "ru": "В Тракай есть красивый замок.",
+        "highlight": [
+          "Trakuose"
+        ]
+      }
+    },
+    {
+      "id": "v.palanga",
+      "lt": "Palanga",
+      "ru": "Паланга",
+      "pos": "NOUN",
+      "gender": "F",
+      "forms": {
+        "LOC.SG": "Palangoje"
+      },
+      "example": {
+        "lt": "Vasarą važiavome į Palangą.",
+        "ru": "Летом мы ездили в Палангу.",
+        "highlight": [
+          "Palangą"
+        ]
+      }
+    },
+    {
+      "id": "v.nida",
+      "lt": "Nida",
+      "ru": "Нида",
+      "pos": "NOUN",
+      "gender": "F",
+      "forms": {
+        "LOC.SG": "Nidoje"
+      },
+      "example": {
+        "lt": "Nidoje labai ramu ir gražu.",
+        "ru": "В Ниде очень спокойно и красиво.",
+        "highlight": [
+          "Nidoje"
+        ]
+      }
+    },
+    {
+      "id": "v.siauliai",
+      "lt": "Šiauliai",
+      "ru": "Шяуляй",
+      "pos": "NOUN",
+      "gender": "M",
+      "forms": {
+        "LOC.PL": "Šiauliuose"
+      },
+      "example": {
+        "lt": "Aš buvau Šiauliuose.",
+        "ru": "Я был в Шяуляй.",
+        "highlight": [
+          "Šiauliuose"
+        ]
+      }
+    },
+    {
+      "id": "v.druskininkai",
+      "lt": "Druskininkai",
+      "ru": "Друскининкай",
+      "pos": "NOUN",
+      "gender": "M",
+      "forms": {
+        "LOC.PL": "Druskininkuose"
+      },
+      "example": {
+        "lt": "Ilsėjomės Druskininkuose.",
+        "ru": "Мы отдыхали в Друскининкай.",
+        "highlight": [
+          "Druskininkuose"
+        ]
+      }
+    },
+    {
+      "id": "v.estija",
+      "lt": "Estija",
+      "ru": "Эстония",
+      "pos": "NOUN",
+      "gender": "F",
+      "forms": {
+        "LOC.SG": "Estijoje"
+      },
+      "example": {
+        "lt": "Buvau Latvijoje ir Estijoje.",
+        "ru": "Я был в Латвии и Эстонии.",
+        "highlight": [
+          "Estijoje"
+        ]
+      }
+    },
+    {
+      "id": "v.italija",
+      "lt": "Italija",
+      "ru": "Италия",
+      "pos": "NOUN",
+      "gender": "F",
+      "forms": {
+        "LOC.SG": "Italijoje"
+      },
+      "example": {
+        "lt": "Labiausiai man patiko Italija.",
+        "ru": "Больше всего мне понравилась Италия.",
+        "highlight": [
+          "Italija"
+        ]
+      }
+    },
+    {
+      "id": "v.ispanija",
+      "lt": "Ispanija",
+      "ru": "Испания",
+      "pos": "NOUN",
+      "gender": "F",
+      "forms": {
+        "LOC.SG": "Ispanijoje"
+      },
+      "example": {
+        "lt": "Norėčiau aplankyti Ispaniją.",
+        "ru": "Я хотел бы посетить Испанию.",
+        "highlight": [
+          "Ispaniją"
+        ]
+      }
+    },
+    {
+      "id": "v.prancuzija",
+      "lt": "Prancūzija",
+      "ru": "Франция",
+      "pos": "NOUN",
+      "gender": "F",
+      "forms": {
+        "LOC.SG": "Prancūzijoje"
+      },
+      "example": {
+        "lt": "Prancūzijoje yra daug muziejų.",
+        "ru": "Во Франции много музеев.",
+        "highlight": [
+          "Prancūzijoje"
+        ]
+      }
+    },
+    {
+      "id": "v.savo",
+      "lt": "savo",
+      "ru": "свой, своя, своё",
+      "pos": "PRON",
+      "example": {
+        "lt": "Papasakokite apie savo šalį.",
+        "ru": "Расскажите о своей стране.",
+        "highlight": [
+          "savo"
+        ]
+      }
+    },
+    {
+      "id": "v.kuris",
+      "lt": "kuris",
+      "ru": "который",
+      "pos": "PRON",
+      "gender": "M",
+      "forms": {
+        "NOM.SG.F": "kuri",
+        "LOC.PL.F": "kuriose"
+      },
+      "example": {
+        "lt": "Kuri šalis jums labiausiai patiko?",
+        "ru": "Какая страна вам больше всего понравилась?",
+        "highlight": [
+          "Kuri"
+        ]
+      }
+    },
+    {
+      "id": "v.labiausiai",
+      "lt": "labiausiai",
+      "ru": "больше всего",
+      "pos": "ADV",
+      "example": {
+        "lt": "Man labiausiai patiko Nida.",
+        "ru": "Больше всего мне понравилась Нида.",
+        "highlight": [
+          "labiausiai"
+        ]
+      }
+    },
+    {
+      "id": "v.sostine",
+      "lt": "sostinė",
+      "ru": "столица",
+      "pos": "NOUN",
+      "gender": "F",
+      "forms": {
+        "GEN.SG": "sostinės"
+      },
+      "example": {
+        "lt": "Vilnius yra Lietuvos sostinė.",
+        "ru": "Вильнюс — столица Литвы.",
+        "highlight": [
+          "sostinė"
+        ]
+      }
+    },
+    {
+      "id": "v.gyventojai",
+      "lt": "gyventojai",
+      "ru": "жители, население",
+      "pos": "NOUN",
+      "gender": "M",
+      "forms": {
+        "GEN.PL": "gyventojų",
+        "NOM.PL": "gyventojai"
+      },
+      "example": {
+        "lt": "Čia gyvena apie milijoną gyventojų.",
+        "ru": "Здесь живёт около миллиона жителей.",
+        "highlight": [
+          "gyventojų"
+        ]
+      }
+    },
+    {
+      "id": "v.kalnai",
+      "lt": "kalnai",
+      "ru": "горы",
+      "pos": "NOUN",
+      "gender": "M",
+      "forms": {
+        "LOC.PL": "kalnuose"
+      },
+      "example": {
+        "lt": "Mūsų šalyje yra aukšti kalnai.",
+        "ru": "В нашей стране есть высокие горы.",
+        "highlight": [
+          "kalnai"
+        ]
+      }
+    },
+    {
+      "id": "v.upe",
+      "lt": "upė",
+      "ru": "река",
+      "pos": "NOUN",
+      "gender": "F",
+      "forms": {
+        "GEN.SG": "upės"
+      },
+      "example": {
+        "lt": "Per miestą teka graži upė.",
+        "ru": "Через город течёт красивая река.",
+        "highlight": [
+          "upė"
+        ]
+      }
+    },
+    {
+      "id": "v.panasus",
+      "lt": "panašus",
+      "ru": "похожий",
+      "pos": "ADJ",
+      "gender": "M",
+      "forms": {
+        "NOM.SG.F": "panaši"
+      },
+      "example": {
+        "lt": "Oras yra panašus į Lietuvos.",
+        "ru": "Погода похожа на литовскую.",
+        "highlight": [
+          "panašus"
+        ]
+      }
+    },
+    {
+      "id": "v.skirtingas",
+      "lt": "skirtingas",
+      "ru": "разный, отличающийся",
+      "pos": "ADJ",
+      "gender": "M",
+      "forms": {
+        "NOM.PL.F": "skirtingos"
+      },
+      "example": {
+        "lt": "Mūsų šalys yra labai skirtingos.",
+        "ru": "Наши страны очень разные.",
+        "highlight": [
+          "skirtingos"
+        ]
+      }
+    },
+    {
+      "id": "v.siltesnis",
+      "lt": "šiltesnis",
+      "ru": "теплее",
+      "pos": "ADJ",
+      "gender": "M",
+      "forms": {
+        "NOM.SG.F": "šiltesnė"
+      },
+      "example": {
+        "lt": "Ispanija yra šiltesnė nei Lietuva.",
+        "ru": "Испания теплее, чем Литва.",
+        "highlight": [
+          "šiltesnė"
+        ]
+      }
+    },
+    {
+      "id": "v.mazesnis",
+      "lt": "mažesnis",
+      "ru": "меньше",
+      "pos": "ADJ",
+      "gender": "M",
+      "forms": {
+        "NOM.SG.F": "mažesnė"
+      },
+      "example": {
+        "lt": "Lietuva mažesnė už Italiją.",
+        "ru": "Литва меньше Италии.",
+        "highlight": [
+          "mažesnė"
+        ]
+      }
+    },
+    {
+      "id": "v.ramesnis",
+      "lt": "ramesnis",
+      "ru": "спокойнее",
+      "pos": "ADJ",
+      "gender": "M",
+      "forms": {
+        "NOM.SG.F": "ramesnė"
+      },
+      "example": {
+        "lt": "Vilnius yra ramesnis miestas.",
+        "ru": "Вильнюс — более спокойный город.",
+        "highlight": [
+          "ramesnis"
+        ]
+      }
+    },
+    {
+      "id": "v.specialybe",
+      "lt": "specialybė",
+      "ru": "специальность",
+      "pos": "NOUN",
+      "gender": "F",
+      "forms": {
+        "ACC.SG": "specialybę"
+      },
+      "example": {
+        "lt": "Kokia jūsų specialybė?",
+        "ru": "Какая у вас специальность?",
+        "highlight": [
+          "specialybė"
+        ]
+      }
+    },
+    {
+      "id": "v.vadybininkas",
+      "lt": "vadybininkas",
+      "ru": "менеджер",
+      "pos": "NOUN",
+      "gender": "M",
+      "forms": {
+        "INS.SG": "vadybininku"
+      },
+      "example": {
+        "lt": "Aš dirbu vadybininku.",
+        "ru": "Я работаю менеджером.",
+        "highlight": [
+          "vadybininku"
+        ]
+      }
+    },
+    {
+      "id": "v.buhaltere",
+      "lt": "buhalterė",
+      "ru": "бухгалтер (ж.)",
+      "pos": "NOUN",
+      "gender": "F",
+      "forms": {
+        "INS.SG": "buhaltere"
+      },
+      "example": {
+        "lt": "Ji yra buhalterė pagal specialybę.",
+        "ru": "Она бухгалтер по специальности.",
+        "highlight": [
+          "buhalterė"
+        ]
+      }
+    },
+    {
+      "id": "v.dizaineris",
+      "lt": "dizaineris",
+      "ru": "дизайнер",
+      "pos": "NOUN",
+      "gender": "M",
+      "forms": {
+        "INS.SG": "dizaineriu"
+      },
+      "example": {
+        "lt": "Mano draugas dirba dizaineriu.",
+        "ru": "Мой друг работает дизайнером.",
+        "highlight": [
+          "dizaineriu"
+        ]
+      }
+    },
+    {
+      "id": "v.imone",
+      "lt": "įmonė",
+      "ru": "компания, фирма",
+      "pos": "NOUN",
+      "gender": "F",
+      "forms": {
+        "LOC.SG": "įmonėje"
+      },
+      "example": {
+        "lt": "Aš dirbu tarptautinėje įmonėje.",
+        "ru": "Я работаю в международной компании.",
+        "highlight": [
+          "įmonėje"
+        ]
+      }
+    },
+    {
+      "id": "v.atostogauti",
+      "lt": "atostogauti",
+      "ru": "отдыхать в отпуске",
+      "pos": "VERB",
+      "forms": {
+        "PRES.1SG": "atostogauju",
+        "FUT.2PL": "atostogausite"
+      },
+      "example": {
+        "lt": "Kur atostogausite kitais metais?",
+        "ru": "Где вы будете отдыхать в следующем году?",
+        "highlight": [
+          "atostogausite"
+        ]
+      }
+    },
+    {
+      "id": "v.kitas",
+      "lt": "kitas",
+      "ru": "следующий, другой",
+      "pos": "ADJ",
+      "gender": "M",
+      "forms": {
+        "INS.PL": "kitais"
+      },
+      "example": {
+        "lt": "Kitais metais važiuosiu į Italiją.",
+        "ru": "В следующем году поеду в Италию.",
+        "highlight": [
+          "Kitais"
+        ]
+      }
+    },
+    {
+      "id": "p.noreciau",
+      "lt": "Norėčiau…",
+      "ru": "Я хотел(а) бы…",
+      "pos": "VERB",
+      "example": {
+        "lt": "Norėčiau aplankyti Prancūziją.",
+        "ru": "Я хотел бы посетить Францию.",
+        "highlight": [
+          "Norėčiau"
+        ]
+      }
+    },
+    {
+      "id": "v.svajoti",
+      "lt": "svajoti",
+      "ru": "мечтать",
+      "pos": "VERB",
+      "forms": {
+        "PRES.1SG": "svajoju"
+      },
+      "example": {
+        "lt": "Aš svajoju pamatyti jūrą.",
+        "ru": "Я мечтаю увидеть море.",
+        "highlight": [
+          "svajoju"
+        ]
+      }
+    },
+    {
+      "id": "p.is_namu",
+      "lt": "iš namų",
+      "ru": "из дома (удалённо)",
+      "pos": "ADV",
+      "example": {
+        "lt": "Aš dirbu iš namų.",
+        "ru": "Я работаю из дома.",
+        "highlight": [
+          "iš namų"
+        ]
+      }
+    },
+    {
+      "id": "p.mano_vardas",
+      "lt": "Mano vardas…",
+      "ru": "Меня зовут…",
+      "pos": "INTJ",
+      "example": {
+        "lt": "Mano vardas Tomas, pavardė — Petraitis.",
+        "ru": "Меня зовут Томас, фамилия — Петрайтис.",
+        "highlight": [
+          "Mano vardas"
+        ]
+      }
+    },
+    {
+      "id": "p.pagal_specialybe",
+      "lt": "pagal specialybę",
+      "ru": "по специальности",
+      "pos": "ADV",
+      "example": {
+        "lt": "Kas jūs esate pagal specialybę?",
+        "ru": "Кто вы по специальности?",
+        "highlight": [
+          "pagal specialybę"
+        ]
+      }
+    },
+    {
+      "id": "p.si_vasara",
+      "lt": "šią vasarą",
+      "ru": "этим летом",
+      "pos": "ADV",
+      "example": {
+        "lt": "Kur važiuosite šią vasarą?",
+        "ru": "Куда вы поедете этим летом?",
+        "highlight": [
+          "šią vasarą"
+        ]
+      }
+    },
+    {
+      "id": "p.siaip_laisvalaikiu",
+      "lt": "laisvalaikiu",
+      "ru": "в свободное время",
+      "pos": "ADV",
+      "example": {
+        "lt": "Ką mėgstate veikti laisvalaikiu?",
+        "ru": "Чем любите заниматься в свободное время?",
+        "highlight": [
+          "laisvalaikiu"
+        ]
+      }
+    },
+    {
+      "id": "p.palyginti_su",
+      "lt": "palyginti su",
+      "ru": "сравнить с",
+      "pos": "PREP",
+      "example": {
+        "lt": "Palyginkite ją su savo šalimi.",
+        "ru": "Сравните её со своей страной.",
+        "highlight": [
+          "Palyginkite",
+          "su"
+        ]
+      }
+    },
+    {
+      "id": "p.kiek_metu",
+      "lt": "Kiek metų?",
+      "ru": "Сколько лет?",
+      "pos": "ADV",
+      "example": {
+        "lt": "Kiek metų jūsų broliui?",
+        "ru": "Сколько лет вашему брату?",
+        "highlight": [
+          "Kiek metų"
+        ]
+      }
+    }
+  ],
+  "lessons": [
+    {
+      "id": "u12.l01",
+      "order": 1,
+      "title": "Lietuvos miestai ir šalys",
+      "titleRu": "Города Литвы и страны мира",
+      "newVocab": [
+        "v.salis",
+        "v.keliauti",
+        "v.klaipeda",
+        "v.trakai",
+        "v.palanga",
+        "v.nida",
+        "v.siauliai",
+        "v.druskininkai",
+        "v.estija",
+        "v.italija",
+        "v.ispanija",
+        "v.prancuzija"
+      ],
+      "exercises": [
+        {
+          "id": "u12.l01.e01",
+          "type": "match_pairs",
+          "kind": "LT_RU",
+          "pairs": [
+            [
+              "šalis",
+              "страна"
+            ],
+            [
+              "keliauti",
+              "путешествовать"
+            ],
+            [
+              "Klaipėda",
+              "Клайпеда"
+            ],
+            [
+              "Palanga",
+              "Паланга"
+            ],
+            [
+              "Nida",
+              "Нида"
+            ]
+          ],
+          "vocabRefs": [
+            "v.salis",
+            "v.keliauti",
+            "v.klaipeda",
+            "v.palanga",
+            "v.nida"
+          ]
+        },
+        {
+          "id": "u12.l01.e02",
+          "type": "match_pairs",
+          "kind": "LT_RU",
+          "pairs": [
+            [
+              "Trakai",
+              "Тракай"
+            ],
+            [
+              "Šiauliai",
+              "Шяуляй"
+            ],
+            [
+              "Druskininkai",
+              "Друскининкай"
+            ],
+            [
+              "Estija",
+              "Эстония"
+            ],
+            [
+              "Italija",
+              "Италия"
+            ]
+          ],
+          "vocabRefs": [
+            "v.trakai",
+            "v.siauliai",
+            "v.druskininkai",
+            "v.estija",
+            "v.italija"
+          ]
+        },
+        {
+          "id": "u12.l01.e03",
+          "type": "word_bank",
+          "direction": "RU_LT",
+          "prompt": "В каких странах вы побывали?",
+          "answer": [
+            "Kuriose",
+            "šalyse",
+            "jūs",
+            "buvote"
+          ],
+          "distractors": [
+            "miestuose",
+            "gatvėse",
+            "kambariuose"
+          ],
+          "vocabRefs": [
+            "v.salis"
+          ]
+        },
+        {
+          "id": "u12.l01.e04",
+          "type": "cloze",
+          "lt": "Aš buvau ___, Šiauliuose ir Druskininkuose.",
+          "ru": "Я был в Тракай, Шяуляй и Друскининкай.",
+          "accepted": [
+            "Trakuose"
+          ],
+          "options": [
+            "Trakai",
+            "Trakuose",
+            "Trakus"
+          ],
+          "grammarTag": "LOC.PL",
+          "vocabRefs": [
+            "v.trakai",
+            "v.siauliai",
+            "v.druskininkai"
+          ],
+          "hint": "города мн. ч. → -uose"
+        },
+        {
+          "id": "u12.l01.e05",
+          "type": "cloze",
+          "lt": "Vasarą mes ilsėjomės ___ ir Palangoje.",
+          "ru": "Летом мы отдыхали в Клайпеде и Паланге.",
+          "accepted": [
+            "Klaipėdoje"
+          ],
+          "options": [
+            "Klaipėda",
+            "Klaipėdoje",
+            "Klaipėdą"
+          ],
+          "grammarTag": "LOC.SG",
+          "vocabRefs": [
+            "v.klaipeda",
+            "v.palanga"
+          ],
+          "hint": "где → Vietininkas"
+        },
+        {
+          "id": "u12.l01.e06",
+          "type": "translate",
+          "direction": "RU_LT",
+          "prompt": "Я очень люблю путешествовать по Испании и Франции.",
+          "accepted": [
+            "Aš labai mėgstu keliauti Ispanijoje ir Prancūzijoje.",
+            "Labai mėgstu keliauti po Ispaniją ir Prancūziją.",
+            "Aš labai mėgstu keliauti po Ispaniją ir Prancūziją."
+          ],
+          "vocabRefs": [
+            "v.keliauti",
+            "v.ispanija",
+            "v.prancuzija"
+          ]
+        },
+        {
+          "id": "u12.l01.e07",
+          "type": "listen",
+          "mode": "assemble",
+          "lt": "Aš buvau Estijoje, Italijoje ir Nidoje.",
+          "ru": "Я был в Эстонии, Италии и Ниде.",
+          "accepted": [
+            "Aš buvau Estijoje, Italijoje ir Nidoje."
+          ],
+          "vocabRefs": [
+            "v.estija",
+            "v.italija",
+            "v.nida"
+          ]
+        },
+        {
+          "id": "u12.l01.e08",
+          "type": "cloze",
+          "lt": "Šią vasarą važiuosime į ___ ir Prancūziją.",
+          "ru": "Этим летом мы поедем в Испанию и Францию.",
+          "accepted": [
+            "Ispaniją"
+          ],
+          "options": [
+            "Ispanija",
+            "Ispanijoje",
+            "Ispaniją"
+          ],
+          "grammarTag": "ACC.SG",
+          "vocabRefs": [
+            "v.ispanija",
+            "v.prancuzija"
+          ]
+        },
+        {
+          "id": "u12.l01.e09",
+          "type": "word_bank",
+          "direction": "LT_RU",
+          "prompt": "Kokiuose Lietuvos miestuose jūs buvote?",
+          "answer": [
+            "В",
+            "каких",
+            "городах",
+            "Литвы",
+            "вы",
+            "были"
+          ],
+          "distractors": [
+            "странах",
+            "улицах",
+            "живёте"
+          ],
+          "vocabRefs": [
+            "v.miestas",
+            "v.lietuva"
+          ]
+        },
+        {
+          "id": "u12.l01.e10",
+          "type": "dialogue_choice",
+          "situation": "TRANSPORT",
+          "context": [
+            {
+              "speaker": "Mokytoja",
+              "lt": "Kokiuose Lietuvos miestuose jūs buvote?",
+              "ru": "В каких городах Литвы вы были?"
+            }
+          ],
+          "options": [
+            {
+              "lt": "Buvau Vilniuje, Kaune, Trakuose, Klaipėdoje, Palangoje ir Nidoje.",
+              "ru": "Я был в Вильнюсе, Каунасе, Тракай, Клайпеде, Паланге и Ниде.",
+              "correct": true
+            },
+            {
+              "lt": "Aš gyvenu su broliu.",
+              "ru": "Я живу с братом.",
+              "correct": false,
+              "why": "Вопрос о городах Литвы."
+            },
+            {
+              "lt": "Man patinka klasikinė muzika.",
+              "ru": "Мне нравится классическая музыка.",
+              "correct": false,
+              "why": "Это не отвечает на вопрос."
+            }
+          ],
+          "vocabRefs": [
+            "v.trakai",
+            "v.klaipeda",
+            "v.palanga",
+            "v.nida"
+          ]
+        },
+        {
+          "id": "u12.l01.e11",
+          "type": "shadowing",
+          "lt": "Aš buvau Šiauliuose, Druskininkuose, Latvijoje ir Estijoje.",
+          "ru": "Я был в Шяуляй, Друскининкай, Латвии и Эстонии.",
+          "vocabRefs": [
+            "v.siauliai",
+            "v.druskininkai",
+            "v.estija"
+          ]
+        },
+        {
+          "id": "u12.l01.e12",
+          "type": "translate",
+          "direction": "LT_RU",
+          "prompt": "Kuri šalis — Italija ar Prancūzija — gražesnė?",
+          "accepted": [
+            "Какая страна — Италия или Франция — красивее?"
+          ],
+          "vocabRefs": [
+            "v.salis",
+            "v.italija",
+            "v.prancuzija"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u12.l02",
+      "order": 2,
+      "title": "Mano šalis ir palyginimas",
+      "titleRu": "О своей стране и сравнение",
+      "newVocab": [
+        "v.savo",
+        "v.kuris",
+        "v.labiausiai",
+        "v.sostine",
+        "v.gyventojai",
+        "v.kalnai",
+        "v.upe",
+        "v.panasus",
+        "v.skirtingas",
+        "v.siltesnis",
+        "v.mazesnis",
+        "v.ramesnis"
+      ],
+      "exercises": [
+        {
+          "id": "u12.l02.e01",
+          "type": "match_pairs",
+          "kind": "LT_RU",
+          "pairs": [
+            [
+              "savo",
+              "свой"
+            ],
+            [
+              "kuris",
+              "который"
+            ],
+            [
+              "labiausiai",
+              "больше всего"
+            ],
+            [
+              "sostinė",
+              "столица"
+            ],
+            [
+              "gyventojai",
+              "жители"
+            ]
+          ],
+          "vocabRefs": [
+            "v.savo",
+            "v.kuris",
+            "v.labiausiai",
+            "v.sostine",
+            "v.gyventojai"
+          ]
+        },
+        {
+          "id": "u12.l02.e02",
+          "type": "match_pairs",
+          "kind": "LT_RU",
+          "pairs": [
+            [
+              "kalnai",
+              "горы"
+            ],
+            [
+              "upė",
+              "река"
+            ],
+            [
+              "panašus",
+              "похожий"
+            ],
+            [
+              "skirtingas",
+              "разный"
+            ],
+            [
+              "ramesnis",
+              "спокойнее"
+            ]
+          ],
+          "vocabRefs": [
+            "v.kalnai",
+            "v.upe",
+            "v.panasus",
+            "v.skirtingas",
+            "v.ramesnis"
+          ]
+        },
+        {
+          "id": "u12.l02.e03",
+          "type": "word_bank",
+          "direction": "RU_LT",
+          "prompt": "Какая страна вам больше всего понравилась?",
+          "answer": [
+            "Kuri",
+            "šalis",
+            "jums",
+            "labiausiai",
+            "patiko"
+          ],
+          "distractors": [
+            "koks",
+            "miestas",
+            "dažnai"
+          ],
+          "vocabRefs": [
+            "v.kuris",
+            "v.salis",
+            "v.labiausiai",
+            "v.patikti"
+          ]
+        },
+        {
+          "id": "u12.l02.e04",
+          "type": "cloze",
+          "lt": "Papasakokite apie ___ šalį.",
+          "ru": "Расскажите о своей стране.",
+          "accepted": [
+            "savo"
+          ],
+          "options": [
+            "mano",
+            "savo",
+            "jūsų"
+          ],
+          "grammarTag": "PRON",
+          "vocabRefs": [
+            "v.savo",
+            "v.pasakoti"
+          ],
+          "hint": "о своей стране → apie savo šalį"
+        },
+        {
+          "id": "u12.l02.e05",
+          "type": "cloze",
+          "lt": "Ispanija yra ___ nei Lietuva, o Lietuva mažesnė.",
+          "ru": "Испания теплее Литвы, а Литва меньше.",
+          "accepted": [
+            "šiltesnė"
+          ],
+          "options": [
+            "šilta",
+            "šiltesnė",
+            "šaltesnė"
+          ],
+          "grammarTag": "ADJ",
+          "vocabRefs": [
+            "v.siltesnis",
+            "v.mazesnis"
+          ]
+        },
+        {
+          "id": "u12.l02.e06",
+          "type": "translate",
+          "direction": "RU_LT",
+          "prompt": "В нашей стране есть высокие горы и красивая река.",
+          "accepted": [
+            "Mūsų šalyje yra aukšti kalnai ir graži upė."
+          ],
+          "vocabRefs": [
+            "v.kalnai",
+            "v.upe"
+          ]
+        },
+        {
+          "id": "u12.l02.e07",
+          "type": "listen",
+          "mode": "assemble",
+          "lt": "Vilnius yra Lietuvos sostinė, čia gyvena daug gyventojų.",
+          "ru": "Вильнюс — столица Литвы, здесь живёт много жителей.",
+          "accepted": [
+            "Vilnius yra Lietuvos sostinė, čia gyvena daug gyventojų."
+          ],
+          "vocabRefs": [
+            "v.sostine",
+            "v.gyventojai"
+          ]
+        },
+        {
+          "id": "u12.l02.e08",
+          "type": "cloze",
+          "lt": "Mūsų šalys yra ___, bet žmonės skirtingi.",
+          "ru": "Наши страны похожи, но люди разные.",
+          "accepted": [
+            "panašios"
+          ],
+          "options": [
+            "panašus",
+            "panašios",
+            "panaši"
+          ],
+          "grammarTag": "ADJ",
+          "vocabRefs": [
+            "v.panasus",
+            "v.skirtingas"
+          ]
+        },
+        {
+          "id": "u12.l02.e09",
+          "type": "word_bank",
+          "direction": "LT_RU",
+          "prompt": "Lietuva yra mažesnė ir ramesnė šalis.",
+          "answer": [
+            "Литва",
+            "меньше",
+            "и",
+            "спокойнее",
+            "страна"
+          ],
+          "distractors": [
+            "больше",
+            "холоднее",
+            "теплее"
+          ],
+          "vocabRefs": [
+            "v.mazesnis",
+            "v.ramesnis"
+          ]
+        },
+        {
+          "id": "u12.l02.e10",
+          "type": "dialogue_choice",
+          "situation": "MEETING",
+          "context": [
+            {
+              "speaker": "Mokytoja",
+              "lt": "Palyginkite tą šalį su savo šalimi.",
+              "ru": "Сравните ту страну со своей страной."
+            }
+          ],
+          "options": [
+            {
+              "lt": "Italija šiltesnė nei mano šalis, ten yra aukšti kalnai ir ilga upė. Bet gamta panaši.",
+              "ru": "Италия теплее моей страны, там высокие горы и длинная река. Но природа похожа.",
+              "correct": true
+            },
+            {
+              "lt": "Aš perku kavą.",
+              "ru": "Я покупаю кофе.",
+              "correct": false,
+              "why": "Вопрос о сравнении стран."
+            },
+            {
+              "lt": "Mano gimtadienis spalį.",
+              "ru": "Мой день рождения в октябре.",
+              "correct": false,
+              "why": "Это не отвечает на вопрос."
+            }
+          ],
+          "vocabRefs": [
+            "v.siltesnis",
+            "v.kalnai",
+            "v.upe",
+            "v.panasus",
+            "v.savo"
+          ]
+        },
+        {
+          "id": "u12.l02.e11",
+          "type": "shadowing",
+          "lt": "Kuri šalis jums labiausiai patiko? Man labiausiai patiko Lietuva, nes čia ramesnė gamta.",
+          "ru": "Какая страна вам больше всего понравилась? Мне больше всего понравилась Литва, потому что здесь более спокойная природа.",
+          "vocabRefs": [
+            "v.kuris",
+            "v.labiausiai",
+            "v.ramesnis"
+          ]
+        },
+        {
+          "id": "u12.l02.e12",
+          "type": "translate",
+          "direction": "LT_RU",
+          "prompt": "Skirtingos šalys turi skirtingą kultūrą, bet sostinė visada įdomi.",
+          "accepted": [
+            "Разные страны имеют разную культуру, но столица всегда интересна."
+          ],
+          "vocabRefs": [
+            "v.skirtingas",
+            "v.sostine",
+            "v.gyventojai"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u12.l03",
+      "order": 3,
+      "title": "Specialybė ir ateities planai",
+      "titleRu": "Специальность и планы на отпуск",
+      "newVocab": [
+        "v.specialybe",
+        "v.vadybininkas",
+        "v.buhaltere",
+        "v.dizaineris",
+        "v.imone",
+        "v.atostogauti",
+        "v.kitas",
+        "p.noreciau",
+        "v.svajoti",
+        "p.is_namu"
+      ],
+      "exercises": [
+        {
+          "id": "u12.l03.e01",
+          "type": "match_pairs",
+          "kind": "LT_RU",
+          "pairs": [
+            [
+              "specialybė",
+              "специальность"
+            ],
+            [
+              "vadybininkas",
+              "менеджер"
+            ],
+            [
+              "buhalterė",
+              "бухгалтер"
+            ],
+            [
+              "dizaineris",
+              "дизайнер"
+            ],
+            [
+              "įmonė",
+              "компания"
+            ]
+          ],
+          "vocabRefs": [
+            "v.specialybe",
+            "v.vadybininkas",
+            "v.buhaltere",
+            "v.dizaineris",
+            "v.imone"
+          ]
+        },
+        {
+          "id": "u12.l03.e02",
+          "type": "match_pairs",
+          "kind": "LT_RU",
+          "pairs": [
+            [
+              "atostogauti",
+              "отдыхать в отпуске"
+            ],
+            [
+              "kitas",
+              "следующий"
+            ],
+            [
+              "svajoti",
+              "мечтать"
+            ],
+            [
+              "Norėčiau…",
+              "Я хотел бы…"
+            ],
+            [
+              "iš namų",
+              "из дома"
+            ]
+          ],
+          "vocabRefs": [
+            "v.atostogauti",
+            "v.kitas",
+            "v.svajoti",
+            "p.noreciau",
+            "p.is_namu"
+          ]
+        },
+        {
+          "id": "u12.l03.e03",
+          "type": "word_bank",
+          "direction": "RU_LT",
+          "prompt": "Где вы будете отдыхать в следующем году?",
+          "answer": [
+            "Kur",
+            "atostogausite",
+            "kitais",
+            "metais"
+          ],
+          "distractors": [
+            "vakar",
+            "šiandien",
+            "žiemą"
+          ],
+          "vocabRefs": [
+            "v.atostogauti",
+            "v.kitas",
+            "v.metai"
+          ]
+        },
+        {
+          "id": "u12.l03.e04",
+          "type": "cloze",
+          "lt": "Aš dirbu ___ tarptautinėje įmonėje.",
+          "ru": "Я работаю менеджером в международной компании.",
+          "accepted": [
+            "vadybininku"
+          ],
+          "options": [
+            "vadybininkas",
+            "vadybininko",
+            "vadybininku"
+          ],
+          "grammarTag": "INS.SG",
+          "vocabRefs": [
+            "v.vadybininkas",
+            "v.imone"
+          ],
+          "hint": "кем работаете → Įnagininkas"
+        },
+        {
+          "id": "u12.l03.e05",
+          "type": "cloze",
+          "lt": "Kokia jūsų ___? — Pagal specialybę esu buhalterė.",
+          "ru": "Какая ваша специальность? — По специальности я бухгалтер.",
+          "accepted": [
+            "specialybė"
+          ],
+          "options": [
+            "specialybė",
+            "specialybės",
+            "specialybę"
+          ],
+          "grammarTag": "NOM.SG",
+          "vocabRefs": [
+            "v.specialybe",
+            "v.buhaltere"
+          ]
+        },
+        {
+          "id": "u12.l03.e06",
+          "type": "translate",
+          "direction": "RU_LT",
+          "prompt": "Я хотел бы посетить Италию и мечтаю о море.",
+          "accepted": [
+            "Norėčiau aplankyti Italiją ir svajoju apie jūrą.",
+            "Aš norėčiau aplankyti Italiją ir svajoju apie jūrą."
+          ],
+          "vocabRefs": [
+            "p.noreciau",
+            "v.svajoti",
+            "v.aplankyti"
+          ]
+        },
+        {
+          "id": "u12.l03.e07",
+          "type": "listen",
+          "mode": "assemble",
+          "lt": "Mano draugas dirba dizaineriu iš namų.",
+          "ru": "Мой друг работает дизайнером из дома.",
+          "accepted": [
+            "Mano draugas dirba dizaineriu iš namų."
+          ],
+          "vocabRefs": [
+            "v.dizaineris",
+            "p.is_namu"
+          ]
+        },
+        {
+          "id": "u12.l03.e08",
+          "type": "cloze",
+          "lt": "___ metais planuoju atostogauti prie jūros.",
+          "ru": "В следующем году планирую отдыхать у моря.",
+          "accepted": [
+            "Kitais"
+          ],
+          "options": [
+            "Kitas",
+            "Kitais",
+            "Kitą"
+          ],
+          "grammarTag": "INS.PL",
+          "vocabRefs": [
+            "v.kitas",
+            "v.atostogauti"
+          ]
+        },
+        {
+          "id": "u12.l03.e09",
+          "type": "word_bank",
+          "direction": "LT_RU",
+          "prompt": "Pagal specialybę ji yra buhalterė ir dirba didelėje įmonėje.",
+          "answer": [
+            "По",
+            "специальности",
+            "она",
+            "бухгалтер",
+            "и",
+            "работает",
+            "в",
+            "большой",
+            "компании"
+          ],
+          "distractors": [
+            "менеджер",
+            "школе",
+            "маленькой"
+          ],
+          "vocabRefs": [
+            "v.buhaltere",
+            "v.imone",
+            "v.specialybe"
+          ]
+        },
+        {
+          "id": "u12.l03.e10",
+          "type": "dialogue_choice",
+          "situation": "MEETING",
+          "context": [
+            {
+              "speaker": "Mokytoja",
+              "lt": "Kokią šalį norėtumėte aplankyti?",
+              "ru": "Какую страну вы хотели бы посетить?"
+            }
+          ],
+          "options": [
+            {
+              "lt": "Norėčiau aplankyti Ispaniją arba Italiją, nes svajoju pamatyti jūrą ir senus miestus.",
+              "ru": "Я хотел бы посетить Испанию или Италию, потому что мечтаю увидеть море и старые города.",
+              "correct": true
+            },
+            {
+              "lt": "Aš dirbu nuo devynių.",
+              "ru": "Я работаю с девяти.",
+              "correct": false,
+              "why": "Спрашивают, какую страну хотите посетить."
+            },
+            {
+              "lt": "Mano sūnus dėvi džinsus.",
+              "ru": "Мой сын носит джинсы.",
+              "correct": false,
+              "why": "Это не отвечает на вопрос."
+            }
+          ],
+          "vocabRefs": [
+            "p.noreciau",
+            "v.svajoti",
+            "v.ispanija",
+            "v.italija"
+          ]
+        },
+        {
+          "id": "u12.l03.e11",
+          "type": "shadowing",
+          "lt": "Kuo jūs dirbate? Aš dirbu vadybininku arba dizaineriu iš namų.",
+          "ru": "Кем вы работаете? Я работаю менеджером или дизайнером из дома.",
+          "vocabRefs": [
+            "v.vadybininkas",
+            "v.dizaineris",
+            "p.is_namu"
+          ]
+        },
+        {
+          "id": "u12.l03.e12",
+          "type": "translate",
+          "direction": "LT_RU",
+          "prompt": "Kokia jūsų specialybė?",
+          "accepted": [
+            "Какая ваша специальность?",
+            "Какая у вас специальность?"
+          ],
+          "vocabRefs": [
+            "v.specialybe"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u12.l04",
+      "order": 4,
+      "title": "Pokalbis egzamine",
+      "titleRu": "Репетиция устного экзамена A1",
+      "newVocab": [
+        "p.mano_vardas",
+        "p.pagal_specialybe",
+        "p.si_vasara",
+        "p.siaip_laisvalaikiu",
+        "p.palyginti_su",
+        "p.kiek_metu"
+      ],
+      "exercises": [
+        {
+          "id": "u12.l04.e01",
+          "type": "match_pairs",
+          "kind": "LT_RU",
+          "pairs": [
+            [
+              "Mano vardas…",
+              "Меня зовут…"
+            ],
+            [
+              "pagal specialybę",
+              "по специальности"
+            ],
+            [
+              "šią vasarą",
+              "этим летом"
+            ],
+            [
+              "laisvalaikiu",
+              "в свободное время"
+            ],
+            [
+              "Kiek metų?",
+              "Сколько лет?"
+            ]
+          ],
+          "vocabRefs": [
+            "p.mano_vardas",
+            "p.pagal_specialybe",
+            "p.si_vasara",
+            "p.siaip_laisvalaikiu",
+            "p.kiek_metu"
+          ]
+        },
+        {
+          "id": "u12.l04.e02",
+          "type": "dialogue_choice",
+          "situation": "MEETING",
+          "context": [
+            {
+              "speaker": "Mokytoja",
+              "lt": "Koks jūsų vardas, pavardė ir iš kur jūs esate?",
+              "ru": "Как вас зовут, какая фамилия и откуда вы?"
+            }
+          ],
+          "options": [
+            {
+              "lt": "Mano vardas Anna, pavardė — Novik. Aš esu iš Baltarusijos ir jau dvejus metus gyvenu Lietuvoje.",
+              "ru": "Меня зовут Анна, фамилия — Новик. Я из Беларуси и уже два года живу в Литве.",
+              "correct": true
+            },
+            {
+              "lt": "Taip, aš mėgstu kavą.",
+              "ru": "Да, я люблю кофе.",
+              "correct": false,
+              "why": "Экзаменатор спрашивает о ваших личных данных."
+            },
+            {
+              "lt": "Aš einu į teatrą.",
+              "ru": "Я иду в театр.",
+              "correct": false,
+              "why": "Это не отвечает на вопрос о знакомстве."
+            }
+          ],
+          "vocabRefs": [
+            "p.mano_vardas",
+            "v.pavarde",
+            "v.baltarusija"
+          ]
+        },
+        {
+          "id": "u12.l04.e03",
+          "type": "dialogue_choice",
+          "situation": "MEETING",
+          "context": [
+            {
+              "speaker": "Mokytoja",
+              "lt": "Kiek metų jūsų broliui ir ką jis mėgsta?",
+              "ru": "Сколько лет вашему брату и что он любит?"
+            }
+          ],
+          "options": [
+            {
+              "lt": "Mano broliui dvidešimt penkeri metai. Jis mėgsta krepšinį ir roko muziką.",
+              "ru": "Моему брату двадцать пять лет. Он любит баскетбол и рок-музыку.",
+              "correct": true
+            },
+            {
+              "lt": "Mano brolis trečiame aukšte.",
+              "ru": "Мой брат на третьем этаже.",
+              "correct": false,
+              "why": "Вопрос о возрасте и увлечениях брата."
+            },
+            {
+              "lt": "Aš geriu arbatą.",
+              "ru": "Я пью чай.",
+              "correct": false,
+              "why": "Это не отвечает на вопрос."
+            }
+          ],
+          "vocabRefs": [
+            "p.kiek_metu",
+            "v.brolis",
+            "v.krepsinis"
+          ]
+        },
+        {
+          "id": "u12.l04.e04",
+          "type": "dialogue_choice",
+          "situation": "MEETING",
+          "context": [
+            {
+              "speaker": "Mokytoja",
+              "lt": "Kas jūs esate pagal specialybę ir kuo dirbate?",
+              "ru": "Кто вы по специальности и кем работаете?"
+            }
+          ],
+          "options": [
+            {
+              "lt": "Pagal specialybę esu inžinierius, o dabar dirbu programuotoju įmonėje.",
+              "ru": "По специальности я инженер, а сейчас работаю программистом в компании.",
+              "correct": true
+            },
+            {
+              "lt": "Aš gimiau liepą.",
+              "ru": "Я родился в июле.",
+              "correct": false,
+              "why": "Вопрос о специальности и работе."
+            },
+            {
+              "lt": "Butas yra patogus.",
+              "ru": "Квартира удобная.",
+              "correct": false,
+              "why": "Это не отвечает на вопрос."
+            }
+          ],
+          "vocabRefs": [
+            "p.pagal_specialybe",
+            "v.inzinierius",
+            "v.programuotojas"
+          ]
+        },
+        {
+          "id": "u12.l04.e05",
+          "type": "word_bank",
+          "direction": "RU_LT",
+          "prompt": "Куда вы поедете этим летом?",
+          "answer": [
+            "Kur",
+            "važiuosite",
+            "šią",
+            "vasarą"
+          ],
+          "distractors": [
+            "kitą",
+            "žiemą",
+            "vakar"
+          ],
+          "vocabRefs": [
+            "p.si_vasara",
+            "v.vaziuoti"
+          ]
+        },
+        {
+          "id": "u12.l04.e06",
+          "type": "cloze",
+          "lt": "Palyginkite ją ___ savo šalimi.",
+          "ru": "Сравните её со своей страной.",
+          "accepted": [
+            "su"
+          ],
+          "options": [
+            "be",
+            "su",
+            "po"
+          ],
+          "grammarTag": "INS.SG",
+          "vocabRefs": [
+            "p.palyginti_su",
+            "v.savo"
+          ],
+          "hint": "palyginti su + INS"
+        },
+        {
+          "id": "u12.l04.e07",
+          "type": "cloze",
+          "lt": "___ aš skaitau knygas ir sportuoju.",
+          "ru": "В свободное время я читаю книги и занимаюсь спортом.",
+          "accepted": [
+            "Laisvalaikiu"
+          ],
+          "options": [
+            "Laisvalaikis",
+            "Laisvalaikiu",
+            "Laisvalaikio"
+          ],
+          "grammarTag": "INS.SG",
+          "vocabRefs": [
+            "p.siaip_laisvalaikiu",
+            "v.knyga"
+          ]
+        },
+        {
+          "id": "u12.l04.e08",
+          "type": "translate",
+          "direction": "RU_LT",
+          "prompt": "Сравните Италию со своей страной.",
+          "accepted": [
+            "Palyginkite Italiją su savo šalimi."
+          ],
+          "vocabRefs": [
+            "p.palyginti_su",
+            "v.italija",
+            "v.savo"
+          ]
+        },
+        {
+          "id": "u12.l04.e09",
+          "type": "listen",
+          "mode": "assemble",
+          "lt": "Šią vasarą važiuosiu prie jūros į Palangą.",
+          "ru": "Этим летом я поеду к морю в Палангу.",
+          "accepted": [
+            "Šią vasarą važiuosiu prie jūros į Palangą."
+          ],
+          "vocabRefs": [
+            "p.si_vasara",
+            "v.palanga"
+          ]
+        },
+        {
+          "id": "u12.l04.e10",
+          "type": "dialogue_choice",
+          "situation": "HOME",
+          "context": [
+            {
+              "speaker": "Mokytoja",
+              "lt": "Kiek kambarių jūsų bute ir kelintame aukšte gyvenate?",
+              "ru": "Сколько комнат в вашей квартире и на каком этаже вы живёте?"
+            }
+          ],
+          "options": [
+            {
+              "lt": "Mano bute trys kambariai. Gyvenu antrame aukšte, kambariuose yra sofa, stalas ir spinta.",
+              "ru": "В моей квартире три комнаты. Я живу на втором этаже, в комнатах есть диван, стол и шкаф.",
+              "correct": true
+            },
+            {
+              "lt": "Aš mokausi pagal vadovėlį.",
+              "ru": "Я учусь по учебнику.",
+              "correct": false,
+              "why": "Вопрос о квартире и этаже."
+            },
+            {
+              "lt": "Man patinka džiazas.",
+              "ru": "Мне нравится джаз.",
+              "correct": false,
+              "why": "Это не отвечает на вопрос."
+            }
+          ],
+          "vocabRefs": [
+            "v.butas",
+            "v.kambarys",
+            "v.antras",
+            "v.sofa",
+            "v.spinta"
+          ]
+        },
+        {
+          "id": "u12.l04.e11",
+          "type": "shadowing",
+          "lt": "Mano vardas Lukas. Pagal specialybę esu vadybininkas, o laisvalaikiu keliauju.",
+          "ru": "Меня зовут Лукас. По специальности я менеджер, а в свободное время путешествую.",
+          "vocabRefs": [
+            "p.mano_vardas",
+            "p.pagal_specialybe",
+            "p.siaip_laisvalaikiu",
+            "v.keliauti"
+          ]
+        },
+        {
+          "id": "u12.l04.e12",
+          "type": "translate",
+          "direction": "LT_RU",
+          "prompt": "Kiek metų jūsų dukrai? Ką ji veikia laisvalaikiu?",
+          "accepted": [
+            "Сколько лет вашей дочери? Чем она занимается в свободное время?"
+          ],
+          "vocabRefs": [
+            "p.kiek_metu",
+            "p.siaip_laisvalaikiu",
+            "v.dukra"
+          ]
+        }
+      ]
+    }
+  ]
+}

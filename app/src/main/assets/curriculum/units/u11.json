@@ -1,0 +1,2257 @@
+{
+  "id": "u11",
+  "version": 1,
+  "order": 7,
+  "level": "A1",
+  "title": "Apranga, pomėgiai ir kultūra",
+  "titleRu": "Одежда, цвета, хобби, музыка и спорт",
+  "icon": "palette",
+  "cheatSheet": {
+    "id": "u11.cs",
+    "pages": [
+      {
+        "title": "Одежда: dėvėti vs rengtis и сезоны",
+        "blocks": [
+          {
+            "type": "text",
+            "ru": "dėvėti означает «носить» (состояние): Ką dabar dėvite? — Dėviu džinsus ir megztinį. Возвратный rengtis означает «одеваться / надевать» (действие): Ką rengsitės į teatrą? — Rengsiuosi kostiumą."
+          },
+          {
+            "type": "table",
+            "case": "ACC",
+            "header": [
+              "Вопрос",
+              "Сезон / место",
+              "Типичный ответ"
+            ],
+            "rows": [
+              [
+                "Ką dabar dėvite?",
+                "сейчас",
+                "Dėviu džinsus ir marškinėlius."
+              ],
+              [
+                "Ką dėvite darbe?",
+                "на работе",
+                "Dėviu oficialų kostiumą / kelnes."
+              ],
+              [
+                "Ką dėvite žiemą?",
+                "žiemą (зимой)",
+                "Šiltą paltą, šaliką ir kepurę."
+              ],
+              [
+                "Ką dėvite vasarą?",
+                "vasarą (летом)",
+                "Šortus ir marškinėlius."
+              ],
+              [
+                "Ką rengsitės į teatrą?",
+                "į teatrą (в театр)",
+                "Puošnią suknelę / elegantišką kostiumą."
+              ]
+            ]
+          },
+          {
+            "type": "example",
+            "lt": "Vasarą dėviu šortus, o į koncertą rengsiuosi puošnią suknelę.",
+            "ru": "Летом я ношу шорты, а на концерт надену нарядное платье.",
+            "highlight": [
+              "dėviu",
+              "rengsiuosi"
+            ]
+          },
+          {
+            "type": "tip",
+            "ru": "Времена года как «когда?» ставятся в Galininkas: vasarą (летом), žiemą (зимой), rudenį (осенью), pavasarį (весной)."
+          }
+        ]
+      },
+      {
+        "title": "Цвета и вопрос kokių spalvų drabužiai?",
+        "blocks": [
+          {
+            "type": "text",
+            "ru": "Вопрос «Одежда каких цветов вам нравится?» использует родительный падеж множественного числа (Kilmininkas): kokių spalvų drabužiai? — Man patinka juodų, baltų, pilkų ir žalių spalvų drabužiai."
+          },
+          {
+            "type": "table",
+            "case": "GEN",
+            "header": [
+              "Цвет (NOM.M)",
+              "NOM.F",
+              "GEN.PL (-ų)"
+            ],
+            "rows": [
+              [
+                "žalias (зелёный)",
+                "žalia",
+                "žalių"
+              ],
+              [
+                "raudonas (красный)",
+                "raudona",
+                "raudonų"
+              ],
+              [
+                "geltonas (жёлтый)",
+                "geltona",
+                "geltonų"
+              ],
+              [
+                "pilkas (серый)",
+                "pilka",
+                "pilkų"
+              ],
+              [
+                "rudas (коричневый)",
+                "ruda",
+                "rudų"
+              ],
+              [
+                "tamsus (тёмный)",
+                "tamsi",
+                "tamsių"
+              ]
+            ]
+          },
+          {
+            "type": "example",
+            "lt": "Man patinka tamsių ir smėlio spalvos drabužių stilius.",
+            "ru": "Мне нравится одежда тёмных и бежевых цветов.",
+            "highlight": [
+              "tamsių",
+              "smėlio spalvos"
+            ]
+          },
+          {
+            "type": "tip",
+            "ru": "Бежевый (smėlio spalvos) — неизменяемое сочетание «цвета песка», удобно подходит к любому роду и числу."
+          }
+        ]
+      },
+      {
+        "title": "Хобби, предлог per и указательные слова времени",
+        "blocks": [
+          {
+            "type": "text",
+            "ru": "О свободном времени говорят через Įnagininkas (laisvalaikiu), а «во время отпуска» — per atostogas (per + ACC). Для прошлого воскресенья и этого месяца/лета используйте Galininkas."
+          },
+          {
+            "type": "table",
+            "case": "ACC",
+            "header": [
+              "Выражение",
+              "Перевод",
+              "Падеж"
+            ],
+            "rows": [
+              [
+                "per atostogas",
+                "во время отпуска",
+                "per + ACC.PL"
+              ],
+              [
+                "praėjusį sekmadienį",
+                "в прошлое воскресенье",
+                "ACC.SG"
+              ],
+              [
+                "šį mėnesį / šią vasarą",
+                "в этом месяце / этим летом",
+                "ACC.SG"
+              ],
+              [
+                "šįmet",
+                "в этом году",
+                "наречие"
+              ],
+              [
+                "po egzamino",
+                "после экзамена",
+                "po + GEN.SG"
+              ]
+            ]
+          },
+          {
+            "type": "example",
+            "lt": "Praėjusį sekmadienį ėjome į kiną, o po egzamino švęsime su draugais.",
+            "ru": "В прошлое воскресенье мы ходили в кино, а после экзамена отпразднуем с друзьями.",
+            "highlight": [
+              "Praėjusį sekmadienį",
+              "po egzamino"
+            ]
+          },
+          {
+            "type": "tip",
+            "ru": "Баскетбол — krepšinis — главный национальный спорт Литвы. Фраза Žaidžiu krepšinį сразу звучит очень естественно!"
+          }
+        ]
+      }
+    ]
+  },
+  "vocabulary": [
+    {
+      "id": "v.deveti",
+      "lt": "dėvėti",
+      "ru": "носить (одежду)",
+      "pos": "VERB",
+      "forms": {
+        "PRES.1SG": "dėviu",
+        "PRES.2PL": "dėvite"
+      },
+      "example": {
+        "lt": "Ką dabar dėvite?",
+        "ru": "Во что вы сейчас одеты?",
+        "highlight": [
+          "dėvite"
+        ]
+      }
+    },
+    {
+      "id": "v.dzinsai",
+      "lt": "džinsai",
+      "ru": "джинсы",
+      "pos": "NOUN",
+      "gender": "M",
+      "forms": {
+        "ACC.PL": "džinsus",
+        "GEN.PL": "džinsų"
+      },
+      "example": {
+        "lt": "Aš dažnai dėviu džinsus.",
+        "ru": "Я часто ношу джинсы.",
+        "highlight": [
+          "džinsus"
+        ]
+      }
+    },
+    {
+      "id": "v.kelnes",
+      "lt": "kelnės",
+      "ru": "брюки",
+      "pos": "NOUN",
+      "gender": "F",
+      "forms": {
+        "ACC.PL": "kelnes",
+        "GEN.PL": "kelnių"
+      },
+      "example": {
+        "lt": "Darbe jis dėvi juodas kelnes.",
+        "ru": "На работе он носит чёрные брюки.",
+        "highlight": [
+          "kelnes"
+        ]
+      }
+    },
+    {
+      "id": "v.megztinis",
+      "lt": "megztinis",
+      "ru": "свитер",
+      "pos": "NOUN",
+      "gender": "M",
+      "forms": {
+        "ACC.SG": "megztinį",
+        "GEN.SG": "megztinio"
+      },
+      "example": {
+        "lt": "Žiemą dėviu šiltą megztinį.",
+        "ru": "Зимой я ношу тёплый свитер.",
+        "highlight": [
+          "megztinį"
+        ]
+      }
+    },
+    {
+      "id": "v.marskineliai",
+      "lt": "marškinėliai",
+      "ru": "футболка",
+      "pos": "NOUN",
+      "gender": "M",
+      "forms": {
+        "ACC.PL": "marškinėlius"
+      },
+      "example": {
+        "lt": "Vasarą nešioju marškinėlius.",
+        "ru": "Летом я ношу футболку.",
+        "highlight": [
+          "marškinėlius"
+        ]
+      }
+    },
+    {
+      "id": "v.paltas",
+      "lt": "paltas",
+      "ru": "пальто",
+      "pos": "NOUN",
+      "gender": "M",
+      "forms": {
+        "ACC.SG": "paltą",
+        "GEN.SG": "palto"
+      },
+      "example": {
+        "lt": "Rudenį dėviu pilką paltą.",
+        "ru": "Осенью я ношу серое пальто.",
+        "highlight": [
+          "paltą"
+        ]
+      }
+    },
+    {
+      "id": "v.salikas",
+      "lt": "šalikas",
+      "ru": "шарф",
+      "pos": "NOUN",
+      "gender": "M",
+      "forms": {
+        "ACC.SG": "šaliką"
+      },
+      "example": {
+        "lt": "Kai šalta, užsirišu šaliką.",
+        "ru": "Когда холодно, я надеваю шарф.",
+        "highlight": [
+          "šaliką"
+        ]
+      }
+    },
+    {
+      "id": "v.kepure",
+      "lt": "kepurė",
+      "ru": "шапка",
+      "pos": "NOUN",
+      "gender": "F",
+      "forms": {
+        "GEN.SG": "kepurės",
+        "ACC.SG": "kepurę"
+      },
+      "example": {
+        "lt": "Žiemą man reikia kepurės.",
+        "ru": "Зимой мне нужна шапка.",
+        "highlight": [
+          "kepurės"
+        ]
+      }
+    },
+    {
+      "id": "v.kostiumas",
+      "lt": "kostiumas",
+      "ru": "костюм",
+      "pos": "NOUN",
+      "gender": "M",
+      "forms": {
+        "ACC.SG": "kostiumą"
+      },
+      "example": {
+        "lt": "Darbe dėviu oficialų kostiumą.",
+        "ru": "На работе я ношу деловой костюм.",
+        "highlight": [
+          "kostiumą"
+        ]
+      }
+    },
+    {
+      "id": "v.sijonas",
+      "lt": "sijonas",
+      "ru": "юбка",
+      "pos": "NOUN",
+      "gender": "M",
+      "forms": {
+        "ACC.SG": "sijoną"
+      },
+      "example": {
+        "lt": "Ji mėgsta ilgą sijoną.",
+        "ru": "Она любит длинную юбку.",
+        "highlight": [
+          "sijoną"
+        ]
+      }
+    },
+    {
+      "id": "v.sortai",
+      "lt": "šortai",
+      "ru": "шорты",
+      "pos": "NOUN",
+      "gender": "M",
+      "forms": {
+        "ACC.PL": "šortus"
+      },
+      "example": {
+        "lt": "Vasarą dėviu šortus.",
+        "ru": "Летом я ношу шорты.",
+        "highlight": [
+          "šortus"
+        ]
+      }
+    },
+    {
+      "id": "v.kasdienis",
+      "lt": "kasdienis",
+      "ru": "повседневный",
+      "pos": "ADJ",
+      "gender": "M",
+      "forms": {
+        "NOM.PL.M": "kasdieniai"
+      },
+      "example": {
+        "lt": "Tai patogūs kasdieniai drabužiai.",
+        "ru": "Это удобная повседневная одежда.",
+        "highlight": [
+          "kasdieniai"
+        ]
+      }
+    },
+    {
+      "id": "v.oficialus",
+      "lt": "oficialus",
+      "ru": "деловой, официальный",
+      "pos": "ADJ",
+      "gender": "M",
+      "forms": {
+        "ACC.SG.M": "oficialų"
+      },
+      "example": {
+        "lt": "Darbe turiu oficialų stilių.",
+        "ru": "На работе у меня деловой стиль.",
+        "highlight": [
+          "oficialų"
+        ]
+      }
+    },
+    {
+      "id": "v.siltas",
+      "lt": "šiltas",
+      "ru": "тёплый",
+      "pos": "ADJ",
+      "gender": "M",
+      "forms": {
+        "NOM.SG.F": "šilta"
+      },
+      "example": {
+        "lt": "Tai labai šiltas megztinis.",
+        "ru": "Это очень тёплый свитер.",
+        "highlight": [
+          "šiltas"
+        ]
+      }
+    },
+    {
+      "id": "v.zalias",
+      "lt": "žalias",
+      "ru": "зелёный",
+      "pos": "ADJ",
+      "gender": "M",
+      "forms": {
+        "GEN.PL": "žalių",
+        "NOM.SG.F": "žalia"
+      },
+      "example": {
+        "lt": "Man patinka žali drabužiai.",
+        "ru": "Мне нравится зелёная одежда.",
+        "highlight": [
+          "žali"
+        ]
+      }
+    },
+    {
+      "id": "v.raudonas",
+      "lt": "raudonas",
+      "ru": "красный",
+      "pos": "ADJ",
+      "gender": "M",
+      "forms": {
+        "GEN.PL": "raudonų",
+        "ACC.SG.F": "raudoną"
+      },
+      "example": {
+        "lt": "Ji rengiasi raudoną suknelę.",
+        "ru": "Она надевает красное платье.",
+        "highlight": [
+          "raudoną"
+        ]
+      }
+    },
+    {
+      "id": "v.geltonas",
+      "lt": "geltonas",
+      "ru": "жёлтый",
+      "pos": "ADJ",
+      "gender": "M",
+      "forms": {
+        "GEN.PL": "geltonų"
+      },
+      "example": {
+        "lt": "Geltonas šalikas labai šviesus.",
+        "ru": "Жёлтый шарф очень светлый.",
+        "highlight": [
+          "Geltonas"
+        ]
+      }
+    },
+    {
+      "id": "v.pilkas",
+      "lt": "pilkas",
+      "ru": "серый",
+      "pos": "ADJ",
+      "gender": "M",
+      "forms": {
+        "GEN.PL": "pilkų"
+      },
+      "example": {
+        "lt": "Aš turiu pilką paltą.",
+        "ru": "У меня есть серое пальто.",
+        "highlight": [
+          "pilką"
+        ]
+      }
+    },
+    {
+      "id": "v.rudas",
+      "lt": "rudas",
+      "ru": "коричневый",
+      "pos": "ADJ",
+      "gender": "M",
+      "forms": {
+        "GEN.PL": "rudų"
+      },
+      "example": {
+        "lt": "Jis mėgsta rudus batus.",
+        "ru": "Он любит коричневые ботинки.",
+        "highlight": [
+          "rudus"
+        ]
+      }
+    },
+    {
+      "id": "v.tamsus",
+      "lt": "tamsus",
+      "ru": "тёмный",
+      "pos": "ADJ",
+      "gender": "M",
+      "forms": {
+        "GEN.PL": "tamsių"
+      },
+      "example": {
+        "lt": "Man patinka tamsios spalvos.",
+        "ru": "Мне нравятся тёмные цвета.",
+        "highlight": [
+          "tamsios"
+        ]
+      }
+    },
+    {
+      "id": "v.violetinis",
+      "lt": "violetinis",
+      "ru": "фиолетовый",
+      "pos": "ADJ",
+      "gender": "M",
+      "forms": {
+        "GEN.PL": "violetinių"
+      },
+      "example": {
+        "lt": "Ji dėvi violetinį megztinį.",
+        "ru": "Она носит фиолетовый свитер.",
+        "highlight": [
+          "violetinį"
+        ]
+      }
+    },
+    {
+      "id": "v.smelio",
+      "lt": "smėlio spalvos",
+      "ru": "бежевый",
+      "pos": "ADJ",
+      "example": {
+        "lt": "Tai smėlio spalvos kelnės.",
+        "ru": "Это бежевые брюки.",
+        "highlight": [
+          "smėlio spalvos"
+        ]
+      }
+    },
+    {
+      "id": "v.rengtis",
+      "lt": "rengtis",
+      "ru": "одеваться, надевать",
+      "pos": "VERB",
+      "forms": {
+        "PRES.1SG": "rengiuosi",
+        "FUT.2PL": "rengsitės",
+        "FUT.1SG": "rengsiuosi"
+      },
+      "example": {
+        "lt": "Ką rengsitės į teatrą?",
+        "ru": "Что вы наденете в театр?",
+        "highlight": [
+          "rengsitės"
+        ]
+      }
+    },
+    {
+      "id": "v.teatras",
+      "lt": "teatras",
+      "ru": "театр",
+      "pos": "NOUN",
+      "gender": "M",
+      "forms": {
+        "ACC.SG": "teatrą",
+        "LOC.SG": "teatre"
+      },
+      "example": {
+        "lt": "Šį savaitgalį einame į teatrą.",
+        "ru": "В эти выходные мы идём в театр.",
+        "highlight": [
+          "teatrą"
+        ]
+      }
+    },
+    {
+      "id": "v.koncertas",
+      "lt": "koncertas",
+      "ru": "концерт",
+      "pos": "NOUN",
+      "gender": "M",
+      "forms": {
+        "ACC.SG": "koncertą",
+        "LOC.SG": "koncerte"
+      },
+      "example": {
+        "lt": "Į koncertą rengsiuosi gražiai.",
+        "ru": "На концерт я оденусь нарядно.",
+        "highlight": [
+          "koncertą"
+        ]
+      }
+    },
+    {
+      "id": "v.puosnus",
+      "lt": "puošnus",
+      "ru": "нарядный",
+      "pos": "ADJ",
+      "gender": "M",
+      "forms": {
+        "ACC.SG.F": "puošnią"
+      },
+      "example": {
+        "lt": "Į teatrą renkuosi puošnią suknelę.",
+        "ru": "В театр я выбираю нарядное платье.",
+        "highlight": [
+          "puošnią"
+        ]
+      }
+    },
+    {
+      "id": "v.elegantiskas",
+      "lt": "elegantiškas",
+      "ru": "элегантный",
+      "pos": "ADJ",
+      "gender": "M",
+      "forms": {
+        "NOM.SG.F": "elegantiška"
+      },
+      "example": {
+        "lt": "Tai elegantiškas kostiumas.",
+        "ru": "Это элегантный костюм.",
+        "highlight": [
+          "elegantiškas"
+        ]
+      }
+    },
+    {
+      "id": "v.pomegis",
+      "lt": "pomėgis",
+      "ru": "хобби, увлечение",
+      "pos": "NOUN",
+      "gender": "M",
+      "forms": {
+        "NOM.PL": "pomėgiai",
+        "ACC.SG": "pomėgį"
+      },
+      "example": {
+        "lt": "Kokie jūsų pomėgiai?",
+        "ru": "Какие у вас хобби?",
+        "highlight": [
+          "pomėgiai"
+        ]
+      }
+    },
+    {
+      "id": "v.per",
+      "lt": "per",
+      "ru": "во время, на",
+      "pos": "PREP",
+      "example": {
+        "lt": "Ką mėgstate veikti per atostogas?",
+        "ru": "Чем любите заниматься во время отпуска?",
+        "highlight": [
+          "per"
+        ]
+      }
+    },
+    {
+      "id": "v.klasikine",
+      "lt": "klasikinė muzika",
+      "ru": "классическая музыка",
+      "pos": "NOUN",
+      "gender": "F",
+      "example": {
+        "lt": "Man patinka klasikinė muzika.",
+        "ru": "Мне нравится классическая музыка.",
+        "highlight": [
+          "klasikinė muzika"
+        ]
+      }
+    },
+    {
+      "id": "v.roko",
+      "lt": "roko muzika",
+      "ru": "рок-музыка",
+      "pos": "NOUN",
+      "gender": "F",
+      "example": {
+        "lt": "Brolis klausosi roko muzikos.",
+        "ru": "Брат слушает рок-музыку.",
+        "highlight": [
+          "roko muzikos"
+        ]
+      }
+    },
+    {
+      "id": "v.dziazas",
+      "lt": "džiazas",
+      "ru": "джаз",
+      "pos": "NOUN",
+      "gender": "M",
+      "forms": {
+        "GEN.SG": "džiazo"
+      },
+      "example": {
+        "lt": "Vakare klausausi džiazo.",
+        "ru": "Вечером я слушаю джаз.",
+        "highlight": [
+          "džiazo"
+        ]
+      }
+    },
+    {
+      "id": "v.krepsinis",
+      "lt": "krepšinis",
+      "ru": "баскетбол",
+      "pos": "NOUN",
+      "gender": "M",
+      "forms": {
+        "ACC.SG": "krepšinį",
+        "GEN.SG": "krepšinio"
+      },
+      "example": {
+        "lt": "Lietuvoje visi mėgsta krepšinį.",
+        "ru": "В Литве все любят баскетбол.",
+        "highlight": [
+          "krepšinį"
+        ]
+      }
+    },
+    {
+      "id": "v.futbolas",
+      "lt": "futbolas",
+      "ru": "футбол",
+      "pos": "NOUN",
+      "gender": "M",
+      "forms": {
+        "ACC.SG": "futbolą"
+      },
+      "example": {
+        "lt": "Mano sūnus žaidžia futbolą.",
+        "ru": "Мой сын играет в футбол.",
+        "highlight": [
+          "futbolą"
+        ]
+      }
+    },
+    {
+      "id": "v.tenisas",
+      "lt": "tenisas",
+      "ru": "теннис",
+      "pos": "NOUN",
+      "gender": "M",
+      "forms": {
+        "ACC.SG": "tenisą"
+      },
+      "example": {
+        "lt": "Aš mėgstu žaisti tenisą.",
+        "ru": "Я люблю играть в теннис.",
+        "highlight": [
+          "tenisą"
+        ]
+      }
+    },
+    {
+      "id": "v.joga",
+      "lt": "joga",
+      "ru": "йога",
+      "pos": "NOUN",
+      "gender": "F",
+      "forms": {
+        "ACC.SG": "jogą"
+      },
+      "example": {
+        "lt": "Ryte darau jogą.",
+        "ru": "Утром я занимаюсь йогой.",
+        "highlight": [
+          "jogą"
+        ]
+      }
+    },
+    {
+      "id": "v.sporto_sale",
+      "lt": "sporto salė",
+      "ru": "спортзал",
+      "pos": "NOUN",
+      "gender": "F",
+      "forms": {
+        "ACC.SG": "sporto salę"
+      },
+      "example": {
+        "lt": "Po darbo einu į sporto salę.",
+        "ru": "После работы я хожу в спортзал.",
+        "highlight": [
+          "sporto salę"
+        ]
+      }
+    },
+    {
+      "id": "v.piesti",
+      "lt": "piešti",
+      "ru": "рисовать",
+      "pos": "VERB",
+      "forms": {
+        "PRES.1SG": "piešiu",
+        "PRES.3": "piešia"
+      },
+      "example": {
+        "lt": "Mano dukra mėgsta piešti.",
+        "ru": "Моя дочь любит рисовать.",
+        "highlight": [
+          "piešti"
+        ]
+      }
+    },
+    {
+      "id": "v.sokti",
+      "lt": "šokti",
+      "ru": "танцевать",
+      "pos": "VERB",
+      "forms": {
+        "PRES.1SG": "šoku",
+        "PRES.3": "šoka"
+      },
+      "example": {
+        "lt": "Sesuo mėgsta šokti.",
+        "ru": "Сестра любит танцевать.",
+        "highlight": [
+          "šokti"
+        ]
+      }
+    },
+    {
+      "id": "v.vazineti",
+      "lt": "važinėti",
+      "ru": "кататься",
+      "pos": "VERB",
+      "forms": {
+        "PRES.1SG": "važinėju"
+      },
+      "example": {
+        "lt": "Laisvalaikiu važinėju dviračiu.",
+        "ru": "В свободное время я катаюсь на велосипеде.",
+        "highlight": [
+          "važinėju"
+        ]
+      }
+    },
+    {
+      "id": "v.praejes",
+      "lt": "praėjęs",
+      "ru": "прошлый",
+      "pos": "ADJ",
+      "gender": "M",
+      "forms": {
+        "ACC.SG.M": "praėjusį"
+      },
+      "example": {
+        "lt": "Ką veikėte praėjusį sekmadienį?",
+        "ru": "Чем вы занимались в прошлое воскресенье?",
+        "highlight": [
+          "praėjusį"
+        ]
+      }
+    },
+    {
+      "id": "v.sis",
+      "lt": "šis",
+      "ru": "этот",
+      "pos": "PRON",
+      "gender": "M",
+      "forms": {
+        "ACC.SG.M": "šį",
+        "ACC.SG.F": "šią"
+      },
+      "example": {
+        "lt": "Kokių planų turite šį mėnesį?",
+        "ru": "Какие планы у вас в этом месяце?",
+        "highlight": [
+          "šį"
+        ]
+      }
+    },
+    {
+      "id": "v.simet",
+      "lt": "šįmet",
+      "ru": "в этом году",
+      "pos": "ADV",
+      "example": {
+        "lt": "Šįmet skaičiau daug knygų.",
+        "ru": "В этом году я прочитал много книг.",
+        "highlight": [
+          "Šįmet"
+        ]
+      }
+    },
+    {
+      "id": "v.romanas",
+      "lt": "romanas",
+      "ru": "роман",
+      "pos": "NOUN",
+      "gender": "M",
+      "forms": {
+        "ACC.SG": "romaną"
+      },
+      "example": {
+        "lt": "Aš skaitau įdomų romaną.",
+        "ru": "Я читаю интересный роман.",
+        "highlight": [
+          "romaną"
+        ]
+      }
+    },
+    {
+      "id": "v.detektyvas",
+      "lt": "detektyvas",
+      "ru": "детектив",
+      "pos": "NOUN",
+      "gender": "M",
+      "forms": {
+        "NOM.PL": "detektyvai",
+        "ACC.SG": "detektyvą"
+      },
+      "example": {
+        "lt": "Man patinka detektyvai.",
+        "ru": "Мне нравятся детективы.",
+        "highlight": [
+          "detektyvai"
+        ]
+      }
+    },
+    {
+      "id": "v.kinas",
+      "lt": "kinas",
+      "ru": "кино",
+      "pos": "NOUN",
+      "gender": "M",
+      "forms": {
+        "ACC.SG": "kiną",
+        "LOC.SG": "kine"
+      },
+      "example": {
+        "lt": "Vakar ėjome į kiną.",
+        "ru": "Вчера мы ходили в кино.",
+        "highlight": [
+          "kiną"
+        ]
+      }
+    },
+    {
+      "id": "v.serialas",
+      "lt": "serialas",
+      "ru": "сериал",
+      "pos": "NOUN",
+      "gender": "M",
+      "forms": {
+        "ACC.SG": "serialą"
+      },
+      "example": {
+        "lt": "Vakare žiūriu serialą.",
+        "ru": "Вечером я смотрю сериал.",
+        "highlight": [
+          "serialą"
+        ]
+      }
+    },
+    {
+      "id": "v.komedija",
+      "lt": "komedija",
+      "ru": "комедия",
+      "pos": "NOUN",
+      "gender": "F",
+      "forms": {
+        "NOM.PL": "komedijos"
+      },
+      "example": {
+        "lt": "Mums patinka geros komedijos.",
+        "ru": "Нам нравятся хорошие комедии.",
+        "highlight": [
+          "komedijos"
+        ]
+      }
+    },
+    {
+      "id": "v.drama",
+      "lt": "drama",
+      "ru": "драма",
+      "pos": "NOUN",
+      "gender": "F",
+      "forms": {
+        "GEN.SG": "dramos"
+      },
+      "example": {
+        "lt": "Tai labai stipri drama.",
+        "ru": "Это очень сильная драма.",
+        "highlight": [
+          "drama"
+        ]
+      }
+    },
+    {
+      "id": "v.aktorius",
+      "lt": "aktorius",
+      "ru": "актёр",
+      "pos": "NOUN",
+      "gender": "M",
+      "forms": {
+        "GEN.SG": "aktoriaus"
+      },
+      "example": {
+        "lt": "Koks jūsų mėgstamiausias aktorius?",
+        "ru": "Кто ваш любимый актёр?",
+        "highlight": [
+          "aktorius"
+        ]
+      }
+    },
+    {
+      "id": "v.aktore",
+      "lt": "aktorė",
+      "ru": "актриса",
+      "pos": "NOUN",
+      "gender": "F",
+      "forms": {
+        "GEN.SG": "aktorės"
+      },
+      "example": {
+        "lt": "Tai garsi lietuvių aktorė.",
+        "ru": "Это известная литовская актриса.",
+        "highlight": [
+          "aktorė"
+        ]
+      }
+    },
+    {
+      "id": "v.egzaminas",
+      "lt": "egzaminas",
+      "ru": "экзамен",
+      "pos": "NOUN",
+      "gender": "M",
+      "forms": {
+        "GEN.SG": "egzamino",
+        "ACC.SG": "egzaminą"
+      },
+      "example": {
+        "lt": "Ką darysite po egzamino?",
+        "ru": "Что вы будете делать после экзамена?",
+        "highlight": [
+          "egzamino"
+        ]
+      }
+    },
+    {
+      "id": "v.svesti",
+      "lt": "švęsti",
+      "ru": "праздновать",
+      "pos": "VERB",
+      "forms": {
+        "PRES.1SG": "švenčiu",
+        "FUT.1PL": "švęsime"
+      },
+      "example": {
+        "lt": "Po egzamino švęsime su draugais.",
+        "ru": "После экзамена мы отпразднуем с друзьями.",
+        "highlight": [
+          "švęsime"
+        ]
+      }
+    }
+  ],
+  "lessons": [
+    {
+      "id": "u11.l01",
+      "order": 1,
+      "title": "Ką dėvite?",
+      "titleRu": "Одежда на каждый день, работу и сезоны",
+      "newVocab": [
+        "v.deveti",
+        "v.dzinsai",
+        "v.kelnes",
+        "v.megztinis",
+        "v.marskineliai",
+        "v.paltas",
+        "v.salikas",
+        "v.kepure",
+        "v.kostiumas",
+        "v.sijonas",
+        "v.sortai",
+        "v.kasdienis",
+        "v.oficialus",
+        "v.siltas"
+      ],
+      "exercises": [
+        {
+          "id": "u11.l01.e01",
+          "type": "match_pairs",
+          "kind": "LT_RU",
+          "pairs": [
+            [
+              "dėvėti",
+              "носить"
+            ],
+            [
+              "džinsai",
+              "джинсы"
+            ],
+            [
+              "kelnės",
+              "брюки"
+            ],
+            [
+              "megztinis",
+              "свитер"
+            ],
+            [
+              "marškinėliai",
+              "футболка"
+            ]
+          ],
+          "vocabRefs": [
+            "v.deveti",
+            "v.dzinsai",
+            "v.kelnes",
+            "v.megztinis",
+            "v.marskineliai"
+          ]
+        },
+        {
+          "id": "u11.l01.e02",
+          "type": "match_pairs",
+          "kind": "LT_RU",
+          "pairs": [
+            [
+              "paltas",
+              "пальто"
+            ],
+            [
+              "šalikas",
+              "шарф"
+            ],
+            [
+              "kepurė",
+              "шапка"
+            ],
+            [
+              "kostiumas",
+              "костюм"
+            ],
+            [
+              "sijonas",
+              "юбка"
+            ]
+          ],
+          "vocabRefs": [
+            "v.paltas",
+            "v.salikas",
+            "v.kepure",
+            "v.kostiumas",
+            "v.sijonas"
+          ]
+        },
+        {
+          "id": "u11.l01.e03",
+          "type": "match_pairs",
+          "kind": "LT_RU",
+          "pairs": [
+            [
+              "šortai",
+              "шорты"
+            ],
+            [
+              "kasdienis",
+              "повседневный"
+            ],
+            [
+              "oficialus",
+              "деловой"
+            ],
+            [
+              "šiltas",
+              "тёплый"
+            ]
+          ],
+          "vocabRefs": [
+            "v.sortai",
+            "v.kasdienis",
+            "v.oficialus",
+            "v.siltas"
+          ]
+        },
+        {
+          "id": "u11.l01.e04",
+          "type": "word_bank",
+          "direction": "RU_LT",
+          "prompt": "Во что вы сейчас одеты?",
+          "answer": [
+            "Ką",
+            "dabar",
+            "dėvite"
+          ],
+          "distractors": [
+            "valgote",
+            "perkame",
+            "dirbate"
+          ],
+          "vocabRefs": [
+            "v.deveti"
+          ]
+        },
+        {
+          "id": "u11.l01.e05",
+          "type": "cloze",
+          "lt": "Žiemą aš dėviu šiltą ___, šaliką ir kepurę.",
+          "ru": "Зимой я ношу тёплый свитер, шарф и шапку.",
+          "accepted": [
+            "megztinį"
+          ],
+          "options": [
+            "megztinis",
+            "megztinio",
+            "megztinį"
+          ],
+          "grammarTag": "ACC.SG",
+          "vocabRefs": [
+            "v.megztinis",
+            "v.salikas",
+            "v.kepure",
+            "v.siltas"
+          ],
+          "hint": "носить что → Galininkas"
+        },
+        {
+          "id": "u11.l01.e06",
+          "type": "cloze",
+          "lt": "Vasarą jis dėvi ___ ir marškinėlius.",
+          "ru": "Летом он носит шорты и футболку.",
+          "accepted": [
+            "šortus"
+          ],
+          "options": [
+            "šortai",
+            "šortų",
+            "šortus"
+          ],
+          "grammarTag": "ACC.PL",
+          "vocabRefs": [
+            "v.sortai",
+            "v.marskineliai"
+          ],
+          "hint": "Galininkas мн. ч."
+        },
+        {
+          "id": "u11.l01.e07",
+          "type": "translate",
+          "direction": "RU_LT",
+          "prompt": "На работе я ношу деловой костюм и брюки.",
+          "accepted": [
+            "Darbe dėviu oficialų kostiumą ir kelnes.",
+            "Darbe aš dėviu oficialų kostiumą ir kelnes."
+          ],
+          "vocabRefs": [
+            "v.oficialus",
+            "v.kostiumas",
+            "v.kelnes"
+          ]
+        },
+        {
+          "id": "u11.l01.e08",
+          "type": "listen",
+          "mode": "assemble",
+          "lt": "Rudenį mėgstu pilką paltą ir šaliką.",
+          "ru": "Осенью я люблю серое пальто и шарф.",
+          "accepted": [
+            "Rudenį mėgstu pilką paltą ir šaliką."
+          ],
+          "vocabRefs": [
+            "v.paltas",
+            "v.salikas"
+          ]
+        },
+        {
+          "id": "u11.l01.e09",
+          "type": "cloze",
+          "lt": "___ drabužiai yra džinsai ir sijonas.",
+          "ru": "Повседневная одежда — это джинсы и юбка.",
+          "accepted": [
+            "Kasdieniai"
+          ],
+          "options": [
+            "Kasdienis",
+            "Kasdieniai",
+            "Kasdienių"
+          ],
+          "grammarTag": "ADJ",
+          "vocabRefs": [
+            "v.kasdienis",
+            "v.dzinsai",
+            "v.sijonas"
+          ],
+          "hint": "мн. ч. муж. род"
+        },
+        {
+          "id": "u11.l01.e10",
+          "type": "dialogue_choice",
+          "situation": "SHOP",
+          "context": [
+            {
+              "speaker": "Mokytoja",
+              "lt": "Kokius drabužius dėvite vasarą ir žiemą?",
+              "ru": "Какую одежду вы носите летом и зимой?"
+            }
+          ],
+          "options": [
+            {
+              "lt": "Vasarą dėviu šortus ir marškinėlius, o žiemą — šiltą paltą, megztinį ir kepurę.",
+              "ru": "Летом я ношу шорты и футболку, а зимой — тёплое пальто, свитер и шапку.",
+              "correct": true
+            },
+            {
+              "lt": "Šiandien valgiau košę.",
+              "ru": "Сегодня я ел кашу.",
+              "correct": false,
+              "why": "Вопрос об одежде по сезонам."
+            },
+            {
+              "lt": "Mano butas mažas.",
+              "ru": "Моя квартира маленькая.",
+              "correct": false,
+              "why": "Это не отвечает на вопрос."
+            }
+          ],
+          "vocabRefs": [
+            "v.sortai",
+            "v.marskineliai",
+            "v.paltas",
+            "v.siltas",
+            "v.kepure"
+          ]
+        },
+        {
+          "id": "u11.l01.e11",
+          "type": "shadowing",
+          "lt": "Darbe dėviu kostiumą arba kelnes, o laisvalaikiu — džinsus.",
+          "ru": "На работе я ношу костюм или брюки, а в свободное время — джинсы.",
+          "vocabRefs": [
+            "v.kostiumas",
+            "v.kelnes",
+            "v.dzinsai"
+          ]
+        },
+        {
+          "id": "u11.l01.e12",
+          "type": "translate",
+          "direction": "LT_RU",
+          "prompt": "Mano kasdienis stilius — džinsai ir šiltas megztinis.",
+          "accepted": [
+            "Мой повседневный стиль — джинсы и тёплый свитер."
+          ],
+          "vocabRefs": [
+            "v.kasdienis",
+            "v.oficialus",
+            "v.sijonas"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u11.l02",
+      "order": 2,
+      "title": "Spalvos ir teatras",
+      "titleRu": "Цвета и одежда в театр/на концерт",
+      "newVocab": [
+        "v.zalias",
+        "v.raudonas",
+        "v.geltonas",
+        "v.pilkas",
+        "v.rudas",
+        "v.tamsus",
+        "v.violetinis",
+        "v.smelio",
+        "v.rengtis",
+        "v.teatras",
+        "v.koncertas",
+        "v.puosnus",
+        "v.elegantiskas"
+      ],
+      "exercises": [
+        {
+          "id": "u11.l02.e01",
+          "type": "match_pairs",
+          "kind": "LT_RU",
+          "pairs": [
+            [
+              "žalias",
+              "зелёный"
+            ],
+            [
+              "raudonas",
+              "красный"
+            ],
+            [
+              "geltonas",
+              "жёлтый"
+            ],
+            [
+              "pilkas",
+              "серый"
+            ],
+            [
+              "rudas",
+              "коричневый"
+            ]
+          ],
+          "vocabRefs": [
+            "v.zalias",
+            "v.raudonas",
+            "v.geltonas",
+            "v.pilkas",
+            "v.rudas"
+          ]
+        },
+        {
+          "id": "u11.l02.e02",
+          "type": "match_pairs",
+          "kind": "LT_RU",
+          "pairs": [
+            [
+              "tamsus",
+              "тёмный"
+            ],
+            [
+              "violetinis",
+              "фиолетовый"
+            ],
+            [
+              "smėlio spalvos",
+              "бежевый"
+            ],
+            [
+              "puošnus",
+              "нарядный"
+            ],
+            [
+              "elegantiškas",
+              "элегантный"
+            ]
+          ],
+          "vocabRefs": [
+            "v.tamsus",
+            "v.violetinis",
+            "v.smelio",
+            "v.puosnus",
+            "v.elegantiskas"
+          ]
+        },
+        {
+          "id": "u11.l02.e03",
+          "type": "word_bank",
+          "direction": "RU_LT",
+          "prompt": "Одежда каких цветов вам нравится?",
+          "answer": [
+            "Kokių",
+            "spalvų",
+            "drabužiai",
+            "jums",
+            "patinka"
+          ],
+          "distractors": [
+            "kokie",
+            "drabužių",
+            "knygos"
+          ],
+          "vocabRefs": [
+            "v.spalva",
+            "v.drabuziai",
+            "v.patikti"
+          ]
+        },
+        {
+          "id": "u11.l02.e04",
+          "type": "cloze",
+          "lt": "Ką ___ kai eisite į teatrą?",
+          "ru": "Что вы наденете, когда пойдёте в театр?",
+          "accepted": [
+            "rengsitės"
+          ],
+          "options": [
+            "dėvėjote",
+            "rengsitės",
+            "valgykite"
+          ],
+          "grammarTag": "FUT",
+          "vocabRefs": [
+            "v.rengtis",
+            "v.teatras"
+          ],
+          "hint": "будущее время 2-е лицо"
+        },
+        {
+          "id": "u11.l02.e05",
+          "type": "cloze",
+          "lt": "Į ___ aš rengsiuosi puošnią suknelę.",
+          "ru": "На концерт я надену нарядное платье.",
+          "accepted": [
+            "koncertą"
+          ],
+          "options": [
+            "koncertas",
+            "koncerto",
+            "koncertą"
+          ],
+          "grammarTag": "ACC.SG",
+          "vocabRefs": [
+            "v.koncertas",
+            "v.puosnus"
+          ],
+          "hint": "куда (į + ACC)"
+        },
+        {
+          "id": "u11.l02.e06",
+          "type": "translate",
+          "direction": "RU_LT",
+          "prompt": "Мне нравится зелёная, красная и жёлтая одежда.",
+          "accepted": [
+            "Man patinka žali, raudoni ir geltoni drabužiai."
+          ],
+          "vocabRefs": [
+            "v.zalias",
+            "v.raudonas",
+            "v.geltonas"
+          ]
+        },
+        {
+          "id": "u11.l02.e07",
+          "type": "listen",
+          "mode": "assemble",
+          "lt": "Jis turi pilką paltą ir rudus batus.",
+          "ru": "У него серое пальто и коричневые ботинки.",
+          "accepted": [
+            "Jis turi pilką paltą ir rudus batus."
+          ],
+          "vocabRefs": [
+            "v.pilkas",
+            "v.rudas"
+          ]
+        },
+        {
+          "id": "u11.l02.e08",
+          "type": "cloze",
+          "lt": "Ji mėgsta ___ ir smėlio spalvos drabužius.",
+          "ru": "Она любит тёмную и бежевую одежду.",
+          "accepted": [
+            "tamsius"
+          ],
+          "options": [
+            "tamsus",
+            "tamsius",
+            "tamsi"
+          ],
+          "grammarTag": "ACC.PL",
+          "vocabRefs": [
+            "v.tamsus",
+            "v.smelio"
+          ]
+        },
+        {
+          "id": "u11.l02.e09",
+          "type": "word_bank",
+          "direction": "LT_RU",
+          "prompt": "Ji rengiasi violetinį megztinį ir elegantišką sijoną.",
+          "answer": [
+            "Она",
+            "надевает",
+            "фиолетовый",
+            "свитер",
+            "и",
+            "элегантную",
+            "юбку"
+          ],
+          "distractors": [
+            "синий",
+            "зелёный",
+            "костюм"
+          ],
+          "vocabRefs": [
+            "v.violetinis",
+            "v.elegantiskas",
+            "v.rengtis"
+          ]
+        },
+        {
+          "id": "u11.l02.e10",
+          "type": "dialogue_choice",
+          "situation": "CITY",
+          "context": [
+            {
+              "speaker": "Mokytoja",
+              "lt": "Ką rengsitės, kai eisite į teatrą ar koncertą?",
+              "ru": "Что вы наденете, когда пойдёте в театр или на концерт?"
+            }
+          ],
+          "options": [
+            {
+              "lt": "Rengsiuosi elegantišką ir puošnų kostiumą arba tamsią suknelę.",
+              "ru": "Надену элегантный и нарядный костюм или тёмное платье.",
+              "correct": true
+            },
+            {
+              "lt": "Paprastai keliuosi aštuntą valandą.",
+              "ru": "Обычно встаю в восемь часов.",
+              "correct": false,
+              "why": "Спрашивают об одежде для театра."
+            },
+            {
+              "lt": "Mano sesuo gyvena Trakuose.",
+              "ru": "Моя сестра живёт в Тракай.",
+              "correct": false,
+              "why": "Это не отвечает на вопрос."
+            }
+          ],
+          "vocabRefs": [
+            "v.teatras",
+            "v.koncertas",
+            "v.puosnus",
+            "v.elegantiskas"
+          ]
+        },
+        {
+          "id": "u11.l02.e11",
+          "type": "shadowing",
+          "lt": "Man patinka smėlio spalvos ir violetiniai drabužiai.",
+          "ru": "Мне нравится бежевая и фиолетовая одежда.",
+          "vocabRefs": [
+            "v.smelio",
+            "v.violetinis"
+          ]
+        },
+        {
+          "id": "u11.l02.e12",
+          "type": "translate",
+          "direction": "RU_LT",
+          "prompt": "У меня есть бежевый шарф.",
+          "accepted": [
+            "Aš turiu smėlio spalvos šaliką.",
+            "Turiu smėlio spalvos šaliką."
+          ],
+          "vocabRefs": [
+            "v.smelio",
+            "v.salikas"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u11.l03",
+      "order": 3,
+      "title": "Pomėgiai, muzika ir sportas",
+      "titleRu": "Хобби, музыка и спорт",
+      "newVocab": [
+        "v.pomegis",
+        "v.per",
+        "v.klasikine",
+        "v.roko",
+        "v.dziazas",
+        "v.krepsinis",
+        "v.futbolas",
+        "v.tenisas",
+        "v.joga",
+        "v.sporto_sale",
+        "v.piesti",
+        "v.sokti",
+        "v.vazineti"
+      ],
+      "exercises": [
+        {
+          "id": "u11.l03.e01",
+          "type": "match_pairs",
+          "kind": "LT_RU",
+          "pairs": [
+            [
+              "pomėgis",
+              "хобби"
+            ],
+            [
+              "krepšinis",
+              "баскетбол"
+            ],
+            [
+              "futbolas",
+              "футбол"
+            ],
+            [
+              "tenisas",
+              "теннис"
+            ],
+            [
+              "joga",
+              "йога"
+            ]
+          ],
+          "vocabRefs": [
+            "v.pomegis",
+            "v.krepsinis",
+            "v.futbolas",
+            "v.tenisas",
+            "v.joga"
+          ]
+        },
+        {
+          "id": "u11.l03.e02",
+          "type": "match_pairs",
+          "kind": "LT_RU",
+          "pairs": [
+            [
+              "klasikinė muzika",
+              "классика"
+            ],
+            [
+              "roko muzika",
+              "рок"
+            ],
+            [
+              "džiazas",
+              "джаз"
+            ],
+            [
+              "piešti",
+              "рисовать"
+            ],
+            [
+              "šokti",
+              "танцевать"
+            ]
+          ],
+          "vocabRefs": [
+            "v.klasikine",
+            "v.roko",
+            "v.dziazas",
+            "v.piesti",
+            "v.sokti"
+          ]
+        },
+        {
+          "id": "u11.l03.e03",
+          "type": "word_bank",
+          "direction": "RU_LT",
+          "prompt": "Какие у вас хобби?",
+          "answer": [
+            "Kokie",
+            "jūsų",
+            "pomėgiai"
+          ],
+          "distractors": [
+            "baldai",
+            "vaikai",
+            "metai"
+          ],
+          "vocabRefs": [
+            "v.pomegis"
+          ]
+        },
+        {
+          "id": "u11.l03.e04",
+          "type": "cloze",
+          "lt": "Ką mėgstate veikti ___ atostogas?",
+          "ru": "Чем вы любите заниматься во время отпуска?",
+          "accepted": [
+            "per"
+          ],
+          "options": [
+            "po",
+            "per",
+            "iš"
+          ],
+          "grammarTag": "ACC.PL",
+          "vocabRefs": [
+            "v.per",
+            "v.atostogos"
+          ],
+          "hint": "во время → per + ACC"
+        },
+        {
+          "id": "u11.l03.e05",
+          "type": "cloze",
+          "lt": "Po darbo aš einu į ___.",
+          "ru": "После работы я хожу в спортзал.",
+          "accepted": [
+            "sporto salę"
+          ],
+          "options": [
+            "sporto salė",
+            "sporto salės",
+            "sporto salę"
+          ],
+          "grammarTag": "ACC.SG",
+          "vocabRefs": [
+            "v.sporto_sale",
+            "v.po"
+          ],
+          "hint": "куда → į + ACC"
+        },
+        {
+          "id": "u11.l03.e06",
+          "type": "translate",
+          "direction": "RU_LT",
+          "prompt": "В свободное время я люблю кататься на велосипеде.",
+          "accepted": [
+            "Laisvalaikiu mėgstu važinėti dviračiu.",
+            "Laisvalaikiu aš mėgstu važinėti dviračiu."
+          ],
+          "vocabRefs": [
+            "v.vazineti",
+            "v.dviratis",
+            "v.laisvalaikis"
+          ]
+        },
+        {
+          "id": "u11.l03.e07",
+          "type": "listen",
+          "mode": "assemble",
+          "lt": "Ar jums patinka klasikinė muzika ar džiazas?",
+          "ru": "Вам нравится классическая музыка или джаз?",
+          "accepted": [
+            "Ar jums patinka klasikinė muzika ar džiazas?"
+          ],
+          "vocabRefs": [
+            "v.klasikine",
+            "v.dziazas",
+            "v.muzika"
+          ]
+        },
+        {
+          "id": "u11.l03.e08",
+          "type": "cloze",
+          "lt": "Brolis klausosi ___, o sūnus žaidžia krepšinį.",
+          "ru": "Брат слушает рок-музыку, а сын играет в баскетбол.",
+          "accepted": [
+            "roko muzikos"
+          ],
+          "options": [
+            "roko muzika",
+            "roko muzikos",
+            "roko muziką"
+          ],
+          "grammarTag": "GEN.SG",
+          "vocabRefs": [
+            "v.roko",
+            "v.krepsinis"
+          ],
+          "hint": "klausytis + Kilmininkas"
+        },
+        {
+          "id": "u11.l03.e09",
+          "type": "word_bank",
+          "direction": "LT_RU",
+          "prompt": "Dukra mėgsta piešti ir šokti, o aš darau jogą.",
+          "answer": [
+            "Дочь",
+            "любит",
+            "рисовать",
+            "и",
+            "танцевать",
+            "а",
+            "я",
+            "занимаюсь",
+            "йогой"
+          ],
+          "distractors": [
+            "петь",
+            "плавать",
+            "теннисом"
+          ],
+          "vocabRefs": [
+            "v.piesti",
+            "v.sokti",
+            "v.joga"
+          ]
+        },
+        {
+          "id": "u11.l03.e10",
+          "type": "dialogue_choice",
+          "situation": "MEETING",
+          "context": [
+            {
+              "speaker": "Mokytoja",
+              "lt": "Ar jums patinka sportas? Koks?",
+              "ru": "Вам нравится спорт? Какой?"
+            }
+          ],
+          "options": [
+            {
+              "lt": "Taip, man patinka krepšinis, futbolas ir tenisas. Dažnai einu į sporto salę.",
+              "ru": "Да, мне нравится баскетбол, футбол и теннис. Я часто хожу в спортзал.",
+              "correct": true
+            },
+            {
+              "lt": "Aš gimiau vasarį.",
+              "ru": "Я родился в феврале.",
+              "correct": false,
+              "why": "Вопрос о спорте, а не о дате рождения."
+            },
+            {
+              "lt": "Aš perku duoną kepykloje.",
+              "ru": "Я покупаю хлеб в пекарне.",
+              "correct": false,
+              "why": "Это не отвечает на вопрос о спорте."
+            }
+          ],
+          "vocabRefs": [
+            "v.sportas",
+            "v.krepsinis",
+            "v.futbolas",
+            "v.tenisas",
+            "v.sporto_sale"
+          ]
+        },
+        {
+          "id": "u11.l03.e11",
+          "type": "shadowing",
+          "lt": "Per atostogas mėgstu važinėti dviračiu ir klausytis džiazo.",
+          "ru": "Во время отпуска я люблю кататься на велосипеде и слушать джаз.",
+          "vocabRefs": [
+            "v.per",
+            "v.vazineti",
+            "v.dziazas"
+          ]
+        },
+        {
+          "id": "u11.l03.e12",
+          "type": "translate",
+          "direction": "LT_RU",
+          "prompt": "Mano pomėgiai — roko muzika ir tenisas.",
+          "accepted": [
+            "Мои хобби — рок-музыка и теннис."
+          ],
+          "vocabRefs": [
+            "v.pomegis",
+            "v.roko",
+            "v.tenisas"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u11.l04",
+      "order": 4,
+      "title": "Knygos, filmai ir savaitgalis",
+      "titleRu": "Книги, фильмы и после экзамена",
+      "newVocab": [
+        "v.praejes",
+        "v.sis",
+        "v.simet",
+        "v.romanas",
+        "v.detektyvas",
+        "v.kinas",
+        "v.serialas",
+        "v.komedija",
+        "v.drama",
+        "v.aktorius",
+        "v.aktore",
+        "v.egzaminas",
+        "v.svesti"
+      ],
+      "exercises": [
+        {
+          "id": "u11.l04.e01",
+          "type": "match_pairs",
+          "kind": "LT_RU",
+          "pairs": [
+            [
+              "romanas",
+              "роман"
+            ],
+            [
+              "detektyvas",
+              "детектив"
+            ],
+            [
+              "kinas",
+              "кино"
+            ],
+            [
+              "serialas",
+              "сериал"
+            ],
+            [
+              "komedija",
+              "комедия"
+            ]
+          ],
+          "vocabRefs": [
+            "v.romanas",
+            "v.detektyvas",
+            "v.kinas",
+            "v.serialas",
+            "v.komedija"
+          ]
+        },
+        {
+          "id": "u11.l04.e02",
+          "type": "match_pairs",
+          "kind": "LT_RU",
+          "pairs": [
+            [
+              "drama",
+              "драма"
+            ],
+            [
+              "aktorius",
+              "актёр"
+            ],
+            [
+              "aktorė",
+              "актриса"
+            ],
+            [
+              "egzaminas",
+              "экзамен"
+            ],
+            [
+              "švęsti",
+              "праздновать"
+            ]
+          ],
+          "vocabRefs": [
+            "v.drama",
+            "v.aktorius",
+            "v.aktore",
+            "v.egzaminas",
+            "v.svesti"
+          ]
+        },
+        {
+          "id": "u11.l04.e03",
+          "type": "word_bank",
+          "direction": "RU_LT",
+          "prompt": "Чем вы занимались в прошлое воскресенье?",
+          "answer": [
+            "Ką",
+            "veikėte",
+            "praėjusį",
+            "sekmadienį"
+          ],
+          "distractors": [
+            "kitą",
+            "pirmadienį",
+            "šiandien"
+          ],
+          "vocabRefs": [
+            "v.praejes",
+            "v.veikti",
+            "v.sekmadienis"
+          ]
+        },
+        {
+          "id": "u11.l04.e04",
+          "type": "cloze",
+          "lt": "Kokią knygą skaitėte ___ mėnesį?",
+          "ru": "Какую книгу вы читали в этом месяце?",
+          "accepted": [
+            "šį"
+          ],
+          "options": [
+            "šis",
+            "šį",
+            "šio"
+          ],
+          "grammarTag": "ACC.SG",
+          "vocabRefs": [
+            "v.sis",
+            "v.knyga"
+          ],
+          "hint": "Galininkas мужского рода"
+        },
+        {
+          "id": "u11.l04.e05",
+          "type": "cloze",
+          "lt": "___ aš skaičiau romaną ir detektyvą.",
+          "ru": "В этом году я читал роман и детектив.",
+          "accepted": [
+            "Šįmet"
+          ],
+          "options": [
+            "Vakar",
+            "Šįmet",
+            "Rytoj"
+          ],
+          "grammarTag": "PAST",
+          "vocabRefs": [
+            "v.simet",
+            "v.romanas",
+            "v.detektyvas"
+          ]
+        },
+        {
+          "id": "u11.l04.e06",
+          "type": "translate",
+          "direction": "RU_LT",
+          "prompt": "Что вы будете делать сегодня после экзамена?",
+          "accepted": [
+            "Ką darysite šiandien po egzamino?",
+            "Ką jūs darysite šiandien po egzamino?"
+          ],
+          "vocabRefs": [
+            "v.egzaminas",
+            "v.po",
+            "v.daryti"
+          ]
+        },
+        {
+          "id": "u11.l04.e07",
+          "type": "listen",
+          "mode": "assemble",
+          "lt": "Praėjusį sekmadienį ėjome į kiną žiūrėti komedijos.",
+          "ru": "В прошлое воскресенье мы ходили в кино смотреть комедию.",
+          "accepted": [
+            "Praėjusį sekmadienį ėjome į kiną žiūrėti komedijos."
+          ],
+          "vocabRefs": [
+            "v.praejes",
+            "v.kinas",
+            "v.komedija"
+          ]
+        },
+        {
+          "id": "u11.l04.e08",
+          "type": "cloze",
+          "lt": "Šį vakarą žiūrėsime ___ ir dramą.",
+          "ru": "Этим вечером мы посмотрим сериал и драму.",
+          "accepted": [
+            "serialą"
+          ],
+          "options": [
+            "serialas",
+            "serialo",
+            "serialą"
+          ],
+          "grammarTag": "ACC.SG",
+          "vocabRefs": [
+            "v.serialas",
+            "v.drama",
+            "v.sis"
+          ]
+        },
+        {
+          "id": "u11.l04.e09",
+          "type": "word_bank",
+          "direction": "LT_RU",
+          "prompt": "Mano mėgstamiausias aktorius ir aktorė vaidina šioje dramoje.",
+          "answer": [
+            "Мой",
+            "любимый",
+            "актёр",
+            "и",
+            "актриса",
+            "играют",
+            "в",
+            "этой",
+            "драме"
+          ],
+          "distractors": [
+            "комедии",
+            "книге",
+            "фильме"
+          ],
+          "vocabRefs": [
+            "v.aktorius",
+            "v.aktore",
+            "v.drama"
+          ]
+        },
+        {
+          "id": "u11.l04.e10",
+          "type": "dialogue_choice",
+          "situation": "MEETING",
+          "context": [
+            {
+              "speaker": "Mokytoja",
+              "lt": "Ką darysite šiandien po egzamino?",
+              "ru": "Что вы будете делать сегодня после экзамена?"
+            }
+          ],
+          "options": [
+            {
+              "lt": "Po egzamino eisiu į kavinę su draugais ir švęsime!",
+              "ru": "После экзамена я пойду в кафе с друзьями и мы отпразднуем!",
+              "correct": true
+            },
+            {
+              "lt": "Aš gyvenu antrame aukšte.",
+              "ru": "Я живу на втором этаже.",
+              "correct": false,
+              "why": "Спрашивают о планах после экзамена."
+            },
+            {
+              "lt": "Man patinka šaltibarščiai.",
+              "ru": "Мне нравится холодный борщ.",
+              "correct": false,
+              "why": "Это не отвечает на вопрос о планах."
+            }
+          ],
+          "vocabRefs": [
+            "v.egzaminas",
+            "v.svesti"
+          ]
+        },
+        {
+          "id": "u11.l04.e11",
+          "type": "shadowing",
+          "lt": "Šįmet skaičiau gerą romaną ir detektyvą.",
+          "ru": "В этом году я читал хороший роман и детектив.",
+          "vocabRefs": [
+            "v.simet",
+            "v.romanas",
+            "v.detektyvas"
+          ]
+        },
+        {
+          "id": "u11.l04.e12",
+          "type": "translate",
+          "direction": "LT_RU",
+          "prompt": "Koks jūsų mėgstamiausias filmas, aktorius ar aktorė?",
+          "accepted": [
+            "Какой ваш любимый фильм, актёр или актриса?"
+          ],
+          "vocabRefs": [
+            "v.aktorius",
+            "v.aktore",
+            "v.filmas"
+          ]
+        }
+      ]
+    }
+  ]
+}

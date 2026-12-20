@@ -1,0 +1,2473 @@
+{
+  "id": "u10",
+  "version": 1,
+  "order": 6,
+  "level": "A1",
+  "title": "Namai, laikas ir buitis",
+  "titleRu": "Дом, мебель, время и кухня",
+  "icon": "home",
+  "cheatSheet": {
+    "id": "u10.cs",
+    "pages": [
+      {
+        "title": "Порядковые числа, этажи и точное время",
+        "blocks": [
+          {
+            "type": "text",
+            "ru": "Этаж отвечает на вопрос kelintame aukšte? (Vietininkas): pirmame, antrame, trečiame, ketvirtame, penktame aukšte. Время действия отвечает на вопрос kelintą valandą? (Galininkas): septintą valandą, pusę aštuonių (в 7:30)."
+          },
+          {
+            "type": "table",
+            "case": "LOC",
+            "header": [
+              "Числительное",
+              "На каком этаже? (LOC)",
+              "Во сколько? (ACC)"
+            ],
+            "rows": [
+              [
+                "pirmas (1)",
+                "pirmame aukšte",
+                "pirmą valandą"
+              ],
+              [
+                "antras (2)",
+                "antrame aukšte",
+                "antrą valandą"
+              ],
+              [
+                "trečias (3)",
+                "trečiame aukšte",
+                "trečią valandą"
+              ],
+              [
+                "ketvirtas (4)",
+                "ketvirtame aukšte",
+                "ketvirtą valandą"
+              ],
+              [
+                "penktas (5)",
+                "penktame aukšte",
+                "penktą valandą"
+              ],
+              [
+                "pusė (половина)",
+                "—",
+                "pusę aštuonių (7:30)"
+              ]
+            ]
+          },
+          {
+            "type": "example",
+            "lt": "Aš gyvenu trečiame aukšte ir keliuosi pusę aštuonių.",
+            "ru": "Я живу на третьем этаже и встаю в половине восьмого.",
+            "highlight": [
+              "trečiame aukšte",
+              "pusę aštuonių"
+            ]
+          },
+          {
+            "type": "tip",
+            "ru": "Обратите внимание: после pusė («половина следующего часа») всегда идёт Kilmininkas: pusę aštuonių = 7:30, pusę devynių = 8:30."
+          }
+        ]
+      },
+      {
+        "title": "Части дня, транспорт (INS) и предлог po",
+        "blocks": [
+          {
+            "type": "text",
+            "ru": "Для описания распорядка дня используйте наречия ryte (утром), vakare (вечером), naktį (ночью) и предлог po + Kilmininkas (после чего): po darbo (после работы), po egzamino (после экзамена)."
+          },
+          {
+            "type": "table",
+            "case": "INS",
+            "header": [
+              "Вопрос",
+              "Падеж",
+              "Ответ"
+            ],
+            "rows": [
+              [
+                "Kuo važiuojate į darbą?",
+                "Įnagininkas (INS)",
+                "autobusu / troleibusu / automobiliu / dviračiu"
+              ],
+              [
+                "Ką darote po darbo?",
+                "po + Kilmininkas",
+                "Po darbo grįžtu namo ir ilsiuosi."
+              ],
+              [
+                "Kada darbo dienomis keliatės?",
+                "Galininkas (ACC)",
+                "Keliuosi septintą valandą."
+              ]
+            ]
+          },
+          {
+            "type": "example",
+            "lt": "Į darbą važiuoju autobusu, o po darbo einu namo.",
+            "ru": "На работу я еду на автобусе, а после работы иду домой.",
+            "highlight": [
+              "autobusu",
+              "po darbo"
+            ]
+          },
+          {
+            "type": "tip",
+            "ru": "Не путайте namie (где? — дома) и namo (куда? — домой)."
+          }
+        ]
+      },
+      {
+        "title": "Приёмы пищи и дательный цели (vakarienei)",
+        "blocks": [
+          {
+            "type": "text",
+            "ru": "Чтобы сказать «на завтрак / на обед / на ужин», в литовском ставят слово в дательный падеж (Naudininkas): pusryčiams, pietums, vakarienei. Превосходная степень образуется суффиксом -iausias: mėgstamiausias patiekalas (любимое блюдо)."
+          },
+          {
+            "type": "table",
+            "case": "DAT",
+            "header": [
+              "Приём пищи",
+              "«На ...?» (DAT)",
+              "Глагол"
+            ],
+            "rows": [
+              [
+                "pusryčiai (завтрак)",
+                "pusryčiams",
+                "pusryčiauti"
+              ],
+              [
+                "pietūs (обед)",
+                "pietums",
+                "pietauti"
+              ],
+              [
+                "vakarienė (ужин)",
+                "vakarienei",
+                "vakarieniauti"
+              ]
+            ]
+          },
+          {
+            "type": "example",
+            "lt": "Šiandien vakarienei gaminsiu vištieną su šviežiomis daržovėmis.",
+            "ru": "Сегодня на ужин я приготовлю курицу со свежими овощами.",
+            "highlight": [
+              "vakarienei",
+              "vištieną"
+            ]
+          },
+          {
+            "type": "tip",
+            "ru": "В Литве популярны национальные блюда: cepelinai (цепелины), šaltibarščiai (холодный борщ), blynai (блины)."
+          }
+        ]
+      }
+    ]
+  },
+  "vocabulary": [
+    {
+      "id": "v.kelintas",
+      "lt": "kelintas",
+      "ru": "какой по счёту, который",
+      "pos": "PRON",
+      "example": {
+        "lt": "Kelintame aukšte jūs gyvenate?",
+        "ru": "На каком этаже вы живёте?",
+        "highlight": [
+          "Kelintame"
+        ]
+      }
+    },
+    {
+      "id": "v.aukstas_namas",
+      "lt": "aukštas",
+      "ru": "этаж",
+      "pos": "NOUN",
+      "gender": "M",
+      "forms": {
+        "GEN.SG": "aukšto",
+        "LOC.SG": "aukšte"
+      },
+      "example": {
+        "lt": "Aš gyvenu trečiame aukšte.",
+        "ru": "Я живу на третьем этаже.",
+        "highlight": [
+          "aukšte"
+        ]
+      }
+    },
+    {
+      "id": "v.pirmas",
+      "lt": "pirmas",
+      "ru": "первый",
+      "pos": "NUM",
+      "gender": "M",
+      "forms": {
+        "LOC.SG": "pirmame",
+        "ACC.SG": "pirmą"
+      },
+      "example": {
+        "lt": "Mes gyvename pirmame aukšte.",
+        "ru": "Мы живём на первом этаже.",
+        "highlight": [
+          "pirmame"
+        ]
+      }
+    },
+    {
+      "id": "v.antras",
+      "lt": "antras",
+      "ru": "второй",
+      "pos": "NUM",
+      "gender": "M",
+      "forms": {
+        "LOC.SG": "antrame",
+        "ACC.SG": "antrą"
+      },
+      "example": {
+        "lt": "Butas yra antrame aukšte.",
+        "ru": "Квартира на втором этаже.",
+        "highlight": [
+          "antrame"
+        ]
+      }
+    },
+    {
+      "id": "v.trecias",
+      "lt": "trečias",
+      "ru": "третий",
+      "pos": "NUM",
+      "gender": "M",
+      "forms": {
+        "LOC.SG": "trečiame",
+        "ACC.SG": "trečią"
+      },
+      "example": {
+        "lt": "Ji gyvena trečiame aukšte.",
+        "ru": "Она живёт на третьем этаже.",
+        "highlight": [
+          "trečiame"
+        ]
+      }
+    },
+    {
+      "id": "v.ketvirtas",
+      "lt": "ketvirtas",
+      "ru": "четвёртый",
+      "pos": "NUM",
+      "gender": "M",
+      "forms": {
+        "LOC.SG": "ketvirtame"
+      },
+      "example": {
+        "lt": "Mūsų biuras ketvirtame aukšte.",
+        "ru": "Наш офис на четвёртом этаже.",
+        "highlight": [
+          "ketvirtame"
+        ]
+      }
+    },
+    {
+      "id": "v.penktas",
+      "lt": "penktas",
+      "ru": "пятый",
+      "pos": "NUM",
+      "gender": "M",
+      "forms": {
+        "LOC.SG": "penktame"
+      },
+      "example": {
+        "lt": "Aš gyvenu penktame aukšte.",
+        "ru": "Я живу на пятом этаже.",
+        "highlight": [
+          "penktame"
+        ]
+      }
+    },
+    {
+      "id": "v.namas",
+      "lt": "namas",
+      "ru": "дом (здание)",
+      "pos": "NOUN",
+      "gender": "M",
+      "forms": {
+        "GEN.SG": "namo",
+        "LOC.SG": "name"
+      },
+      "example": {
+        "lt": "Tai naujas namas.",
+        "ru": "Это новый дом.",
+        "highlight": [
+          "namas"
+        ]
+      }
+    },
+    {
+      "id": "v.svetaine",
+      "lt": "svetainė",
+      "ru": "гостиная",
+      "pos": "NOUN",
+      "gender": "F",
+      "forms": {
+        "GEN.SG": "svetainės",
+        "LOC.SG": "svetainėje"
+      },
+      "example": {
+        "lt": "Svetainėje yra sofa ir stalas.",
+        "ru": "В гостиной есть диван и стол.",
+        "highlight": [
+          "Svetainėje"
+        ]
+      }
+    },
+    {
+      "id": "v.miegamasis",
+      "lt": "miegamasis",
+      "ru": "спальня",
+      "pos": "NOUN",
+      "gender": "M",
+      "forms": {
+        "GEN.SG": "miegamojo",
+        "LOC.SG": "miegamajame"
+      },
+      "example": {
+        "lt": "Miegamasis yra šviesus ir ramus.",
+        "ru": "Спальня светлая и спокойная.",
+        "highlight": [
+          "Miegamasis"
+        ]
+      }
+    },
+    {
+      "id": "v.prieskambaris",
+      "lt": "prieškambaris",
+      "ru": "прихожая",
+      "pos": "NOUN",
+      "gender": "M",
+      "forms": {
+        "GEN.SG": "prieškambario",
+        "LOC.SG": "prieškambaryje"
+      },
+      "example": {
+        "lt": "Prieškambaryje stovi spinta.",
+        "ru": "В прихожей стоит шкаф.",
+        "highlight": [
+          "Prieškambaryje"
+        ]
+      }
+    },
+    {
+      "id": "v.balkonas",
+      "lt": "balkonas",
+      "ru": "балкон",
+      "pos": "NOUN",
+      "gender": "M",
+      "forms": {
+        "GEN.SG": "balkono",
+        "LOC.SG": "balkone"
+      },
+      "example": {
+        "lt": "Butas turi didelį balkoną.",
+        "ru": "В квартире есть большой балкон.",
+        "highlight": [
+          "balkoną"
+        ]
+      }
+    },
+    {
+      "id": "v.erdvus",
+      "lt": "erdvus",
+      "ru": "просторный",
+      "pos": "ADJ",
+      "gender": "M",
+      "forms": {
+        "NOM.SG.F": "erdvi"
+      },
+      "example": {
+        "lt": "Mūsų butas yra erdvus.",
+        "ru": "Наша квартира просторная.",
+        "highlight": [
+          "erdvus"
+        ]
+      }
+    },
+    {
+      "id": "v.modernus",
+      "lt": "modernus",
+      "ru": "современный",
+      "pos": "ADJ",
+      "gender": "M",
+      "forms": {
+        "NOM.SG.F": "moderni"
+      },
+      "example": {
+        "lt": "Tai modernus namas.",
+        "ru": "Это современный дом.",
+        "highlight": [
+          "modernus"
+        ]
+      }
+    },
+    {
+      "id": "v.patogus",
+      "lt": "patogus",
+      "ru": "удобный",
+      "pos": "ADJ",
+      "gender": "M",
+      "forms": {
+        "NOM.SG.F": "patogi"
+      },
+      "example": {
+        "lt": "Kambarys labai patogus.",
+        "ru": "Комната очень удобная.",
+        "highlight": [
+          "patogus"
+        ]
+      }
+    },
+    {
+      "id": "v.baldai",
+      "lt": "baldai",
+      "ru": "мебель",
+      "pos": "NOUN",
+      "gender": "M",
+      "forms": {
+        "GEN.PL": "baldų",
+        "ACC.PL": "baldus"
+      },
+      "example": {
+        "lt": "Kokie baldai yra jūsų kambaryje?",
+        "ru": "Какая мебель есть в вашей комнате?",
+        "highlight": [
+          "baldai"
+        ]
+      }
+    },
+    {
+      "id": "v.spinta",
+      "lt": "spinta",
+      "ru": "шкаф",
+      "pos": "NOUN",
+      "gender": "F",
+      "forms": {
+        "GEN.SG": "spintos",
+        "ACC.SG": "spintą"
+      },
+      "example": {
+        "lt": "Prie sienos stovi spinta.",
+        "ru": "У стены стоит шкаф.",
+        "highlight": [
+          "spinta"
+        ]
+      }
+    },
+    {
+      "id": "v.sofa",
+      "lt": "sofa",
+      "ru": "диван",
+      "pos": "NOUN",
+      "gender": "F",
+      "forms": {
+        "GEN.SG": "sofos",
+        "LOC.SG": "sofoje"
+      },
+      "example": {
+        "lt": "Svetainėje yra patogi sofa.",
+        "ru": "В гостиной стоит удобный диван.",
+        "highlight": [
+          "sofa"
+        ]
+      }
+    },
+    {
+      "id": "v.fotelis",
+      "lt": "fotelis",
+      "ru": "кресло",
+      "pos": "NOUN",
+      "gender": "M",
+      "forms": {
+        "GEN.SG": "fotelio",
+        "LOC.SG": "fotelyje"
+      },
+      "example": {
+        "lt": "Tėvas sėdi fotelyje.",
+        "ru": "Отец сидит в кресле.",
+        "highlight": [
+          "fotelyje"
+        ]
+      }
+    },
+    {
+      "id": "v.lentyna",
+      "lt": "lentyna",
+      "ru": "полка",
+      "pos": "NOUN",
+      "gender": "F",
+      "forms": {
+        "GEN.SG": "lentynos",
+        "LOC.SG": "lentynoje"
+      },
+      "example": {
+        "lt": "Knygos yra lentynoje.",
+        "ru": "Книги на полке.",
+        "highlight": [
+          "lentynoje"
+        ]
+      }
+    },
+    {
+      "id": "v.saldytuvas",
+      "lt": "šaldytuvas",
+      "ru": "холодильник",
+      "pos": "NOUN",
+      "gender": "M",
+      "forms": {
+        "GEN.SG": "šaldytuvo",
+        "LOC.SG": "šaldytuve"
+      },
+      "example": {
+        "lt": "Virtuvėje yra didelis šaldytuvas.",
+        "ru": "На кухне есть большой холодильник.",
+        "highlight": [
+          "šaldytuvas"
+        ]
+      }
+    },
+    {
+      "id": "v.kilimas",
+      "lt": "kilimas",
+      "ru": "ковёр",
+      "pos": "NOUN",
+      "gender": "M",
+      "forms": {
+        "GEN.SG": "kilimo",
+        "LOC.SG": "kilime"
+      },
+      "example": {
+        "lt": "Kambaryje yra šiltas kilimas.",
+        "ru": "В комнате есть тёплый ковёр.",
+        "highlight": [
+          "kilimas"
+        ]
+      }
+    },
+    {
+      "id": "v.lempa",
+      "lt": "lempa",
+      "ru": "лампа",
+      "pos": "NOUN",
+      "gender": "F",
+      "forms": {
+        "GEN.SG": "lempos",
+        "ACC.SG": "lempą"
+      },
+      "example": {
+        "lt": "Ant stalo stovi lempa.",
+        "ru": "На столе стоит лампа.",
+        "highlight": [
+          "lempa"
+        ]
+      }
+    },
+    {
+      "id": "v.veidrodis",
+      "lt": "veidrodis",
+      "ru": "зеркало",
+      "pos": "NOUN",
+      "gender": "M",
+      "forms": {
+        "GEN.SG": "veidrodžio",
+        "LOC.SG": "veidrodyje"
+      },
+      "example": {
+        "lt": "Prieškambaryje kabo veidrodis.",
+        "ru": "В прихожей висит зеркало.",
+        "highlight": [
+          "veidrodis"
+        ]
+      }
+    },
+    {
+      "id": "v.tvarkyti",
+      "lt": "tvarkyti",
+      "ru": "убирать, наводить порядок",
+      "pos": "VERB",
+      "forms": {
+        "PRES.1SG": "tvarkau",
+        "PRES.2PL": "tvarkote"
+      },
+      "example": {
+        "lt": "Šeštadienį aš tvarkau butą.",
+        "ru": "В субботу я убираю квартиру.",
+        "highlight": [
+          "tvarkau"
+        ]
+      }
+    },
+    {
+      "id": "v.siurbti",
+      "lt": "siurbti",
+      "ru": "пылесосить",
+      "pos": "VERB",
+      "forms": {
+        "PRES.1SG": "siurbiu"
+      },
+      "example": {
+        "lt": "Aš dažnai siurbiu kilimą.",
+        "ru": "Я часто пылесошу ковёр.",
+        "highlight": [
+          "siurbiu"
+        ]
+      }
+    },
+    {
+      "id": "v.skalbti",
+      "lt": "skalbti",
+      "ru": "стирать",
+      "pos": "VERB",
+      "forms": {
+        "PRES.1SG": "skalbiu",
+        "PRES.1PL": "skalbiame"
+      },
+      "example": {
+        "lt": "Sekmadienį mes skalbiame drabužius.",
+        "ru": "В воскресенье мы стираем одежду.",
+        "highlight": [
+          "skalbiame"
+        ]
+      }
+    },
+    {
+      "id": "v.svarus",
+      "lt": "švarus",
+      "ru": "чистый",
+      "pos": "ADJ",
+      "gender": "M",
+      "forms": {
+        "NOM.SG.F": "švari",
+        "NOM.PL.M": "švarūs"
+      },
+      "example": {
+        "lt": "Po tvarkymo namai yra švarūs.",
+        "ru": "После уборки дом чистый.",
+        "highlight": [
+          "švarūs"
+        ]
+      }
+    },
+    {
+      "id": "p.kelinta_valanda",
+      "lt": "Kelintą valandą?",
+      "ru": "Во сколько? (В котором часу?)",
+      "pos": "ADV",
+      "example": {
+        "lt": "Kelintą valandą jūs pradedate dirbti?",
+        "ru": "Во сколько вы начинаете работать?",
+        "highlight": [
+          "Kelintą valandą"
+        ]
+      }
+    },
+    {
+      "id": "v.darbo_diena",
+      "lt": "darbo diena",
+      "ru": "рабочий день",
+      "pos": "NOUN",
+      "gender": "F",
+      "forms": {
+        "INS.PL": "darbo dienomis"
+      },
+      "example": {
+        "lt": "Darbo dienomis aš keliuosi anksti.",
+        "ru": "По рабочим дням я встаю рано.",
+        "highlight": [
+          "Darbo dienomis"
+        ]
+      }
+    },
+    {
+      "id": "v.puse",
+      "lt": "pusė",
+      "ru": "половина",
+      "pos": "NOUN",
+      "gender": "F",
+      "forms": {
+        "ACC.SG": "pusę",
+        "GEN.SG": "pusės"
+      },
+      "example": {
+        "lt": "Aš keliuosi pusę aštuonių.",
+        "ru": "Я встаю в половине восьмого.",
+        "highlight": [
+          "pusę"
+        ]
+      }
+    },
+    {
+      "id": "v.ryte",
+      "lt": "ryte",
+      "ru": "утром",
+      "pos": "ADV",
+      "example": {
+        "lt": "Ryte aš geriu kavą.",
+        "ru": "Утром я пью кофе.",
+        "highlight": [
+          "Ryte"
+        ]
+      }
+    },
+    {
+      "id": "v.vakare",
+      "lt": "vakare",
+      "ru": "вечером",
+      "pos": "ADV",
+      "example": {
+        "lt": "Vakare aš skaitau knygą.",
+        "ru": "Вечером я читаю книгу.",
+        "highlight": [
+          "Vakare"
+        ]
+      }
+    },
+    {
+      "id": "v.nakti",
+      "lt": "naktį",
+      "ru": "ночью",
+      "pos": "ADV",
+      "example": {
+        "lt": "Naktį miestas ramus.",
+        "ru": "Ночью город спокойный.",
+        "highlight": [
+          "Naktį"
+        ]
+      }
+    },
+    {
+      "id": "v.po",
+      "lt": "po",
+      "ru": "после",
+      "pos": "PREP",
+      "example": {
+        "lt": "Po darbo aš einu į parką.",
+        "ru": "После работы я иду в парк.",
+        "highlight": [
+          "Po"
+        ]
+      }
+    },
+    {
+      "id": "v.daryti",
+      "lt": "daryti",
+      "ru": "делать",
+      "pos": "VERB",
+      "forms": {
+        "PRES.1SG": "darau",
+        "PRES.2PL": "darote",
+        "FUT.2PL": "darysite"
+      },
+      "example": {
+        "lt": "Ką jūs darote po darbo?",
+        "ru": "Что вы делаете после работы?",
+        "highlight": [
+          "darote"
+        ]
+      }
+    },
+    {
+      "id": "v.veikti",
+      "lt": "veikti",
+      "ru": "делать, заниматься",
+      "pos": "VERB",
+      "forms": {
+        "PRES.1SG": "veikiu",
+        "PRES.2PL": "veikiate",
+        "PAST.2PL": "veikėte"
+      },
+      "example": {
+        "lt": "Ką jūs veikiate savaitgalį?",
+        "ru": "Чем вы занимаетесь в выходные?",
+        "highlight": [
+          "veikiate"
+        ]
+      }
+    },
+    {
+      "id": "v.namo",
+      "lt": "namo",
+      "ru": "домой",
+      "pos": "ADV",
+      "example": {
+        "lt": "Aš grįžtu namo šeštą valandą.",
+        "ru": "Я возвращаюсь домой в шесть часов.",
+        "highlight": [
+          "namo"
+        ]
+      }
+    },
+    {
+      "id": "v.maisto_produktai",
+      "lt": "maisto produktai",
+      "ru": "продукты питания",
+      "pos": "NOUN",
+      "gender": "M",
+      "forms": {
+        "ACC.PL": "maisto produktus",
+        "GEN.PL": "maisto produktų"
+      },
+      "example": {
+        "lt": "Kur jūs perkate maisto produktus?",
+        "ru": "Где вы покупаете продукты питания?",
+        "highlight": [
+          "maisto produktus"
+        ]
+      }
+    },
+    {
+      "id": "v.prekybos_centras",
+      "lt": "prekybos centras",
+      "ru": "супермаркет, торговый центр",
+      "pos": "NOUN",
+      "gender": "M",
+      "forms": {
+        "LOC.SG": "prekybos centre"
+      },
+      "example": {
+        "lt": "Dažnai perku prekybos centre.",
+        "ru": "Я часто покупаю в супермаркете.",
+        "highlight": [
+          "prekybos centre"
+        ]
+      }
+    },
+    {
+      "id": "v.turgus",
+      "lt": "turgus",
+      "ru": "рынок",
+      "pos": "NOUN",
+      "gender": "M",
+      "forms": {
+        "GEN.SG": "turgaus",
+        "LOC.SG": "turguje"
+      },
+      "example": {
+        "lt": "Turgus turi šviežių daržovių.",
+        "ru": "На рынке есть свежие овощи.",
+        "highlight": [
+          "Turgus"
+        ]
+      }
+    },
+    {
+      "id": "v.kepykla",
+      "lt": "kepykla",
+      "ru": "пекарня",
+      "pos": "NOUN",
+      "gender": "F",
+      "forms": {
+        "GEN.SG": "kepyklos",
+        "LOC.SG": "kepykloje"
+      },
+      "example": {
+        "lt": "Aš perku duoną kepykloje.",
+        "ru": "Я покупаю хлеб в пекарне.",
+        "highlight": [
+          "kepykloje"
+        ]
+      }
+    },
+    {
+      "id": "v.sviezias",
+      "lt": "šviežias",
+      "ru": "свежий",
+      "pos": "ADJ",
+      "gender": "M",
+      "forms": {
+        "NOM.SG.F": "šviežia"
+      },
+      "example": {
+        "lt": "Čia visada šviežia duona.",
+        "ru": "Здесь всегда свежий хлеб.",
+        "highlight": [
+          "šviežia"
+        ]
+      }
+    },
+    {
+      "id": "v.pusryciai",
+      "lt": "pusryčiai",
+      "ru": "завтрак",
+      "pos": "NOUN",
+      "gender": "M",
+      "forms": {
+        "DAT.PL": "pusryčiams",
+        "ACC.PL": "pusryčius"
+      },
+      "example": {
+        "lt": "Pusryčiams aš valgau košę.",
+        "ru": "На завтрак я ем кашу.",
+        "highlight": [
+          "Pusryčiams"
+        ]
+      }
+    },
+    {
+      "id": "v.pietus",
+      "lt": "pietūs",
+      "ru": "обед",
+      "pos": "NOUN",
+      "gender": "M",
+      "forms": {
+        "DAT.PL": "pietums",
+        "ACC.PL": "pietūs"
+      },
+      "example": {
+        "lt": "Pietums turime sriubą.",
+        "ru": "На обед у нас суп.",
+        "highlight": [
+          "Pietums"
+        ]
+      }
+    },
+    {
+      "id": "v.vakariene",
+      "lt": "vakarienė",
+      "ru": "ужин",
+      "pos": "NOUN",
+      "gender": "F",
+      "forms": {
+        "DAT.SG": "vakarienei",
+        "ACC.SG": "vakarienę"
+      },
+      "example": {
+        "lt": "Ką gaminsite vakarienei?",
+        "ru": "Что вы приготовите на ужин?",
+        "highlight": [
+          "vakarienei"
+        ]
+      }
+    },
+    {
+      "id": "v.valgykla",
+      "lt": "valgykla",
+      "ru": "столовая",
+      "pos": "NOUN",
+      "gender": "F",
+      "forms": {
+        "LOC.SG": "valgykloje"
+      },
+      "example": {
+        "lt": "Aš paprastai pietauju valgykloje.",
+        "ru": "Я обычно обедаю в столовой.",
+        "highlight": [
+          "valgykloje"
+        ]
+      }
+    },
+    {
+      "id": "v.namie",
+      "lt": "namie",
+      "ru": "дома",
+      "pos": "ADV",
+      "example": {
+        "lt": "Šiandien vakarieniausiu namie.",
+        "ru": "Сегодня я буду ужинать дома.",
+        "highlight": [
+          "namie"
+        ]
+      }
+    },
+    {
+      "id": "v.kose",
+      "lt": "košė",
+      "ru": "каша",
+      "pos": "NOUN",
+      "gender": "F",
+      "forms": {
+        "ACC.SG": "košę"
+      },
+      "example": {
+        "lt": "Ryte aš valgau košę.",
+        "ru": "Утром я ем кашу.",
+        "highlight": [
+          "košę"
+        ]
+      }
+    },
+    {
+      "id": "v.kiausinis",
+      "lt": "kiaušinis",
+      "ru": "яйцо",
+      "pos": "NOUN",
+      "gender": "M",
+      "forms": {
+        "ACC.PL": "kiaušinius"
+      },
+      "example": {
+        "lt": "Pusryčiams valgau du kiaušinius.",
+        "ru": "На завтрак я ем два яйца.",
+        "highlight": [
+          "kiaušinius"
+        ]
+      }
+    },
+    {
+      "id": "v.sumustinis",
+      "lt": "sumuštinis",
+      "ru": "бутерброд",
+      "pos": "NOUN",
+      "gender": "M",
+      "forms": {
+        "ACC.SG": "sumuštinį"
+      },
+      "example": {
+        "lt": "Tai skanus sumuštinis su sūriu.",
+        "ru": "Это вкусный бутерброд с сыром.",
+        "highlight": [
+          "sumuštinis"
+        ]
+      }
+    },
+    {
+      "id": "v.salotos",
+      "lt": "salotos",
+      "ru": "салат",
+      "pos": "NOUN",
+      "gender": "F",
+      "forms": {
+        "ACC.PL": "salotas"
+      },
+      "example": {
+        "lt": "Vakarienei gaminu salotas.",
+        "ru": "На ужин я готовлю салат.",
+        "highlight": [
+          "salotas"
+        ]
+      }
+    },
+    {
+      "id": "v.darzoves",
+      "lt": "daržovės",
+      "ru": "овощи",
+      "pos": "NOUN",
+      "gender": "F",
+      "forms": {
+        "GEN.PL": "daržovių",
+        "ACC.PL": "daržoves"
+      },
+      "example": {
+        "lt": "Turgus garsėja šviežiomis daržovėmis.",
+        "ru": "Рынок славится свежими овощами.",
+        "highlight": [
+          "daržovėmis"
+        ]
+      }
+    },
+    {
+      "id": "v.bulves",
+      "lt": "bulvės",
+      "ru": "картофель",
+      "pos": "NOUN",
+      "gender": "F",
+      "forms": {
+        "GEN.PL": "bulvių",
+        "ACC.PL": "bulves"
+      },
+      "example": {
+        "lt": "Lietuvoje labai mėgsta bulves.",
+        "ru": "В Литве очень любят картофель.",
+        "highlight": [
+          "bulves"
+        ]
+      }
+    },
+    {
+      "id": "v.vistiena",
+      "lt": "vištiena",
+      "ru": "курица",
+      "pos": "NOUN",
+      "gender": "F",
+      "forms": {
+        "ACC.SG": "vištieną"
+      },
+      "example": {
+        "lt": "Šiandien gaminsiu vištieną su salotomis.",
+        "ru": "Сегодня я приготовлю курицу с салатом.",
+        "highlight": [
+          "vištieną"
+        ]
+      }
+    },
+    {
+      "id": "v.makaronai",
+      "lt": "makaronai",
+      "ru": "макароны",
+      "pos": "NOUN",
+      "gender": "M",
+      "forms": {
+        "ACC.PL": "makaronus"
+      },
+      "example": {
+        "lt": "Vaikai labai mėgsta makaronus.",
+        "ru": "Дети очень любят макароны.",
+        "highlight": [
+          "makaronus"
+        ]
+      }
+    },
+    {
+      "id": "v.varske",
+      "lt": "varškė",
+      "ru": "творог",
+      "pos": "NOUN",
+      "gender": "F",
+      "forms": {
+        "ACC.SG": "varškę"
+      },
+      "example": {
+        "lt": "Aš dažnai valgau varškę.",
+        "ru": "Я часто ем творог.",
+        "highlight": [
+          "varškę"
+        ]
+      }
+    },
+    {
+      "id": "v.vaisiai",
+      "lt": "vaisiai",
+      "ru": "фрукты",
+      "pos": "NOUN",
+      "gender": "M",
+      "forms": {
+        "ACC.PL": "vaisius",
+        "GEN.PL": "vaisių"
+      },
+      "example": {
+        "lt": "Aš perku daržoves ir vaisius.",
+        "ru": "Я покупаю овощи и фрукты.",
+        "highlight": [
+          "vaisius"
+        ]
+      }
+    },
+    {
+      "id": "v.patiekalas",
+      "lt": "patiekalas",
+      "ru": "блюдо",
+      "pos": "NOUN",
+      "gender": "M",
+      "forms": {
+        "GEN.SG": "patiekalo",
+        "ACC.SG": "patiekalą"
+      },
+      "example": {
+        "lt": "Koks jūsų mėgstamiausias patiekalas?",
+        "ru": "Какое ваше любимое блюдо?",
+        "highlight": [
+          "patiekalas"
+        ]
+      }
+    },
+    {
+      "id": "v.megstamiausias",
+      "lt": "mėgstamiausias",
+      "ru": "самый любимый",
+      "pos": "ADJ",
+      "gender": "M",
+      "forms": {
+        "NOM.SG.F": "mėgstamiausia"
+      },
+      "example": {
+        "lt": "Mano mėgstamiausias patiekalas — cepelinai.",
+        "ru": "Моё любимое блюдо — цепелины.",
+        "highlight": [
+          "mėgstamiausias"
+        ]
+      }
+    },
+    {
+      "id": "v.cepelinai",
+      "lt": "cepelinai",
+      "ru": "цепелины (картофельные клёцки)",
+      "pos": "NOUN",
+      "gender": "M",
+      "forms": {
+        "ACC.PL": "cepelinus"
+      },
+      "example": {
+        "lt": "Cepelinai yra tradicinis patiekalas.",
+        "ru": "Цепелины — традиционное блюдо.",
+        "highlight": [
+          "Cepelinai"
+        ]
+      }
+    },
+    {
+      "id": "v.saltibarsciai",
+      "lt": "šaltibarščiai",
+      "ru": "холодный борщ",
+      "pos": "NOUN",
+      "gender": "M",
+      "forms": {
+        "ACC.PL": "šaltibarščius"
+      },
+      "example": {
+        "lt": "Vasarą labai skanūs šaltibarščiai.",
+        "ru": "Летом очень вкусен холодный борщ.",
+        "highlight": [
+          "šaltibarščiai"
+        ]
+      }
+    },
+    {
+      "id": "v.blynai",
+      "lt": "blynai",
+      "ru": "блины",
+      "pos": "NOUN",
+      "gender": "M",
+      "forms": {
+        "ACC.PL": "blynus"
+      },
+      "example": {
+        "lt": "Sekmadienį kepame blynus.",
+        "ru": "В воскресенье мы печём блины.",
+        "highlight": [
+          "blynus"
+        ]
+      }
+    }
+  ],
+  "lessons": [
+    {
+      "id": "u10.l01",
+      "order": 1,
+      "title": "Kelintas aukštas ir kambariai",
+      "titleRu": "Этажи и планировка жилья",
+      "newVocab": [
+        "v.kelintas",
+        "v.aukstas_namas",
+        "v.pirmas",
+        "v.antras",
+        "v.trecias",
+        "v.ketvirtas",
+        "v.penktas",
+        "v.namas",
+        "v.svetaine",
+        "v.miegamasis",
+        "v.prieskambaris",
+        "v.balkonas",
+        "v.erdvus",
+        "v.modernus",
+        "v.patogus"
+      ],
+      "exercises": [
+        {
+          "id": "u10.l01.e01",
+          "type": "match_pairs",
+          "kind": "LT_RU",
+          "pairs": [
+            [
+              "pirmas",
+              "первый"
+            ],
+            [
+              "antras",
+              "второй"
+            ],
+            [
+              "trečias",
+              "третий"
+            ],
+            [
+              "ketvirtas",
+              "четвёртый"
+            ],
+            [
+              "penktas",
+              "пятый"
+            ]
+          ],
+          "vocabRefs": [
+            "v.pirmas",
+            "v.antras",
+            "v.trecias",
+            "v.ketvirtas",
+            "v.penktas"
+          ]
+        },
+        {
+          "id": "u10.l01.e02",
+          "type": "match_pairs",
+          "kind": "LT_RU",
+          "pairs": [
+            [
+              "svetainė",
+              "гостиная"
+            ],
+            [
+              "miegamasis",
+              "спальня"
+            ],
+            [
+              "prieškambaris",
+              "прихожая"
+            ],
+            [
+              "balkonas",
+              "балкон"
+            ],
+            [
+              "namas",
+              "дом"
+            ]
+          ],
+          "vocabRefs": [
+            "v.svetaine",
+            "v.miegamasis",
+            "v.prieskambaris",
+            "v.balkonas",
+            "v.namas"
+          ]
+        },
+        {
+          "id": "u10.l01.e03",
+          "type": "match_pairs",
+          "kind": "LT_RU",
+          "pairs": [
+            [
+              "kelintas",
+              "который по счёту"
+            ],
+            [
+              "aukštas",
+              "этаж"
+            ],
+            [
+              "erdvus",
+              "просторный"
+            ],
+            [
+              "modernus",
+              "современный"
+            ],
+            [
+              "patogus",
+              "удобный"
+            ]
+          ],
+          "vocabRefs": [
+            "v.kelintas",
+            "v.aukstas_namas",
+            "v.erdvus",
+            "v.modernus",
+            "v.patogus"
+          ]
+        },
+        {
+          "id": "u10.l01.e04",
+          "type": "cloze",
+          "lt": "___ aukšte jūs gyvenate?",
+          "ru": "На каком этаже вы живёте?",
+          "accepted": [
+            "Kelintame"
+          ],
+          "options": [
+            "Kelintas",
+            "Kelintą",
+            "Kelintame"
+          ],
+          "grammarTag": "LOC.SG",
+          "vocabRefs": [
+            "v.kelintas",
+            "v.aukstas_namas"
+          ],
+          "hint": "где (на каком этаже) → Vietininkas"
+        },
+        {
+          "id": "u10.l01.e05",
+          "type": "cloze",
+          "lt": "Aš gyvenu ___ aukšte.",
+          "ru": "Я живу на третьем этаже.",
+          "accepted": [
+            "trečiame"
+          ],
+          "options": [
+            "trečias",
+            "trečią",
+            "trečiame"
+          ],
+          "grammarTag": "LOC.SG",
+          "vocabRefs": [
+            "v.trecias",
+            "v.aukstas_namas"
+          ],
+          "hint": "порядковое число в Vietininkas"
+        },
+        {
+          "id": "u10.l01.e06",
+          "type": "cloze",
+          "lt": "Butas yra ___ aukšte, o biuras — penktame aukšte.",
+          "ru": "Квартира на втором этаже, а офис — на пятом.",
+          "accepted": [
+            "antrame"
+          ],
+          "options": [
+            "antras",
+            "antrame",
+            "antrą"
+          ],
+          "grammarTag": "LOC.SG",
+          "vocabRefs": [
+            "v.antras",
+            "v.penktas"
+          ],
+          "hint": "согласование с aukšte"
+        },
+        {
+          "id": "u10.l01.e07",
+          "type": "word_bank",
+          "direction": "RU_LT",
+          "prompt": "Сколько комнат в вашей квартире?",
+          "answer": [
+            "Kiek",
+            "kambarių",
+            "jūsų",
+            "bute"
+          ],
+          "distractors": [
+            "aukštų",
+            "namų",
+            "stalo"
+          ],
+          "vocabRefs": [
+            "v.butas",
+            "v.kambarys"
+          ]
+        },
+        {
+          "id": "u10.l01.e08",
+          "type": "translate",
+          "direction": "RU_LT",
+          "prompt": "Наш дом современный, а квартира просторная и удобная.",
+          "accepted": [
+            "Mūsų namas modernus, o butas erdvus ir patogus.",
+            "Mūsų namas yra modernus, o butas yra erdvus ir patogus."
+          ],
+          "vocabRefs": [
+            "v.namas",
+            "v.modernus",
+            "v.erdvus",
+            "v.patogus"
+          ]
+        },
+        {
+          "id": "u10.l01.e09",
+          "type": "listen",
+          "mode": "assemble",
+          "lt": "Pirmame aukšte yra svetainė ir balkonas.",
+          "ru": "На первом этаже гостиная и балкон.",
+          "accepted": [
+            "Pirmame aukšte yra svetainė ir balkonas."
+          ],
+          "vocabRefs": [
+            "v.pirmas",
+            "v.svetaine",
+            "v.balkonas"
+          ]
+        },
+        {
+          "id": "u10.l01.e10",
+          "type": "cloze",
+          "lt": "___ yra lova, o prieškambaryje stovi spinta.",
+          "ru": "В спальне стоит кровать, а в прихожей шкаф.",
+          "accepted": [
+            "Miegamajame"
+          ],
+          "options": [
+            "Miegamasis",
+            "Miegamojo",
+            "Miegamajame"
+          ],
+          "grammarTag": "LOC.SG",
+          "vocabRefs": [
+            "v.miegamasis",
+            "v.prieskambaris"
+          ],
+          "hint": "где → Vietininkas"
+        },
+        {
+          "id": "u10.l01.e11",
+          "type": "dialogue_choice",
+          "situation": "HOME",
+          "context": [
+            {
+              "speaker": "Mokytoja",
+              "lt": "Koks yra jūsų butas?",
+              "ru": "Какая ваша квартира?"
+            }
+          ],
+          "options": [
+            {
+              "lt": "Mano butas ketvirtame aukšte. Jis erdvus, modernus ir labai patogus.",
+              "ru": "Моя квартира на четвёртом этаже. Она просторная, современная и очень удобная.",
+              "correct": true
+            },
+            {
+              "lt": "Man trisdešimt metų.",
+              "ru": "Мне тридцать лет.",
+              "correct": false,
+              "why": "Спрашивают о квартире, а не о возрасте."
+            },
+            {
+              "lt": "Aš važiuoju autobusu.",
+              "ru": "Я еду на автобусе.",
+              "correct": false,
+              "why": "Это ответ о транспорте."
+            }
+          ],
+          "vocabRefs": [
+            "v.ketvirtas",
+            "v.erdvus",
+            "v.modernus",
+            "v.patogus"
+          ]
+        },
+        {
+          "id": "u10.l01.e12",
+          "type": "shadowing",
+          "lt": "Butas turi prieškambarį, svetainę, miegamąjį ir balkoną.",
+          "ru": "В квартире есть прихожая, гостиная, спальня и балкон.",
+          "vocabRefs": [
+            "v.prieskambaris",
+            "v.svetaine",
+            "v.miegamasis",
+            "v.balkonas"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u10.l02",
+      "order": 2,
+      "title": "Baldai ir tvarka namuose",
+      "titleRu": "Мебель и уборка дома",
+      "newVocab": [
+        "v.baldai",
+        "v.spinta",
+        "v.sofa",
+        "v.fotelis",
+        "v.lentyna",
+        "v.saldytuvas",
+        "v.kilimas",
+        "v.lempa",
+        "v.veidrodis",
+        "v.tvarkyti",
+        "v.siurbti",
+        "v.skalbti",
+        "v.svarus"
+      ],
+      "exercises": [
+        {
+          "id": "u10.l02.e01",
+          "type": "match_pairs",
+          "kind": "LT_RU",
+          "pairs": [
+            [
+              "baldai",
+              "мебель"
+            ],
+            [
+              "spinta",
+              "шкаф"
+            ],
+            [
+              "sofa",
+              "диван"
+            ],
+            [
+              "fotelis",
+              "кресло"
+            ],
+            [
+              "lentyna",
+              "полка"
+            ]
+          ],
+          "vocabRefs": [
+            "v.baldai",
+            "v.spinta",
+            "v.sofa",
+            "v.fotelis",
+            "v.lentyna"
+          ]
+        },
+        {
+          "id": "u10.l02.e02",
+          "type": "match_pairs",
+          "kind": "LT_RU",
+          "pairs": [
+            [
+              "šaldytuvas",
+              "холодильник"
+            ],
+            [
+              "kilimas",
+              "ковёр"
+            ],
+            [
+              "lempa",
+              "лампа"
+            ],
+            [
+              "veidrodis",
+              "зеркало"
+            ],
+            [
+              "švarus",
+              "чистый"
+            ]
+          ],
+          "vocabRefs": [
+            "v.saldytuvas",
+            "v.kilimas",
+            "v.lempa",
+            "v.veidrodis",
+            "v.svarus"
+          ]
+        },
+        {
+          "id": "u10.l02.e03",
+          "type": "word_bank",
+          "direction": "RU_LT",
+          "prompt": "Какая мебель есть в вашей комнате?",
+          "answer": [
+            "Kokie",
+            "baldai",
+            "yra",
+            "jūsų",
+            "kambaryje"
+          ],
+          "distractors": [
+            "drabužiai",
+            "knygos",
+            "vaisiai"
+          ],
+          "vocabRefs": [
+            "v.baldai",
+            "v.kambarys"
+          ]
+        },
+        {
+          "id": "u10.l02.e04",
+          "type": "cloze",
+          "lt": "Kambaryje stovi ___, fotelis ir lentyna.",
+          "ru": "В комнате стоят диван, кресло и полка.",
+          "accepted": [
+            "sofa"
+          ],
+          "options": [
+            "sofa",
+            "sofos",
+            "sofoje"
+          ],
+          "grammarTag": "NOM.SG",
+          "vocabRefs": [
+            "v.sofa",
+            "v.fotelis",
+            "v.lentyna"
+          ],
+          "hint": "подлежащее → Vardininkas"
+        },
+        {
+          "id": "u10.l02.e05",
+          "type": "cloze",
+          "lt": "Šeštadienį aš ___ butą.",
+          "ru": "В субботу я убираю квартиру.",
+          "accepted": [
+            "tvarkau"
+          ],
+          "options": [
+            "tvarkau",
+            "tvarkote",
+            "tvarkė"
+          ],
+          "grammarTag": "PRES",
+          "vocabRefs": [
+            "v.tvarkyti",
+            "v.sestadienis"
+          ],
+          "hint": "1-е лицо ед. ч."
+        },
+        {
+          "id": "u10.l02.e06",
+          "type": "translate",
+          "direction": "RU_LT",
+          "prompt": "В прихожей есть шкаф и зеркало.",
+          "accepted": [
+            "Prieškambaryje yra spinta ir veidrodis."
+          ],
+          "vocabRefs": [
+            "v.prieskambaris",
+            "v.spinta",
+            "v.veidrodis"
+          ]
+        },
+        {
+          "id": "u10.l02.e07",
+          "type": "listen",
+          "mode": "assemble",
+          "lt": "Virtuvėje stovi didelis šaldytuvas ir lempa.",
+          "ru": "На кухне стоит большой холодильник и лампа.",
+          "accepted": [
+            "Virtuvėje stovi didelis šaldytuvas ir lempa."
+          ],
+          "vocabRefs": [
+            "v.saldytuvas",
+            "v.lempa",
+            "v.virtuve"
+          ]
+        },
+        {
+          "id": "u10.l02.e08",
+          "type": "word_bank",
+          "direction": "LT_RU",
+          "prompt": "Aš siurbiu kilimą ir skalbiu drabužius.",
+          "answer": [
+            "Я",
+            "пылесошу",
+            "ковёр",
+            "и",
+            "стираю",
+            "одежду"
+          ],
+          "distractors": [
+            "мою",
+            "покупаю",
+            "читаю"
+          ],
+          "vocabRefs": [
+            "v.siurbti",
+            "v.kilimas",
+            "v.skalbti"
+          ]
+        },
+        {
+          "id": "u10.l02.e09",
+          "type": "cloze",
+          "lt": "Ant stalo stovi ___, o tėvas sėdi fotelyje.",
+          "ru": "На столе стоит лампа, а отец сидит в кресле.",
+          "accepted": [
+            "lempa"
+          ],
+          "options": [
+            "lempa",
+            "lempos",
+            "lempą"
+          ],
+          "grammarTag": "NOM.SG",
+          "vocabRefs": [
+            "v.lempa",
+            "v.fotelis"
+          ],
+          "hint": "именительный падеж"
+        },
+        {
+          "id": "u10.l02.e10",
+          "type": "dialogue_choice",
+          "situation": "HOME",
+          "context": [
+            {
+              "speaker": "Mokytoja",
+              "lt": "Kada tvarkote savo butą?",
+              "ru": "Когда вы убираете свою квартиру?"
+            }
+          ],
+          "options": [
+            {
+              "lt": "Paprastai tvarkau šeštadienį: siurbiu kilimą ir skalbiu. Tada namai švarūs.",
+              "ru": "Обычно убираю в субботу: пылесошу ковёр и стираю. Тогда дома чисто.",
+              "correct": true
+            },
+            {
+              "lt": "Aš perku šaldytuvą parduotuvėje.",
+              "ru": "Я покупаю холодильник в магазине.",
+              "correct": false,
+              "why": "Вопрос о том, когда вы убираетесь."
+            },
+            {
+              "lt": "Mano mėgstamiausia spalva mėlyna.",
+              "ru": "Мой любимый цвет синий.",
+              "correct": false,
+              "why": "Это не отвечает на вопрос об уборке."
+            }
+          ],
+          "vocabRefs": [
+            "v.tvarkyti",
+            "v.siurbti",
+            "v.skalbti",
+            "v.svarus"
+          ]
+        },
+        {
+          "id": "u10.l02.e11",
+          "type": "shadowing",
+          "lt": "Svetainėje yra sofa, fotelis, stalas ir kilimas.",
+          "ru": "В гостиной есть диван, кресло, стол и ковёр.",
+          "vocabRefs": [
+            "v.sofa",
+            "v.fotelis",
+            "v.kilimas"
+          ]
+        },
+        {
+          "id": "u10.l02.e12",
+          "type": "translate",
+          "direction": "RU_LT",
+          "prompt": "После уборки шкаф и полка чистые.",
+          "accepted": [
+            "Po tvarkymo spinta ir lentyna yra švarios.",
+            "Po tvarkymo spinta ir lentyna švarios."
+          ],
+          "vocabRefs": [
+            "v.spinta",
+            "v.lentyna",
+            "v.svarus"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u10.l03",
+      "order": 3,
+      "title": "Kelintą valandą?",
+      "titleRu": "Точное время, дорога и вечер",
+      "newVocab": [
+        "p.kelinta_valanda",
+        "v.darbo_diena",
+        "v.puse",
+        "v.ryte",
+        "v.vakare",
+        "v.nakti",
+        "v.po",
+        "v.daryti",
+        "v.veikti",
+        "v.namo"
+      ],
+      "exercises": [
+        {
+          "id": "u10.l03.e01",
+          "type": "match_pairs",
+          "kind": "LT_RU",
+          "pairs": [
+            [
+              "ryte",
+              "утром"
+            ],
+            [
+              "vakare",
+              "вечером"
+            ],
+            [
+              "naktį",
+              "ночью"
+            ],
+            [
+              "po",
+              "после"
+            ],
+            [
+              "namo",
+              "домой"
+            ]
+          ],
+          "vocabRefs": [
+            "v.ryte",
+            "v.vakare",
+            "v.nakti",
+            "v.po",
+            "v.namo"
+          ]
+        },
+        {
+          "id": "u10.l03.e02",
+          "type": "match_pairs",
+          "kind": "LT_RU",
+          "pairs": [
+            [
+              "pusė",
+              "половина"
+            ],
+            [
+              "daryti",
+              "делать"
+            ],
+            [
+              "veikti",
+              "заниматься"
+            ],
+            [
+              "darbo diena",
+              "рабочий день"
+            ],
+            [
+              "Kelintą valandą?",
+              "Во сколько?"
+            ]
+          ],
+          "vocabRefs": [
+            "v.puse",
+            "v.daryti",
+            "v.veikti",
+            "v.darbo_diena",
+            "p.kelinta_valanda"
+          ]
+        },
+        {
+          "id": "u10.l03.e03",
+          "type": "word_bank",
+          "direction": "RU_LT",
+          "prompt": "Во сколько вы начинаете работать?",
+          "answer": [
+            "Kelintą",
+            "valandą",
+            "jūs",
+            "pradedate",
+            "dirbti"
+          ],
+          "distractors": [
+            "kelintame",
+            "aukšte",
+            "kiek"
+          ],
+          "vocabRefs": [
+            "p.kelinta_valanda",
+            "v.pradeti",
+            "v.dirbti"
+          ]
+        },
+        {
+          "id": "u10.l03.e04",
+          "type": "cloze",
+          "lt": "___ aš keliuosi septintą valandą.",
+          "ru": "По рабочим дням я встаю в семь часов.",
+          "accepted": [
+            "Darbo dienomis"
+          ],
+          "options": [
+            "Darbo diena",
+            "Darbo dienomis",
+            "Darbo dienos"
+          ],
+          "grammarTag": "INS.PL",
+          "vocabRefs": [
+            "v.darbo_diena",
+            "v.keltis"
+          ],
+          "hint": "когда повторяется по дням → Įnagininkas мн. ч."
+        },
+        {
+          "id": "u10.l03.e05",
+          "type": "cloze",
+          "lt": "___ darbo aš einu namo.",
+          "ru": "После работы я иду домой.",
+          "accepted": [
+            "Po"
+          ],
+          "options": [
+            "Su",
+            "Be",
+            "Po"
+          ],
+          "grammarTag": "GEN.SG",
+          "vocabRefs": [
+            "v.po",
+            "v.namo"
+          ],
+          "hint": "предлог «после» → po + GEN"
+        },
+        {
+          "id": "u10.l03.e06",
+          "type": "translate",
+          "direction": "RU_LT",
+          "prompt": "Я встаю в половине восьмого утра.",
+          "accepted": [
+            "Aš keliuosi pusę aštuonių ryte.",
+            "Keliuosi pusę aštuonių ryte."
+          ],
+          "vocabRefs": [
+            "v.puse",
+            "v.ryte",
+            "v.keltis"
+          ]
+        },
+        {
+          "id": "u10.l03.e07",
+          "type": "listen",
+          "mode": "assemble",
+          "lt": "Ką jūs paprastai veikiate vakare?",
+          "ru": "Чем вы обычно занимаетесь вечером?",
+          "accepted": [
+            "Ką jūs paprastai veikiate vakare?"
+          ],
+          "vocabRefs": [
+            "v.veikti",
+            "v.vakare"
+          ]
+        },
+        {
+          "id": "u10.l03.e08",
+          "type": "word_bank",
+          "direction": "LT_RU",
+          "prompt": "Ką jūs darote po darbo?",
+          "answer": [
+            "Что",
+            "вы",
+            "делаете",
+            "после",
+            "работы"
+          ],
+          "distractors": [
+            "до",
+            "во",
+            "время"
+          ],
+          "vocabRefs": [
+            "v.daryti",
+            "v.po"
+          ]
+        },
+        {
+          "id": "u10.l03.e09",
+          "type": "cloze",
+          "lt": "___ miestas tylus, o vakare aš ilsiuosi namie.",
+          "ru": "Ночью город тихий, а вечером я отдыхаю дома.",
+          "accepted": [
+            "Naktį"
+          ],
+          "options": [
+            "Naktis",
+            "Nakties",
+            "Naktį"
+          ],
+          "grammarTag": "ACC.SG",
+          "vocabRefs": [
+            "v.nakti",
+            "v.vakare",
+            "v.namie"
+          ],
+          "hint": "когда (ночью) → Galininkas"
+        },
+        {
+          "id": "u10.l03.e10",
+          "type": "dialogue_choice",
+          "situation": "TRANSPORT",
+          "context": [
+            {
+              "speaker": "Mokytoja",
+              "lt": "Kuo važiuojate į darbą ir kelintą valandą pietaujate?",
+              "ru": "На чём вы едете на работу и во сколько обедаете?"
+            }
+          ],
+          "options": [
+            {
+              "lt": "Važiuoju autobusu arba troleibusu, o pietauju pirmą valandą.",
+              "ru": "Я еду на автобусе или троллейбусе, а обедаю в час.",
+              "correct": true
+            },
+            {
+              "lt": "Aš perku bulves turguje.",
+              "ru": "Я покупаю картошку на рынке.",
+              "correct": false,
+              "why": "Вопрос о транспорте и времени обеда."
+            },
+            {
+              "lt": "Mano sūnus gyvena Londone.",
+              "ru": "Мой сын живёт в Лондоне.",
+              "correct": false,
+              "why": "Это не отвечает на вопрос."
+            }
+          ],
+          "vocabRefs": [
+            "p.kelinta_valanda",
+            "v.autobusas",
+            "v.pietauti"
+          ]
+        },
+        {
+          "id": "u10.l03.e11",
+          "type": "shadowing",
+          "lt": "Vakare aš grįžtu namo, o savaitgalį ilsiuosi.",
+          "ru": "Вечером я возвращаюсь домой, а в выходные отдыхаю.",
+          "vocabRefs": [
+            "v.vakare",
+            "v.namo",
+            "v.savaitgalis"
+          ]
+        },
+        {
+          "id": "u10.l03.e12",
+          "type": "translate",
+          "direction": "LT_RU",
+          "prompt": "Ką jūs veikiate savaitgalį?",
+          "accepted": [
+            "Чем вы занимаетесь в выходные?",
+            "Что вы делаете в выходные?"
+          ],
+          "vocabRefs": [
+            "v.veikti",
+            "v.savaitgalis"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u10.l04",
+      "order": 4,
+      "title": "Maisto produktai ir mėgstami patiekalai",
+      "titleRu": "Продукты, приёмы пищи и блюда",
+      "newVocab": [
+        "v.maisto_produktai",
+        "v.prekybos_centras",
+        "v.turgus",
+        "v.kepykla",
+        "v.sviezias",
+        "v.pusryciai",
+        "v.pietus",
+        "v.vakariene",
+        "v.valgykla",
+        "v.namie",
+        "v.kose",
+        "v.kiausinis",
+        "v.sumustinis",
+        "v.salotos",
+        "v.darzoves",
+        "v.bulves",
+        "v.vistiena",
+        "v.makaronai",
+        "v.varske",
+        "v.vaisiai",
+        "v.patiekalas",
+        "v.megstamiausias",
+        "v.cepelinai",
+        "v.saltibarsciai",
+        "v.blynai"
+      ],
+      "exercises": [
+        {
+          "id": "u10.l04.e01",
+          "type": "match_pairs",
+          "kind": "LT_RU",
+          "pairs": [
+            [
+              "prekybos centras",
+              "супермаркет"
+            ],
+            [
+              "turgus",
+              "рынок"
+            ],
+            [
+              "kepykla",
+              "пекарня"
+            ],
+            [
+              "valgykla",
+              "столовая"
+            ],
+            [
+              "šviežias",
+              "свежий"
+            ]
+          ],
+          "vocabRefs": [
+            "v.prekybos_centras",
+            "v.turgus",
+            "v.kepykla",
+            "v.valgykla",
+            "v.sviezias"
+          ]
+        },
+        {
+          "id": "u10.l04.e02",
+          "type": "match_pairs",
+          "kind": "LT_RU",
+          "pairs": [
+            [
+              "pusryčiai",
+              "завтрак"
+            ],
+            [
+              "pietūs",
+              "обед"
+            ],
+            [
+              "vakarienė",
+              "ужин"
+            ],
+            [
+              "košė",
+              "каша"
+            ],
+            [
+              "kiaušinis",
+              "яйцо"
+            ]
+          ],
+          "vocabRefs": [
+            "v.pusryciai",
+            "v.pietus",
+            "v.vakariene",
+            "v.kose",
+            "v.kiausinis"
+          ]
+        },
+        {
+          "id": "u10.l04.e03",
+          "type": "match_pairs",
+          "kind": "LT_RU",
+          "pairs": [
+            [
+              "sumuštinis",
+              "бутерброд"
+            ],
+            [
+              "salotos",
+              "салат"
+            ],
+            [
+              "daržovės",
+              "овощи"
+            ],
+            [
+              "bulvės",
+              "картофель"
+            ],
+            [
+              "vaisiai",
+              "фрукты"
+            ]
+          ],
+          "vocabRefs": [
+            "v.sumustinis",
+            "v.salotos",
+            "v.darzoves",
+            "v.bulves",
+            "v.vaisiai"
+          ]
+        },
+        {
+          "id": "u10.l04.e04",
+          "type": "match_pairs",
+          "kind": "LT_RU",
+          "pairs": [
+            [
+              "vištiena",
+              "курица"
+            ],
+            [
+              "makaronai",
+              "макароны"
+            ],
+            [
+              "varškė",
+              "творог"
+            ],
+            [
+              "cepelinai",
+              "цепелины"
+            ],
+            [
+              "blynai",
+              "блины"
+            ]
+          ],
+          "vocabRefs": [
+            "v.vistiena",
+            "v.makaronai",
+            "v.varske",
+            "v.cepelinai",
+            "v.blynai"
+          ]
+        },
+        {
+          "id": "u10.l04.e05",
+          "type": "word_bank",
+          "direction": "RU_LT",
+          "prompt": "Где вы покупаете продукты питания?",
+          "answer": [
+            "Kur",
+            "jūs",
+            "perkate",
+            "maisto",
+            "produktus"
+          ],
+          "distractors": [
+            "drabužius",
+            "baldus",
+            "knygas"
+          ],
+          "vocabRefs": [
+            "v.maisto_produktai",
+            "v.pirkti"
+          ]
+        },
+        {
+          "id": "u10.l04.e06",
+          "type": "cloze",
+          "lt": "Ką šiandien gaminsite ___?",
+          "ru": "Что вы сегодня приготовите на ужин?",
+          "accepted": [
+            "vakarienei"
+          ],
+          "options": [
+            "vakarienė",
+            "vakarienę",
+            "vakarienei"
+          ],
+          "grammarTag": "DAT.SG",
+          "vocabRefs": [
+            "v.vakariene",
+            "v.gaminti"
+          ],
+          "hint": "для/на что → Naudininkas"
+        },
+        {
+          "id": "u10.l04.e07",
+          "type": "cloze",
+          "lt": "Koks jūsų ___ patiekalas?",
+          "ru": "Какое ваше любимое блюдо?",
+          "accepted": [
+            "mėgstamiausias"
+          ],
+          "options": [
+            "mėgstamas",
+            "mėgstamiausias",
+            "mėgstamiausia"
+          ],
+          "grammarTag": "ADJ",
+          "vocabRefs": [
+            "v.megstamiausias",
+            "v.patiekalas"
+          ],
+          "hint": "превосходная степень мужского рода"
+        },
+        {
+          "id": "u10.l04.e08",
+          "type": "translate",
+          "direction": "RU_LT",
+          "prompt": "Я обычно обедаю в столовой, а ужинаю дома.",
+          "accepted": [
+            "Aš paprastai pietauju valgykloje, o vakarieniauju namie.",
+            "Paprastai pietauju valgykloje, o vakarieniauju namie."
+          ],
+          "vocabRefs": [
+            "v.valgykla",
+            "v.namie",
+            "v.pietauti",
+            "v.vakarieniauti"
+          ]
+        },
+        {
+          "id": "u10.l04.e09",
+          "type": "listen",
+          "mode": "assemble",
+          "lt": "Šiandien pusryčiams valgiau košę, varškę ir sumuštinį.",
+          "ru": "Сегодня на завтрак я ел кашу, творог и бутерброд.",
+          "accepted": [
+            "Šiandien pusryčiams valgiau košę, varškę ir sumuštinį."
+          ],
+          "vocabRefs": [
+            "v.pusryciai",
+            "v.kose",
+            "v.varske",
+            "v.sumustinis"
+          ]
+        },
+        {
+          "id": "u10.l04.e10",
+          "type": "cloze",
+          "lt": "Vasarą labai skanūs ___, o rudenį — bulvės ir blynai.",
+          "ru": "Летом очень вкусен холодный борщ, а осенью — картофель и блины.",
+          "accepted": [
+            "šaltibarščiai"
+          ],
+          "options": [
+            "šaltibarščiai",
+            "šaltibarščių",
+            "šaltibarščius"
+          ],
+          "grammarTag": "NOM.PL",
+          "vocabRefs": [
+            "v.saltibarsciai",
+            "v.bulves",
+            "v.blynai"
+          ]
+        },
+        {
+          "id": "u10.l04.e11",
+          "type": "dialogue_choice",
+          "situation": "CAFE",
+          "context": [
+            {
+              "speaker": "Mokytoja",
+              "lt": "Ką šiandien valgėte ir ką gaminsite vakarienei?",
+              "ru": "Что вы сегодня ели и что приготовите на ужин?"
+            }
+          ],
+          "options": [
+            {
+              "lt": "Ryte valgiau kiaušinį ir blynus, o vakarienei gaminsiu vištieną, makaronus ir salotas.",
+              "ru": "Утром я ел яйцо и блины, а на ужин приготовлю курицу, макароны и салат.",
+              "correct": true
+            },
+            {
+              "lt": "Mano butas antrame aukšte.",
+              "ru": "Моя квартира на втором этаже.",
+              "correct": false,
+              "why": "Вопрос о еде, а не о квартире."
+            },
+            {
+              "lt": "Aš studijuoju lietuvių kalbą.",
+              "ru": "Я изучаю литовский язык.",
+              "correct": false,
+              "why": "Это не отвечает на вопрос о питании."
+            }
+          ],
+          "vocabRefs": [
+            "v.kiausinis",
+            "v.blynai",
+            "v.vistiena",
+            "v.makaronai",
+            "v.salotos"
+          ]
+        },
+        {
+          "id": "u10.l04.e12",
+          "type": "shadowing",
+          "lt": "Mano mėgstamiausias patiekalas — šaltibarščiai ir cepelinai. Produktus perku turguje, prekybos centre ir kepykloje, o gaminu namie.",
+          "ru": "Моё любимое блюдо — холодный борщ и цепелины. Продукты покупаю на рынке, в супермаркете и в пекарне, а готовлю дома.",
+          "vocabRefs": [
+            "v.megstamiausias",
+            "v.patiekalas",
+            "v.saltibarsciai",
+            "v.cepelinai",
+            "v.maisto_produktai",
+            "v.turgus",
+            "v.prekybos_centras",
+            "v.kepykla",
+            "v.sviezias",
+            "v.pietus",
+            "v.darzoves",
+            "v.vaisiai",
+            "v.namie"
+          ]
+        }
+      ]
+    }
+  ]
+}

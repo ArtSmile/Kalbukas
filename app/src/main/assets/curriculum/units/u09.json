@@ -1,0 +1,2369 @@
+{
+  "id": "u09",
+  "version": 1,
+  "order": 5,
+  "level": "A1",
+  "title": "Apie save ir kalbas",
+  "titleRu": "О себе, возраст, даты и языки",
+  "icon": "person",
+  "cheatSheet": {
+    "id": "u09.cs",
+    "pages": [
+      {
+        "title": "Анкета, семейное положение и возраст",
+        "blocks": [
+          {
+            "type": "text",
+            "ru": "На устном экзамене A1 часто спрашивают ваше имя, фамилию, откуда вы, сколько лет живёте в Литве и семейное положение. В литовском возраст выражается через дательный падеж (Naudininkas): кому сколько лет."
+          },
+          {
+            "type": "table",
+            "case": "DAT",
+            "header": [
+              "Кто?",
+              "Дательный (DAT)",
+              "Пример"
+            ],
+            "rows": [
+              [
+                "aš",
+                "man",
+                "Man trisdešimt metų."
+              ],
+              [
+                "brolis",
+                "broliui",
+                "Mano broliui dvidešimt metų."
+              ],
+              [
+                "sesuo",
+                "seseriai",
+                "Seseriai penkiolika metų."
+              ],
+              [
+                "sūnus",
+                "sūnui",
+                "Sūnui vienuolika metų."
+              ],
+              [
+                "duktė / dukra",
+                "dukteriai / dukrai",
+                "Dukrai penkeri metai."
+              ]
+            ]
+          },
+          {
+            "type": "example",
+            "lt": "Man trisdešimt metų, o mano dukrai dvylika metų.",
+            "ru": "Мне тридцать лет, а моей дочери двенадцать лет.",
+            "highlight": [
+              "Man",
+              "dukrai",
+              "metų"
+            ]
+          },
+          {
+            "type": "tip",
+            "ru": "Для чисел 2–9 со словом metai часто используют собирательные формы (dveji metai, treji metai, penkeri metai), а с 10 и выше всегда родительный множественного числа: metų (vienuolika metų, trisdešimt metų)."
+          }
+        ]
+      },
+      {
+        "title": "Месяцы, даты рождения и отрицание",
+        "blocks": [
+          {
+            "type": "text",
+            "ru": "Чтобы сказать, в каком месяце вы родились, используйте винительный падеж (Galininkas) месяца: kovas → kovą (в марте), gegužė → gegužę (в мае). Для точной даты — родительный месяца + день: kovo penktą dieną."
+          },
+          {
+            "type": "table",
+            "case": "ACC",
+            "header": [
+              "Месяц (NOM)",
+              "Когда? (ACC)",
+              "Месяц (NOM)",
+              "Когда? (ACC)"
+            ],
+            "rows": [
+              [
+                "sausis",
+                "sausį (янв)",
+                "liepa",
+                "liepą (июль)"
+              ],
+              [
+                "vasaris",
+                "vasarį (фев)",
+                "rugpjūtis",
+                "rugpjūtį (авг)"
+              ],
+              [
+                "kovas",
+                "kovą (март)",
+                "rugsėjis",
+                "rugsėjį (сен)"
+              ],
+              [
+                "balandis",
+                "balandį (апр)",
+                "spalis",
+                "spalį (окт)"
+              ],
+              [
+                "gegužė",
+                "gegužę (май)",
+                "lapkritis",
+                "lapkritį (ноя)"
+              ],
+              [
+                "birželis",
+                "birželį (июнь)",
+                "gruodis",
+                "gruodį (дек)"
+              ]
+            ]
+          },
+          {
+            "type": "example",
+            "lt": "Aš gimiau kovą, o mano gimtadienis yra kovo penktą dieną.",
+            "ru": "Я родился в марте, а мой день рождения пятого марта.",
+            "highlight": [
+              "kovą",
+              "kovo"
+            ]
+          },
+          {
+            "type": "tip",
+            "ru": "При отрицании наличия (нет брата, нет детей, нет домашних животных) ставьте существительное в Kilmininkas: Aš neturiu brolio / vaikų / naminių gyvūnų."
+          }
+        ]
+      },
+      {
+        "title": "Три глагола для языков и предлог pagal",
+        "blocks": [
+          {
+            "type": "text",
+            "ru": "В литовском различают «знать язык» (mokėti + Galininkas), «учиться языку» (mokytis + Kilmininkas) и «изучать в вузе/систематически» (studijuoti + Galininkas)."
+          },
+          {
+            "type": "table",
+            "case": "GEN",
+            "header": [
+              "Глагол",
+              "Падеж",
+              "Пример"
+            ],
+            "rows": [
+              [
+                "mokėti (знать)",
+                "ACC",
+                "Aš moku anglų ir rusų kalbas."
+              ],
+              [
+                "mokytis (учить)",
+                "GEN",
+                "Kur mokėtės lietuvių kalbos?"
+              ],
+              [
+                "studijuoti (изучать)",
+                "ACC",
+                "Studijuoju lietuvių kalbą."
+              ],
+              [
+                "kalbėti (говорить)",
+                "наречие",
+                "Kalbėti lietuviškai / angliškai."
+              ]
+            ]
+          },
+          {
+            "type": "example",
+            "lt": "Aš mokiausi lietuvių kalbos kursuose pagal gerą vadovėlį.",
+            "ru": "Я учил литовский язык на курсах по хорошему учебнику.",
+            "highlight": [
+              "lietuvių kalbos",
+              "pagal"
+            ]
+          },
+          {
+            "type": "tip",
+            "ru": "Предлог pagal (по) всегда требует винительного падежа (Galininkas): pagal vadovėlį (по учебнику), pagal vadovėlius (по учебникам)."
+          }
+        ]
+      }
+    ]
+  },
+  "vocabulary": [
+    {
+      "id": "v.jusu",
+      "lt": "jūsų",
+      "ru": "ваш, вашего",
+      "pos": "PRON",
+      "example": {
+        "lt": "Koks jūsų vardas?",
+        "ru": "Как вас зовут?",
+        "highlight": [
+          "jūsų"
+        ]
+      }
+    },
+    {
+      "id": "v.pavarde",
+      "lt": "pavardė",
+      "ru": "фамилия",
+      "pos": "NOUN",
+      "gender": "F",
+      "forms": {
+        "GEN.SG": "pavardės",
+        "ACC.SG": "pavardę"
+      },
+      "example": {
+        "lt": "Mano pavardė yra Kazlauskas.",
+        "ru": "Моя фамилия Казлаускас.",
+        "highlight": [
+          "pavardė"
+        ]
+      }
+    },
+    {
+      "id": "v.baltarusija",
+      "lt": "Baltarusija",
+      "ru": "Беларусь",
+      "pos": "NOUN",
+      "gender": "F",
+      "forms": {
+        "GEN.SG": "Baltarusijos",
+        "LOC.SG": "Baltarusijoje"
+      },
+      "example": {
+        "lt": "Aš esu iš Baltarusijos.",
+        "ru": "Я из Беларуси.",
+        "highlight": [
+          "Baltarusijos"
+        ]
+      }
+    },
+    {
+      "id": "v.ukraina",
+      "lt": "Ukraina",
+      "ru": "Украина",
+      "pos": "NOUN",
+      "gender": "F",
+      "forms": {
+        "GEN.SG": "Ukrainos",
+        "LOC.SG": "Ukrainoje"
+      },
+      "example": {
+        "lt": "Ji yra iš Ukrainos.",
+        "ru": "Она из Украины.",
+        "highlight": [
+          "Ukrainos"
+        ]
+      }
+    },
+    {
+      "id": "v.lenkija",
+      "lt": "Lenkija",
+      "ru": "Польша",
+      "pos": "NOUN",
+      "gender": "F",
+      "forms": {
+        "GEN.SG": "Lenkijos",
+        "LOC.SG": "Lenkijoje"
+      },
+      "example": {
+        "lt": "Mano draugas gyvena Lenkijoje.",
+        "ru": "Мой друг живёт в Польше.",
+        "highlight": [
+          "Lenkijoje"
+        ]
+      }
+    },
+    {
+      "id": "v.vokietija",
+      "lt": "Vokietija",
+      "ru": "Германия",
+      "pos": "NOUN",
+      "gender": "F",
+      "forms": {
+        "GEN.SG": "Vokietijos",
+        "LOC.SG": "Vokietijoje"
+      },
+      "example": {
+        "lt": "Jis atvyko iš Vokietijos.",
+        "ru": "Он приехал из Германии.",
+        "highlight": [
+          "Vokietijos"
+        ]
+      }
+    },
+    {
+      "id": "v.latvija",
+      "lt": "Latvija",
+      "ru": "Латвия",
+      "pos": "NOUN",
+      "gender": "F",
+      "forms": {
+        "GEN.SG": "Latvijos",
+        "LOC.SG": "Latvijoje"
+      },
+      "example": {
+        "lt": "Latvija yra šalia Lietuvos.",
+        "ru": "Латвия рядом с Литвой.",
+        "highlight": [
+          "Latvija"
+        ]
+      }
+    },
+    {
+      "id": "p.kaip_ilgai",
+      "lt": "Kaip ilgai?",
+      "ru": "Как долго?",
+      "pos": "ADV",
+      "example": {
+        "lt": "Kaip ilgai jūs gyvenate Lietuvoje?",
+        "ru": "Как долго вы живёте в Литве?",
+        "highlight": [
+          "Kaip ilgai"
+        ]
+      }
+    },
+    {
+      "id": "v.jau",
+      "lt": "jau",
+      "ru": "уже",
+      "pos": "ADV",
+      "example": {
+        "lt": "Aš jau dvejus metus gyvenu Vilniuje.",
+        "ru": "Я уже два года живу в Вильнюсе.",
+        "highlight": [
+          "jau"
+        ]
+      }
+    },
+    {
+      "id": "v.menuo",
+      "lt": "mėnuo",
+      "ru": "месяц",
+      "pos": "NOUN",
+      "gender": "M",
+      "forms": {
+        "GEN.SG": "mėnesio",
+        "ACC.SG": "mėnesį",
+        "ACC.PL": "mėnesius",
+        "GEN.PL": "mėnesių"
+      },
+      "example": {
+        "lt": "Aš gyvenu čia šešis mėnesius.",
+        "ru": "Я живу здесь шесть месяцев.",
+        "highlight": [
+          "mėnesius"
+        ]
+      }
+    },
+    {
+      "id": "v.gimti",
+      "lt": "gimti",
+      "ru": "родиться",
+      "pos": "VERB",
+      "forms": {
+        "PAST.1SG": "gimiau",
+        "PAST.2PL": "gimėte"
+      },
+      "example": {
+        "lt": "Aš gimiau Vilniuje.",
+        "ru": "Я родился в Вильнюсе.",
+        "highlight": [
+          "gimiau"
+        ]
+      }
+    },
+    {
+      "id": "v.vedes",
+      "lt": "vedęs",
+      "ru": "женатый",
+      "pos": "ADJ",
+      "gender": "M",
+      "forms": {
+        "NOM.SG.M": "vedęs"
+      },
+      "example": {
+        "lt": "Aš esu vedęs.",
+        "ru": "Я женат.",
+        "highlight": [
+          "vedęs"
+        ]
+      }
+    },
+    {
+      "id": "v.istekejusi",
+      "lt": "ištekėjusi",
+      "ru": "замужем",
+      "pos": "ADJ",
+      "gender": "F",
+      "forms": {
+        "NOM.SG.F": "ištekėjusi"
+      },
+      "example": {
+        "lt": "Taip, aš esu ištekėjusi.",
+        "ru": "Да, я замужем.",
+        "highlight": [
+          "ištekėjusi"
+        ]
+      }
+    },
+    {
+      "id": "v.nevedes",
+      "lt": "nevedęs",
+      "ru": "холост (не женат)",
+      "pos": "ADJ",
+      "gender": "M",
+      "forms": {
+        "NOM.SG.M": "nevedęs"
+      },
+      "example": {
+        "lt": "Ne, aš esu nevedęs.",
+        "ru": "Нет, я не женат.",
+        "highlight": [
+          "nevedęs"
+        ]
+      }
+    },
+    {
+      "id": "v.gimtadienis",
+      "lt": "gimtadienis",
+      "ru": "день рождения",
+      "pos": "NOUN",
+      "gender": "M",
+      "forms": {
+        "GEN.SG": "gimtadienio",
+        "ACC.SG": "gimtadienį"
+      },
+      "example": {
+        "lt": "Mano gimtadienis yra pavasarį.",
+        "ru": "Мой день рождения весной.",
+        "highlight": [
+          "gimtadienis"
+        ]
+      }
+    },
+    {
+      "id": "v.dukra",
+      "lt": "dukra",
+      "ru": "дочь (разг.)",
+      "pos": "NOUN",
+      "gender": "F",
+      "forms": {
+        "GEN.SG": "dukros",
+        "DAT.SG": "dukrai",
+        "ACC.SG": "dukrą"
+      },
+      "example": {
+        "lt": "Mano dukrai yra penkeri metai.",
+        "ru": "Моей дочери пять лет.",
+        "highlight": [
+          "dukrai"
+        ]
+      }
+    },
+    {
+      "id": "v.vienuolika",
+      "lt": "vienuolika",
+      "ru": "одиннадцать",
+      "pos": "NUM",
+      "example": {
+        "lt": "Mano sūnui vienuolika metų.",
+        "ru": "Моему сыну одиннадцать лет.",
+        "highlight": [
+          "vienuolika"
+        ]
+      }
+    },
+    {
+      "id": "v.dvylika",
+      "lt": "dvylika",
+      "ru": "двенадцать",
+      "pos": "NUM",
+      "example": {
+        "lt": "Mano sesei dvylika metų.",
+        "ru": "Моей сестре двенадцать лет.",
+        "highlight": [
+          "dvylika"
+        ]
+      }
+    },
+    {
+      "id": "v.penkiolika",
+      "lt": "penkiolika",
+      "ru": "пятнадцать",
+      "pos": "NUM",
+      "example": {
+        "lt": "Broliui yra penkiolika metų.",
+        "ru": "Брату пятнадцать лет.",
+        "highlight": [
+          "penkiolika"
+        ]
+      }
+    },
+    {
+      "id": "v.trisdesimt",
+      "lt": "trisdešimt",
+      "ru": "тридцать",
+      "pos": "NUM",
+      "example": {
+        "lt": "Man yra trisdešimt metų.",
+        "ru": "Мне тридцать лет.",
+        "highlight": [
+          "trisdešimt"
+        ]
+      }
+    },
+    {
+      "id": "v.keturiasdesimt",
+      "lt": "keturiasdešimt",
+      "ru": "сорок",
+      "pos": "NUM",
+      "example": {
+        "lt": "Mano vyrui keturiasdešimt metų.",
+        "ru": "Моему мужу сорок лет.",
+        "highlight": [
+          "keturiasdešimt"
+        ]
+      }
+    },
+    {
+      "id": "v.penkiasdesimt",
+      "lt": "penkiasdešimt",
+      "ru": "пятьдесят",
+      "pos": "NUM",
+      "example": {
+        "lt": "Mano mamai penkiasdešimt metų.",
+        "ru": "Моей маме пятьдесят лет.",
+        "highlight": [
+          "penkiasdešimt"
+        ]
+      }
+    },
+    {
+      "id": "v.sausis",
+      "lt": "sausis",
+      "ru": "январь",
+      "pos": "NOUN",
+      "gender": "M",
+      "forms": {
+        "GEN.SG": "sausio",
+        "ACC.SG": "sausį"
+      },
+      "example": {
+        "lt": "Aš gimiau sausio mėnesį.",
+        "ru": "Я родился в январе.",
+        "highlight": [
+          "sausio"
+        ]
+      }
+    },
+    {
+      "id": "v.vasaris",
+      "lt": "vasaris",
+      "ru": "февраль",
+      "pos": "NOUN",
+      "gender": "M",
+      "forms": {
+        "GEN.SG": "vasario",
+        "ACC.SG": "vasarį"
+      },
+      "example": {
+        "lt": "Vasaris yra trumpas mėnuo.",
+        "ru": "Февраль — короткий месяц.",
+        "highlight": [
+          "Vasaris"
+        ]
+      }
+    },
+    {
+      "id": "v.kovas",
+      "lt": "kovas",
+      "ru": "март",
+      "pos": "NOUN",
+      "gender": "M",
+      "forms": {
+        "GEN.SG": "kovo",
+        "ACC.SG": "kovą"
+      },
+      "example": {
+        "lt": "Mano gimtadienis yra kovą.",
+        "ru": "Мой день рождения в марте.",
+        "highlight": [
+          "kovą"
+        ]
+      }
+    },
+    {
+      "id": "v.balandis",
+      "lt": "balandis",
+      "ru": "апрель",
+      "pos": "NOUN",
+      "gender": "M",
+      "forms": {
+        "GEN.SG": "balandžio",
+        "ACC.SG": "balandį"
+      },
+      "example": {
+        "lt": "Balandį dažnai lyja.",
+        "ru": "В апреле часто идёт дождь.",
+        "highlight": [
+          "Balandį"
+        ]
+      }
+    },
+    {
+      "id": "v.geguze",
+      "lt": "gegužė",
+      "ru": "май",
+      "pos": "NOUN",
+      "gender": "F",
+      "forms": {
+        "GEN.SG": "gegužės",
+        "ACC.SG": "gegužę"
+      },
+      "example": {
+        "lt": "Mano sūnus gimė gegužę.",
+        "ru": "Мой сын родился в мае.",
+        "highlight": [
+          "gegužę"
+        ]
+      }
+    },
+    {
+      "id": "v.birzelis",
+      "lt": "birželis",
+      "ru": "июнь",
+      "pos": "NOUN",
+      "gender": "M",
+      "forms": {
+        "GEN.SG": "birželio",
+        "ACC.SG": "birželį"
+      },
+      "example": {
+        "lt": "Vasarą pradeda birželis.",
+        "ru": "Лето начинает июнь.",
+        "highlight": [
+          "birželis"
+        ]
+      }
+    },
+    {
+      "id": "v.liepa",
+      "lt": "liepa",
+      "ru": "июль",
+      "pos": "NOUN",
+      "gender": "F",
+      "forms": {
+        "GEN.SG": "liepos",
+        "ACC.SG": "liepą"
+      },
+      "example": {
+        "lt": "Liepą būna labai šilta.",
+        "ru": "В июле бывает очень тепло.",
+        "highlight": [
+          "Liepą"
+        ]
+      }
+    },
+    {
+      "id": "v.rugpjutis",
+      "lt": "rugpjūtis",
+      "ru": "август",
+      "pos": "NOUN",
+      "gender": "M",
+      "forms": {
+        "GEN.SG": "rugpjūčio",
+        "ACC.SG": "rugpjūtį"
+      },
+      "example": {
+        "lt": "Rugpjūtį mes važiuojame prie jūros.",
+        "ru": "В августе мы едем к морю.",
+        "highlight": [
+          "Rugpjūtį"
+        ]
+      }
+    },
+    {
+      "id": "v.rugsejis",
+      "lt": "rugsėjis",
+      "ru": "сентябрь",
+      "pos": "NOUN",
+      "gender": "M",
+      "forms": {
+        "GEN.SG": "rugsėjo",
+        "ACC.SG": "rugsėjį"
+      },
+      "example": {
+        "lt": "Rugsėjį prasideda mokykla.",
+        "ru": "В сентябре начинается школа.",
+        "highlight": [
+          "Rugsėjį"
+        ]
+      }
+    },
+    {
+      "id": "v.spalis",
+      "lt": "spalis",
+      "ru": "октябрь",
+      "pos": "NOUN",
+      "gender": "M",
+      "forms": {
+        "GEN.SG": "spalio",
+        "ACC.SG": "spalį"
+      },
+      "example": {
+        "lt": "Mano dukra gimė spalį.",
+        "ru": "Моя дочь родилась в октябре.",
+        "highlight": [
+          "spalį"
+        ]
+      }
+    },
+    {
+      "id": "v.lapkritis",
+      "lt": "lapkritis",
+      "ru": "ноябрь",
+      "pos": "NOUN",
+      "gender": "M",
+      "forms": {
+        "GEN.SG": "lapkričio",
+        "ACC.SG": "lapkritį"
+      },
+      "example": {
+        "lt": "Lapkritį anksti temsta.",
+        "ru": "В ноябре рано темнеет.",
+        "highlight": [
+          "Lapkritį"
+        ]
+      }
+    },
+    {
+      "id": "v.gruodis",
+      "lt": "gruodis",
+      "ru": "декабрь",
+      "pos": "NOUN",
+      "gender": "M",
+      "forms": {
+        "GEN.SG": "gruodžio",
+        "ACC.SG": "gruodį"
+      },
+      "example": {
+        "lt": "Gruodį švenčiame Kalėdas.",
+        "ru": "В декабре мы празднуем Рождество.",
+        "highlight": [
+          "Gruodį"
+        ]
+      }
+    },
+    {
+      "id": "v.linksmas",
+      "lt": "linksmas",
+      "ru": "весёлый",
+      "pos": "ADJ",
+      "gender": "M",
+      "forms": {
+        "NOM.SG.F": "linksma"
+      },
+      "example": {
+        "lt": "Mano brolis yra labai linksmas.",
+        "ru": "Мой брат очень весёлый.",
+        "highlight": [
+          "linksmas"
+        ]
+      }
+    },
+    {
+      "id": "v.draugiskas",
+      "lt": "draugiškas",
+      "ru": "дружелюбный",
+      "pos": "ADJ",
+      "gender": "M",
+      "forms": {
+        "NOM.SG.F": "draugiška"
+      },
+      "example": {
+        "lt": "Mūsų sesuo yra draugiška.",
+        "ru": "Наша сестра дружелюбная.",
+        "highlight": [
+          "draugiška"
+        ]
+      }
+    },
+    {
+      "id": "v.protingas",
+      "lt": "protingas",
+      "ru": "умный",
+      "pos": "ADJ",
+      "gender": "M",
+      "forms": {
+        "NOM.SG.F": "protinga"
+      },
+      "example": {
+        "lt": "Jūsų sūnus labai protingas.",
+        "ru": "Ваш сын очень умный.",
+        "highlight": [
+          "protingas"
+        ]
+      }
+    },
+    {
+      "id": "v.malonus",
+      "lt": "malonus",
+      "ru": "приятный, добрый",
+      "pos": "ADJ",
+      "gender": "M",
+      "forms": {
+        "NOM.SG.F": "maloni"
+      },
+      "example": {
+        "lt": "Ji yra maloni ir rami.",
+        "ru": "Она приятная и спокойная.",
+        "highlight": [
+          "maloni"
+        ]
+      }
+    },
+    {
+      "id": "v.aukstas_zmogus",
+      "lt": "aukštas",
+      "ru": "высокий",
+      "pos": "ADJ",
+      "gender": "M",
+      "forms": {
+        "NOM.SG.F": "aukšta"
+      },
+      "example": {
+        "lt": "Mano tėvas yra aukštas.",
+        "ru": "Мой отец высокий.",
+        "highlight": [
+          "aukštas"
+        ]
+      }
+    },
+    {
+      "id": "v.jaunas",
+      "lt": "jaunas",
+      "ru": "молодой",
+      "pos": "ADJ",
+      "gender": "M",
+      "forms": {
+        "NOM.SG.F": "jauna"
+      },
+      "example": {
+        "lt": "Ji yra jauna mokytoja.",
+        "ru": "Она молодая учительница.",
+        "highlight": [
+          "jauna"
+        ]
+      }
+    },
+    {
+      "id": "v.aktyvus",
+      "lt": "aktyvus",
+      "ru": "активный",
+      "pos": "ADJ",
+      "gender": "M",
+      "forms": {
+        "NOM.SG.F": "aktyvi"
+      },
+      "example": {
+        "lt": "Vaikas yra labai aktyvus.",
+        "ru": "Ребёнок очень активный.",
+        "highlight": [
+          "aktyvus"
+        ]
+      }
+    },
+    {
+      "id": "v.darbstus",
+      "lt": "darbštus",
+      "ru": "трудолюбивый",
+      "pos": "ADJ",
+      "gender": "M",
+      "forms": {
+        "NOM.SG.F": "darbšti"
+      },
+      "example": {
+        "lt": "Mano brolis yra darbštus.",
+        "ru": "Мой брат трудолюбивый.",
+        "highlight": [
+          "darbštus"
+        ]
+      }
+    },
+    {
+      "id": "v.naminis_gyvunas",
+      "lt": "naminis gyvūnas",
+      "ru": "домашнее животное",
+      "pos": "NOUN",
+      "gender": "M",
+      "forms": {
+        "GEN.PL": "naminių gyvūnų",
+        "NOM.PL": "naminiai gyvūnai"
+      },
+      "example": {
+        "lt": "Ar jūs turite naminių gyvūnų?",
+        "ru": "У вас есть домашние животные?",
+        "highlight": [
+          "naminių gyvūnų"
+        ]
+      }
+    },
+    {
+      "id": "v.papuga",
+      "lt": "papūga",
+      "ru": "попугай",
+      "pos": "NOUN",
+      "gender": "F",
+      "forms": {
+        "GEN.SG": "papūgos",
+        "ACC.SG": "papūgą"
+      },
+      "example": {
+        "lt": "Mes turime žalią papūgą.",
+        "ru": "У нас есть зелёный попугай.",
+        "highlight": [
+          "papūgą"
+        ]
+      }
+    },
+    {
+      "id": "v.zuvyte",
+      "lt": "žuvytė",
+      "ru": "рыбка",
+      "pos": "NOUN",
+      "gender": "F",
+      "forms": {
+        "GEN.SG": "žuvytės",
+        "ACC.PL": "žuvytes"
+      },
+      "example": {
+        "lt": "Dukra turi dvi žuvytes.",
+        "ru": "У дочери есть две рыбки.",
+        "highlight": [
+          "žuvytes"
+        ]
+      }
+    },
+    {
+      "id": "v.moketi_kalba",
+      "lt": "mokėti",
+      "ru": "уметь, знать (язык)",
+      "pos": "VERB",
+      "forms": {
+        "PRES.1SG": "moku",
+        "PRES.2PL": "mokate"
+      },
+      "example": {
+        "lt": "Aš moku tris kalbas.",
+        "ru": "Я знаю три языка.",
+        "highlight": [
+          "moku"
+        ]
+      }
+    },
+    {
+      "id": "v.laisvai",
+      "lt": "laisvai",
+      "ru": "свободно",
+      "pos": "ADV",
+      "example": {
+        "lt": "Ji laisvai kalba angliškai.",
+        "ru": "Она свободно говорит по-английски.",
+        "highlight": [
+          "laisvai"
+        ]
+      }
+    },
+    {
+      "id": "v.studijuoti",
+      "lt": "studijuoti",
+      "ru": "изучать, учиться в вузе",
+      "pos": "VERB",
+      "forms": {
+        "PRES.1SG": "studijuoju",
+        "PAST.2PL": "studijavote"
+      },
+      "example": {
+        "lt": "Aš studijuoju lietuvių kalbą.",
+        "ru": "Я изучаю литовский язык.",
+        "highlight": [
+          "studijuoju"
+        ]
+      }
+    },
+    {
+      "id": "v.kodel",
+      "lt": "kodėl",
+      "ru": "почему",
+      "pos": "ADV",
+      "example": {
+        "lt": "Kodėl jūs studijuojate lietuvių kalbą?",
+        "ru": "Почему вы изучаете литовский язык?",
+        "highlight": [
+          "Kodėl"
+        ]
+      }
+    },
+    {
+      "id": "v.pagal",
+      "lt": "pagal",
+      "ru": "по (учебнику, специальности)",
+      "pos": "PREP",
+      "example": {
+        "lt": "Aš mokausi pagal gerą vadovėlį.",
+        "ru": "Я учусь по хорошему учебнику.",
+        "highlight": [
+          "pagal"
+        ]
+      }
+    },
+    {
+      "id": "v.vadovelis",
+      "lt": "vadovėlis",
+      "ru": "учебник",
+      "pos": "NOUN",
+      "gender": "M",
+      "forms": {
+        "GEN.SG": "vadovėlio",
+        "ACC.SG": "vadovėlį",
+        "ACC.PL": "vadovėlius"
+      },
+      "example": {
+        "lt": "Tai labai aiškus vadovėlis.",
+        "ru": "Это очень понятный учебник.",
+        "highlight": [
+          "vadovėlis"
+        ]
+      }
+    },
+    {
+      "id": "v.universitetas",
+      "lt": "universitetas",
+      "ru": "университет",
+      "pos": "NOUN",
+      "gender": "M",
+      "forms": {
+        "GEN.SG": "universiteto",
+        "LOC.SG": "universitete"
+      },
+      "example": {
+        "lt": "Aš mokiausi universitete.",
+        "ru": "Я учился в университете.",
+        "highlight": [
+          "universitete"
+        ]
+      }
+    },
+    {
+      "id": "v.mokykla",
+      "lt": "mokykla",
+      "ru": "школа",
+      "pos": "NOUN",
+      "gender": "F",
+      "forms": {
+        "GEN.SG": "mokyklos",
+        "LOC.SG": "mokykloje"
+      },
+      "example": {
+        "lt": "Sūnus mokosi mokykloje.",
+        "ru": "Сын учится в школе.",
+        "highlight": [
+          "mokykloje"
+        ]
+      }
+    },
+    {
+      "id": "v.kursai",
+      "lt": "kursai",
+      "ru": "курсы",
+      "pos": "NOUN",
+      "gender": "M",
+      "forms": {
+        "GEN.PL": "kursų",
+        "ACC.PL": "kursus",
+        "LOC.PL": "kursuose"
+      },
+      "example": {
+        "lt": "Aš lankau lietuvių kalbos kursus.",
+        "ru": "Я посещаю курсы литовского языка.",
+        "highlight": [
+          "kursus"
+        ]
+      }
+    },
+    {
+      "id": "v.savarankiskai",
+      "lt": "savarankiškai",
+      "ru": "самостоятельно",
+      "pos": "ADV",
+      "example": {
+        "lt": "Aš mokausi savarankiškai.",
+        "ru": "Я учусь самостоятельно.",
+        "highlight": [
+          "savarankiškai"
+        ]
+      }
+    },
+    {
+      "id": "v.internetu",
+      "lt": "internetu",
+      "ru": "по интернету, онлайн",
+      "pos": "ADV",
+      "example": {
+        "lt": "Mes studijuojame internetu.",
+        "ru": "Мы учимся онлайн.",
+        "highlight": [
+          "internetu"
+        ]
+      }
+    },
+    {
+      "id": "v.programele",
+      "lt": "programėlė",
+      "ru": "приложение",
+      "pos": "NOUN",
+      "gender": "F",
+      "forms": {
+        "GEN.SG": "programėlės",
+        "ACC.SG": "programėlę"
+      },
+      "example": {
+        "lt": "Ši programėlė labai padeda.",
+        "ru": "Это приложение очень помогает.",
+        "highlight": [
+          "programėlė"
+        ]
+      }
+    },
+    {
+      "id": "v.zodynas",
+      "lt": "žodynas",
+      "ru": "словарь",
+      "pos": "NOUN",
+      "gender": "M",
+      "forms": {
+        "GEN.SG": "žodyno",
+        "ACC.SG": "žodyną"
+      },
+      "example": {
+        "lt": "Aš dažnai naudoju žodyną.",
+        "ru": "Я часто пользуюсь словарём.",
+        "highlight": [
+          "žodyną"
+        ]
+      }
+    }
+  ],
+  "lessons": [
+    {
+      "id": "u09.l01",
+      "order": 1,
+      "title": "Mano duomenys",
+      "titleRu": "Анкета и биография",
+      "newVocab": [
+        "v.jusu",
+        "v.pavarde",
+        "v.baltarusija",
+        "v.ukraina",
+        "v.lenkija",
+        "v.vokietija",
+        "v.latvija",
+        "p.kaip_ilgai",
+        "v.jau",
+        "v.menuo",
+        "v.gimti",
+        "v.vedes",
+        "v.istekejusi",
+        "v.nevedes"
+      ],
+      "exercises": [
+        {
+          "id": "u09.l01.e01",
+          "type": "match_pairs",
+          "kind": "LT_RU",
+          "pairs": [
+            [
+              "jūsų",
+              "ваш"
+            ],
+            [
+              "pavardė",
+              "фамилия"
+            ],
+            [
+              "jau",
+              "уже"
+            ],
+            [
+              "mėnuo",
+              "месяц"
+            ],
+            [
+              "gimti",
+              "родиться"
+            ]
+          ],
+          "vocabRefs": [
+            "v.jusu",
+            "v.pavarde",
+            "v.jau",
+            "v.menuo",
+            "v.gimti"
+          ]
+        },
+        {
+          "id": "u09.l01.e02",
+          "type": "match_pairs",
+          "kind": "LT_RU",
+          "pairs": [
+            [
+              "Baltarusija",
+              "Беларусь"
+            ],
+            [
+              "Ukraina",
+              "Украина"
+            ],
+            [
+              "Lenkija",
+              "Польша"
+            ],
+            [
+              "Vokietija",
+              "Германия"
+            ],
+            [
+              "Latvija",
+              "Латвия"
+            ]
+          ],
+          "vocabRefs": [
+            "v.baltarusija",
+            "v.ukraina",
+            "v.lenkija",
+            "v.vokietija",
+            "v.latvija"
+          ]
+        },
+        {
+          "id": "u09.l01.e03",
+          "type": "word_bank",
+          "direction": "RU_LT",
+          "prompt": "Как долго вы живёте в Литве?",
+          "answer": [
+            "Kaip",
+            "ilgai",
+            "jūs",
+            "gyvenate",
+            "Lietuvoje"
+          ],
+          "distractors": [
+            "kur",
+            "kada",
+            "metai"
+          ],
+          "vocabRefs": [
+            "p.kaip_ilgai",
+            "v.gyventi",
+            "v.lietuva"
+          ]
+        },
+        {
+          "id": "u09.l01.e04",
+          "type": "cloze",
+          "lt": "Kokia jūsų ___?",
+          "ru": "Какая у вас фамилия?",
+          "accepted": [
+            "pavardė"
+          ],
+          "options": [
+            "vardas",
+            "pavardė",
+            "pavardės"
+          ],
+          "grammarTag": "NOM.SG",
+          "vocabRefs": [
+            "v.jusu",
+            "v.pavarde"
+          ],
+          "hint": "женский род, именительный падеж"
+        },
+        {
+          "id": "u09.l01.e05",
+          "type": "cloze",
+          "lt": "Aš esu iš ___.",
+          "ru": "Я из Беларуси.",
+          "accepted": [
+            "Baltarusijos"
+          ],
+          "options": [
+            "Baltarusija",
+            "Baltarusijos",
+            "Baltarusijoje"
+          ],
+          "grammarTag": "GEN.SG",
+          "vocabRefs": [
+            "v.baltarusija",
+            "v.is"
+          ],
+          "hint": "после iš → Kilmininkas"
+        },
+        {
+          "id": "u09.l01.e06",
+          "type": "cloze",
+          "lt": "Ji atvyko iš ___ ir dabar gyvena Lietuvoje.",
+          "ru": "Она приехала из Украины и теперь живёт в Литве.",
+          "accepted": [
+            "Ukrainos"
+          ],
+          "options": [
+            "Ukraina",
+            "Ukrainos",
+            "Ukrainoje"
+          ],
+          "grammarTag": "GEN.SG",
+          "vocabRefs": [
+            "v.ukraina",
+            "v.lietuva"
+          ],
+          "hint": "из какой страны → Kilmininkas"
+        },
+        {
+          "id": "u09.l01.e07",
+          "type": "translate",
+          "direction": "RU_LT",
+          "prompt": "Я уже шесть месяцев живу в Литве.",
+          "accepted": [
+            "Aš jau šešis mėnesius gyvenu Lietuvoje.",
+            "Jau šešis mėnesius gyvenu Lietuvoje."
+          ],
+          "vocabRefs": [
+            "v.jau",
+            "v.menuo",
+            "v.gyventi"
+          ]
+        },
+        {
+          "id": "u09.l01.e08",
+          "type": "listen",
+          "mode": "assemble",
+          "lt": "Aš gimiau Latvijoje.",
+          "ru": "Я родился в Латвии.",
+          "accepted": [
+            "Aš gimiau Latvijoje."
+          ],
+          "vocabRefs": [
+            "v.gimti",
+            "v.latvija"
+          ]
+        },
+        {
+          "id": "u09.l01.e09",
+          "type": "word_bank",
+          "direction": "LT_RU",
+          "prompt": "Mano kolega gyvena Lenkijoje, o sesuo — Vokietijoje.",
+          "answer": [
+            "Мой",
+            "коллега",
+            "живёт",
+            "в",
+            "Польше",
+            "а",
+            "сестра",
+            "в",
+            "Германии"
+          ],
+          "distractors": [
+            "Латвии",
+            "Украине",
+            "Беларуси"
+          ],
+          "vocabRefs": [
+            "v.lenkija",
+            "v.vokietija"
+          ]
+        },
+        {
+          "id": "u09.l01.e10",
+          "type": "dialogue_choice",
+          "situation": "MEETING",
+          "context": [
+            {
+              "speaker": "Mokytoja",
+              "lt": "Ar jūs ištekėjusi ar vedęs?",
+              "ru": "Вы замужем или женаты?"
+            }
+          ],
+          "options": [
+            {
+              "lt": "Taip, aš esu vedęs.",
+              "ru": "Да, я женат.",
+              "correct": true
+            },
+            {
+              "lt": "Aš gyvenu Vilniuje.",
+              "ru": "Я живу в Вильнюсе.",
+              "correct": false,
+              "why": "Это ответ на вопрос «Где вы живёте?»."
+            },
+            {
+              "lt": "Mano vardas Jonas.",
+              "ru": "Меня зовут Йонас.",
+              "correct": false,
+              "why": "Спрашивают о семейном положении, а не об имени."
+            }
+          ],
+          "vocabRefs": [
+            "v.vedes",
+            "v.istekejusi",
+            "v.nevedes"
+          ]
+        },
+        {
+          "id": "u09.l01.e11",
+          "type": "cloze",
+          "lt": "Ne, aš esu ___.",
+          "ru": "Нет, я не женат.",
+          "accepted": [
+            "nevedęs"
+          ],
+          "options": [
+            "vedęs",
+            "nevedęs",
+            "ištekėjusi"
+          ],
+          "grammarTag": "ADJ",
+          "vocabRefs": [
+            "v.nevedes",
+            "v.vedes"
+          ],
+          "hint": "отрицание приставки ne-"
+        },
+        {
+          "id": "u09.l01.e12",
+          "type": "shadowing",
+          "lt": "Kaip ilgai jūs gyvenate čia? Taip, aš esu ištekėjusi.",
+          "ru": "Как долго вы здесь живёте? Да, я замужем.",
+          "vocabRefs": [
+            "p.kaip_ilgai",
+            "v.istekejusi"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u09.l02",
+      "order": 2,
+      "title": "Amžius, skaičiai ir mėnesiai",
+      "titleRu": "Возраст, числа и месяцы",
+      "newVocab": [
+        "v.gimtadienis",
+        "v.dukra",
+        "v.vienuolika",
+        "v.dvylika",
+        "v.penkiolika",
+        "v.trisdesimt",
+        "v.keturiasdesimt",
+        "v.penkiasdesimt",
+        "v.sausis",
+        "v.vasaris",
+        "v.kovas",
+        "v.balandis",
+        "v.geguze",
+        "v.birzelis",
+        "v.liepa",
+        "v.rugpjutis",
+        "v.rugsejis",
+        "v.spalis",
+        "v.lapkritis",
+        "v.gruodis"
+      ],
+      "exercises": [
+        {
+          "id": "u09.l02.e01",
+          "type": "match_pairs",
+          "kind": "LT_RU",
+          "pairs": [
+            [
+              "sausis",
+              "январь"
+            ],
+            [
+              "vasaris",
+              "февраль"
+            ],
+            [
+              "kovas",
+              "март"
+            ],
+            [
+              "balandis",
+              "апрель"
+            ],
+            [
+              "gegužė",
+              "май"
+            ]
+          ],
+          "vocabRefs": [
+            "v.sausis",
+            "v.vasaris",
+            "v.kovas",
+            "v.balandis",
+            "v.geguze"
+          ]
+        },
+        {
+          "id": "u09.l02.e02",
+          "type": "match_pairs",
+          "kind": "LT_RU",
+          "pairs": [
+            [
+              "birželis",
+              "июнь"
+            ],
+            [
+              "liepa",
+              "июль"
+            ],
+            [
+              "rugpjūtis",
+              "август"
+            ],
+            [
+              "rugsėjis",
+              "сентябрь"
+            ],
+            [
+              "spalis",
+              "октябрь"
+            ]
+          ],
+          "vocabRefs": [
+            "v.birzelis",
+            "v.liepa",
+            "v.rugpjutis",
+            "v.rugsejis",
+            "v.spalis"
+          ]
+        },
+        {
+          "id": "u09.l02.e03",
+          "type": "match_pairs",
+          "kind": "LT_RU",
+          "pairs": [
+            [
+              "lapkritis",
+              "ноябрь"
+            ],
+            [
+              "gruodis",
+              "декабрь"
+            ],
+            [
+              "gimtadienis",
+              "день рождения"
+            ],
+            [
+              "dukra",
+              "дочь"
+            ],
+            [
+              "trisdešimt",
+              "тридцать"
+            ]
+          ],
+          "vocabRefs": [
+            "v.lapkritis",
+            "v.gruodis",
+            "v.gimtadienis",
+            "v.dukra",
+            "v.trisdesimt"
+          ]
+        },
+        {
+          "id": "u09.l02.e04",
+          "type": "match_pairs",
+          "kind": "LT_RU",
+          "pairs": [
+            [
+              "vienuolika",
+              "одиннадцать"
+            ],
+            [
+              "dvylika",
+              "двенадцать"
+            ],
+            [
+              "penkiolika",
+              "пятнадцать"
+            ],
+            [
+              "keturiasdešimt",
+              "сорок"
+            ],
+            [
+              "penkiasdešimt",
+              "пятьдесят"
+            ]
+          ],
+          "vocabRefs": [
+            "v.vienuolika",
+            "v.dvylika",
+            "v.penkiolika",
+            "v.keturiasdesimt",
+            "v.penkiasdesimt"
+          ]
+        },
+        {
+          "id": "u09.l02.e05",
+          "type": "cloze",
+          "lt": "Mano ___ yra dvylika metų.",
+          "ru": "Моей дочери двенадцать лет.",
+          "accepted": [
+            "dukrai"
+          ],
+          "options": [
+            "dukra",
+            "dukros",
+            "dukrai"
+          ],
+          "grammarTag": "DAT.SG",
+          "vocabRefs": [
+            "v.dukra",
+            "v.dvylika"
+          ],
+          "hint": "кому сколько лет → Naudininkas"
+        },
+        {
+          "id": "u09.l02.e06",
+          "type": "cloze",
+          "lt": "Aš gimiau ___.",
+          "ru": "Я родился в марте.",
+          "accepted": [
+            "kovą"
+          ],
+          "options": [
+            "kovas",
+            "kovo",
+            "kovą"
+          ],
+          "grammarTag": "ACC.SG",
+          "vocabRefs": [
+            "v.kovas",
+            "v.gimti"
+          ],
+          "hint": "в каком месяце → Galininkas"
+        },
+        {
+          "id": "u09.l02.e07",
+          "type": "word_bank",
+          "direction": "RU_LT",
+          "prompt": "Когда ваш день рождения?",
+          "answer": [
+            "Kada",
+            "yra",
+            "jūsų",
+            "gimtadienis"
+          ],
+          "distractors": [
+            "kiek",
+            "kur",
+            "pavardė"
+          ],
+          "vocabRefs": [
+            "v.gimtadienis",
+            "v.jusu"
+          ]
+        },
+        {
+          "id": "u09.l02.e08",
+          "type": "translate",
+          "direction": "RU_LT",
+          "prompt": "Мне тридцать лет.",
+          "accepted": [
+            "Man trisdešimt metų.",
+            "Man yra trisdešimt metų."
+          ],
+          "vocabRefs": [
+            "v.trisdesimt",
+            "v.metai"
+          ]
+        },
+        {
+          "id": "u09.l02.e09",
+          "type": "listen",
+          "mode": "assemble",
+          "lt": "Sūnui vienuolika, o sesei penkiolika metų.",
+          "ru": "Сыну одиннадцать, а сестре пятнадцать лет.",
+          "accepted": [
+            "Sūnui vienuolika, o sesei penkiolika metų."
+          ],
+          "vocabRefs": [
+            "v.vienuolika",
+            "v.penkiolika",
+            "v.sunus",
+            "v.sesuo"
+          ]
+        },
+        {
+          "id": "u09.l02.e10",
+          "type": "cloze",
+          "lt": "Mano vyrui ___ metų, o mamai penkiasdešimt.",
+          "ru": "Моему мужу сорок лет, а маме пятьдесят.",
+          "accepted": [
+            "keturiasdešimt"
+          ],
+          "options": [
+            "keturiasdešimt",
+            "penkiasdešimt",
+            "dvidešimt"
+          ],
+          "grammarTag": "NUM",
+          "vocabRefs": [
+            "v.keturiasdesimt",
+            "v.penkiasdesimt"
+          ]
+        },
+        {
+          "id": "u09.l02.e11",
+          "type": "dialogue_choice",
+          "situation": "MEETING",
+          "context": [
+            {
+              "speaker": "Mokytoja",
+              "lt": "Kada jūs gimėte?",
+              "ru": "Когда вы родились?"
+            }
+          ],
+          "options": [
+            {
+              "lt": "Aš gimiau tūkstantis devyni šimtai devyniasdešimtais metais, birželį.",
+              "ru": "Я родился в 1990 году, в июне.",
+              "correct": true
+            },
+            {
+              "lt": "Sausis, vasaris, balandis, gegužė.",
+              "ru": "Январь, февраль, апрель, май.",
+              "correct": false,
+              "why": "Это просто список месяцев, а не ответ на вопрос."
+            },
+            {
+              "lt": "Mano mama gyvena Rygoje.",
+              "ru": "Моя мама живёт в Риге.",
+              "correct": false,
+              "why": "Вопрос о дате вашего рождения."
+            }
+          ],
+          "vocabRefs": [
+            "v.sausis",
+            "v.vasaris",
+            "v.balandis",
+            "v.geguze",
+            "v.birzelis"
+          ]
+        },
+        {
+          "id": "u09.l02.e12",
+          "type": "shadowing",
+          "lt": "Liepa, rugpjūtis, rugsėjis, spalis, lapkritis, gruodis — mano mama gimė gruodį, jai penkiasdešimt metų.",
+          "ru": "Июль, август, сентябрь, октябрь, ноябрь, декабрь — моя мама родилась в декабре, ей пятьдесят лет.",
+          "vocabRefs": [
+            "v.liepa",
+            "v.rugpjutis",
+            "v.rugsejis",
+            "v.spalis",
+            "v.lapkritis",
+            "v.gruodis",
+            "v.penkiasdesimt"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u09.l03",
+      "order": 3,
+      "title": "Charakteris ir augintiniai",
+      "titleRu": "Характер близких и питомцы",
+      "newVocab": [
+        "v.linksmas",
+        "v.draugiskas",
+        "v.protingas",
+        "v.malonus",
+        "v.aukstas_zmogus",
+        "v.jaunas",
+        "v.aktyvus",
+        "v.darbstus",
+        "v.naminis_gyvunas",
+        "v.papuga",
+        "v.zuvyte"
+      ],
+      "exercises": [
+        {
+          "id": "u09.l03.e01",
+          "type": "match_pairs",
+          "kind": "LT_RU",
+          "pairs": [
+            [
+              "linksmas",
+              "весёлый"
+            ],
+            [
+              "draugiškas",
+              "дружелюбный"
+            ],
+            [
+              "protingas",
+              "умный"
+            ],
+            [
+              "malonus",
+              "приятный"
+            ],
+            [
+              "jaunas",
+              "молодой"
+            ]
+          ],
+          "vocabRefs": [
+            "v.linksmas",
+            "v.draugiskas",
+            "v.protingas",
+            "v.malonus",
+            "v.jaunas"
+          ]
+        },
+        {
+          "id": "u09.l03.e02",
+          "type": "match_pairs",
+          "kind": "LT_RU",
+          "pairs": [
+            [
+              "aukštas",
+              "высокий"
+            ],
+            [
+              "aktyvus",
+              "активный"
+            ],
+            [
+              "darbštus",
+              "трудолюбивый"
+            ],
+            [
+              "papūga",
+              "попугай"
+            ],
+            [
+              "žuvytė",
+              "рыбка"
+            ]
+          ],
+          "vocabRefs": [
+            "v.aukstas_zmogus",
+            "v.aktyvus",
+            "v.darbstus",
+            "v.papuga",
+            "v.zuvyte"
+          ]
+        },
+        {
+          "id": "u09.l03.e03",
+          "type": "word_bank",
+          "direction": "RU_LT",
+          "prompt": "У вас есть домашние животные?",
+          "answer": [
+            "Ar",
+            "jūs",
+            "turite",
+            "naminių",
+            "gyvūnų"
+          ],
+          "distractors": [
+            "vaikų",
+            "brolį",
+            "šunį"
+          ],
+          "vocabRefs": [
+            "v.naminis_gyvunas",
+            "v.tureti"
+          ]
+        },
+        {
+          "id": "u09.l03.e04",
+          "type": "cloze",
+          "lt": "Aš neturiu ___.",
+          "ru": "У меня нет домашних животных.",
+          "accepted": [
+            "naminių gyvūnų"
+          ],
+          "options": [
+            "naminiai gyvūnai",
+            "naminių gyvūnų",
+            "naminį gyvūną"
+          ],
+          "grammarTag": "GEN.PL",
+          "vocabRefs": [
+            "v.naminis_gyvunas",
+            "v.tureti"
+          ],
+          "hint": "после отрицания → Kilmininkas"
+        },
+        {
+          "id": "u09.l03.e05",
+          "type": "cloze",
+          "lt": "Mano sesuo yra labai ___ ir protinga.",
+          "ru": "Моя сестра очень дружелюбная и умная.",
+          "accepted": [
+            "draugiška"
+          ],
+          "options": [
+            "draugiškas",
+            "draugiška",
+            "draugiški"
+          ],
+          "grammarTag": "ADJ",
+          "vocabRefs": [
+            "v.draugiskas",
+            "v.protingas",
+            "v.sesuo"
+          ],
+          "hint": "женский род единственного числа"
+        },
+        {
+          "id": "u09.l03.e06",
+          "type": "translate",
+          "direction": "RU_LT",
+          "prompt": "Мой брат высокий, весёлый и трудолюбивый.",
+          "accepted": [
+            "Mano brolis aukštas, linksmas ir darbštus.",
+            "Mano brolis yra aukštas, linksmas ir darbštus."
+          ],
+          "vocabRefs": [
+            "v.aukstas_zmogus",
+            "v.linksmas",
+            "v.darbstus",
+            "v.brolis"
+          ]
+        },
+        {
+          "id": "u09.l03.e07",
+          "type": "listen",
+          "mode": "assemble",
+          "lt": "Jūsų sūnus yra jaunas, malonus ir aktyvus.",
+          "ru": "Ваш сын молодой, приятный и активный.",
+          "accepted": [
+            "Jūsų sūnus yra jaunas, malonus ir aktyvus."
+          ],
+          "vocabRefs": [
+            "v.jaunas",
+            "v.malonus",
+            "v.aktyvus",
+            "v.sunus"
+          ]
+        },
+        {
+          "id": "u09.l03.e08",
+          "type": "word_bank",
+          "direction": "LT_RU",
+          "prompt": "Mes turime šunį, katę ir žalią papūgą.",
+          "answer": [
+            "У",
+            "нас",
+            "есть",
+            "собака",
+            "кошка",
+            "и",
+            "зелёный",
+            "попугай"
+          ],
+          "distractors": [
+            "рыбка",
+            "машина",
+            "брат"
+          ],
+          "vocabRefs": [
+            "v.suo",
+            "v.kate",
+            "v.papuga"
+          ]
+        },
+        {
+          "id": "u09.l03.e09",
+          "type": "cloze",
+          "lt": "Mano dukra labai mėgsta savo ___.",
+          "ru": "Моя дочь очень любит свою рыбку.",
+          "accepted": [
+            "žuvytę"
+          ],
+          "options": [
+            "žuvytė",
+            "žuvytės",
+            "žuvytę"
+          ],
+          "grammarTag": "ACC.SG",
+          "vocabRefs": [
+            "v.zuvyte",
+            "v.megti"
+          ],
+          "hint": "кого любит → Galininkas"
+        },
+        {
+          "id": "u09.l03.e10",
+          "type": "dialogue_choice",
+          "situation": "MEETING",
+          "context": [
+            {
+              "speaker": "Mokytoja",
+              "lt": "Ar jūs turite vaikų? Koks jūsų sūnus?",
+              "ru": "У вас есть дети? Какой ваш сын?"
+            }
+          ],
+          "options": [
+            {
+              "lt": "Taip, turiu sūnų. Jis protingas ir labai aktyvus.",
+              "ru": "Да, у меня есть сын. Он умный и очень активный.",
+              "correct": true
+            },
+            {
+              "lt": "Aš dirbu biure.",
+              "ru": "Я работаю в офисе.",
+              "correct": false,
+              "why": "Спрашивают о детях, а не о работе."
+            },
+            {
+              "lt": "Taip, mes gyvename trečiame aukšte.",
+              "ru": "Да, мы живём на третьем этаже.",
+              "correct": false,
+              "why": "Это не отвечает на вопрос о детях."
+            }
+          ],
+          "vocabRefs": [
+            "v.vaikas",
+            "v.protingas",
+            "v.aktyvus"
+          ]
+        },
+        {
+          "id": "u09.l03.e11",
+          "type": "shadowing",
+          "lt": "Mano šeimoje visi linksmi, draugiški ir malonūs.",
+          "ru": "В моей семье все весёлые, дружелюбные и приятные.",
+          "vocabRefs": [
+            "v.linksmas",
+            "v.draugiskas",
+            "v.malonus"
+          ]
+        },
+        {
+          "id": "u09.l03.e12",
+          "type": "translate",
+          "direction": "RU_LT",
+          "prompt": "У меня нет брата, но есть сестра.",
+          "accepted": [
+            "Aš neturiu brolio, bet turiu seserį.",
+            "Neturiu brolio, bet turiu seserį."
+          ],
+          "vocabRefs": [
+            "v.brolis",
+            "v.sesuo",
+            "v.tureti"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u09.l04",
+      "order": 4,
+      "title": "Kalbos ir mokymasis",
+      "titleRu": "Языки и изучение литовского",
+      "newVocab": [
+        "v.moketi_kalba",
+        "v.laisvai",
+        "v.studijuoti",
+        "v.kodel",
+        "v.pagal",
+        "v.vadovelis",
+        "v.universitetas",
+        "v.mokykla",
+        "v.kursai",
+        "v.savarankiskai",
+        "v.internetu",
+        "v.programele",
+        "v.zodynas"
+      ],
+      "exercises": [
+        {
+          "id": "u09.l04.e01",
+          "type": "match_pairs",
+          "kind": "LT_RU",
+          "pairs": [
+            [
+              "mokėti",
+              "знать (язык)"
+            ],
+            [
+              "laisvai",
+              "свободно"
+            ],
+            [
+              "studijuoti",
+              "изучать"
+            ],
+            [
+              "kodėl",
+              "почему"
+            ],
+            [
+              "pagal",
+              "по"
+            ]
+          ],
+          "vocabRefs": [
+            "v.moketi_kalba",
+            "v.laisvai",
+            "v.studijuoti",
+            "v.kodel",
+            "v.pagal"
+          ]
+        },
+        {
+          "id": "u09.l04.e02",
+          "type": "match_pairs",
+          "kind": "LT_RU",
+          "pairs": [
+            [
+              "vadovėlis",
+              "учебник"
+            ],
+            [
+              "universitetas",
+              "университет"
+            ],
+            [
+              "mokykla",
+              "школа"
+            ],
+            [
+              "kursai",
+              "курсы"
+            ],
+            [
+              "žodynas",
+              "словарь"
+            ]
+          ],
+          "vocabRefs": [
+            "v.vadovelis",
+            "v.universitetas",
+            "v.mokykla",
+            "v.kursai",
+            "v.zodynas"
+          ]
+        },
+        {
+          "id": "u09.l04.e03",
+          "type": "word_bank",
+          "direction": "RU_LT",
+          "prompt": "Какие языки вы знаете?",
+          "answer": [
+            "Kokias",
+            "kalbas",
+            "jūs",
+            "mokate"
+          ],
+          "distractors": [
+            "šalis",
+            "knygas",
+            "metų"
+          ],
+          "vocabRefs": [
+            "v.kalba",
+            "v.moketi_kalba"
+          ]
+        },
+        {
+          "id": "u09.l04.e04",
+          "type": "cloze",
+          "lt": "Kur jūs mokėtės lietuvių ___?",
+          "ru": "Где вы изучали литовский язык?",
+          "accepted": [
+            "kalbos"
+          ],
+          "options": [
+            "kalba",
+            "kalbos",
+            "kalbą"
+          ],
+          "grammarTag": "GEN.SG",
+          "vocabRefs": [
+            "v.kalba",
+            "v.mokytis"
+          ],
+          "hint": "после mokytis → Kilmininkas"
+        },
+        {
+          "id": "u09.l04.e05",
+          "type": "cloze",
+          "lt": "Aš mokausi ___ gerą vadovėlį.",
+          "ru": "Я учусь по хорошему учебнику.",
+          "accepted": [
+            "pagal"
+          ],
+          "options": [
+            "su",
+            "be",
+            "pagal"
+          ],
+          "grammarTag": "ACC.SG",
+          "vocabRefs": [
+            "v.pagal",
+            "v.vadovelis"
+          ],
+          "hint": "предлог «по» → pagal + ACC"
+        },
+        {
+          "id": "u09.l04.e06",
+          "type": "translate",
+          "direction": "RU_LT",
+          "prompt": "Я учусь самостоятельно и онлайн.",
+          "accepted": [
+            "Aš mokausi savarankiškai ir internetu.",
+            "Mokausi savarankiškai ir internetu."
+          ],
+          "vocabRefs": [
+            "v.savarankiskai",
+            "v.internetu"
+          ]
+        },
+        {
+          "id": "u09.l04.e07",
+          "type": "listen",
+          "mode": "assemble",
+          "lt": "Ji laisvai kalba angliškai, o aš naudoju programėlę ir žodyną.",
+          "ru": "Она свободно говорит по-английски, а я пользуюсь приложением и словарём.",
+          "accepted": [
+            "Ji laisvai kalba angliškai, o aš naudoju programėlę ir žodyną."
+          ],
+          "vocabRefs": [
+            "v.laisvai",
+            "v.programele",
+            "v.zodynas"
+          ]
+        },
+        {
+          "id": "u09.l04.e08",
+          "type": "cloze",
+          "lt": "Aš lankiau lietuvių kalbos ___.",
+          "ru": "Я посещал курсы литовского языка.",
+          "accepted": [
+            "kursus"
+          ],
+          "options": [
+            "kursai",
+            "kursų",
+            "kursus"
+          ],
+          "grammarTag": "ACC.PL",
+          "vocabRefs": [
+            "v.kursai"
+          ],
+          "hint": "после lankyti → Galininkas"
+        },
+        {
+          "id": "u09.l04.e09",
+          "type": "word_bank",
+          "direction": "LT_RU",
+          "prompt": "Kodėl jūs studijuojate lietuvių kalbą?",
+          "answer": [
+            "Почему",
+            "вы",
+            "изучаете",
+            "литовский",
+            "язык"
+          ],
+          "distractors": [
+            "Где",
+            "Когда",
+            "работаете"
+          ],
+          "vocabRefs": [
+            "v.kodel",
+            "v.studijuoti",
+            "v.kalba"
+          ]
+        },
+        {
+          "id": "u09.l04.e10",
+          "type": "dialogue_choice",
+          "situation": "MEETING",
+          "context": [
+            {
+              "speaker": "Mokytoja",
+              "lt": "Kur jūs mokėtės anksčiau ir kur mokėtės lietuvių kalbos?",
+              "ru": "Где вы учились раньше и где изучали литовский язык?"
+            }
+          ],
+          "options": [
+            {
+              "lt": "Aš baigiau mokyklą ir universitetą, o lietuvių kalbos mokiausi kursuose ir savarankiškai internetu.",
+              "ru": "Я окончил школу и университет, а литовский учил на курсах и самостоятельно онлайн.",
+              "correct": true
+            },
+            {
+              "lt": "Aš mėgstu sriubą ir kavą.",
+              "ru": "Я люблю суп и кофе.",
+              "correct": false,
+              "why": "Вопрос об образовании и изучении языка."
+            },
+            {
+              "lt": "Mano programėlė yra nauja.",
+              "ru": "Моё приложение новое.",
+              "correct": false,
+              "why": "Это неполный и нелогичный ответ на вопрос."
+            }
+          ],
+          "vocabRefs": [
+            "v.mokykla",
+            "v.universitetas",
+            "v.kursai",
+            "v.savarankiskai",
+            "v.internetu",
+            "v.programele"
+          ]
+        },
+        {
+          "id": "u09.l04.e11",
+          "type": "shadowing",
+          "lt": "Aš studijuoju lietuvių kalbą, nes gyvenu ir dirbu Lietuvoje.",
+          "ru": "Я изучаю литовский язык, потому что живу и работаю в Литве.",
+          "vocabRefs": [
+            "v.studijuoti",
+            "v.lietuva",
+            "v.kodel"
+          ]
+        },
+        {
+          "id": "u09.l04.e12",
+          "type": "translate",
+          "direction": "LT_RU",
+          "prompt": "Aš moku anglų kalbą.",
+          "accepted": [
+            "Я знаю английский язык.",
+            "Я владею английским языком."
+          ],
+          "vocabRefs": [
+            "v.moketi_kalba",
+            "v.kalba"
+          ]
+        }
+      ]
+    }
+  ]
+}

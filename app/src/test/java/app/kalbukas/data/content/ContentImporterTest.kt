@@ -64,6 +64,10 @@ class ContentImporterTest {
                 "u06",
                 "u07",
                 "u08",
+                "u09",
+                "u10",
+                "u11",
+                "u12",
                 "s01",
                 "s02",
                 "s03",
@@ -76,10 +80,10 @@ class ContentImporterTest {
                 "case_drills",
             )
             val counts = db.contentDao().counts()
-            assertThat(counts.units).isEqualTo(8)
-            assertThat(counts.lessons).isEqualTo(32)
-            assertThat(counts.exercises).isAtLeast(32 * 8)
-            assertThat(counts.vocab).isAtLeast(390)
+            assertThat(counts.units).isEqualTo(12)
+            assertThat(counts.lessons).isEqualTo(48)
+            assertThat(counts.exercises).isAtLeast(48 * 8)
+            assertThat(counts.vocab).isAtLeast(580)
             assertThat(counts.stories).isEqualTo(8)
             assertThat(counts.cases).isEqualTo(7)
             assertThat(counts.drills).isAtLeast(140)
@@ -121,7 +125,7 @@ class ContentImporterTest {
 
             assertThat(report.importedFiles).isEmpty()
             assertThat(report.changed).isFalse()
-            assertThat(report.upToDateFiles).hasSize(23)
+            assertThat(report.upToDateFiles).hasSize(27)
             assertThat(db.contentDao().observeUnits().first()).isEqualTo(unitsBefore)
         }
 
@@ -144,7 +148,7 @@ class ContentImporterTest {
             ).isEqualTo(2)
             assertThat(db.contentDao().getExercises("u01.l01")).isEqualTo(exercisesBefore)
             assertThat(db.lessonProgressDao().get("u01.l01")?.completions).isEqualTo(1)
-            assertThat(db.contentDao().counts().units).isEqualTo(8)
+            assertThat(db.contentDao().counts().units).isEqualTo(12)
         }
 
     @Test
