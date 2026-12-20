@@ -1,5 +1,5 @@
 {
-  "version": 2,
+  "version": 3,
   "drills": [
     {
       "id": "cd.001",
@@ -646,7 +646,7 @@
         "kambarį"
       ],
       "level": "A1",
-      "noteRu": "Подлежащее (-ys) — NOM.SG."
+      "noteRu": "Подлежащее (-ys) — Им. ед.."
     },
     {
       "id": "cd.040",
@@ -748,7 +748,7 @@
         "vandenį"
       ],
       "level": "A2",
-      "noteRu": "Слово на -uo в NOM.SG."
+      "noteRu": "Слово на -uo в Им. ед.."
     },
     {
       "id": "cd.046",
@@ -765,7 +765,7 @@
         "seserį"
       ],
       "level": "A2",
-      "noteRu": "Слово на -uo (ж. р.) в NOM.SG."
+      "noteRu": "Слово на -uo (ж. р.) в Им. ед.."
     },
     {
       "id": "cd.047",
@@ -782,7 +782,7 @@
         "šunį"
       ],
       "level": "A2",
-      "noteRu": "Особое склонение šuo в NOM.SG."
+      "noteRu": "Особое склонение šuo в Им. ед.."
     },
     {
       "id": "cd.048",
@@ -833,7 +833,7 @@
         "projektų"
       ],
       "level": "A2",
-      "noteRu": "Согласование NOM.PL."
+      "noteRu": "Согласование Им. мн.."
     },
     {
       "id": "cd.051",
@@ -867,7 +867,7 @@
         "nuotraukų"
       ],
       "level": "A2",
-      "noteRu": "Согласование ж. р. NOM.PL."
+      "noteRu": "Согласование ж. р. Им. мн.."
     },
     {
       "id": "cd.053",
@@ -884,7 +884,7 @@
         "miestų"
       ],
       "level": "B1",
-      "noteRu": "NOM.PL с определением в GEN."
+      "noteRu": "Им. мн. с определением в Род.."
     },
     {
       "id": "cd.054",
@@ -901,7 +901,7 @@
         "vandenį"
       ],
       "level": "A2",
-      "noteRu": "vanduo → GEN.SG vandens."
+      "noteRu": "vanduo → Род. ед. vandens."
     },
     {
       "id": "cd.055",
@@ -918,7 +918,7 @@
         "seserį"
       ],
       "level": "A2",
-      "noteRu": "sesuo → GEN.SG sesers."
+      "noteRu": "sesuo → Род. ед. sesers."
     },
     {
       "id": "cd.056",
@@ -935,7 +935,7 @@
         "šunį"
       ],
       "level": "B1",
-      "noteRu": "šuo → GEN.SG šuns."
+      "noteRu": "šuo → Род. ед. šuns."
     },
     {
       "id": "cd.057",
@@ -952,7 +952,7 @@
         "lietų"
       ],
       "level": "A2",
-      "noteRu": "dėl + GEN.SG (-us → -aus)."
+      "noteRu": "dėl + Род. ед. (-us → -aus)."
     },
     {
       "id": "cd.058",
@@ -969,7 +969,7 @@
         "kambarį"
       ],
       "level": "A2",
-      "noteRu": "kambarys → GEN.SG kambario."
+      "noteRu": "kambarys → Род. ед. kambario."
     },
     {
       "id": "cd.059",
@@ -986,7 +986,7 @@
         "žodžius"
       ],
       "level": "A2",
-      "noteRu": "mokytis + GEN.PL (-ių)."
+      "noteRu": "mokytis + Род. мн. (-ių)."
     },
     {
       "id": "cd.060",
@@ -1003,7 +1003,7 @@
         "draugus"
       ],
       "level": "A2",
-      "noteRu": "daug + GEN.PL (-ų)."
+      "noteRu": "daug + Род. мн. (-ų)."
     },
     {
       "id": "cd.061",
@@ -1020,7 +1020,7 @@
         "knygas"
       ],
       "level": "A2",
-      "noteRu": "daug + GEN.PL (-ų)."
+      "noteRu": "daug + Род. мн. (-ų)."
     },
     {
       "id": "cd.062",
@@ -1037,7 +1037,7 @@
         "stalą"
       ],
       "level": "A1",
-      "noteRu": "ant + GEN.SG."
+      "noteRu": "ant + Род. ед.."
     },
     {
       "id": "cd.063",
@@ -1054,7 +1054,7 @@
         "brolį"
       ],
       "level": "A1",
-      "noteRu": "Принадлежность: GEN.SG."
+      "noteRu": "Принадлежность: Род. ед.."
     },
     {
       "id": "cd.064",
@@ -1071,7 +1071,7 @@
         "laiką"
       ],
       "level": "A1",
-      "noteRu": "После отрицания neturiu → GEN.SG."
+      "noteRu": "После отрицания neturiu → Род. ед.."
     },
     {
       "id": "cd.065",
@@ -1088,7 +1088,7 @@
         "receptą"
       ],
       "level": "A2",
-      "noteRu": "reikėti + GEN.SG."
+      "noteRu": "reikėti + Род. ед.."
     },
     {
       "id": "cd.066",
@@ -1105,7 +1105,7 @@
         "mokytoją"
       ],
       "level": "B1",
-      "noteRu": "pasak + GEN.SG."
+      "noteRu": "pasak + Род. ед.."
     },
     {
       "id": "cd.067",
@@ -1122,7 +1122,7 @@
         "draugą"
       ],
       "level": "A2",
-      "noteRu": "padėti + DAT.SG (-as → -ui)."
+      "noteRu": "padėti + Дат. ед. (-as → -ui)."
     },
     {
       "id": "cd.068",
@@ -1139,7 +1139,7 @@
         "brolio"
       ],
       "level": "A2",
-      "noteRu": "кому? → DAT.SG (-is → -iui)."
+      "noteRu": "кому? → Дат. ед. (-is → -iui)."
     },
     {
       "id": "cd.069",
@@ -1156,7 +1156,7 @@
         "sesers"
       ],
       "level": "B1",
-      "noteRu": "sesuo → DAT.SG seseriai."
+      "noteRu": "sesuo → Дат. ед. seseriai."
     },
     {
       "id": "cd.070",
@@ -1173,7 +1173,7 @@
         "vaikų"
       ],
       "level": "A2",
-      "noteRu": "DAT.PL -as → -ams."
+      "noteRu": "Дат. мн. -as → -ams."
     },
     {
       "id": "cd.071",
@@ -1190,7 +1190,7 @@
         "mamos"
       ],
       "level": "A1",
-      "noteRu": "skambinti + DAT.SG."
+      "noteRu": "skambinti + Дат. ед.."
     },
     {
       "id": "cd.072",
@@ -1207,7 +1207,7 @@
         "Tėvo"
       ],
       "level": "A2",
-      "noteRu": "patikti + DAT.SG."
+      "noteRu": "patikti + Дат. ед.."
     },
     {
       "id": "cd.073",
@@ -1224,7 +1224,7 @@
         "draugais"
       ],
       "level": "A2",
-      "noteRu": "DAT.PL -as → -ams."
+      "noteRu": "Дат. мн. -as → -ams."
     },
     {
       "id": "cd.074",
@@ -1258,7 +1258,7 @@
         "gydytoju"
       ],
       "level": "A2",
-      "noteRu": "кому? → DAT.SG."
+      "noteRu": "кому? → Дат. ед.."
     },
     {
       "id": "cd.076",
@@ -1292,7 +1292,7 @@
         "šuns"
       ],
       "level": "B1",
-      "noteRu": "šuo → DAT.SG šuniui."
+      "noteRu": "šuo → Дат. ед. šuniui."
     },
     {
       "id": "cd.078",
@@ -1309,7 +1309,7 @@
         "žmonių"
       ],
       "level": "B1",
-      "noteRu": "žmonės → DAT.PL žmonėms."
+      "noteRu": "žmonės → Дат. мн. žmonėms."
     },
     {
       "id": "cd.079",
@@ -1326,7 +1326,7 @@
         "savaitgalį"
       ],
       "level": "A2",
-      "noteRu": "цель/предназначение: DAT.SG."
+      "noteRu": "цель/предназначение: Дат. ед.."
     },
     {
       "id": "cd.080",
@@ -1343,7 +1343,7 @@
         "studenčių"
       ],
       "level": "B1",
-      "noteRu": "DAT.PL -ė → -ėms."
+      "noteRu": "Дат. мн. -ė → -ėms."
     },
     {
       "id": "cd.081",
@@ -1360,7 +1360,7 @@
         "žmoną"
       ],
       "level": "A2",
-      "noteRu": "DAT.SG -a → -ai."
+      "noteRu": "Дат. ед. -a → -ai."
     },
     {
       "id": "cd.082",
@@ -1394,7 +1394,7 @@
         "vandenį"
       ],
       "level": "A2",
-      "noteRu": "vanduo → ACC.SG vandenį."
+      "noteRu": "vanduo → Вин. ед. vandenį."
     },
     {
       "id": "cd.084",
@@ -1411,7 +1411,7 @@
         "seserį"
       ],
       "level": "A2",
-      "noteRu": "sesuo → ACC.SG seserį."
+      "noteRu": "sesuo → Вин. ед. seserį."
     },
     {
       "id": "cd.085",
@@ -1428,7 +1428,7 @@
         "šunį"
       ],
       "level": "A2",
-      "noteRu": "šuo → ACC.SG šunį."
+      "noteRu": "šuo → Вин. ед. šunį."
     },
     {
       "id": "cd.086",
@@ -1445,7 +1445,7 @@
         "knygas"
       ],
       "level": "A2",
-      "noteRu": "ACC.PL ж. р. -a → -as."
+      "noteRu": "Вин. мн. ж. р. -a → -as."
     },
     {
       "id": "cd.087",
@@ -1462,7 +1462,7 @@
         "draugus"
       ],
       "level": "A2",
-      "noteRu": "ACC.PL м. р. -as → -us."
+      "noteRu": "Вин. мн. м. р. -as → -us."
     },
     {
       "id": "cd.088",
@@ -1479,7 +1479,7 @@
         "gatves"
       ],
       "level": "B1",
-      "noteRu": "ACC.PL ж. р. -ė → -es."
+      "noteRu": "Вин. мн. ж. р. -ė → -es."
     },
     {
       "id": "cd.089",
@@ -1496,7 +1496,7 @@
         "Pirmadienio"
       ],
       "level": "A1",
-      "noteRu": "день недели: ACC.SG."
+      "noteRu": "день недели: Вин. ед.."
     },
     {
       "id": "cd.090",
@@ -1513,7 +1513,7 @@
         "Vasarą"
       ],
       "level": "A2",
-      "noteRu": "время года: ACC.SG."
+      "noteRu": "время года: Вин. ед.."
     },
     {
       "id": "cd.091",
@@ -1530,7 +1530,7 @@
         "Rudenį"
       ],
       "level": "A2",
-      "noteRu": "ruduo → ACC.SG rudenį."
+      "noteRu": "ruduo → Вин. ед. rudenį."
     },
     {
       "id": "cd.092",
@@ -1547,7 +1547,7 @@
         "galvą"
       ],
       "level": "A2",
-      "noteRu": "skaudėti + ACC.SG."
+      "noteRu": "skaudėti + Вин. ед.."
     },
     {
       "id": "cd.093",
@@ -1581,7 +1581,7 @@
         "tikslą"
       ],
       "level": "B1",
-      "noteRu": "pasiekti + ACC.SG."
+      "noteRu": "pasiekti + Вин. ед.."
     },
     {
       "id": "cd.095",
@@ -1598,7 +1598,7 @@
         "žodžius"
       ],
       "level": "A2",
-      "noteRu": "ACC.PL -is → -ius."
+      "noteRu": "Вин. мн. -is → -ius."
     },
     {
       "id": "cd.096",
@@ -1615,7 +1615,7 @@
         "gydytojos"
       ],
       "level": "A2",
-      "noteRu": "профессия с dirbti → INS.SG."
+      "noteRu": "профессия с dirbti → Тв. ед.."
     },
     {
       "id": "cd.097",
@@ -1666,7 +1666,7 @@
         "sportu"
       ],
       "level": "A2",
-      "noteRu": "domėtis + INS.SG."
+      "noteRu": "domėtis + Тв. ед.."
     },
     {
       "id": "cd.100",
@@ -1683,7 +1683,7 @@
         "kultūrą"
       ],
       "level": "A2",
-      "noteRu": "domėtis + INS.SG."
+      "noteRu": "domėtis + Тв. ед.."
     },
     {
       "id": "cd.101",
@@ -1700,7 +1700,7 @@
         "draugais"
       ],
       "level": "A2",
-      "noteRu": "su + INS.PL (-as → -ais)."
+      "noteRu": "su + Тв. мн. (-as → -ais)."
     },
     {
       "id": "cd.102",
@@ -1717,7 +1717,7 @@
         "šunimi"
       ],
       "level": "B1",
-      "noteRu": "šuo → INS.SG šunimi."
+      "noteRu": "šuo → Тв. ед. šunimi."
     },
     {
       "id": "cd.103",
@@ -1734,7 +1734,7 @@
         "seserimi"
       ],
       "level": "B1",
-      "noteRu": "sesuo → INS.SG seserimi."
+      "noteRu": "sesuo → Тв. ед. seserimi."
     },
     {
       "id": "cd.104",
@@ -1751,7 +1751,7 @@
         "vandeniu"
       ],
       "level": "B1",
-      "noteRu": "vanduo → INS.SG vandeniu."
+      "noteRu": "vanduo → Тв. ед. vandeniu."
     },
     {
       "id": "cd.105",
@@ -1768,7 +1768,7 @@
         "traukiniu"
       ],
       "level": "A2",
-      "noteRu": "транспорт: INS.SG (-ys → -iu)."
+      "noteRu": "транспорт: Тв. ед. (-ys → -iu)."
     },
     {
       "id": "cd.106",
@@ -1785,7 +1785,7 @@
         "kompiuteriu"
       ],
       "level": "A2",
-      "noteRu": "su + INS.SG."
+      "noteRu": "su + Тв. ед.."
     },
     {
       "id": "cd.107",
@@ -1802,7 +1802,7 @@
         "kambariu"
       ],
       "level": "B1",
-      "noteRu": "kambarys → INS.SG kambariu."
+      "noteRu": "kambarys → Тв. ед. kambariu."
     },
     {
       "id": "cd.108",
@@ -1819,7 +1819,7 @@
         "tradicijomis"
       ],
       "level": "B1",
-      "noteRu": "INS.PL -a → -omis."
+      "noteRu": "Тв. мн. -a → -omis."
     },
     {
       "id": "cd.109",
@@ -1836,7 +1836,7 @@
         "nuotraukomis"
       ],
       "level": "B1",
-      "noteRu": "INS.PL -a → -omis."
+      "noteRu": "Тв. мн. -a → -omis."
     },
     {
       "id": "cd.110",
@@ -1853,7 +1853,7 @@
         "nuomone"
       ],
       "level": "B1",
-      "noteRu": "su + INS.SG (-ė → -e)."
+      "noteRu": "su + Тв. ед. (-ė → -e)."
     },
     {
       "id": "cd.111",
@@ -1989,7 +1989,7 @@
         "vandenyje"
       ],
       "level": "B1",
-      "noteRu": "vanduo → LOC.SG vandenyje."
+      "noteRu": "vanduo → Мест. ед. vandenyje."
     },
     {
       "id": "cd.119",
@@ -2006,7 +2006,7 @@
         "Vaikystėje"
       ],
       "level": "A2",
-      "noteRu": "абстрактное время: LOC.SG."
+      "noteRu": "абстрактное время: Мест. ед.."
     },
     {
       "id": "cd.120",
@@ -2040,7 +2040,7 @@
         "miestuose"
       ],
       "level": "B1",
-      "noteRu": "LOC.PL -as → -uose."
+      "noteRu": "Мест. мн. -as → -uose."
     },
     {
       "id": "cd.122",
@@ -2057,7 +2057,7 @@
         "Knygose"
       ],
       "level": "B1",
-      "noteRu": "LOC.PL -a → -ose."
+      "noteRu": "Мест. мн. -a → -ose."
     },
     {
       "id": "cd.123",
@@ -2074,7 +2074,7 @@
         "gatvėse"
       ],
       "level": "B1",
-      "noteRu": "LOC.PL -ė → -ėse."
+      "noteRu": "Мест. мн. -ė → -ėse."
     },
     {
       "id": "cd.124",
@@ -2159,7 +2159,7 @@
         "seserį"
       ],
       "level": "B1",
-      "noteRu": "sesuo → VOC.SG seserie."
+      "noteRu": "sesuo → Зв. ед. seserie."
     },
     {
       "id": "cd.129",
@@ -2278,7 +2278,7 @@
         "draugų"
       ],
       "level": "A1",
-      "noteRu": "во мн. ч. совпадает с NOM.PL."
+      "noteRu": "во мн. ч. совпадает с Им. мн.."
     },
     {
       "id": "cd.136",
@@ -2295,7 +2295,7 @@
         "Vaikus"
       ],
       "level": "A2",
-      "noteRu": "VOC.PL = NOM.PL."
+      "noteRu": "Зв. мн. = Им. мн.."
     },
     {
       "id": "cd.137",

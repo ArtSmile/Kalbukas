@@ -103,6 +103,31 @@ data class AchievementStatus(
     val isMaxed: Boolean get() = tierReached >= maxTier
 }
 
+/**
+ * Picks up to [limit] achievements closest to their next tier (highest progress ratio, then smallest remaining
+ * count, then definition order). Fills remaining slots with maxed achievements if fewer incomplete items exist.
+ */
+fun selectClosestAchievements(
+    items: List<AchievementStatus>,
+    limit: Int = 3,
+): List<AchievementStatus> {
+    if (limit <= 0 || items.isEmpty()) return emptyList()
+    val incomplete =
+        items
+            .filter { !it.isMaxed && it.nextTarget != null }
+            .sortedWith(
+                compareByDescending<AchievementStatus> {
+                    it.value.toDouble() / it.nextTarget!!.coerceAtLeast(1)
+                }.thenBy {
+                    (it.nextTarget!! - it.value).coerceAtLeast(0L)
+                }.thenBy {
+                    it.definition.order
+                },
+            )
+    val maxed = items.filter { it.isMaxed }.sortedBy { it.definition.order }
+    return (incomplete + maxed).take(limit)
+}
+
 enum class ShopItemKind {
     STREAK_FREEZE,
     XP_BOOST,

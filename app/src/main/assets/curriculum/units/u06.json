@@ -1,6 +1,6 @@
 {
   "id": "u06",
-  "version": 2,
+  "version": 3,
   "order": 10,
   "level": "A2",
   "title": "Vakar ir rytoj",
@@ -22,7 +22,7 @@
               "Лицо",
               "dirbti (-o)",
               "skaityti (-ė)",
-              "būti (irreg.)"
+              "būti (неправ.)"
             ],
             "rows": [
               [
@@ -1333,7 +1333,7 @@
             "Žiemą",
             "Žiemos"
           ],
-          "hint": "когда? → ACC.SG"
+          "hint": "когда? → Вин. ед."
         },
         {
           "id": "u06.l02.e04",
@@ -1353,7 +1353,7 @@
             "Rudens",
             "Rudenį"
           ],
-          "hint": "ruduo → ACC.SG rudenį"
+          "hint": "ruduo → Вин. ед. rudenį"
         },
         {
           "id": "u06.l02.e05",
@@ -1808,7 +1808,7 @@
             "miško",
             "miške"
           ],
-          "hint": "где? → LOC.SG (-as → -e)"
+          "hint": "где? → Мест. ед. (-as → -e)"
         },
         {
           "id": "u06.l04.e04",
@@ -1827,7 +1827,7 @@
             "Paplūdimį",
             "Paplūdimyje"
           ],
-          "hint": "где? → LOC.SG (-ys → -yje)"
+          "hint": "где? → Мест. ед. (-ys → -yje)"
         },
         {
           "id": "u06.l04.e05",
@@ -1896,7 +1896,7 @@
             "Atostogų",
             "Atostogas"
           ],
-          "hint": "только мн. ч. NOM.PL"
+          "hint": "только мн. ч. (Им. мн.)"
         },
         {
           "id": "u06.l04.e09",

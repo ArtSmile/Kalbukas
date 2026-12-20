@@ -16,6 +16,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -77,6 +78,7 @@ fun KalbukasApp(
     val installErrorFmt = stringResource(R.string.update_err_install)
     var showUpdateDialog by remember { mutableStateOf(false) }
     var autoInstallAfterDownload by remember { mutableStateOf(false) }
+    var leagueScrollSignal by remember { mutableIntStateOf(0) }
     val installLauncher =
         rememberApkInstallLauncher { reason ->
             scope.launch {
@@ -162,10 +164,19 @@ fun KalbukasApp(
                     StoriesScreenRoute(onOpenStory = { navController.navigate(StoryRoute(it)) })
                 }
                 composable<LeagueRoute> {
-                    LeagueScreenRoute(onOpenDuel = { navController.navigate(DuelRoute) })
+                    LeagueScreenRoute(
+                        scrollToUserSignal = leagueScrollSignal,
+                        onOpenDuel = { navController.navigate(DuelRoute) },
+                    )
                 }
                 composable<ProfileRoute> {
                     ProfileScreenRoute(
+                        onOpenLeague = {
+                            leagueScrollSignal++
+                            navController.navigateToTab(TopLevelDestination.LEAGUE)
+                        },
+                        onOpenCards = { navController.navigate(ReviewSessionRoute) },
+                        onOpenDuels = { navController.navigate(DuelRoute) },
                         onOpenAchievements = { navController.navigate(AchievementsRoute) },
                         onOpenShop = { navController.navigate(ShopRoute) },
                         onOpenSettings = { navController.navigate(SettingsRoute) },

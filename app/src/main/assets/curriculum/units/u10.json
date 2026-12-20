@@ -1,6 +1,6 @@
 {
   "id": "u10",
-  "version": 1,
+  "version": 2,
   "order": 6,
   "level": "A1",
   "title": "Namai, laikas ir buitis",
@@ -21,8 +21,8 @@
             "case": "LOC",
             "header": [
               "Числительное",
-              "На каком этаже? (LOC)",
-              "Во сколько? (ACC)"
+              "На каком этаже? (Мест.)",
+              "Во сколько? (Вин.)"
             ],
             "rows": [
               [
@@ -73,7 +73,7 @@
         ]
       },
       {
-        "title": "Части дня, транспорт (INS) и предлог po",
+        "title": "Части дня, транспорт (Įnagininkas) и предлог po",
         "blocks": [
           {
             "type": "text",
@@ -90,7 +90,7 @@
             "rows": [
               [
                 "Kuo važiuojate į darbą?",
-                "Įnagininkas (INS)",
+                "Įnagininkas (Тв.)",
                 "autobusu / troleibusu / automobiliu / dviračiu"
               ],
               [
@@ -100,7 +100,7 @@
               ],
               [
                 "Kada darbo dienomis keliatės?",
-                "Galininkas (ACC)",
+                "Galininkas (Вин.)",
                 "Keliuosi septintą valandą."
               ]
             ]
@@ -132,7 +132,7 @@
             "case": "DAT",
             "header": [
               "Приём пищи",
-              "«На ...?» (DAT)",
+              "«На ...?» (Дат.)",
               "Глагол"
             ],
             "rows": [
@@ -1988,7 +1988,7 @@
             "v.po",
             "v.namo"
           ],
-          "hint": "предлог «после» → po + GEN"
+          "hint": "предлог «после» → po + Род."
         },
         {
           "id": "u10.l03.e06",

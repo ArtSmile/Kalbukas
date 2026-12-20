@@ -36,6 +36,7 @@ import androidx.compose.material3.SegmentedButtonDefaults
 import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
@@ -58,6 +59,9 @@ import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
 import app.kalbukas.R
+import app.kalbukas.domain.model.AchievementDefinition
+import app.kalbukas.domain.model.AchievementMetric
+import app.kalbukas.domain.model.AchievementStatus
 import app.kalbukas.domain.model.ActivityDay
 import app.kalbukas.domain.model.DailyQuest
 import app.kalbukas.domain.model.LeagueTier
@@ -67,6 +71,7 @@ import app.kalbukas.domain.model.QuestDifficulty
 import app.kalbukas.domain.model.QuestMetric
 import app.kalbukas.domain.model.StreakState
 import app.kalbukas.domain.model.ThemeMode
+import app.kalbukas.domain.model.selectClosestAchievements
 import app.kalbukas.domain.repository.GamificationRepository
 import app.kalbukas.domain.repository.SettingsRepository
 import app.kalbukas.ui.components.BannerProgressBar
@@ -111,8 +116,17 @@ class ProfileViewModel
                 .observeQuestBoard()
                 .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
 
+        val achievements: StateFlow<List<AchievementStatus>> =
+            gamification
+                .observeAchievements()
+                .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
+
         fun refresh() {
-            viewModelScope.launch { gamification.refreshDaily(clock.instant()) }
+            viewModelScope.launch {
+                val now = clock.instant()
+                gamification.refreshDaily(now)
+                gamification.evaluateAchievements(now)
+            }
         }
 
         fun setThemeMode(mode: ThemeMode) {
@@ -126,6 +140,9 @@ class ProfileViewModel
 
 @Composable
 fun ProfileScreenRoute(
+    onOpenLeague: () -> Unit,
+    onOpenCards: () -> Unit,
+    onOpenDuels: () -> Unit,
     onOpenAchievements: () -> Unit,
     onOpenShop: () -> Unit,
     onOpenSettings: () -> Unit,
@@ -135,6 +152,7 @@ fun ProfileScreenRoute(
     val themeMode by viewModel.themeMode.collectAsStateWithLifecycle()
     val stats by viewModel.stats.collectAsStateWithLifecycle()
     val questBoard by viewModel.questBoard.collectAsStateWithLifecycle()
+    val achievements by viewModel.achievements.collectAsStateWithLifecycle()
     val haptics = rememberKalbukasHaptics()
     LifecycleResumeEffect(Unit) {
         viewModel.refresh()
@@ -168,6 +186,19 @@ fun ProfileScreenRoute(
             haptics.tap()
             onOpenAbout()
         },
+        achievements = achievements,
+        onOpenLeague = {
+            haptics.tap()
+            onOpenLeague()
+        },
+        onOpenCards = {
+            haptics.tap()
+            onOpenCards()
+        },
+        onOpenDuels = {
+            haptics.tap()
+            onOpenDuels()
+        },
     )
 }
 
@@ -183,12 +214,22 @@ fun ProfileScreen(
     onOpenSettings: () -> Unit,
     onOpenAbout: () -> Unit,
     modifier: Modifier = Modifier,
+    achievements: List<AchievementStatus> = emptyList(),
+    onOpenLeague: () -> Unit = {},
+    onOpenCards: () -> Unit = {},
+    onOpenDuels: () -> Unit = {},
 ) {
     Column(modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(bottom = 32.dp)) {
         ScreenHeader(stringResource(R.string.tab_profile), subtitle = stringResource(R.string.profile_subtitle))
         if (stats != null) {
-            ProfileHeroCard(stats)
-            ProfileStatsCard(stats, Modifier.padding(top = 12.dp))
+            ProfileHeroCard(stats, onOpenLeague = onOpenLeague)
+            ProfileStatsCard(
+                stats = stats,
+                onOpenCards = onOpenCards,
+                onOpenDuels = onOpenDuels,
+                onOpenAchievements = onOpenAchievements,
+                modifier = Modifier.padding(top = 12.dp),
+            )
             if (stats.challengeMode) {
                 HeartsStatusCard(stats, Modifier.padding(top = 10.dp))
             }
@@ -196,6 +237,13 @@ fun ProfileScreen(
         }
         if (questBoard != null && questBoard.quests.isNotEmpty()) {
             DailyQuestsSection(questBoard, onClaimQuest, Modifier.padding(top = 14.dp))
+        }
+        if (achievements.isNotEmpty()) {
+            AchievementsPreviewSection(
+                achievements = achievements,
+                onShowAll = onOpenAchievements,
+                modifier = Modifier.padding(top = 14.dp),
+            )
         }
         Text(
             stringResource(R.string.profile_theme),
@@ -222,16 +270,6 @@ fun ProfileScreen(
         ) {
             Column {
                 ProfileEntry(
-                    icon = R.drawable.ic_tab_league,
-                    title = stringResource(R.string.profile_achievements),
-                    trailing = stats?.let { "${it.achievementsUnlocked}/${it.achievementsTotal}" },
-                    onClick = onOpenAchievements,
-                )
-                HorizontalDivider(
-                    modifier = Modifier.padding(horizontal = 16.dp),
-                    color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.7f),
-                )
-                ProfileEntry(
                     icon = R.drawable.ic_star,
                     title = stringResource(R.string.profile_shop),
                     trailing = stats?.let { "${it.gintarai}" },
@@ -257,14 +295,23 @@ fun ProfileScreen(
 }
 
 @Composable
-private fun ProfileHeroCard(stats: ProfileStats) {
+private fun ProfileHeroCard(
+    stats: ProfileStats,
+    onOpenLeague: () -> Unit,
+) {
     val baltic = KalbukasTheme.colors
     val equippedIds = stats.equippedAccessories.map { it.id }.toSet()
     val goalTarget = (stats.todayXp.toFloat() / stats.dailyGoalXp.coerceAtLeast(1)).coerceIn(0f, 1f)
     val goalProgress by animateFloatAsState(goalTarget, KalbukasMotion.gentleSpring(), label = "daily-goal")
+    val hasLeague = stats.currentTier != null
 
     KalbukasHeroBanner(
-        modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp),
+        modifier =
+            Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 16.dp)
+                .clip(MaterialTheme.shapes.extraLarge)
+                .then(if (hasLeague) Modifier.clickable(onClick = onOpenLeague) else Modifier),
         verticalArrangement = Arrangement.spacedBy(14.dp),
     ) { contentColor ->
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
@@ -286,11 +333,30 @@ private fun ProfileHeroCard(stats: ProfileStats) {
                     color = contentColor,
                 )
                 stats.currentTier?.let { tier ->
-                    TintedPill(
-                        text = "${tier.name} · ${tier.nameRu}",
-                        containerColor = baltic.bannerActionBg,
+                    Surface(
+                        shape = CircleShape,
+                        color = baltic.bannerActionBg,
                         contentColor = baltic.bannerActionFg,
-                    )
+                    ) {
+                        Row(
+                            modifier = Modifier.padding(start = 10.dp, end = 6.dp, top = 4.dp, bottom = 4.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(2.dp),
+                        ) {
+                            Text(
+                                text = "${tier.name} · ${tier.nameRu}",
+                                style = MaterialTheme.typography.labelMedium,
+                                fontWeight = FontWeight.SemiBold,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                            )
+                            Icon(
+                                painter = painterResource(R.drawable.ic_chevron_right),
+                                contentDescription = null,
+                                modifier = Modifier.size(16.dp),
+                            )
+                        }
+                    }
                 }
                 Text(
                     text = stringResource(R.string.profile_today_goal, stats.todayXp, stats.dailyGoalXp),
@@ -306,6 +372,9 @@ private fun ProfileHeroCard(stats: ProfileStats) {
 @Composable
 private fun ProfileStatsCard(
     stats: ProfileStats,
+    onOpenCards: () -> Unit,
+    onOpenDuels: () -> Unit,
+    onOpenAchievements: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val scheme = MaterialTheme.colorScheme
@@ -341,18 +410,21 @@ private fun ProfileStatsCard(
                     "${stats.cardsLearned}",
                     scheme.secondary,
                     Modifier.weight(1f),
+                    onClick = onOpenCards,
                 )
                 MiniStat(
                     stringResource(R.string.profile_stat_duels),
                     "${stats.duelsWon}",
                     scheme.tertiary,
                     Modifier.weight(1f),
+                    onClick = onOpenDuels,
                 )
                 MiniStat(
                     stringResource(R.string.achievements_title),
                     "${stats.achievementsUnlocked}/${stats.achievementsTotal}",
                     baltic.gold,
                     Modifier.weight(1f),
+                    onClick = onOpenAchievements,
                 )
             }
         }
@@ -365,15 +437,11 @@ private fun MiniStat(
     value: String,
     color: Color,
     modifier: Modifier = Modifier,
+    onClick: (() -> Unit)? = null,
 ) {
-    Surface(
-        modifier = modifier,
-        shape = MaterialTheme.shapes.medium,
-        color = MaterialTheme.colorScheme.surface,
-        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.65f)),
-    ) {
+    val content: @Composable () -> Unit = {
         Column(
-            modifier = Modifier.padding(horizontal = 8.dp, vertical = 8.dp),
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 8.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(2.dp, Alignment.CenterVertically),
         ) {
@@ -394,6 +462,24 @@ private fun MiniStat(
                 overflow = TextOverflow.Ellipsis,
             )
         }
+    }
+    if (onClick != null) {
+        Surface(
+            onClick = onClick,
+            modifier = modifier,
+            shape = MaterialTheme.shapes.medium,
+            color = MaterialTheme.colorScheme.surface,
+            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.65f)),
+            content = content,
+        )
+    } else {
+        Surface(
+            modifier = modifier,
+            shape = MaterialTheme.shapes.medium,
+            color = MaterialTheme.colorScheme.surface,
+            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.65f)),
+            content = content,
+        )
     }
 }
 
@@ -666,6 +752,111 @@ private fun QuestRow(
 }
 
 @Composable
+private fun AchievementsPreviewSection(
+    achievements: List<AchievementStatus>,
+    onShowAll: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val scheme = MaterialTheme.colorScheme
+    val baltic = KalbukasTheme.colors
+    val unlocked = achievements.count { it.tierReached > 0 }
+    val closest = selectClosestAchievements(achievements, limit = 3)
+    KalbukasCard(
+        modifier = modifier.fillMaxWidth().padding(horizontal = 16.dp),
+    ) {
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                Text(
+                    stringResource(R.string.achievements_title),
+                    style = MaterialTheme.typography.titleMedium,
+                    modifier = Modifier.weight(1f).semantics { heading() },
+                )
+                TintedPill(
+                    text = "$unlocked/${achievements.size}",
+                    containerColor =
+                        if (achievements.isNotEmpty() && unlocked == achievements.size) {
+                            baltic.successContainer
+                        } else {
+                            scheme.primaryContainer
+                        },
+                    contentColor =
+                        if (achievements.isNotEmpty() && unlocked == achievements.size) {
+                            baltic.onSuccessContainer
+                        } else {
+                            scheme.onPrimaryContainer
+                        },
+                )
+            }
+            closest.forEach { status ->
+                AchievementPreviewRow(status)
+            }
+            TextButton(
+                onClick = onShowAll,
+                modifier = Modifier.fillMaxWidth().heightIn(min = 40.dp),
+            ) {
+                Text(
+                    stringResource(R.string.profile_achievements_show_all),
+                    style = MaterialTheme.typography.labelLarge,
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun AchievementPreviewRow(status: AchievementStatus) {
+    val scheme = MaterialTheme.colorScheme
+    val baltic = KalbukasTheme.colors
+    val def = status.definition
+    val target = status.nextTarget ?: def.tiers.lastOrNull() ?: 1
+    val targetProgress = (status.value.toFloat() / target.coerceAtLeast(1)).coerceIn(0f, 1f)
+    val progress by animateFloatAsState(
+        targetProgress,
+        KalbukasMotion.gentleSpring(),
+        label = "ach-preview-${def.id}",
+    )
+    val reward = def.rewardGintarai.getOrNull(status.tierReached) ?: def.rewardGintarai.lastOrNull() ?: 0
+    val tierSuffix =
+        when (status.tierReached) {
+            1 -> " · " + stringResource(R.string.achievements_tier_1)
+            2 -> " · " + stringResource(R.string.achievements_tier_2)
+            3 -> " · " + stringResource(R.string.achievements_tier_3)
+            else -> ""
+        }
+
+    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                Text(def.titleRu, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Medium)
+                Text(
+                    "${status.value} / $target$tierSuffix",
+                    style = MaterialTheme.typography.labelSmall,
+                    color = scheme.onSurfaceVariant,
+                )
+            }
+            if (status.isMaxed) {
+                TintedPill(
+                    text = stringResource(R.string.achievements_tier_3),
+                    containerColor = baltic.successContainer,
+                    contentColor = baltic.onSuccessContainer,
+                )
+            } else {
+                TintedPill(text = "+$reward")
+            }
+        }
+        LinearProgressIndicator(
+            progress = { progress },
+            modifier = Modifier.fillMaxWidth().height(7.dp).clip(CircleShape),
+            color = if (status.isMaxed) baltic.success else scheme.primary,
+            trackColor = scheme.surfaceContainerHighest,
+            strokeCap = StrokeCap.Round,
+            gapSize = 0.dp,
+            drawStopIndicator = {},
+        )
+    }
+}
+
+@Composable
 private fun ProfileEntry(
     @DrawableRes icon: Int,
     title: String,
@@ -774,20 +965,70 @@ private val previewQuestBoard =
         bonusClaimed = false,
     )
 
+private val previewAchievements =
+    listOf(
+        AchievementStatus(
+            AchievementDefinition(
+                "a1",
+                1,
+                "Первая серия",
+                null,
+                AchievementMetric.STREAK_DAYS,
+                listOf(7),
+                listOf(20),
+                null,
+            ),
+            value = 5,
+            tierReached = 0,
+            unlockedAt = null,
+        ),
+        AchievementStatus(
+            AchievementDefinition(
+                "a2",
+                2,
+                "Полиглот",
+                null,
+                AchievementMetric.CARDS_LEARNED,
+                listOf(50),
+                listOf(30),
+                null,
+            ),
+            value = 28,
+            tierReached = 0,
+            unlockedAt = null,
+        ),
+        AchievementStatus(
+            AchievementDefinition(
+                "a3",
+                3,
+                "Охотник за XP",
+                null,
+                AchievementMetric.TOTAL_XP,
+                listOf(1000),
+                listOf(50),
+                null,
+            ),
+            value = 420,
+            tierReached = 0,
+            unlockedAt = null,
+        ),
+    )
+
 @Preview(name = "Light 360dp", widthDp = 360, showBackground = true)
 @Composable
 private fun ProfileLightPreview() {
     KalbukasTheme(ThemeMode.LIGHT) {
         ProfileScreen(
-            ThemeMode.LIGHT,
-            previewProfileStats,
-            previewQuestBoard,
-            {},
-            {},
-            {},
-            {},
-            {},
-            {},
+            themeMode = ThemeMode.LIGHT,
+            stats = previewProfileStats,
+            questBoard = previewQuestBoard,
+            onThemeModeChange = {},
+            onClaimQuest = {},
+            onOpenAchievements = {},
+            onOpenShop = {},
+            onOpenSettings = {},
+            onOpenAbout = {},
+            achievements = previewAchievements,
         )
     }
 }
@@ -797,15 +1038,16 @@ private fun ProfileLightPreview() {
 private fun ProfileDarkPreview() {
     KalbukasTheme(ThemeMode.DARK) {
         ProfileScreen(
-            ThemeMode.DARK,
-            previewProfileStats,
-            previewQuestBoard,
-            {},
-            {},
-            {},
-            {},
-            {},
-            {},
+            themeMode = ThemeMode.DARK,
+            stats = previewProfileStats,
+            questBoard = previewQuestBoard,
+            onThemeModeChange = {},
+            onClaimQuest = {},
+            onOpenAchievements = {},
+            onOpenShop = {},
+            onOpenSettings = {},
+            onOpenAbout = {},
+            achievements = previewAchievements,
         )
     }
 }

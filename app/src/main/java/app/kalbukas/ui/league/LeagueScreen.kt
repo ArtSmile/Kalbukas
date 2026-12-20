@@ -26,6 +26,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.HorizontalDivider
@@ -36,6 +37,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -117,6 +119,7 @@ class LeagueViewModel
 @Composable
 fun LeagueScreenRoute(
     onOpenDuel: () -> Unit,
+    scrollToUserSignal: Int = 0,
     viewModel: LeagueViewModel = hiltViewModel(),
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
@@ -127,6 +130,7 @@ fun LeagueScreenRoute(
     }
     LeagueScreen(
         state = state,
+        scrollToUserSignal = scrollToUserSignal,
         onOpenDuel = {
             haptics.tap()
             onOpenDuel()
@@ -139,6 +143,7 @@ fun LeagueScreen(
     state: LeagueUiState,
     onOpenDuel: () -> Unit,
     modifier: Modifier = Modifier,
+    scrollToUserSignal: Int = 0,
 ) {
     val snapshot = state.snapshot
     if (state.loading && snapshot == null) {
@@ -146,6 +151,19 @@ fun LeagueScreen(
         return
     }
     if (snapshot == null) return
+
+    val listState = rememberLazyListState()
+    var handledSignal by remember { mutableIntStateOf(0) }
+    LaunchedEffect(scrollToUserSignal, snapshot.weekId, snapshot.standings.size) {
+        if (scrollToUserSignal > handledSignal) {
+            val userIndex = snapshot.standings.indexOfFirst { it.isPlayer }
+            if (userIndex >= 0) {
+                val headerCount = 3 + if (snapshot.lastFinalized != null) 1 else 0
+                handledSignal = scrollToUserSignal
+                listState.animateScrollToItem((headerCount + userIndex - 1).coerceAtLeast(0))
+            }
+        }
+    }
 
     var nowMs by remember(snapshot.weekId, state.nowMs) { mutableLongStateOf(state.nowMs) }
     LaunchedEffect(snapshot.weekEnd) {
@@ -168,6 +186,7 @@ fun LeagueScreen(
 
     LazyColumn(
         modifier.fillMaxSize(),
+        state = listState,
         contentPadding = PaddingValues(bottom = 32.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {

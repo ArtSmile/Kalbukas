@@ -1,6 +1,6 @@
 {
   "id": "u07",
-  "version": 2,
+  "version": 3,
   "order": 11,
   "level": "A2",
   "title": "Sveikata ir paslaugos",
@@ -1105,7 +1105,7 @@
             "galvos",
             "galvą"
           ],
-          "hint": "skaudėti + ACC.SG"
+          "hint": "skaudėti + Вин. ед."
         },
         {
           "id": "u07.l01.e04",
@@ -1356,7 +1356,7 @@
             "receptą",
             "recepto"
           ],
-          "hint": "reikėti + GEN.SG"
+          "hint": "reikėti + Род. ед."
         },
         {
           "id": "u07.l02.e04",
@@ -1376,7 +1376,7 @@
             "siuntinio",
             "siuntinyje"
           ],
-          "hint": "atsiimti + GEN.SG"
+          "hint": "atsiimti + Род. ед."
         },
         {
           "id": "u07.l02.e05",
@@ -1444,7 +1444,7 @@
             "parašą",
             "parašo"
           ],
-          "hint": "reikėti + GEN.SG"
+          "hint": "reikėti + Род. ед."
         },
         {
           "id": "u07.l02.e09",
@@ -1604,7 +1604,7 @@
             "didesnio",
             "pigesnio"
           ],
-          "hint": "didesnis → GEN.SG"
+          "hint": "didesnis → Род. ед."
         },
         {
           "id": "u07.l03.e04",
@@ -1695,7 +1695,7 @@
             "suknelės",
             "suknelę"
           ],
-          "hint": "vilkėti + ACC.SG"
+          "hint": "vilkėti + Вин. ед."
         },
         {
           "id": "u07.l03.e09",

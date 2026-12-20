@@ -1,6 +1,6 @@
 {
   "id": "u08",
-  "version": 2,
+  "version": 3,
   "order": 12,
   "level": "A2",
   "title": "Gyvenimas Lietuvoje",
@@ -78,11 +78,11 @@
             "type": "table",
             "case": "GEN",
             "header": [
-              "NOM.SG",
-              "GEN.SG",
-              "DAT.SG",
-              "ACC.SG",
-              "INS.SG"
+              "Vardininkas",
+              "Kilmininkas",
+              "Naudininkas",
+              "Galininkas",
+              "Įnagininkas"
             ],
             "rows": [
               [
@@ -1022,7 +1022,7 @@
             "Vaikystę",
             "Vaikystėje"
           ],
-          "hint": "где/когда? → LOC.SG"
+          "hint": "где/когда? → Мест. ед."
         },
         {
           "id": "u08.l01.e04",
@@ -1280,7 +1280,7 @@
             "apie",
             "pasak"
           ],
-          "hint": "dėl + GEN.SG («из-за»)"
+          "hint": "dėl + Род. ед. («из-за»)"
         },
         {
           "id": "u08.l02.e05",
@@ -1350,7 +1350,7 @@
             "Dėl",
             "Apie"
           ],
-          "hint": "pasak + GEN.SG"
+          "hint": "pasak + Род. ед."
         },
         {
           "id": "u08.l02.e09",
@@ -1501,7 +1501,7 @@
             "šuns",
             "šunimi"
           ],
-          "hint": "šuo → INS.SG šunimi"
+          "hint": "šuo → Тв. ед. šunimi"
         },
         {
           "id": "u08.l03.e04",
@@ -1520,7 +1520,7 @@
             "akmens",
             "akmenį"
           ],
-          "hint": "подлежащее → NOM.SG"
+          "hint": "подлежащее → Им. ед."
         },
         {
           "id": "u08.l03.e05",
@@ -1592,7 +1592,7 @@
             "šviesus",
             "tikras"
           ],
-          "hint": "м. р. NOM.SG"
+          "hint": "м. р. Им. ед."
         },
         {
           "id": "u08.l03.e09",
@@ -1742,7 +1742,7 @@
             "sėkmės",
             "sėkmei"
           ],
-          "hint": "linkėti + daug + GEN.SG"
+          "hint": "linkėti + daug + Род. ед."
         },
         {
           "id": "u08.l04.e04",
@@ -1761,7 +1761,7 @@
             "lietuvį draugą",
             "lietuvio draugo"
           ],
-          "hint": "ACC.SG прил. + сущ."
+          "hint": "Вин. ед. прил. + сущ."
         },
         {
           "id": "u08.l04.e05",

@@ -726,11 +726,11 @@ private fun StackedTableLightPreview() {
                     listOf(
                         listOf(
                             "Kuo važiuojate į darbą?",
-                            "Įnagininkas (INS)",
+                            "Įnagininkas (Тв.)",
                             "autobusu / troleibusu / automobiliu / dviračiu",
                         ),
                         listOf("Ką darote po darbo?", "po + Kilmininkas", "Po darbo grįžtu namo ir ilsiuosi."),
-                        listOf("Kada darbo dienomis keliatės?", "Galininkas (ACC)", "Keliuosi septintą valandą."),
+                        listOf("Kada darbo dienomis keliatės?", "Galininkas (Вин.)", "Keliuosi septintą valandą."),
                     ),
                 accentColor = KalbukasTheme.colors.case(GrammaticalCase.INSTRUMENTAL),
                 topBanner = { CaseTagPill(GrammaticalCase.INSTRUMENTAL, "Įnagininkas") },
@@ -764,7 +764,7 @@ private fun FitCaseTableLightPreview() {
     KalbukasTheme(ThemeMode.LIGHT) {
         Box(Modifier.padding(16.dp)) {
             KalbukasTable(
-                headers = listOf("Кто?", "Дательный (DAT)", "Пример"),
+                headers = listOf("Кто?", "Naudininkas (Дат.)", "Пример"),
                 rows =
                     listOf(
                         listOf("aš", "man", "Man trisdešimt metų."),
@@ -784,7 +784,7 @@ private fun ScrollableMatrixLightPreview() {
     KalbukasTheme(ThemeMode.LIGHT) {
         Box(Modifier.padding(16.dp)) {
             KalbukasTable(
-                headers = listOf("NOM.SG", "GEN.SG", "DAT.SG", "ACC.SG", "INS.SG"),
+                headers = listOf("Vardininkas", "Kilmininkas", "Naudininkas", "Galininkas", "Įnagininkas"),
                 rows =
                     listOf(
                         listOf("vanduo (вода)", "vandens", "vandeniui", "vandenį", "vandeniu"),

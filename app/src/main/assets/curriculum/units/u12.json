@@ -1,6 +1,6 @@
 {
   "id": "u12",
-  "version": 1,
+  "version": 2,
   "order": 8,
   "level": "A1",
   "title": "Kelionės, šalys ir egzaminas",
@@ -28,22 +28,22 @@
               [
                 "šalys (страны)",
                 "šalyse",
-                "LOC.PL (ж. р.)"
+                "Мест. мн. (ж. р.)"
               ],
               [
                 "miestai (города)",
                 "miestuose",
-                "LOC.PL (м. р.)"
+                "Мест. мн. (м. р.)"
               ],
               [
                 "Klaipėda / Palanga / Nida",
                 "Klaipėdoje / Palangoje / Nidoje",
-                "LOC.SG (-oje)"
+                "Мест. ед. (-oje)"
               ],
               [
                 "Trakai / Šiauliai / Druskininkai",
                 "Trakuose / Šiauliuose / Druskininkuose",
-                "LOC.PL (-uose)"
+                "Мест. мн. (-uose)"
               ]
             ]
           },
@@ -59,7 +59,7 @@
           },
           {
             "type": "tip",
-            "ru": "«Со своей страной» = su savo šalimi (INS.SG). Слово savo не меняется ни по роду, ни по числу, ни по падежу!"
+            "ru": "«Со своей страной» = su savo šalimi (Įnagininkas). Слово savo не меняется ни по роду, ни по числу, ни по падежу!"
           }
         ]
       },
@@ -82,7 +82,7 @@
               [
                 "palyginti su savo šalimi",
                 "сравнить со своей страной",
-                "su + INS"
+                "su + Тв."
               ],
               [
                 "didesnis / mažesnis nei",
@@ -134,11 +134,11 @@
             "rows": [
               [
                 "Kuo jūs dirbate?",
-                "Aš dirbu + INS (vadybininku / dizaineriu)."
+                "Aš dirbu + Įnagininkas (vadybininku / dizaineriu)."
               ],
               [
                 "Kas esate pagal specialybę?",
-                "Pagal specialybę esu + NOM (buhalterė)."
+                "Pagal specialybę esu + Vardininkas (buhalterė)."
               ],
               [
                 "Papasakokite apie savo šalį.",
@@ -1866,7 +1866,7 @@
             "p.palyginti_su",
             "v.savo"
           ],
-          "hint": "palyginti su + INS"
+          "hint": "palyginti su + Тв."
         },
         {
           "id": "u12.l04.e07",

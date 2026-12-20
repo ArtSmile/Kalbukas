@@ -2,6 +2,7 @@ package app.kalbukas.ui.lesson
 
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.SizeTransform
+import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -27,6 +28,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.pager.HorizontalPager
+import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
@@ -50,6 +53,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -57,6 +61,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.AnnotatedString
@@ -78,6 +83,7 @@ import app.kalbukas.ui.components.TintedPill
 import app.kalbukas.ui.components.rememberKalbukasHaptics
 import app.kalbukas.ui.theme.KalbukasMotion
 import app.kalbukas.ui.theme.KalbukasTheme
+import kotlinx.coroutines.launch
 
 /** Two-step pre-lesson preparation screen: Step 1 (Theory) → Step 2 (New Words) → Practice. */
 @Composable
@@ -114,7 +120,6 @@ fun LessonPrepScreen(
                     TheoryPrepStep(
                         lessonTitle = state.title,
                         sheet = sheet,
-                        initialPage = state.initialTheoryPage,
                         vocabCount = state.newVocab.size,
                         exerciseCount = state.exerciseCount,
                         speakingText = speakingText,
@@ -224,7 +229,6 @@ private fun PrepTopBar(
 private fun TheoryPrepStep(
     lessonTitle: String,
     sheet: CheatSheet,
-    initialPage: Int,
     vocabCount: Int,
     exerciseCount: Int,
     speakingText: String?,
@@ -233,49 +237,45 @@ private fun TheoryPrepStep(
     modifier: Modifier = Modifier,
 ) {
     val haptics = rememberKalbukasHaptics()
-    var selectedPage by rememberSaveable(sheet.unitId, initialPage) {
-        mutableIntStateOf(initialPage.coerceIn(0, sheet.pages.lastIndex))
-    }
-    val page = sheet.pages[selectedPage.coerceIn(0, sheet.pages.lastIndex)]
+    val pager = rememberPagerState { sheet.pages.size }
+    val scope = rememberCoroutineScope()
     val scheme = MaterialTheme.colorScheme
+    val isLastPage = pager.currentPage >= sheet.pages.lastIndex
 
     Column(modifier.fillMaxSize()) {
-        Column(
-            modifier =
-                Modifier
-                    .weight(1f)
-                    .verticalScroll(rememberScrollState())
-                    .padding(horizontal = 20.dp, vertical = 10.dp),
-            verticalArrangement = Arrangement.spacedBy(14.dp),
-        ) {
-            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                Text(
-                    text = stringResource(R.string.lesson_prep_theory_eyebrow),
-                    style = MaterialTheme.typography.labelLarge,
-                    color = scheme.primary,
-                )
-                if (lessonTitle.isNotBlank()) {
+        HorizontalPager(
+            state = pager,
+            modifier = Modifier.weight(1f).fillMaxWidth(),
+        ) { pageIndex ->
+            Column(
+                modifier =
+                    Modifier
+                        .fillMaxSize()
+                        .verticalScroll(rememberScrollState())
+                        .padding(horizontal = 20.dp, vertical = 10.dp),
+                verticalArrangement = Arrangement.spacedBy(14.dp),
+            ) {
+                Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                     Text(
-                        text = lessonTitle,
-                        style = MaterialTheme.typography.headlineMedium,
-                        modifier = Modifier.semantics { heading() },
+                        text = stringResource(R.string.lesson_prep_theory_eyebrow),
+                        style = MaterialTheme.typography.labelLarge,
+                        color = scheme.primary,
                     )
+                    if (lessonTitle.isNotBlank()) {
+                        Text(
+                            text = lessonTitle,
+                            style = MaterialTheme.typography.headlineMedium,
+                            modifier = Modifier.semantics { heading() },
+                        )
+                    }
                 }
-            }
-            if (sheet.pages.size > 1) {
-                CheatSheetPageSelector(
-                    pages = sheet.pages,
-                    selectedIndex = selectedPage,
-                    recommendedIndex = initialPage,
-                    onSelect = { selectedPage = it },
+                CheatSheetPageBody(
+                    page = sheet.pages[pageIndex],
+                    speakingText = speakingText,
+                    onSpeak = onSpeak,
                 )
+                Spacer(Modifier.height(12.dp))
             }
-            CheatSheetPageBody(
-                page = page,
-                speakingText = speakingText,
-                onSpeak = onSpeak,
-            )
-            Spacer(Modifier.height(12.dp))
         }
         Surface(
             color = scheme.surface,
@@ -285,25 +285,61 @@ private fun TheoryPrepStep(
         ) {
             Column(Modifier.fillMaxWidth().navigationBarsPadding()) {
                 HorizontalDivider(color = scheme.outlineVariant.copy(alpha = 0.6f))
-                Button(
-                    onClick = {
-                        haptics.tap()
-                        onContinue()
-                    },
-                    shape = MaterialTheme.shapes.medium,
-                    modifier =
-                        Modifier
-                            .fillMaxWidth()
-                            .padding(horizontal = 20.dp, vertical = 14.dp)
-                            .heightIn(min = 54.dp),
+                Row(
+                    modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 14.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(12.dp),
                 ) {
-                    val cta =
-                        if (vocabCount > 0) {
-                            stringResource(R.string.lesson_prep_next_vocab, vocabCount)
-                        } else {
-                            stringResource(R.string.lesson_prep_start_practice, exerciseCount)
+                    if (sheet.pages.size > 1) {
+                        val pageLabel =
+                            stringResource(R.string.cheat_sheet_page, pager.currentPage + 1, sheet.pages.size)
+                        Row(
+                            modifier = Modifier.semantics { contentDescription = pageLabel },
+                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            repeat(sheet.pages.size) { i ->
+                                val active = i == pager.currentPage
+                                val width by animateDpAsState(
+                                    targetValue = if (active) 22.dp else 8.dp,
+                                    animationSpec = KalbukasMotion.snappySpring(),
+                                    label = "theory-dot-$i",
+                                )
+                                Box(
+                                    Modifier
+                                        .width(width)
+                                        .height(8.dp)
+                                        .background(
+                                            if (active) scheme.primary else scheme.outlineVariant,
+                                            CircleShape,
+                                        ),
+                                )
+                            }
                         }
-                    Text(cta, style = MaterialTheme.typography.titleMedium)
+                    }
+                    Button(
+                        onClick = {
+                            haptics.tap()
+                            if (isLastPage) {
+                                onContinue()
+                            } else {
+                                scope.launch { pager.animateScrollToPage(pager.currentPage + 1) }
+                            }
+                        },
+                        shape = MaterialTheme.shapes.medium,
+                        modifier =
+                            Modifier
+                                .weight(1f)
+                                .heightIn(min = 52.dp),
+                    ) {
+                        val cta =
+                            when {
+                                !isLastPage -> stringResource(R.string.cheat_sheet_next)
+                                vocabCount > 0 -> stringResource(R.string.lesson_prep_next_vocab, vocabCount)
+                                else -> stringResource(R.string.lesson_prep_start_practice, exerciseCount)
+                            }
+                        Text(cta, style = MaterialTheme.typography.titleMedium, maxLines = 1)
+                    }
                 }
             }
         }

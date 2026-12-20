@@ -1,6 +1,6 @@
 {
   "id": "u09",
-  "version": 1,
+  "version": 2,
   "order": 5,
   "level": "A1",
   "title": "Apie save ir kalbas",
@@ -21,7 +21,7 @@
             "case": "DAT",
             "header": [
               "Кто?",
-              "Дательный (DAT)",
+              "Naudininkas (Дат.)",
               "Пример"
             ],
             "rows": [
@@ -79,10 +79,10 @@
             "type": "table",
             "case": "ACC",
             "header": [
-              "Месяц (NOM)",
-              "Когда? (ACC)",
-              "Месяц (NOM)",
-              "Когда? (ACC)"
+              "Месяц (Им.)",
+              "Когда? (Вин.)",
+              "Месяц (Им.)",
+              "Когда? (Вин.)"
             ],
             "rows": [
               [
@@ -156,17 +156,17 @@
             "rows": [
               [
                 "mokėti (знать)",
-                "ACC",
+                "Galininkas (Вин.)",
                 "Aš moku anglų ir rusų kalbas."
               ],
               [
                 "mokytis (учить)",
-                "GEN",
+                "Kilmininkas (Род.)",
                 "Kur mokėtės lietuvių kalbos?"
               ],
               [
                 "studijuoti (изучать)",
-                "ACC",
+                "Galininkas (Вин.)",
                 "Studijuoju lietuvių kalbą."
               ],
               [
@@ -2226,7 +2226,7 @@
             "v.pagal",
             "v.vadovelis"
           ],
-          "hint": "предлог «по» → pagal + ACC"
+          "hint": "предлог «по» → pagal + Вин."
         },
         {
           "id": "u09.l04.e06",

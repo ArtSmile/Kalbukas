@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "contentVersion": 5,
+  "contentVersion": 6,
   "modules": [
     {
       "id": "u01",
@@ -29,50 +29,50 @@
     {
       "id": "u05",
       "file": "units/u05.json",
-      "version": 2,
-      "sha256": "538fe5ef98015f840fce3d69fcc83b16e91de694be13252d2f49466dd9494500"
+      "version": 3,
+      "sha256": "2e3a590f8370c2b10116373cfae5a9b11e2246d1f04df8734e72c694e0375712"
     },
     {
       "id": "u06",
       "file": "units/u06.json",
-      "version": 2,
-      "sha256": "b695f6d6ba5a1635ba6e7fded949bcf3a73d9670c18a9dc2336b2b16ceebf6c5"
+      "version": 3,
+      "sha256": "160483448fa726e541fedfa2c683173810d2fe36cb99399a49be59d305aac0b9"
     },
     {
       "id": "u07",
       "file": "units/u07.json",
-      "version": 2,
-      "sha256": "bfe0b678525aa7e7c827bdd91aeb7b1c0a4747347a942ff7e179b0ad0076d2f8"
+      "version": 3,
+      "sha256": "bef58ebc28cda03638743ed41cb2f179be1ddedcbfeab4a92c4406dcc09171ab"
     },
     {
       "id": "u08",
       "file": "units/u08.json",
-      "version": 2,
-      "sha256": "d7f6233ebbba57b171aadc7bdd34be5f09b1f3333c06b5910c0b3864aa328578"
+      "version": 3,
+      "sha256": "79aa3b2341bd0de75cad8976c50202790b64ed699db127236af0adb8c067335c"
     },
     {
       "id": "u09",
       "file": "units/u09.json",
-      "version": 1,
-      "sha256": "45f629cc2e38d24af1de69e7cf82376584ea2c16993aabce38dfcdc41e26149f"
+      "version": 2,
+      "sha256": "d72202da42c8fdf400a489a802668bc43147a877651d59a8ec6e11d436d0065f"
     },
     {
       "id": "u10",
       "file": "units/u10.json",
-      "version": 1,
-      "sha256": "b230ac085fadeee00c212cceab9cbe05234fcfa2043a969fd0c1201ae491086f"
+      "version": 2,
+      "sha256": "3ed62e11b77f9ebb1bf8cdfcc1982077859e2aa25d2eb5764c606f0c590ce162"
     },
     {
       "id": "u11",
       "file": "units/u11.json",
-      "version": 1,
-      "sha256": "accd5330c81318f5acbad2550b7c29f1cc8941035e335694dbb78a466998b149"
+      "version": 2,
+      "sha256": "c589b44bfaba1fe858493db04b8a56c0154ac2b173d39cc4334d74522bbfff5d"
     },
     {
       "id": "u12",
       "file": "units/u12.json",
-      "version": 1,
-      "sha256": "dbe3a16caac40eae66996b6175f86cc877d08e4196e4d9d68bdef7d723fb2383"
+      "version": 2,
+      "sha256": "85b8af774badab50f81c7b9a81152e32b1131cf9d446f83a68a0eef6b81d7298"
     }
   ],
   "stories": [
@@ -135,8 +135,8 @@
     {
       "id": "case_drills",
       "file": "grammar/case_drills.json",
-      "version": 2,
-      "sha256": "41e7f0763c41c7efe7ed4f4167eaa2e8c4833299f80de70e082e479c66aaeb4e"
+      "version": 3,
+      "sha256": "9c1375b99f6b378aa483833be1ae5e3bb72c8436d793f3608d34f87e8512dcb0"
     }
   ],
   "gamification": [

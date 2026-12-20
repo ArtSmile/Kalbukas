@@ -69,7 +69,6 @@
     <string name="theme_system">Системная</string>
     <string name="theme_light">Светлая</string>
     <string name="theme_dark">Тёмная</string>
-    <string name="profile_achievements">Достижения</string>
     <string name="profile_shop">Магазин Gintarai</string>
     <string name="profile_settings">Настройки</string>
     <string name="profile_about">О приложении</string>
@@ -394,6 +393,7 @@
     <string name="achievements_progress">%1$d / %2$d</string>
     <string name="achievements_reward" xmlns:tools="http://schemas.android.com/tools" tools:ignore="PluralsCandidate">+%1$d Gintarai</string>
     <string name="achievements_summary">Открыто: %1$d из %2$d</string>
+    <string name="profile_achievements_show_all">Показать все</string>
 
     <string name="shop_title">Магазин Gintarai</string>
     <string name="shop_balance" xmlns:tools="http://schemas.android.com/tools" tools:ignore="PluralsCandidate">Баланс: %1$d Gintarai</string>

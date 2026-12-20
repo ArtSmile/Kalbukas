@@ -13,11 +13,11 @@ class KalbukasTablePolicyTest {
                     listOf(
                         listOf(
                             "Kuo važiuojate į darbą?",
-                            "Įnagininkas (INS)",
+                            "Įnagininkas (Тв.)",
                             "autobusu / troleibusu / automobiliu / dviračiu",
                         ),
                         listOf("Ką darote po darbo?", "po + Kilmininkas", "Po darbo grįžtu namo ir ilsiuosi."),
-                        listOf("Kada darbo dienomis keliatės?", "Galininkas (ACC)", "Keliuosi septintą valandą."),
+                        listOf("Kada darbo dienomis keliatės?", "Galininkas (Вин.)", "Keliuosi septintą valandą."),
                     ),
                 availableWidthDp = 320f,
             )
@@ -44,11 +44,11 @@ class KalbukasTablePolicyTest {
                 headers = listOf("Именительный", "Где? (Vietininkas)", "Тип"),
                 rows =
                     listOf(
-                        listOf("Klaipėda / Palanga / Nida", "Klaipėdoje / Palangoje / Nidoje", "LOC.SG (-oje)"),
+                        listOf("Klaipėda / Palanga / Nida", "Klaipėdoje / Palangoje / Nidoje", "Мест. ед. (-oje)"),
                         listOf(
                             "Trakai / Šiauliai / Druskininkai",
                             "Trakuose / Šiauliuose / Druskininkuose",
-                            "LOC.PL (-uose)",
+                            "Мест. мн. (-uose)",
                         ),
                     ),
                 availableWidthDp = 320f,
@@ -76,7 +76,7 @@ class KalbukasTablePolicyTest {
 
         val u09p1 =
             decideTableLayout(
-                headers = listOf("Кто?", "Дательный (DAT)", "Пример"),
+                headers = listOf("Кто?", "Naudininkas (Дат.)", "Пример"),
                 rows =
                     listOf(
                         listOf("aš", "man", "Man trisdešimt metų."),
@@ -101,7 +101,7 @@ class KalbukasTablePolicyTest {
     fun `5-column matrix and wide 4-column table choose SCROLLABLE_MATRIX`() {
         val u08p2 =
             decideTableLayout(
-                headers = listOf("NOM.SG", "GEN.SG", "DAT.SG", "ACC.SG", "INS.SG"),
+                headers = listOf("Vardininkas", "Kilmininkas", "Naudininkas", "Galininkas", "Įnagininkas"),
                 rows =
                     listOf(
                         listOf("vanduo (вода)", "vandens", "vandeniui", "vandenį", "vandeniu"),
@@ -113,7 +113,7 @@ class KalbukasTablePolicyTest {
 
         val u09p2 =
             decideTableLayout(
-                headers = listOf("Месяц (NOM)", "Когда? (ACC)", "Месяц (NOM)", "Когда? (ACC)"),
+                headers = listOf("Месяц (Им.)", "Когда? (Вин.)", "Месяц (Им.)", "Когда? (Вин.)"),
                 rows =
                     listOf(
                         listOf("sausis", "sausį (янв)", "liepa", "liepą (июль)"),

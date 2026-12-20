@@ -1,6 +1,6 @@
 {
   "id": "u11",
-  "version": 1,
+  "version": 2,
   "order": 7,
   "level": "A1",
   "title": "Apranga, pomėgiai ir kultūra",
@@ -78,9 +78,9 @@
             "type": "table",
             "case": "GEN",
             "header": [
-              "Цвет (NOM.M)",
-              "NOM.F",
-              "GEN.PL (-ų)"
+              "Цвет (м. р.)",
+              "ж. р.",
+              "Род. мн. (-ų)"
             ],
             "rows": [
               [
@@ -135,7 +135,7 @@
         "blocks": [
           {
             "type": "text",
-            "ru": "О свободном времени говорят через Įnagininkas (laisvalaikiu), а «во время отпуска» — per atostogas (per + ACC). Для прошлого воскресенья и этого месяца/лета используйте Galininkas."
+            "ru": "О свободном времени говорят через Įnagininkas (laisvalaikiu), а «во время отпуска» — per atostogas (per + Вин.). Для прошлого воскресенья и этого месяца/лета используйте Galininkas."
           },
           {
             "type": "table",
@@ -149,17 +149,17 @@
               [
                 "per atostogas",
                 "во время отпуска",
-                "per + ACC.PL"
+                "per + Вин. мн."
               ],
               [
                 "praėjusį sekmadienį",
                 "в прошлое воскресенье",
-                "ACC.SG"
+                "Вин. ед."
               ],
               [
                 "šį mėnesį / šią vasarą",
                 "в этом месяце / этим летом",
-                "ACC.SG"
+                "Вин. ед."
               ],
               [
                 "šįmet",
@@ -169,7 +169,7 @@
               [
                 "po egzamino",
                 "после экзамена",
-                "po + GEN.SG"
+                "po + Род. ед."
               ]
             ]
           },
@@ -1536,7 +1536,7 @@
             "v.koncertas",
             "v.puosnus"
           ],
-          "hint": "куда (į + ACC)"
+          "hint": "куда (į + Вин.)"
         },
         {
           "id": "u11.l02.e06",
@@ -1799,7 +1799,7 @@
             "v.per",
             "v.atostogos"
           ],
-          "hint": "во время → per + ACC"
+          "hint": "во время → per + Вин."
         },
         {
           "id": "u11.l03.e05",
@@ -1819,7 +1819,7 @@
             "v.sporto_sale",
             "v.po"
           ],
-          "hint": "куда → į + ACC"
+          "hint": "куда → į + Вин."
         },
         {
           "id": "u11.l03.e06",
