@@ -123,6 +123,7 @@ fun StoryRoute(
                 onPlayAll = viewModel::playAll,
                 onStop = viewModel::stopAll,
                 onPlayLine = viewModel::playLine,
+                onPlayLines = viewModel::playLines,
                 onSpeak = viewModel::speak,
                 onToggleAllTranslations = viewModel::toggleAllTranslations,
                 onToggleTranslation = viewModel::toggleTranslation,
@@ -141,6 +142,7 @@ class StoryActions(
     val onPlayAll: () -> Unit = {},
     val onStop: () -> Unit = {},
     val onPlayLine: (StoryLine) -> Unit = {},
+    val onPlayLines: (List<StoryLine>) -> Unit = {},
     val onSpeak: (String) -> Unit = {},
     val onToggleAllTranslations: () -> Unit = {},
     val onToggleTranslation: (String) -> Unit = {},
@@ -541,25 +543,27 @@ private fun NarratorBlockCard(
 ) {
     val scheme = MaterialTheme.colorScheme
     val tokens = KalbukasTheme.colors
+    val haptics = rememberKalbukasHaptics()
+    val blockKey = lines.first().value.id
     val anyPlaying = lines.any { it.index == playingIndex }
+    val showTranslation = state.showAllTranslations || blockKey in state.openTranslations
     val baseBg = tokens.grayCardBg
     val activeBg = lerp(baseBg, scheme.primaryContainer, 0.25f)
     val container by animateColorAsState(
-        targetValue = if (lines.size == 1 && anyPlaying) activeBg else baseBg,
+        targetValue = if (anyPlaying) activeBg else baseBg,
         animationSpec = tween(KalbukasMotion.MEDIUM_MS),
-        label = "narrator-bg-${lines.first().value.id}",
+        label = "narrator-bg-$blockKey",
     )
     val borderColor by animateColorAsState(
         targetValue = if (anyPlaying) scheme.primary else scheme.outlineVariant,
         animationSpec = tween(KalbukasMotion.MEDIUM_MS),
-        label = "narrator-border-${lines.first().value.id}",
+        label = "narrator-border-$blockKey",
     )
     val borderWidth by animateDpAsState(
         targetValue = if (anyPlaying) 2.dp else 1.dp,
         animationSpec = tween(KalbukasMotion.MEDIUM_MS),
-        label = "narrator-border-w-${lines.first().value.id}",
+        label = "narrator-border-w-$blockKey",
     )
-    val innerActiveBg = lerp(baseBg, scheme.primaryContainer, 0.28f)
 
     Surface(
         color = container,
@@ -572,7 +576,7 @@ private fun NarratorBlockCard(
             modifier =
                 Modifier
                     .fillMaxWidth()
-                    .padding(vertical = 10.dp),
+                    .padding(start = 16.dp, top = 12.dp, bottom = 10.dp, end = 6.dp),
         ) {
             Text(
                 text = lines.first().value.speaker,
@@ -580,38 +584,29 @@ private fun NarratorBlockCard(
                 fontStyle = FontStyle.Italic,
                 fontWeight = FontWeight.Medium,
                 color = scheme.onSurfaceVariant,
-                modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 2.dp, bottom = 4.dp),
+                modifier = Modifier.padding(bottom = 4.dp),
             )
-            lines.forEachIndexed { pos, indexedLine ->
-                if (pos > 0) {
-                    HorizontalDivider(
-                        color = scheme.outlineVariant.copy(alpha = 0.45f),
-                        modifier = Modifier.padding(horizontal = 16.dp, vertical = 2.dp),
-                    )
-                }
-                val linePlaying = indexedLine.index == playingIndex
-                val rowBg by animateColorAsState(
-                    targetValue = if (lines.size > 1 && linePlaying) innerActiveBg else Color.Transparent,
-                    animationSpec = tween(KalbukasMotion.MEDIUM_MS),
-                    label = "narrator-line-bg-${indexedLine.value.id}",
+            StoryActionRow(
+                playing = anyPlaying,
+                showTranslation = showTranslation,
+                onPlay = { actions.onPlayLines(lines.map { it.value }) },
+                onToggleTranslation = { actions.onToggleTranslation(blockKey) },
+            ) {
+                InteractiveLines(
+                    lines = lines,
+                    playingIndex = playingIndex,
+                    state = state,
+                    onSelectWord = { lIdx, tIdx ->
+                        haptics.tap()
+                        actions.onSelectWord(lIdx, tIdx)
+                    },
+                    modifier = Modifier.weight(1f),
                 )
-                Column(
-                    modifier =
-                        Modifier
-                            .fillMaxWidth()
-                            .background(rowBg)
-                            .padding(start = 16.dp, end = 6.dp, top = 2.dp, bottom = 2.dp),
-                ) {
-                    StoryLineContent(
-                        line = indexedLine.value,
-                        lineIndex = indexedLine.index,
-                        playing = linePlaying,
-                        showTranslation = state.showAllTranslations || indexedLine.value.id in state.openTranslations,
-                        state = state,
-                        actions = actions,
-                    )
-                }
             }
+            TranslationPanel(
+                visible = showTranslation,
+                text = lines.joinToString(" ") { it.value.ru },
+            )
         }
     }
 }
@@ -627,6 +622,7 @@ private fun LineCard(
     actions: StoryActions,
 ) {
     val scheme = MaterialTheme.colorScheme
+    val haptics = rememberKalbukasHaptics()
     val baseBg = scheme.surface
     val activeContainer = lerp(baseBg, scheme.primaryContainer, 0.25f)
     val container by animateColorAsState(
@@ -674,26 +670,38 @@ private fun LineCard(
                     )
                 }
             }
-            StoryLineContent(
-                line = line,
-                lineIndex = lineIndex,
+            StoryActionRow(
                 playing = playing,
                 showTranslation = showTranslation,
-                state = state,
-                actions = actions,
+                onPlay = { actions.onPlayLine(line) },
+                onToggleTranslation = { actions.onToggleTranslation(line.id) },
+            ) {
+                InteractiveLine(
+                    line = line,
+                    lineIndex = lineIndex,
+                    state = state,
+                    onSelectWord = { lIdx, tIdx ->
+                        haptics.tap()
+                        actions.onSelectWord(lIdx, tIdx)
+                    },
+                    modifier = Modifier.weight(1f),
+                )
+            }
+            TranslationPanel(
+                visible = showTranslation,
+                text = line.ru,
             )
         }
     }
 }
 
 @Composable
-private fun StoryLineContent(
-    line: StoryLine,
-    lineIndex: Int,
+private fun StoryActionRow(
     playing: Boolean,
     showTranslation: Boolean,
-    state: StoryUiState,
-    actions: StoryActions,
+    onPlay: () -> Unit,
+    onToggleTranslation: () -> Unit,
+    content: @Composable androidx.compose.foundation.layout.RowScope.() -> Unit,
 ) {
     val scheme = MaterialTheme.colorScheme
     val haptics = rememberKalbukasHaptics()
@@ -712,20 +720,11 @@ private fun StoryLineContent(
         }
 
     Row(verticalAlignment = Alignment.CenterVertically) {
-        InteractiveLine(
-            line = line,
-            lineIndex = lineIndex,
-            state = state,
-            onSelectWord = { lIdx, tIdx ->
-                haptics.tap()
-                actions.onSelectWord(lIdx, tIdx)
-            },
-            modifier = Modifier.weight(1f),
-        )
+        content()
         IconButton(
             onClick = {
                 haptics.tap()
-                actions.onPlayLine(line)
+                onPlay()
             },
         ) {
             Box(
@@ -752,7 +751,7 @@ private fun StoryLineContent(
         IconButton(
             onClick = {
                 haptics.tap()
-                actions.onToggleTranslation(line.id)
+                onToggleTranslation()
             },
         ) {
             Box(
@@ -778,8 +777,16 @@ private fun StoryLineContent(
             }
         }
     }
+}
+
+@Composable
+private fun TranslationPanel(
+    visible: Boolean,
+    text: String,
+) {
+    val scheme = MaterialTheme.colorScheme
     AnimatedVisibility(
-        visible = showTranslation,
+        visible = visible,
         enter = expandVertically(KalbukasMotion.gentleSpring()) + fadeIn(tween(KalbukasMotion.SHORT_MS)),
         exit = shrinkVertically(KalbukasMotion.gentleSpring()) + fadeOut(tween(KalbukasMotion.FAST_MS)),
     ) {
@@ -789,13 +796,77 @@ private fun StoryLineContent(
                 modifier = Modifier.padding(bottom = 6.dp),
             )
             Text(
-                line.ru,
+                text,
                 style = MaterialTheme.typography.bodyMedium,
                 fontStyle = FontStyle.Italic,
                 color = scheme.onSurfaceVariant,
             )
         }
     }
+}
+
+@Composable
+private fun InteractiveLines(
+    lines: List<IndexedValue<StoryLine>>,
+    playingIndex: Int,
+    state: StoryUiState,
+    onSelectWord: (Int, Int) -> Unit,
+    modifier: Modifier,
+) {
+    val primaryColor = MaterialTheme.colorScheme.primary
+    val highlightSpokenSentence = lines.size > 1
+    val text =
+        buildAnnotatedString {
+            lines.forEachIndexed { pos, (lineIndex, line) ->
+                if (pos > 0) append(' ')
+                val isSpoken = highlightSpokenSentence && lineIndex == playingIndex
+                val baseStyle =
+                    if (isSpoken) {
+                        SpanStyle(color = primaryColor, fontWeight = FontWeight.Medium)
+                    } else {
+                        SpanStyle()
+                    }
+                line.tokens.forEachIndexed { i, token ->
+                    if (token.spaceBefore) append(' ')
+                    val shown = if (state.showStress) state.stressMarks[token.text] ?: token.text else token.text
+                    if (!token.isWord) {
+                        pushStyle(baseStyle)
+                        append(shown)
+                        pop()
+                        return@forEachIndexed
+                    }
+                    val selected = state.selected == SelectedWord(lineIndex, i)
+                    val inDeck = token.cardId in state.deckIds
+                    val style =
+                        when {
+                            selected -> {
+                                SpanStyle(
+                                    color = primaryColor,
+                                    fontWeight = FontWeight.Bold,
+                                    background = primaryColor.copy(alpha = 0.18f),
+                                )
+                            }
+
+                            inDeck -> {
+                                baseStyle.copy(textDecoration = TextDecoration.Underline, color = primaryColor)
+                            }
+
+                            else -> {
+                                baseStyle
+                            }
+                        }
+                    withLink(
+                        LinkAnnotation.Clickable(
+                            "w_${lineIndex}_$i",
+                            TextLinkStyles(style),
+                        ) { onSelectWord(lineIndex, i) },
+                    ) {
+                        append(shown)
+                    }
+                }
+            }
+        }
+    Text(text, style = KalbukasTextStyles.storyLine, modifier = modifier.padding(vertical = 4.dp))
 }
 
 @Composable

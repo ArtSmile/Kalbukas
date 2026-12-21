@@ -374,8 +374,8 @@ def check_story(path, expected_id):
             if "vocabRef" in t and t["vocabRef"] not in vocab_ids:
                 err(tw, f"unknown vocabRef {t['vocabRef']!r}")
     qs = req(s, "questions", rel, list) or []
-    if not 2 <= len(qs) <= 3:
-        err(rel, f"{len(qs)} questions (expected 2-3)")
+    if not 5 <= len(qs) <= 8:
+        err(rel, f"{len(qs)} questions (expected 5-8)")
     for qi, q in enumerate(qs):
         qw = f"{rel}.questions[{qi}]"
         register_id(q.get("id"), qw)

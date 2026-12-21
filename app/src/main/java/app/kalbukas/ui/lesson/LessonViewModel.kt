@@ -281,7 +281,18 @@ class LessonViewModel
                     }
 
                     is ClozeExercise -> {
-                        Triple(AnswerChecker.check(answer, e.accepted, strictness, allowTypo = false), e.solved, e.hint)
+                        // Picking a wrong diacritic option (e.g. -a vs -ą, -ė vs -ę) is a wrong case, not a typo.
+                        val effectiveStrictness =
+                            if (e.options.isNullOrEmpty()) strictness else AnswerStrictness.STRICT
+                        val raw =
+                            AnswerChecker.check(
+                                answer,
+                                e.acceptedForCheck,
+                                effectiveStrictness,
+                                allowTypo = false,
+                            )
+                        val verdict = if (e.isEndingGap) raw.copy(expected = e.formatExpected(raw.expected)) else raw
+                        Triple(verdict, e.solved, e.hint)
                     }
 
                     else -> {

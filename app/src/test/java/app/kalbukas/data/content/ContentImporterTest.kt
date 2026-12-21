@@ -135,8 +135,14 @@ class ContentImporterTest {
             importer().sync()
             db.lessonProgressDao().upsert(LessonProgressEntity("u01.l01", "COMPLETED", 0.9f, 1, clock.millis()))
             val exercisesBefore = db.contentDao().getExercises("u01.l01")
+            val versionBefore =
+                db
+                    .contentDao()
+                    .getAllMeta()
+                    .first { it.fileId == "u01" }
+                    .version
 
-            val report = importer(bumpedVersion(fileId = "u01")).sync()
+            val report = importer(bumpedVersion(fileId = "u01", newVersion = versionBefore + 1)).sync()
 
             assertThat(report.importedFiles).containsExactly("u01")
             assertThat(
@@ -145,7 +151,7 @@ class ContentImporterTest {
                     .getAllMeta()
                     .first { it.fileId == "u01" }
                     .version,
-            ).isEqualTo(2)
+            ).isEqualTo(versionBefore + 1)
             assertThat(db.contentDao().getExercises("u01.l01")).isEqualTo(exercisesBefore)
             assertThat(db.lessonProgressDao().get("u01.l01")?.completions).isEqualTo(1)
             assertThat(db.contentDao().counts().units).isEqualTo(12)
@@ -175,8 +181,11 @@ class ContentImporterTest {
         assertThat(files.toSet()).hasSize(files.size)
     }
 
-    /** Serves the real assets, but with [fileId]'s version raised to 2 in the manifest and in the file itself. */
-    private fun bumpedVersion(fileId: String): AssetSource {
+    /** Serves the real assets, but with [fileId]'s version raised to [newVersion] in the manifest and file. */
+    private fun bumpedVersion(
+        fileId: String,
+        newVersion: Int,
+    ): AssetSource {
         val manifest = Json.decodeFromString<ManifestDto>(realAssets.readText("curriculum/manifest.json"))
         val file =
             (manifest.modules + manifest.stories + manifest.grammar + manifest.gamification)
@@ -184,12 +193,12 @@ class ContentImporterTest {
                 .file
         val bumpedManifest =
             manifest.copy(
-                modules = manifest.modules.map { if (it.id == fileId) it.copy(version = 2) else it },
+                modules = manifest.modules.map { if (it.id == fileId) it.copy(version = newVersion) else it },
             )
         return AssetSource { path ->
             when {
                 path.endsWith(ContentImporter.MANIFEST) -> Json.encodeToString(ManifestDto.serializer(), bumpedManifest)
-                path.endsWith(file) -> withField(realAssets.readText(path), "version", 2)
+                path.endsWith(file) -> withField(realAssets.readText(path), "version", newVersion)
                 else -> realAssets.readText(path)
             }
         }

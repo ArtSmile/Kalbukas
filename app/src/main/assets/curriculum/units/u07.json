@@ -1,6 +1,6 @@
 {
   "id": "u07",
-  "version": 3,
+  "version": 4,
   "order": 11,
   "level": "A2",
   "title": "Sveikata ir paslaugos",
@@ -1089,10 +1089,10 @@
         {
           "id": "u07.l01.e03",
           "type": "cloze",
-          "lt": "Man skauda ___ ir gerklę.",
+          "lt": "Man skauda galv___ ir gerklę.",
           "ru": "У меня болит голова и горло.",
           "accepted": [
-            "galvą"
+            "ą"
           ],
           "vocabRefs": [
             "v.skaudeti",
@@ -1101,11 +1101,12 @@
           ],
           "grammarTag": "ACC.SG",
           "options": [
-            "galva",
-            "galvos",
-            "galvą"
+            "a",
+            "ą",
+            "os",
+            "ai"
           ],
-          "hint": "skaudėti + Вин. ед."
+          "hint": "galva · skaudėti + ką?"
         },
         {
           "id": "u07.l01.e04",
@@ -1341,22 +1342,17 @@
         {
           "id": "u07.l02.e03",
           "type": "cloze",
-          "lt": "Šiems vaistams reikia ___.",
+          "lt": "Šiems vaistams reikia recept___.",
           "ru": "Для этих лекарств нужен рецепт.",
           "accepted": [
-            "recepto"
+            "o"
           ],
           "vocabRefs": [
             "v.vaistai",
             "v.receptas"
           ],
           "grammarTag": "GEN.SG",
-          "options": [
-            "receptas",
-            "receptą",
-            "recepto"
-          ],
-          "hint": "reikėti + Род. ед."
+          "hint": "receptas · reikėti + ko?"
         },
         {
           "id": "u07.l02.e04",
@@ -1680,22 +1676,17 @@
         {
           "id": "u07.l03.e08",
           "type": "cloze",
-          "lt": "Rūta vilki gražią mėlyną ___.",
+          "lt": "Rūta vilki gražią mėlyną suknel___.",
           "ru": "Рута носит красивое синее платье.",
           "accepted": [
-            "suknelę"
+            "ę"
           ],
           "vocabRefs": [
             "v.suknele",
             "v.melynas"
           ],
           "grammarTag": "ACC.SG",
-          "options": [
-            "suknelė",
-            "suknelės",
-            "suknelę"
-          ],
-          "hint": "vilkėti + Вин. ед."
+          "hint": "suknelė · vilkėti + ką?"
         },
         {
           "id": "u07.l03.e09",
@@ -1826,21 +1817,22 @@
         {
           "id": "u07.l04.e03",
           "type": "cloze",
-          "lt": "Laba diena, ___! Ko jums reikia?",
+          "lt": "Laba diena, pon___! Ko jums reikia?",
           "ru": "Добрый день, господин! Что вам нужно?",
           "accepted": [
-            "pone"
+            "e"
           ],
           "vocabRefs": [
             "v.ponas"
           ],
           "grammarTag": "VOC.SG",
           "options": [
-            "ponas",
-            "pone",
-            "ponu"
+            "as",
+            "e",
+            "ai",
+            "u"
           ],
-          "hint": "обращение → Šauksmininkas"
+          "hint": "ponas · обращение (Šauksmininkas)"
         },
         {
           "id": "u07.l04.e04",

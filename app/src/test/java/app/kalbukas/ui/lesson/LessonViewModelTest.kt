@@ -16,6 +16,7 @@ import app.kalbukas.data.repository.MistakeRepositoryImpl
 import app.kalbukas.data.repository.ProgressRepositoryImpl
 import app.kalbukas.data.repository.ReviewRepositoryImpl
 import app.kalbukas.domain.engine.gamification.DomainEventBus
+import app.kalbukas.domain.engine.lesson.Grade
 import app.kalbukas.domain.engine.lesson.HeartsState
 import app.kalbukas.domain.engine.lesson.SessionMode
 import app.kalbukas.domain.model.ClozeExercise
@@ -224,7 +225,7 @@ class LessonViewModelTest {
                 assertThat(e.grammarTag).isEqualTo("LOC")
                 if (first) {
                     wrongId = e.id
-                    vm.submitText(e.options!!.first { it != e.accepted.first() })
+                    vm.submitText(e.options?.first { it != e.accepted.first() } ?: "netinka")
                     first = false
                 } else {
                     vm.submitText(e.accepted.first())
@@ -262,6 +263,53 @@ class LessonViewModelTest {
                 vm.state.value.finished!!
                     .summary.xp.total,
             ).isEqualTo(10)
+        }
+
+    @Test
+    fun `ending-gap exercise accepts bare, hyphenated, and full word and formats wrong feedback`() =
+        runBlocking<Unit> {
+            val vm = viewModel("u02.l01")
+            awaitState(vm) { !it.loading }
+            var foundEnding: ClozeExercise? = null
+            while (vm.state.value.finished == null) {
+                val cur = vm.state.value.current!!
+                val ex = cur.exercise
+                if (ex is ClozeExercise && ex.isEndingGap && foundEnding == null) {
+                    foundEnding = ex
+                    val wrong = ex.options?.first { it != ex.accepted.first() } ?: "zzz"
+                    vm.submitText(wrong)
+                    val fb = vm.state.value.feedback!!
+                    assertThat(fb.grade).isEqualTo(Grade.WRONG)
+                    assertThat(fb.expected).isEqualTo("-${ex.accepted.first()} (${ex.stem}${ex.accepted.first()})")
+                    vm.continueNext()
+                } else if (ex is ClozeExercise && ex.id == foundEnding?.id) {
+                    vm.submitText("-${ex.accepted.first()}")
+                    assertThat(
+                        vm.state.value.feedback!!
+                            .grade,
+                    ).isEqualTo(Grade.CORRECT)
+                    vm.continueNext()
+                } else {
+                    answerRight(vm, cur)
+                    vm.continueNext()
+                }
+            }
+            assertThat(foundEnding).isNotNull()
+
+            // Also verify typing full word passes on the ending-gap exercise
+            val vm2 = viewModel("u02.l01")
+            awaitState(vm2) { !it.loading }
+            while (vm2.state.value.current!!
+                    .exercise.id != foundEnding!!.id
+            ) {
+                answerRight(vm2, vm2.state.value.current!!)
+                vm2.continueNext()
+            }
+            vm2.submitText(foundEnding.stem + foundEnding.accepted.first())
+            assertThat(
+                vm2.state.value.feedback!!
+                    .grade,
+            ).isEqualTo(Grade.CORRECT)
         }
 
     @Test

@@ -51,6 +51,30 @@ data class ClozeExercise(
     /** The full sentence with the first accepted answer in the gap (what the audio says). */
     val solved: String get() = lt.replaceFirst(GAP, accepted.first())
 
+    /** True when `___` attaches directly to a word stem (e.g. `arbat___`), so the learner completes a case ending. */
+    val isEndingGap: Boolean
+        get() = before.isNotEmpty() && before.last().isLetter()
+
+    /** The word stem immediately before `___` when [isEndingGap] is true (e.g. `"arbat"`). */
+    val stem: String
+        get() = if (isEndingGap) before.takeLastWhile { it.isLetter() } else ""
+
+    /** Accepted answers for grading: for ending gaps accept both the bare ending (`"ą"`) and full word (`"arbatą"`). */
+    val acceptedForCheck: List<String>
+        get() = if (isEndingGap) (accepted + accepted.map { stem + it }).distinct() else accepted
+
+    /** Formats an expected answer for feedback: `"-ą (arbatą)"` for ending gaps, or [rawExpected] otherwise. */
+    fun formatExpected(rawExpected: String): String {
+        if (!isEndingGap) return rawExpected
+        val ending =
+            if (rawExpected.startsWith(stem, ignoreCase = true) && rawExpected.length > stem.length) {
+                rawExpected.substring(stem.length)
+            } else {
+                rawExpected.trimStart('-')
+            }
+        return "-$ending ($stem$ending)"
+    }
+
     companion object {
         const val GAP = "___"
     }

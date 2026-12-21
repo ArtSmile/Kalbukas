@@ -1,6 +1,6 @@
 {
   "id": "u09",
-  "version": 2,
+  "version": 3,
   "order": 5,
   "level": "A1",
   "title": "Apie save ir kalbas",
@@ -1297,42 +1297,38 @@
         {
           "id": "u09.l01.e05",
           "type": "cloze",
-          "lt": "Aš esu iš ___.",
+          "lt": "Aš esu iš Baltarusij___.",
           "ru": "Я из Беларуси.",
           "accepted": [
-            "Baltarusijos"
+            "os"
           ],
           "options": [
-            "Baltarusija",
-            "Baltarusijos",
-            "Baltarusijoje"
+            "a",
+            "os",
+            "oje",
+            "ą"
           ],
           "grammarTag": "GEN.SG",
           "vocabRefs": [
             "v.baltarusija",
             "v.is"
           ],
-          "hint": "после iš → Kilmininkas"
+          "hint": "Baltarusija · iš + Kilmininkas"
         },
         {
           "id": "u09.l01.e06",
           "type": "cloze",
-          "lt": "Ji atvyko iš ___ ir dabar gyvena Lietuvoje.",
+          "lt": "Ji atvyko iš Ukrain___ ir dabar gyvena Lietuvoje.",
           "ru": "Она приехала из Украины и теперь живёт в Литве.",
           "accepted": [
-            "Ukrainos"
-          ],
-          "options": [
-            "Ukraina",
-            "Ukrainos",
-            "Ukrainoje"
+            "os"
           ],
           "grammarTag": "GEN.SG",
           "vocabRefs": [
             "v.ukraina",
             "v.lietuva"
           ],
-          "hint": "из какой страны → Kilmininkas"
+          "hint": "Ukraina · iš + Kilmininkas"
         },
         {
           "id": "u09.l01.e07",
@@ -1624,42 +1620,44 @@
         {
           "id": "u09.l02.e05",
           "type": "cloze",
-          "lt": "Mano ___ yra dvylika metų.",
+          "lt": "Mano dukr___ yra dvylika metų.",
           "ru": "Моей дочери двенадцать лет.",
           "accepted": [
-            "dukrai"
+            "ai"
           ],
           "options": [
-            "dukra",
-            "dukros",
-            "dukrai"
+            "a",
+            "os",
+            "ai",
+            "ą"
           ],
           "grammarTag": "DAT.SG",
           "vocabRefs": [
             "v.dukra",
             "v.dvylika"
           ],
-          "hint": "кому сколько лет → Naudininkas"
+          "hint": "dukra · кому сколько лет (Naudininkas)"
         },
         {
           "id": "u09.l02.e06",
           "type": "cloze",
-          "lt": "Aš gimiau ___.",
+          "lt": "Aš gimiau kov___.",
           "ru": "Я родился в марте.",
           "accepted": [
-            "kovą"
+            "ą"
           ],
           "options": [
-            "kovas",
-            "kovo",
-            "kovą"
+            "as",
+            "o",
+            "ą",
+            "e"
           ],
           "grammarTag": "ACC.SG",
           "vocabRefs": [
             "v.kovas",
             "v.gimti"
           ],
-          "hint": "в каком месяце → Galininkas"
+          "hint": "kovas · в каком месяце (Galininkas)"
         },
         {
           "id": "u09.l02.e07",
@@ -2260,21 +2258,16 @@
         {
           "id": "u09.l04.e08",
           "type": "cloze",
-          "lt": "Aš lankiau lietuvių kalbos ___.",
+          "lt": "Aš lankiau lietuvių kalbos kurs___.",
           "ru": "Я посещал курсы литовского языка.",
           "accepted": [
-            "kursus"
-          ],
-          "options": [
-            "kursai",
-            "kursų",
-            "kursus"
+            "us"
           ],
           "grammarTag": "ACC.PL",
           "vocabRefs": [
             "v.kursai"
           ],
-          "hint": "после lankyti → Galininkas"
+          "hint": "kursai · lankyti + ką? (мн. ч.)"
         },
         {
           "id": "u09.l04.e09",

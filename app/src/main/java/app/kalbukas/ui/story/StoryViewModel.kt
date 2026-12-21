@@ -117,6 +117,30 @@ class StoryViewModel
 
         fun playLine(line: StoryLine) = speakWithVoice(line.lt, StoryVoices.voiceForSpeaker(line.speaker))
 
+        /** Plays a merged narrator block sequentially with a brief pause between sentences. */
+        fun playLines(lines: List<StoryLine>) {
+            when (lines.size) {
+                0 -> {
+                    return
+                }
+
+                1 -> {
+                    playLine(lines.first())
+                }
+
+                else -> {
+                    stopAll()
+                    playJob =
+                        viewModelScope.launch {
+                            for ((idx, line) in lines.withIndex()) {
+                                if (!speakAndWait(line.lt, StoryVoices.voiceForSpeaker(line.speaker))) break
+                                if (idx < lines.lastIndex) delay(PAUSE_BETWEEN_BLOCK_SENTENCES_MS)
+                            }
+                        }
+                }
+            }
+        }
+
         private fun speakWithVoice(
             text: String,
             voice: String,
@@ -227,5 +251,6 @@ class StoryViewModel
             private const val START_TIMEOUT_MS = 2_000L
             private const val LINE_TIMEOUT_MS = 20_000L
             private const val PAUSE_BETWEEN_LINES_MS = 350L
+            private const val PAUSE_BETWEEN_BLOCK_SENTENCES_MS = 220L
         }
     }

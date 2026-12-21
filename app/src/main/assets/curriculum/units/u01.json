@@ -1,6 +1,6 @@
 {
   "id": "u01",
-  "version": 1,
+  "version": 2,
   "order": 1,
   "level": "A1",
   "title": "Sveiki!",
@@ -1846,16 +1846,17 @@
         {
           "id": "u01.l04.e03",
           "type": "cloze",
-          "lt": "Aš lietuvė. Aš iš ___.",
+          "lt": "Aš lietuvė. Aš iš Lietuv___.",
           "ru": "Я литовка. Я из Литвы.",
           "accepted": [
-            "Lietuvos"
+            "os"
           ],
-          "hint": "iš + Kilmininkas",
+          "hint": "Lietuva · iš + Kilmininkas",
           "options": [
-            "Lietuva",
-            "Lietuvos",
-            "Lietuvoje"
+            "a",
+            "os",
+            "oje",
+            "ą"
           ],
           "grammarTag": "GEN.SG",
           "vocabRefs": [

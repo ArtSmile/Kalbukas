@@ -245,7 +245,7 @@ private fun CaseHeroCard(
             }
             val questionsLabel =
                 if (info.questions.isNotEmpty()) {
-                    stringResource(R.string.case_questions, info.questions.joinToString(", "))
+                    stringResource(R.string.case_questions, info.questions.joinToString(" "))
                 } else {
                     stringResource(R.string.case_vocative_hint)
                 }

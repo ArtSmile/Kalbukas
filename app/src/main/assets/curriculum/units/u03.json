@@ -1,6 +1,6 @@
 {
   "id": "u03",
-  "version": 1,
+  "version": 2,
   "order": 3,
   "level": "A1",
   "title": "Mieste",
@@ -1113,16 +1113,17 @@
         {
           "id": "u03.l01.e04",
           "type": "cloze",
-          "lt": "Aš gyvenu ___.",
+          "lt": "Aš gyvenu Vilni___.",
           "ru": "Я живу в Вильнюсе.",
           "accepted": [
-            "Vilniuje"
+            "uje"
           ],
-          "hint": "kur? → Vietininkas",
+          "hint": "Vilnius · kur?",
           "options": [
-            "Vilnius",
-            "Vilniaus",
-            "Vilniuje"
+            "us",
+            "aus",
+            "uje",
+            "ų"
           ],
           "grammarTag": "LOC.SG",
           "vocabRefs": [
@@ -1132,16 +1133,17 @@
         {
           "id": "u03.l01.e05",
           "type": "cloze",
-          "lt": "Bankas yra ___.",
+          "lt": "Bankas yra centr___.",
           "ru": "Банк в центре.",
           "accepted": [
-            "centre"
+            "e"
           ],
-          "hint": "-as → -e",
+          "hint": "centras · kur?",
           "options": [
-            "centras",
-            "centre",
-            "centrą"
+            "as",
+            "o",
+            "ą",
+            "e"
           ],
           "grammarTag": "LOC.SG",
           "vocabRefs": [
@@ -1152,12 +1154,12 @@
         {
           "id": "u03.l01.e06",
           "type": "cloze",
-          "lt": "Muziejus yra ___.",
+          "lt": "Muziejus yra senamiest___.",
           "ru": "Музей в Старом городе.",
           "accepted": [
-            "senamiestyje"
+            "yje"
           ],
-          "hint": "senamiestis → -yje",
+          "hint": "senamiestis · kur?",
           "grammarTag": "LOC.SG",
           "vocabRefs": [
             "v.muziejus",
@@ -1356,16 +1358,17 @@
         {
           "id": "u03.l02.e02",
           "type": "cloze",
-          "lt": "Aš važiuoju ___.",
+          "lt": "Aš važiuoju autobus___.",
           "ru": "Я еду на автобусе.",
           "accepted": [
-            "autobusu"
+            "u"
           ],
-          "hint": "važiuoti + kuo? → Įnagininkas",
+          "hint": "autobusas · važiuoti + kuo?",
           "options": [
-            "autobusas",
-            "autobusu",
-            "autobuse"
+            "as",
+            "u",
+            "e",
+            "ą"
           ],
           "grammarTag": "INS.SG",
           "vocabRefs": [
@@ -1707,16 +1710,17 @@
         {
           "id": "u03.l03.e05",
           "type": "cloze",
-          "lt": "Vaistinė yra šalia ___.",
+          "lt": "Vaistinė yra šalia bank___.",
           "ru": "Аптека рядом с банком.",
           "accepted": [
-            "banko"
+            "o"
           ],
-          "hint": "šalia + Kilmininkas",
+          "hint": "bankas · šalia + ko?",
           "options": [
-            "bankas",
-            "banko",
-            "banke"
+            "as",
+            "o",
+            "e",
+            "ą"
           ],
           "grammarTag": "GEN.SG",
           "vocabRefs": [
@@ -1982,16 +1986,17 @@
         {
           "id": "u03.l04.e04",
           "type": "cloze",
-          "lt": "Aš važiuoju į ___.",
+          "lt": "Aš važiuoju į Kaun___.",
           "ru": "Я еду в Каунас.",
           "accepted": [
-            "Kauną"
+            "ą"
           ],
-          "hint": "kur? (куда) → į + Galininkas",
+          "hint": "Kaunas · į + ką? (куда?)",
           "options": [
-            "Kaunas",
-            "Kauną",
-            "Kaune"
+            "as",
+            "ą",
+            "e",
+            "o"
           ],
           "grammarTag": "ACC.SG",
           "vocabRefs": [
@@ -2002,17 +2007,12 @@
         {
           "id": "u03.l04.e05",
           "type": "cloze",
-          "lt": "Mano viešbutis yra ___.",
+          "lt": "Mano viešbutis yra Kaun___.",
           "ru": "Моя гостиница в Каунасе.",
           "accepted": [
-            "Kaune"
+            "e"
           ],
-          "hint": "kur? (где) → Vietininkas",
-          "options": [
-            "Kaunas",
-            "Kauną",
-            "Kaune"
-          ],
+          "hint": "Kaunas · kur? (где?)",
           "grammarTag": "LOC.SG",
           "vocabRefs": [
             "v.viesbutis",

@@ -156,7 +156,7 @@ class DeckAndStoryRepositoryTest {
         runTest {
             listOf("s01", "s02", "s03", "s04", "s05", "s06", "s07", "s08").forEach { id ->
                 val story = stories.getStory(id)!!
-                assertThat(story.questions).isNotEmpty()
+                assertThat(story.questions.size).isAtLeast(5)
                 story.lines.forEach { line ->
                     val joined = line.tokens.joinToString("") { (if (it.spaceBefore) " " else "") + it.text }
                     assertWithMessage(line.id).that(joined).isEqualTo(line.lt)
@@ -201,7 +201,9 @@ class DeckAndStoryRepositoryTest {
             assertThat(drills.size).isAtLeast(30)
             drills.forEach { drill ->
                 val exercise = drill.toExercise()
-                assertWithMessage(drill.id).that(exercise.options).contains(drill.accepted.first())
+                if (exercise.options != null) {
+                    assertWithMessage(drill.id).that(exercise.options).contains(drill.accepted.first())
+                }
                 assertWithMessage(drill.id)
                     .that(
                         AnswerChecker
@@ -213,6 +215,15 @@ class DeckAndStoryRepositoryTest {
                             ).accepted,
                     ).isTrue()
                 assertWithMessage(drill.id).that(exercise.lt).contains("___")
+            }
+            GrammaticalCase.entries.forEach { case ->
+                val caseExercises = drills.filter { it.case == case }.map { it.toExercise() }
+                assertWithMessage("${case.code} ending-choice")
+                    .that(caseExercises.count { it.isEndingGap && it.options != null })
+                    .isAtLeast(1)
+                assertWithMessage("${case.code} ending-typing")
+                    .that(caseExercises.count { it.isEndingGap && it.options == null })
+                    .isAtLeast(1)
             }
             assertThat(
                 caseLab.drills(GrammaticalCase.LOCATIVE).map { it.case }.toSet(),

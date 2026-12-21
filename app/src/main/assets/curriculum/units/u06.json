@@ -1,6 +1,6 @@
 {
   "id": "u06",
-  "version": 3,
+  "version": 4,
   "order": 10,
   "level": "A2",
   "title": "Vakar ir rytoj",
@@ -1318,10 +1318,10 @@
         {
           "id": "u06.l02.e03",
           "type": "cloze",
-          "lt": "___ būna daug sniego.",
+          "lt": "Žiem___ būna daug sniego.",
           "ru": "Зимой бывает много снега.",
           "accepted": [
-            "Žiemą"
+            "ą"
           ],
           "vocabRefs": [
             "v.ziema",
@@ -1329,11 +1329,12 @@
           ],
           "grammarTag": "ACC.SG",
           "options": [
-            "Žiema",
-            "Žiemą",
-            "Žiemos"
+            "a",
+            "ą",
+            "os",
+            "oje"
           ],
-          "hint": "когда? → Вин. ед."
+          "hint": "žiema · время года (kada?)"
         },
         {
           "id": "u06.l02.e04",
@@ -1793,41 +1794,31 @@
         {
           "id": "u06.l04.e03",
           "type": "cloze",
-          "lt": "Mėgstame vaikščioti ___.",
+          "lt": "Mėgstame vaikščioti mišk___.",
           "ru": "Любим гулять в лесу.",
           "accepted": [
-            "miške"
+            "e"
           ],
           "vocabRefs": [
             "v.miskas",
             "v.vaikscioti"
           ],
           "grammarTag": "LOC.SG",
-          "options": [
-            "miškas",
-            "miško",
-            "miške"
-          ],
-          "hint": "где? → Мест. ед. (-as → -e)"
+          "hint": "miškas · kur?"
         },
         {
           "id": "u06.l04.e04",
           "type": "cloze",
-          "lt": "___ daug saulės ir šilta.",
+          "lt": "Paplūdim___ daug saulės ir šilta.",
           "ru": "На пляже много солнца и тепло.",
           "accepted": [
-            "Paplūdimyje"
+            "yje"
           ],
           "vocabRefs": [
             "v.papludimys"
           ],
           "grammarTag": "LOC.SG",
-          "options": [
-            "Paplūdimys",
-            "Paplūdimį",
-            "Paplūdimyje"
-          ],
-          "hint": "где? → Мест. ед. (-ys → -yje)"
+          "hint": "paplūdimys · kur?"
         },
         {
           "id": "u06.l04.e05",

@@ -1,6 +1,6 @@
 {
   "id": "u02",
-  "version": 2,
+  "version": 3,
   "order": 2,
   "level": "A1",
   "title": "Kavinėje",
@@ -1179,16 +1179,17 @@
         {
           "id": "u02.l01.e04",
           "type": "cloze",
-          "lt": "Aš geriu ___.",
+          "lt": "Aš geriu arbat___.",
           "ru": "Я пью чай.",
           "accepted": [
-            "arbatą"
+            "ą"
           ],
-          "hint": "gerti + ką? → Galininkas",
+          "hint": "arbata · gerti + ką?",
           "options": [
-            "arbata",
-            "arbatą",
-            "arbatos"
+            "a",
+            "ą",
+            "os",
+            "ai"
           ],
           "grammarTag": "ACC.SG",
           "vocabRefs": [
@@ -1219,16 +1220,17 @@
         {
           "id": "u02.l01.e06",
           "type": "cloze",
-          "lt": "Kava su ___.",
+          "lt": "Kava su pien___.",
           "ru": "Кофе с молоком.",
           "accepted": [
-            "pienu"
+            "u"
           ],
-          "hint": "su + kuo? → Įnagininkas",
+          "hint": "pienas · su + kuo?",
           "options": [
-            "pienas",
-            "pieno",
-            "pienu"
+            "as",
+            "o",
+            "u",
+            "ą"
           ],
           "grammarTag": "INS.SG",
           "vocabRefs": [
@@ -1240,12 +1242,12 @@
         {
           "id": "u02.l01.e07",
           "type": "cloze",
-          "lt": "Arbata be ___.",
+          "lt": "Arbata be cukr___.",
           "ru": "Чай без сахара.",
           "accepted": [
-            "cukraus"
+            "aus"
           ],
-          "hint": "be + Kilmininkas: cukrus → cukraus",
+          "hint": "cukrus · be + ko?",
           "grammarTag": "GEN.SG",
           "vocabRefs": [
             "v.be",
@@ -1439,16 +1441,17 @@
         {
           "id": "u02.l02.e03",
           "type": "cloze",
-          "lt": "Aš valgau ___.",
+          "lt": "Aš valgau sriub___.",
           "ru": "Я ем суп.",
           "accepted": [
-            "sriubą"
+            "ą"
           ],
-          "hint": "valgyti + ką? → Galininkas",
+          "hint": "sriuba · valgyti + ką?",
           "options": [
-            "sriuba",
-            "sriubą",
-            "sriubos"
+            "a",
+            "ą",
+            "os",
+            "oje"
           ],
           "grammarTag": "ACC.SG",
           "vocabRefs": [
@@ -1479,16 +1482,17 @@
         {
           "id": "u02.l02.e05",
           "type": "cloze",
-          "lt": "Aš nevalgau ___.",
+          "lt": "Aš nevalgau mės___.",
           "ru": "Я не ем мяса.",
           "accepted": [
-            "mėsos"
+            "os"
           ],
-          "hint": "после отрицания — Kilmininkas",
+          "hint": "mėsa · после отрицания — Kilmininkas",
           "options": [
-            "mėsa",
-            "mėsą",
-            "mėsos"
+            "a",
+            "ą",
+            "os",
+            "ai"
           ],
           "grammarTag": "GEN.SG",
           "vocabRefs": [
@@ -1774,16 +1778,17 @@
         {
           "id": "u02.l03.e05",
           "type": "cloze",
-          "lt": "Dvidešimt ___.",
+          "lt": "Dvidešimt eur___.",
           "ru": "Двадцать евро.",
           "accepted": [
-            "eurų"
+            "ų"
           ],
-          "hint": "после 10, 20, 100 — родительный мн. ч.",
+          "hint": "euras · после 10, 20, 100 — родительный мн. ч.",
           "options": [
-            "euras",
-            "eurai",
-            "eurų"
+            "as",
+            "ai",
+            "us",
+            "ų"
           ],
           "grammarTag": "GEN.PL",
           "vocabRefs": [
@@ -1794,16 +1799,17 @@
         {
           "id": "u02.l03.e06",
           "type": "cloze",
-          "lt": "Arbata kainuoja tris ___.",
+          "lt": "Arbata kainuoja tris eur___.",
           "ru": "Чай стоит три евро.",
           "accepted": [
-            "eurus"
+            "us"
           ],
-          "hint": "kainuoti + ką? → Galininkas",
+          "hint": "euras · kainuoti + ką? (мн. ч.)",
           "options": [
-            "eurai",
-            "eurus",
-            "eurų"
+            "ai",
+            "us",
+            "ų",
+            "ais"
           ],
           "grammarTag": "ACC.PL",
           "vocabRefs": [
@@ -2048,17 +2054,12 @@
         {
           "id": "u02.l04.e03",
           "type": "cloze",
-          "lt": "Prašom kilogramą ___.",
+          "lt": "Prašom kilogramą sūr___.",
           "ru": "Килограмм сыра, пожалуйста.",
           "accepted": [
-            "sūrio"
+            "io"
           ],
-          "hint": "kilogramas + ko? → Kilmininkas",
-          "options": [
-            "sūris",
-            "sūrį",
-            "sūrio"
-          ],
+          "hint": "sūris · kilogramas + ko?",
           "grammarTag": "GEN.SG",
           "vocabRefs": [
             "v.kilogramas",

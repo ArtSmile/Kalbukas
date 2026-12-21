@@ -1,6 +1,6 @@
 {
   "id": "u05",
-  "version": 3,
+  "version": 4,
   "order": 9,
   "level": "A2",
   "title": "Darbas ir laisvalaikis",
@@ -1166,21 +1166,22 @@
         {
           "id": "u05.l01.e03",
           "type": "cloze",
-          "lt": "Brolis dirba ___.",
+          "lt": "Brolis dirba inžinier___.",
           "ru": "Брат работает инженером.",
           "accepted": [
-            "inžinieriumi"
+            "iumi"
           ],
           "grammarTag": "INS.SG",
           "vocabRefs": [
             "v.inzinierius"
           ],
           "options": [
-            "inžinierius",
-            "inžinieriumi",
-            "inžinieriaus"
+            "ius",
+            "iumi",
+            "iaus",
+            "iui"
           ],
-          "hint": "профессия с dirbti → Įnagininkas"
+          "hint": "inžinierius · dirbti + kuo?"
         },
         {
           "id": "u05.l01.e04",
@@ -1645,22 +1646,17 @@
         {
           "id": "u05.l03.e03",
           "type": "cloze",
-          "lt": "Aš domiuosi ___ ir kinu.",
+          "lt": "Aš domiuosi sport___ ir kinu.",
           "ru": "Я интересуюсь спортом и кино.",
           "accepted": [
-            "sportu"
+            "u"
           ],
           "grammarTag": "INS.SG",
           "vocabRefs": [
             "v.dometis",
             "v.sportas"
           ],
-          "options": [
-            "sportas",
-            "sporto",
-            "sportu"
-          ],
-          "hint": "domėtis + Įnagininkas"
+          "hint": "sportas · domėtis + kuo?"
         },
         {
           "id": "u05.l03.e04",
@@ -1734,10 +1730,10 @@
         {
           "id": "u05.l03.e08",
           "type": "cloze",
-          "lt": "___ aš domiuosi fotografija.",
+          "lt": "Laisvalaik___ aš domiuosi fotografija.",
           "ru": "В свободное время я интересуюсь фотографией.",
           "accepted": [
-            "Laisvalaikiu"
+            "iu"
           ],
           "grammarTag": "INS.SG",
           "vocabRefs": [
@@ -1745,11 +1741,12 @@
             "v.dometis"
           ],
           "options": [
-            "Laisvalaikis",
-            "Laisvalaikiu",
-            "Laisvalaikio"
+            "is",
+            "iu",
+            "io",
+            "į"
           ],
-          "hint": "когда? → Įnagininkas"
+          "hint": "laisvalaikis · в свободное время (kuo?)"
         },
         {
           "id": "u05.l03.e09",
@@ -1897,22 +1894,17 @@
         {
           "id": "u05.l04.e04",
           "type": "cloze",
-          "lt": "Skaitau naujas lietuviškas ___.",
+          "lt": "Skaitau naujas lietuviškas knyg___.",
           "ru": "Читаю новые литовские книги.",
           "accepted": [
-            "knygas"
+            "as"
           ],
           "grammarTag": "ACC.PL",
           "vocabRefs": [
             "v.knygos",
             "v.naujas"
           ],
-          "options": [
-            "knygos",
-            "knygų",
-            "knygas"
-          ],
-          "hint": "Вин. мн. жен. род (-a → -as)"
+          "hint": "knyga · Galininkas мн. ч."
         },
         {
           "id": "u05.l04.e05",
@@ -1940,21 +1932,16 @@
         {
           "id": "u05.l04.e06",
           "type": "cloze",
-          "lt": "Susitinku su ___.",
+          "lt": "Susitinku su draug___.",
           "ru": "Я встречаюсь с друзьями.",
           "accepted": [
-            "draugais"
+            "ais"
           ],
           "grammarTag": "INS.PL",
           "vocabRefs": [
             "v.draugai"
           ],
-          "options": [
-            "draugai",
-            "draugų",
-            "draugais"
-          ],
-          "hint": "su + Тв. мн. (-as → -ais)"
+          "hint": "draugas · su + Įnagininkas мн. ч."
         },
         {
           "id": "u05.l04.e07",

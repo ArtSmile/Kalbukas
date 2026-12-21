@@ -77,7 +77,10 @@ fun ClozeChoiceContent(
     val haptics = rememberKalbukasHaptics()
     var selected by rememberSaveable(current.key) { mutableStateOf<Int?>(null) }
     ExerciseScaffold(
-        instruction = stringResource(R.string.exercise_cloze),
+        instruction =
+            stringResource(
+                if (exercise.isEndingGap) R.string.exercise_cloze_ending_choice else R.string.exercise_cloze,
+            ),
         checkEnabled = selected != null && !env.locked,
         showCheck = !env.locked,
         onCheck = { selected?.let { env.actions.submitText(options[it]) } },
@@ -109,16 +112,26 @@ fun ClozeChoiceContent(
             modifier = Modifier.fillMaxWidth(),
         ) {
             current.order.forEach { index ->
+                val option = options[index]
+                val chipLabel = if (exercise.isEndingGap) "-$option" else option
+                val status =
+                    when {
+                        !env.locked -> ChoiceStatus.NEUTRAL
+                        option in exercise.accepted -> ChoiceStatus.CORRECT
+                        selected == index -> ChoiceStatus.WRONG
+                        else -> ChoiceStatus.NEUTRAL
+                    }
                 ChoiceCard(
-                    text = options[index],
+                    text = chipLabel,
                     selected = selected == index,
                     enabled = !env.locked,
+                    status = status,
                     onClick = {
                         haptics.tap()
                         selected = index
                     },
                     centered = true,
-                    modifier = Modifier.widthIn(min = 104.dp),
+                    modifier = Modifier.widthIn(min = if (exercise.isEndingGap) 80.dp else 104.dp),
                 )
             }
         }
@@ -144,10 +157,17 @@ fun ClozeSentence(
             fontWeight = FontWeight.Bold,
             textDecoration = TextDecoration.Underline,
         )
+    val cleanFill = filled?.trim()?.trimStart('-')?.ifEmpty { null }
     val text =
         buildAnnotatedString {
             append(exercise.before)
-            withStyle(gapStyle) { append(if (filled != null) " $filled " else GAP_PLACEHOLDER) }
+            withStyle(gapStyle) {
+                if (exercise.isEndingGap) {
+                    append(cleanFill ?: ENDING_GAP_PLACEHOLDER)
+                } else {
+                    append(if (cleanFill != null) " $cleanFill " else GAP_PLACEHOLDER)
+                }
+            }
             append(exercise.after)
         }
     Row(
@@ -397,6 +417,7 @@ private fun ChoiceIndicator(
 }
 
 private const val GAP_PLACEHOLDER = " \u2007\u2007\u2007\u2007\u2007 "
+private const val ENDING_GAP_PLACEHOLDER = "\u2007\u2007\u2007"
 
 private fun Situation.label(): Int =
     when (this) {

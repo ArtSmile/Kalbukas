@@ -1,5 +1,5 @@
 {
-  "version": 3,
+  "version": 4,
   "drills": [
     {
       "id": "cd.001",
@@ -22,15 +22,16 @@
       "id": "cd.002",
       "case": "NOM",
       "lemma": "brolis",
-      "lt": "Mano ___ gyvena Kaune.",
+      "lt": "Mano brol___ gyvena Kaune.",
       "ru": "Мой брат живёт в Каунасе.",
       "accepted": [
-        "brolis"
+        "is"
       ],
       "options": [
-        "brolis",
-        "brolio",
-        "broliui"
+        "is",
+        "io",
+        "iui",
+        "į"
       ],
       "level": "A1"
     },
@@ -54,15 +55,16 @@
       "id": "cd.004",
       "case": "NOM",
       "lemma": "autobusas",
-      "lt": "Kada atvažiuoja ___?",
+      "lt": "Kada atvažiuoja autobus___?",
       "ru": "Когда приходит автобус?",
       "accepted": [
-        "autobusas"
+        "as"
       ],
       "options": [
-        "autobusas",
-        "autobusą",
-        "autobusu"
+        "as",
+        "ą",
+        "u",
+        "o"
       ],
       "level": "A1"
     },
@@ -86,15 +88,16 @@
       "id": "cd.006",
       "case": "GEN",
       "lemma": "laikas",
-      "lt": "Neturiu ___.",
+      "lt": "Neturiu laik___.",
       "ru": "У меня нет времени.",
       "accepted": [
-        "laiko"
+        "o"
       ],
       "options": [
-        "laikas",
-        "laiką",
-        "laiko"
+        "as",
+        "ą",
+        "o",
+        "e"
       ],
       "level": "A1",
       "noteRu": "После отрицания прямое дополнение переходит в Kilmininkas."
@@ -103,15 +106,16 @@
       "id": "cd.007",
       "case": "GEN",
       "lemma": "pienas",
-      "lt": "Kavą be ___, prašom.",
+      "lt": "Kavą be pien___, prašom.",
       "ru": "Кофе без молока, пожалуйста.",
       "accepted": [
-        "pieno"
+        "o"
       ],
       "options": [
-        "pienas",
-        "pieną",
-        "pieno"
+        "as",
+        "ą",
+        "o",
+        "u"
       ],
       "level": "A1",
       "noteRu": "Предлог be требует Kilmininkas."
@@ -120,15 +124,16 @@
       "id": "cd.008",
       "case": "GEN",
       "lemma": "obuolys",
-      "lt": "Prašom kilogramą ___.",
+      "lt": "Prašom kilogramą obuol___.",
       "ru": "Килограмм яблок, пожалуйста.",
       "accepted": [
-        "obuolių"
+        "ių"
       ],
       "options": [
-        "obuoliai",
-        "obuolius",
-        "obuolių"
+        "iai",
+        "ius",
+        "ių",
+        "iams"
       ],
       "level": "A1",
       "noteRu": "После слов меры — Kilmininkas мн. ч."
@@ -137,15 +142,16 @@
       "id": "cd.009",
       "case": "GEN",
       "lemma": "euras",
-      "lt": "Tai kainuoja dešimt ___.",
+      "lt": "Tai kainuoja dešimt eur___.",
       "ru": "Это стоит десять евро.",
       "accepted": [
-        "eurų"
+        "ų"
       ],
       "options": [
-        "eurai",
-        "eurus",
-        "eurų"
+        "ai",
+        "us",
+        "ų",
+        "ais"
       ],
       "level": "A1",
       "noteRu": "После dešimt, vienuolika… dvidešimt — Kilmininkas мн. ч."
@@ -154,15 +160,16 @@
       "id": "cd.010",
       "case": "GEN",
       "lemma": "Rūta",
-      "lt": "Tai ___ namas.",
+      "lt": "Tai Rūt___ namas.",
       "ru": "Это дом Руты.",
       "accepted": [
-        "Rūtos"
+        "os"
       ],
       "options": [
-        "Rūta",
-        "Rūtą",
-        "Rūtos"
+        "a",
+        "ą",
+        "os",
+        "ai"
       ],
       "level": "A1",
       "noteRu": "Принадлежность (чей?) — Kilmininkas."
@@ -171,15 +178,16 @@
       "id": "cd.011",
       "case": "GEN",
       "lemma": "stotis",
-      "lt": "Viešbutis yra netoli ___.",
+      "lt": "Viešbutis yra netoli stot___.",
       "ru": "Гостиница недалеко от вокзала.",
       "accepted": [
-        "stoties"
+        "ies"
       ],
       "options": [
-        "stotis",
-        "stotį",
-        "stoties"
+        "is",
+        "į",
+        "ies",
+        "yje"
       ],
       "level": "A1",
       "noteRu": "netoli + Kilmininkas."
@@ -205,15 +213,16 @@
       "id": "cd.013",
       "case": "DAT",
       "lemma": "mama",
-      "lt": "Aš duodu ___ obuolį.",
+      "lt": "Aš duodu mam___ obuolį.",
       "ru": "Я даю маме яблоко.",
       "accepted": [
-        "mamai"
+        "ai"
       ],
       "options": [
-        "mama",
-        "mamai",
-        "mamą"
+        "a",
+        "os",
+        "ai",
+        "ą"
       ],
       "level": "A1",
       "noteRu": "Кому? — Naudininkas."
@@ -222,15 +231,16 @@
       "id": "cd.014",
       "case": "DAT",
       "lemma": "brolis",
-      "lt": "___ patinka futbolas.",
+      "lt": "Brol___ patinka futbolas.",
       "ru": "Брату нравится футбол.",
       "accepted": [
-        "Broliui"
+        "iui"
       ],
       "options": [
-        "Brolis",
-        "Broliui",
-        "Brolį"
+        "is",
+        "io",
+        "iui",
+        "į"
       ],
       "level": "A1",
       "noteRu": "patikti: тот, кому нравится, — в Naudininkas."
@@ -256,15 +266,16 @@
       "id": "cd.016",
       "case": "DAT",
       "lemma": "draugas",
-      "lt": "Parašyk ___ žinutę.",
+      "lt": "Parašyk draug___ žinutę.",
       "ru": "Напиши другу сообщение.",
       "accepted": [
-        "draugui"
+        "ui"
       ],
       "options": [
-        "draugas",
-        "draugui",
-        "draugą"
+        "as",
+        "o",
+        "ui",
+        "u"
       ],
       "level": "A1"
     },
@@ -272,15 +283,16 @@
       "id": "cd.017",
       "case": "DAT",
       "lemma": "Tomas",
-      "lt": "Kiek metų ___?",
+      "lt": "Kiek metų Tom___?",
       "ru": "Сколько лет Томасу?",
       "accepted": [
-        "Tomui"
+        "ui"
       ],
       "options": [
-        "Tomas",
-        "Tomui",
-        "Tomą"
+        "as",
+        "o",
+        "ui",
+        "ą"
       ],
       "level": "A1",
       "noteRu": "Возраст: кому сколько лет — Naudininkas."
@@ -289,15 +301,16 @@
       "id": "cd.018",
       "case": "ACC",
       "lemma": "kava",
-      "lt": "Aš geriu ___ su pienu.",
+      "lt": "Aš geriu kav___ su pienu.",
       "ru": "Я пью кофе с молоком.",
       "accepted": [
-        "kavą"
+        "ą"
       ],
       "options": [
-        "kava",
-        "kavą",
-        "kavos"
+        "a",
+        "ą",
+        "os",
+        "ai"
       ],
       "level": "A1",
       "noteRu": "Прямое дополнение — Galininkas."
@@ -306,15 +319,16 @@
       "id": "cd.019",
       "case": "ACC",
       "lemma": "kavinė",
-      "lt": "Einame į ___.",
+      "lt": "Einame į kavin___.",
       "ru": "Идём в кафе.",
       "accepted": [
-        "kavinę"
+        "ę"
       ],
       "options": [
-        "kavinė",
-        "kavinę",
-        "kavinėje"
+        "ė",
+        "ę",
+        "ės",
+        "ėje"
       ],
       "level": "A1",
       "noteRu": "į + Galininkas — направление (куда?)."
@@ -323,15 +337,16 @@
       "id": "cd.020",
       "case": "ACC",
       "lemma": "Senamiestis",
-      "lt": "Kaip nueiti į ___?",
+      "lt": "Kaip nueiti į Senamiest___?",
       "ru": "Как пройти в Старый город?",
       "accepted": [
-        "Senamiestį"
+        "į"
       ],
       "options": [
-        "Senamiestis",
-        "Senamiestį",
-        "Senamiestyje"
+        "is",
+        "į",
+        "io",
+        "yje"
       ],
       "level": "A1"
     },
@@ -339,15 +354,16 @@
       "id": "cd.021",
       "case": "ACC",
       "lemma": "šeštadienis",
-      "lt": "___ einu į turgų.",
+      "lt": "Šeštadien___ einu į turgų.",
       "ru": "В субботу я иду на рынок.",
       "accepted": [
-        "Šeštadienį"
+        "į"
       ],
       "options": [
-        "Šeštadienis",
-        "Šeštadienį",
-        "Šeštadienio"
+        "is",
+        "į",
+        "io",
+        "yje"
       ],
       "level": "A1",
       "noteRu": "Когда? — день недели в Galininkas без предлога."
@@ -356,15 +372,16 @@
       "id": "cd.022",
       "case": "ACC",
       "lemma": "bilietas",
-      "lt": "Prašom vieną ___ į Kauną.",
+      "lt": "Prašom vieną biliet___ į Kauną.",
       "ru": "Один билет до Каунаса, пожалуйста.",
       "accepted": [
-        "bilietą"
+        "ą"
       ],
       "options": [
-        "bilietas",
-        "bilietą",
-        "bilieto"
+        "as",
+        "ą",
+        "o",
+        "e"
       ],
       "level": "A1"
     },
@@ -372,15 +389,16 @@
       "id": "cd.023",
       "case": "ACC",
       "lemma": "pagalba",
-      "lt": "Ačiū už ___!",
+      "lt": "Ačiū už pagalb___!",
       "ru": "Спасибо за помощь!",
       "accepted": [
-        "pagalbą"
+        "ą"
       ],
       "options": [
-        "pagalba",
-        "pagalbą",
-        "pagalbos"
+        "a",
+        "ą",
+        "os",
+        "ai"
       ],
       "level": "A1",
       "noteRu": "už (за что) + Galininkas."
@@ -389,15 +407,16 @@
       "id": "cd.024",
       "case": "INS",
       "lemma": "pienas",
-      "lt": "Kava su ___, prašom.",
+      "lt": "Kava su pien___, prašom.",
       "ru": "Кофе с молоком, пожалуйста.",
       "accepted": [
-        "pienu"
+        "u"
       ],
       "options": [
-        "pienas",
-        "pieną",
-        "pienu"
+        "as",
+        "o",
+        "u",
+        "ą"
       ],
       "level": "A1",
       "noteRu": "su + Įnagininkas."
@@ -406,15 +425,16 @@
       "id": "cd.025",
       "case": "INS",
       "lemma": "autobusas",
-      "lt": "Į darbą važiuoju ___.",
+      "lt": "Į darbą važiuoju autobus___.",
       "ru": "На работу я езжу на автобусе.",
       "accepted": [
-        "autobusu"
+        "u"
       ],
       "options": [
-        "autobusas",
-        "autobusą",
-        "autobusu"
+        "as",
+        "u",
+        "e",
+        "ą"
       ],
       "level": "A1",
       "noteRu": "Транспорт — Įnagininkas без предлога."
@@ -423,15 +443,16 @@
       "id": "cd.026",
       "case": "INS",
       "lemma": "kortelė",
-      "lt": "Ar galiu mokėti ___?",
+      "lt": "Ar galiu mokėti kortel___?",
       "ru": "Можно заплатить картой?",
       "accepted": [
-        "kortele"
+        "e"
       ],
       "options": [
-        "kortelė",
-        "kortelę",
-        "kortele"
+        "ė",
+        "ę",
+        "e",
+        "ės"
       ],
       "level": "A1",
       "noteRu": "Средство (чем?) — Įnagininkas."
@@ -440,15 +461,16 @@
       "id": "cd.027",
       "case": "INS",
       "lemma": "draugas",
-      "lt": "Einu į kiną su ___.",
+      "lt": "Einu į kiną su draug___.",
       "ru": "Иду в кино с другом.",
       "accepted": [
-        "draugu"
+        "u"
       ],
       "options": [
-        "draugas",
-        "draugą",
-        "draugu"
+        "as",
+        "u",
+        "ui",
+        "o"
       ],
       "level": "A1"
     },
@@ -456,15 +478,16 @@
       "id": "cd.028",
       "case": "INS",
       "lemma": "traukinys",
-      "lt": "Į Kauną važiuosime ___.",
+      "lt": "Į Kauną važiuosime traukin___.",
       "ru": "В Каунас мы поедем на поезде.",
       "accepted": [
-        "traukiniu"
+        "iu"
       ],
       "options": [
-        "traukinys",
-        "traukinį",
-        "traukiniu"
+        "ys",
+        "į",
+        "iu",
+        "yje"
       ],
       "level": "A1"
     },
@@ -472,15 +495,16 @@
       "id": "cd.029",
       "case": "LOC",
       "lemma": "Vilnius",
-      "lt": "Aš gyvenu ___.",
+      "lt": "Aš gyvenu Vilni___.",
       "ru": "Я живу в Вильнюсе.",
       "accepted": [
-        "Vilniuje"
+        "uje"
       ],
       "options": [
-        "Vilnius",
-        "Vilniuje",
-        "Vilniaus"
+        "us",
+        "aus",
+        "uje",
+        "ų"
       ],
       "level": "A1",
       "noteRu": "Где? — Vietininkas без предлога."
@@ -489,15 +513,16 @@
       "id": "cd.030",
       "case": "LOC",
       "lemma": "kavinė",
-      "lt": "Mes sėdime ___.",
+      "lt": "Mes sėdime kavin___.",
       "ru": "Мы сидим в кафе.",
       "accepted": [
-        "kavinėje"
+        "ėje"
       ],
       "options": [
-        "kavinė",
-        "kavinę",
-        "kavinėje"
+        "ė",
+        "ę",
+        "ėje",
+        "ės"
       ],
       "level": "A1"
     },
@@ -505,15 +530,16 @@
       "id": "cd.031",
       "case": "LOC",
       "lemma": "stotis",
-      "lt": "Tomas laukia ___.",
+      "lt": "Tomas laukia stot___.",
       "ru": "Томас ждёт на вокзале.",
       "accepted": [
-        "stotyje"
+        "yje"
       ],
       "options": [
-        "stotis",
-        "stotį",
-        "stotyje"
+        "is",
+        "į",
+        "ies",
+        "yje"
       ],
       "level": "A1"
     },
@@ -521,15 +547,16 @@
       "id": "cd.032",
       "case": "LOC",
       "lemma": "miestas",
-      "lt": "Šiame ___ daug parkų.",
+      "lt": "Šiame miest___ daug parkų.",
       "ru": "В этом городе много парков.",
       "accepted": [
-        "mieste"
+        "e"
       ],
       "options": [
-        "miestas",
-        "mieste",
-        "miesto"
+        "as",
+        "o",
+        "e",
+        "ą"
       ],
       "level": "A1"
     },
@@ -537,15 +564,16 @@
       "id": "cd.033",
       "case": "LOC",
       "lemma": "turgus",
-      "lt": "Rūta dabar ___.",
+      "lt": "Rūta dabar turg___.",
       "ru": "Рута сейчас на рынке.",
       "accepted": [
-        "turguje"
+        "uje"
       ],
       "options": [
-        "turgus",
-        "turgų",
-        "turguje"
+        "us",
+        "aus",
+        "uje",
+        "ų"
       ],
       "level": "A1"
     },
@@ -553,15 +581,16 @@
       "id": "cd.034",
       "case": "LOC",
       "lemma": "gatvė",
-      "lt": "Mano namas yra šioje ___.",
+      "lt": "Mano namas yra šioje gatv___.",
       "ru": "Мой дом на этой улице.",
       "accepted": [
-        "gatvėje"
+        "ėje"
       ],
       "options": [
-        "gatvė",
-        "gatvę",
-        "gatvėje"
+        "ė",
+        "ę",
+        "ėje",
+        "ės"
       ],
       "level": "A1"
     },
@@ -569,34 +598,37 @@
       "id": "cd.035",
       "case": "VOC",
       "lemma": "Jonas",
-      "lt": "Labas, ___! Kaip sekasi?",
+      "lt": "Labas, Jon___! Kaip sekasi?",
       "ru": "Привет, Йонас! Как дела?",
       "accepted": [
-        "Jonai"
+        "ai"
       ],
       "options": [
-        "Jonas",
-        "Jonai",
-        "Jone"
+        "as",
+        "ai",
+        "e",
+        "o"
       ],
       "level": "A1",
-      "noteRu": "Мужские имена на -as в обращении → -ai."
+      "noteRu": "Мужское имя в обращении — Šauksmininkas."
     },
     {
       "id": "cd.036",
       "case": "VOC",
       "lemma": "brolis",
-      "lt": "___, ateik čia!",
+      "lt": "Brol___, ateik čia!",
       "ru": "Брат, иди сюда!",
       "accepted": [
-        "Broli"
+        "i"
       ],
       "options": [
-        "Brolis",
-        "Broli",
-        "Brolio"
+        "is",
+        "i",
+        "io",
+        "iu"
       ],
-      "level": "A1"
+      "level": "A1",
+      "noteRu": "Обращение — Šauksmininkas."
     },
     {
       "id": "cd.037",
@@ -619,119 +651,122 @@
       "id": "cd.038",
       "case": "VOC",
       "lemma": "sūnus",
-      "lt": "___, eime namo!",
+      "lt": "Sūn___, eime namo!",
       "ru": "Сынок, пойдём домой!",
       "accepted": [
-        "Sūnau"
+        "au"
       ],
       "options": [
-        "Sūnus",
-        "Sūnau",
-        "Sūnų"
+        "us",
+        "au",
+        "ui",
+        "u"
       ],
-      "level": "A2"
+      "level": "A2",
+      "noteRu": "Обращение — Šauksmininkas."
     },
     {
       "id": "cd.039",
       "case": "NOM",
       "lemma": "kambarys",
-      "lt": "Šis ___ labai šviesus.",
+      "lt": "Šis kambar___ labai šviesus.",
       "ru": "Эта комната очень светлая.",
       "accepted": [
-        "kambarys"
+        "ys"
       ],
       "options": [
-        "kambarys",
-        "kambario",
-        "kambarį"
+        "ys",
+        "io",
+        "į",
+        "yje"
       ],
       "level": "A1",
-      "noteRu": "Подлежащее (-ys) — Им. ед.."
+      "noteRu": "Подлежащее (ед. ч.) — Vardininkas."
     },
     {
       "id": "cd.040",
       "case": "NOM",
       "lemma": "draugas",
-      "lt": "Visi ___ jau atėjo.",
+      "lt": "Visi draug___ jau atėjo.",
       "ru": "Все друзья уже пришли.",
       "accepted": [
-        "draugai"
+        "ai"
       ],
       "options": [
-        "draugai",
-        "draugus",
-        "draugų"
+        "as",
+        "ai",
+        "ų",
+        "us"
       ],
       "level": "A2",
-      "noteRu": "Мн. ч. -as → -ai."
+      "noteRu": "Множественное число — Vardininkas."
     },
     {
       "id": "cd.041",
       "case": "NOM",
       "lemma": "knyga",
-      "lt": "Ant stalo guli įdomios ___.",
+      "lt": "Ant stalo guli įdomios knyg___.",
       "ru": "На столе лежат интересные книги.",
       "accepted": [
-        "knygos"
+        "os"
       ],
       "options": [
-        "knygos",
-        "knygas",
-        "knygų"
+        "a",
+        "os",
+        "ų",
+        "as"
       ],
       "level": "A2",
-      "noteRu": "Мн. ч. -a → -os."
+      "noteRu": "Множественное число — Vardininkas."
     },
     {
       "id": "cd.042",
       "case": "NOM",
       "lemma": "gatvė",
-      "lt": "Šios ___ labai ramios.",
+      "lt": "Šios gatv___ labai ramios.",
       "ru": "Эти улицы очень спокойные.",
       "accepted": [
-        "gatvės"
+        "ės"
       ],
       "options": [
-        "gatvės",
-        "gatves",
-        "gatvių"
+        "ė",
+        "ės",
+        "ių",
+        "es"
       ],
       "level": "A2",
-      "noteRu": "Мн. ч. -ė → -ės."
+      "noteRu": "Множественное число — Vardininkas."
     },
     {
       "id": "cd.043",
       "case": "NOM",
       "lemma": "brolis",
-      "lt": "Mano ___ gyvena Kaune.",
+      "lt": "Mano brol___ gyvena Kaune.",
       "ru": "Мои братья живут в Каунасе.",
       "accepted": [
-        "broliai"
+        "iai"
       ],
       "options": [
-        "broliai",
-        "brolius",
-        "brolių"
+        "is",
+        "iai",
+        "ių",
+        "ius"
       ],
       "level": "A2",
-      "noteRu": "Мн. ч. -is → -iai."
+      "noteRu": "Множественное число — Vardininkas."
     },
     {
       "id": "cd.044",
       "case": "NOM",
       "lemma": "stotis",
-      "lt": "Visos ___ yra šalia centro.",
+      "lt": "Visos stot___ yra šalia centro.",
       "ru": "Все вокзалы рядом с центром.",
       "accepted": [
-        "stotys"
+        "ys"
       ],
-      "options": [
-        "stotys",
-        "stotis",
-        "stočių"
-      ],
+      "options": [],
       "level": "A2",
-      "noteRu": "Мн. ч. ж. р. -is → -ys."
+      "noteRu": "Множественное число ж. р. — Vardininkas."
     },
     {
       "id": "cd.045",
@@ -788,35 +823,27 @@
       "id": "cd.048",
       "case": "NOM",
       "lemma": "turgus",
-      "lt": "Šie ___ dirba šeštadienį.",
+      "lt": "Šie turg___ dirba šeštadienį.",
       "ru": "Эти рынки работают в субботу.",
       "accepted": [
-        "turgūs"
+        "ūs"
       ],
-      "options": [
-        "turgūs",
-        "turgus",
-        "turgų"
-      ],
+      "options": [],
       "level": "B1",
-      "noteRu": "Мн. ч. -us → -ūs."
+      "noteRu": "Множественное число — Vardininkas."
     },
     {
       "id": "cd.049",
       "case": "NOM",
       "lemma": "klausimas",
-      "lt": "Tavo ___ labai svarbūs.",
+      "lt": "Tavo klausim___ labai svarbūs.",
       "ru": "Твои вопросы очень важны.",
       "accepted": [
-        "klausimai"
+        "ai"
       ],
-      "options": [
-        "klausimai",
-        "klausimus",
-        "klausimų"
-      ],
+      "options": [],
       "level": "A2",
-      "noteRu": "Мн. ч. -as → -ai."
+      "noteRu": "Множественное число — Vardininkas."
     },
     {
       "id": "cd.050",
@@ -839,16 +866,12 @@
       "id": "cd.051",
       "case": "NOM",
       "lemma": "vaikas",
-      "lt": "___ žaidžia parke.",
+      "lt": "Vaik___ žaidžia parke.",
       "ru": "Дети играют в парке.",
       "accepted": [
-        "Vaikai"
+        "ai"
       ],
-      "options": [
-        "Vaikai",
-        "Vaikus",
-        "Vaikų"
-      ],
+      "options": [],
       "level": "A1",
       "noteRu": "Подлежащее во мн. ч."
     },
@@ -856,18 +879,14 @@
       "id": "cd.052",
       "case": "NOM",
       "lemma": "nuotrauka",
-      "lt": "Gražios ___ yra albume.",
+      "lt": "Gražios nuotrauk___ yra albume.",
       "ru": "Красивые фотографии в альбоме.",
       "accepted": [
-        "nuotraukos"
+        "os"
       ],
-      "options": [
-        "nuotraukos",
-        "nuotraukas",
-        "nuotraukų"
-      ],
+      "options": [],
       "level": "A2",
-      "noteRu": "Согласование ж. р. Им. мн.."
+      "noteRu": "Согласование ж. р. во мн. ч."
     },
     {
       "id": "cd.053",
@@ -941,18 +960,14 @@
       "id": "cd.057",
       "case": "GEN",
       "lemma": "lietus",
-      "lt": "Pavėlavau dėl ___.",
+      "lt": "Pavėlavau dėl liet___.",
       "ru": "Я опоздал из-за дождя.",
       "accepted": [
-        "lietaus"
+        "aus"
       ],
-      "options": [
-        "lietus",
-        "lietaus",
-        "lietų"
-      ],
+      "options": [],
       "level": "A2",
-      "noteRu": "dėl + Род. ед. (-us → -aus)."
+      "noteRu": "dėl + Kilmininkas ед. ч."
     },
     {
       "id": "cd.058",
@@ -992,69 +1007,58 @@
       "id": "cd.060",
       "case": "GEN",
       "lemma": "draugas",
-      "lt": "Neturiu daug ___.",
+      "lt": "Neturiu daug draug___.",
       "ru": "У меня немного друзей.",
       "accepted": [
-        "draugų"
+        "ų"
       ],
-      "options": [
-        "draugai",
-        "draugų",
-        "draugus"
-      ],
+      "options": [],
       "level": "A2",
-      "noteRu": "daug + Род. мн. (-ų)."
+      "noteRu": "daug + Kilmininkas мн. ч."
     },
     {
       "id": "cd.061",
       "case": "GEN",
       "lemma": "knyga",
-      "lt": "Bibliotekoje daug ___.",
+      "lt": "Bibliotekoje daug knyg___.",
       "ru": "В библиотеке много книг.",
       "accepted": [
-        "knygų"
+        "ų"
       ],
-      "options": [
-        "knygos",
-        "knygų",
-        "knygas"
-      ],
+      "options": [],
       "level": "A2",
-      "noteRu": "daug + Род. мн. (-ų)."
+      "noteRu": "daug + Kilmininkas мн. ч."
     },
     {
       "id": "cd.062",
       "case": "GEN",
       "lemma": "stalas",
-      "lt": "Kava yra ant ___.",
+      "lt": "Kava yra ant stal___.",
       "ru": "Кофе на столе.",
       "accepted": [
-        "stalo"
+        "o"
       ],
       "options": [
-        "stalas",
-        "stalo",
-        "stalą"
+        "as",
+        "o",
+        "ą",
+        "e"
       ],
       "level": "A1",
-      "noteRu": "ant + Род. ед.."
+      "noteRu": "ant + Kilmininkas ед. ч."
     },
     {
       "id": "cd.063",
       "case": "GEN",
       "lemma": "brolis",
-      "lt": "Tai mano ___ automobilis.",
+      "lt": "Tai mano brol___ automobilis.",
       "ru": "Это машина моего брата.",
       "accepted": [
-        "brolio"
+        "io"
       ],
-      "options": [
-        "brolis",
-        "brolio",
-        "brolį"
-      ],
+      "options": [],
       "level": "A1",
-      "noteRu": "Принадлежность: Род. ед.."
+      "noteRu": "Принадлежность — Kilmininkas ед. ч."
     },
     {
       "id": "cd.064",
@@ -1077,18 +1081,14 @@
       "id": "cd.065",
       "case": "GEN",
       "lemma": "receptas",
-      "lt": "Vaistams reikia ___.",
+      "lt": "Vaistams reikia recept___.",
       "ru": "Для лекарств нужен рецепт.",
       "accepted": [
-        "recepto"
+        "o"
       ],
-      "options": [
-        "receptas",
-        "recepto",
-        "receptą"
-      ],
+      "options": [],
       "level": "A2",
-      "noteRu": "reikėti + Род. ед.."
+      "noteRu": "reikėti + Kilmininkas ед. ч."
     },
     {
       "id": "cd.066",
@@ -1111,18 +1111,14 @@
       "id": "cd.067",
       "case": "DAT",
       "lemma": "draugas",
-      "lt": "Aš padedu geram ___.",
+      "lt": "Aš padedu geram draug___.",
       "ru": "Я помогаю хорошему другу.",
       "accepted": [
-        "draugui"
+        "ui"
       ],
-      "options": [
-        "draugas",
-        "draugui",
-        "draugą"
-      ],
+      "options": [],
       "level": "A2",
-      "noteRu": "padėti + Дат. ед. (-as → -ui)."
+      "noteRu": "padėti + Naudininkas ед. ч."
     },
     {
       "id": "cd.068",
@@ -1162,52 +1158,50 @@
       "id": "cd.070",
       "case": "DAT",
       "lemma": "vaikas",
-      "lt": "Duodu obuolių ___.",
+      "lt": "Duodu obuolių vaik___.",
       "ru": "Я даю яблок детям.",
       "accepted": [
-        "vaikams"
+        "ams"
       ],
       "options": [
-        "vaikai",
-        "vaikams",
-        "vaikų"
+        "ai",
+        "ų",
+        "ams",
+        "ais"
       ],
       "level": "A2",
-      "noteRu": "Дат. мн. -as → -ams."
+      "noteRu": "Кому? — Naudininkas мн. ч."
     },
     {
       "id": "cd.071",
       "case": "DAT",
       "lemma": "mama",
-      "lt": "Skambinu ___ kiekvieną dieną.",
+      "lt": "Skambinu mam___ kiekvieną dieną.",
       "ru": "Звоню маме каждый день.",
       "accepted": [
-        "mamai"
+        "ai"
       ],
       "options": [
-        "mama",
-        "mamai",
-        "mamos"
+        "a",
+        "ai",
+        "os",
+        "ą"
       ],
       "level": "A1",
-      "noteRu": "skambinti + Дат. ед.."
+      "noteRu": "skambinti + Naudininkas ед. ч."
     },
     {
       "id": "cd.072",
       "case": "DAT",
       "lemma": "tėvas",
-      "lt": "___ patinka keliauti.",
+      "lt": "Tėv___ patinka keliauti.",
       "ru": "Отцу нравится путешествовать.",
       "accepted": [
-        "Tėvui"
+        "ui"
       ],
-      "options": [
-        "Tėvas",
-        "Tėvui",
-        "Tėvo"
-      ],
+      "options": [],
       "level": "A2",
-      "noteRu": "patikti + Дат. ед.."
+      "noteRu": "patikti + Naudininkas ед. ч."
     },
     {
       "id": "cd.073",
@@ -1230,52 +1224,45 @@
       "id": "cd.074",
       "case": "DAT",
       "lemma": "vadovė",
-      "lt": "Nusiunčiau projektą ___.",
+      "lt": "Nusiunčiau projektą vadov___.",
       "ru": "Я отправил проект руководительнице.",
       "accepted": [
-        "vadovei"
+        "ei"
       ],
-      "options": [
-        "vadovė",
-        "vadovei",
-        "vadovę"
-      ],
+      "options": [],
       "level": "A2",
-      "noteRu": "-ė → -ei."
+      "noteRu": "Кому? — Naudininkas ед. ч."
     },
     {
       "id": "cd.075",
       "case": "DAT",
       "lemma": "gydytojas",
-      "lt": "Ačiū ___ už pagalbą.",
+      "lt": "Ačiū gydytoj___ už pagalbą.",
       "ru": "Спасибо врачу за помощь.",
       "accepted": [
-        "gydytojui"
+        "ui"
       ],
       "options": [
-        "gydytojas",
-        "gydytojui",
-        "gydytoju"
+        "as",
+        "ui",
+        "o",
+        "u"
       ],
       "level": "A2",
-      "noteRu": "кому? → Дат. ед.."
+      "noteRu": "Кому? — Naudininkas ед. ч."
     },
     {
       "id": "cd.076",
       "case": "DAT",
       "lemma": "sūnus",
-      "lt": "Nupirkau striukę ___.",
+      "lt": "Nupirkau striukę sūn___.",
       "ru": "Я купил куртку сыну.",
       "accepted": [
-        "sūnui"
+        "ui"
       ],
-      "options": [
-        "sūnus",
-        "sūnui",
-        "sūnaus"
-      ],
+      "options": [],
       "level": "A2",
-      "noteRu": "-us → -ui."
+      "noteRu": "Кому? — Naudininkas ед. ч."
     },
     {
       "id": "cd.077",
@@ -1332,18 +1319,14 @@
       "id": "cd.080",
       "case": "DAT",
       "lemma": "studentė",
-      "lt": "Dėstytoja padeda ___.",
+      "lt": "Dėstytoja padeda student___.",
       "ru": "Преподавательница помогает студенткам.",
       "accepted": [
-        "studentėms"
+        "ėms"
       ],
-      "options": [
-        "studentės",
-        "studentėms",
-        "studenčių"
-      ],
+      "options": [],
       "level": "B1",
-      "noteRu": "Дат. мн. -ė → -ėms."
+      "noteRu": "padėti + Naudininkas мн. ч."
     },
     {
       "id": "cd.081",
@@ -1366,18 +1349,14 @@
       "id": "cd.082",
       "case": "ACC",
       "lemma": "kambarys",
-      "lt": "Mes matome šviesų ___.",
+      "lt": "Mes matome šviesų kambar___.",
       "ru": "Мы видим светлую комнату.",
       "accepted": [
-        "kambarį"
+        "į"
       ],
-      "options": [
-        "kambarys",
-        "kambario",
-        "kambarį"
-      ],
+      "options": [],
       "level": "A2",
-      "noteRu": "-ys → -į."
+      "noteRu": "Прямое дополнение ед. ч. — Galininkas."
     },
     {
       "id": "cd.083",
@@ -1434,52 +1413,45 @@
       "id": "cd.086",
       "case": "ACC",
       "lemma": "knyga",
-      "lt": "Skaitau įdomias ___.",
+      "lt": "Skaitau įdomias knyg___.",
       "ru": "Читаю интересные книги.",
       "accepted": [
-        "knygas"
+        "as"
       ],
       "options": [
-        "knygos",
-        "knygų",
-        "knygas"
+        "os",
+        "ų",
+        "as",
+        "omis"
       ],
       "level": "A2",
-      "noteRu": "Вин. мн. ж. р. -a → -as."
+      "noteRu": "Прямое дополнение мн. ч. — Galininkas."
     },
     {
       "id": "cd.087",
       "case": "ACC",
       "lemma": "draugas",
-      "lt": "Pakviesiu senus ___.",
+      "lt": "Pakviesiu senus draug___.",
       "ru": "Приглашу старых друзей.",
       "accepted": [
-        "draugus"
+        "us"
       ],
-      "options": [
-        "draugai",
-        "draugų",
-        "draugus"
-      ],
+      "options": [],
       "level": "A2",
-      "noteRu": "Вин. мн. м. р. -as → -us."
+      "noteRu": "Прямое дополнение мн. ч. — Galininkas."
     },
     {
       "id": "cd.088",
       "case": "ACC",
       "lemma": "gatvė",
-      "lt": "Matau senas Vilniaus ___.",
+      "lt": "Matau senas Vilniaus gatv___.",
       "ru": "Вижу старые улицы Вильнюса.",
       "accepted": [
-        "gatves"
+        "es"
       ],
-      "options": [
-        "gatvės",
-        "gatvių",
-        "gatves"
-      ],
+      "options": [],
       "level": "B1",
-      "noteRu": "Вин. мн. ж. р. -ė → -es."
+      "noteRu": "Прямое дополнение мн. ч. — Galininkas."
     },
     {
       "id": "cd.089",
@@ -1502,18 +1474,14 @@
       "id": "cd.090",
       "case": "ACC",
       "lemma": "vasara",
-      "lt": "___ važiuojame prie jūros.",
+      "lt": "Vasar___ važiuojame prie jūros.",
       "ru": "Летом едем к морю.",
       "accepted": [
-        "Vasarą"
+        "ą"
       ],
-      "options": [
-        "Vasara",
-        "Vasaros",
-        "Vasarą"
-      ],
+      "options": [],
       "level": "A2",
-      "noteRu": "время года: Вин. ед.."
+      "noteRu": "Время года (когда?) — Galininkas ед. ч."
     },
     {
       "id": "cd.091",
@@ -1553,18 +1521,14 @@
       "id": "cd.093",
       "case": "ACC",
       "lemma": "suknelė",
-      "lt": "Ji pirko mėlyną ___.",
+      "lt": "Ji pirko mėlyną suknel___.",
       "ru": "Она купила синее платье.",
       "accepted": [
-        "suknelę"
+        "ę"
       ],
-      "options": [
-        "suknelė",
-        "suknelės",
-        "suknelę"
-      ],
+      "options": [],
       "level": "A2",
-      "noteRu": "-ė → -ę."
+      "noteRu": "Прямое дополнение ед. ч. — Galininkas."
     },
     {
       "id": "cd.094",
@@ -1621,52 +1585,45 @@
       "id": "cd.097",
       "case": "INS",
       "lemma": "inžinierius",
-      "lt": "Tomas dirba ___.",
+      "lt": "Tomas dirba inžinier___.",
       "ru": "Томас работает инженером.",
       "accepted": [
-        "inžinieriumi"
+        "iumi"
       ],
       "options": [
-        "inžinierius",
-        "inžinieriumi",
-        "inžinieriaus"
+        "ius",
+        "iumi",
+        "iaus",
+        "iui"
       ],
       "level": "A2",
-      "noteRu": "-ius → -iumi."
+      "noteRu": "Профессия с dirbti — Įnagininkas ед. ч."
     },
     {
       "id": "cd.098",
       "case": "INS",
       "lemma": "programuotojas",
-      "lt": "Brolis dirba ___.",
+      "lt": "Brolis dirba programuotoj___.",
       "ru": "Брат работает программистом.",
       "accepted": [
-        "programuotoju"
+        "u"
       ],
-      "options": [
-        "programuotojas",
-        "programuotojui",
-        "programuotoju"
-      ],
+      "options": [],
       "level": "A2",
-      "noteRu": "-as → -u."
+      "noteRu": "Профессия с dirbti — Įnagininkas ед. ч."
     },
     {
       "id": "cd.099",
       "case": "INS",
       "lemma": "sportas",
-      "lt": "Domiuosi ___.",
+      "lt": "Domiuosi sport___.",
       "ru": "Я интересуюсь спортом.",
       "accepted": [
-        "sportu"
+        "u"
       ],
-      "options": [
-        "sportas",
-        "sporto",
-        "sportu"
-      ],
+      "options": [],
       "level": "A2",
-      "noteRu": "domėtis + Тв. ед.."
+      "noteRu": "domėtis + Įnagininkas ед. ч."
     },
     {
       "id": "cd.100",
@@ -1689,18 +1646,19 @@
       "id": "cd.101",
       "case": "INS",
       "lemma": "draugas",
-      "lt": "Važiuoju su ___.",
+      "lt": "Važiuoju su draug___.",
       "ru": "Еду с друзьями.",
       "accepted": [
-        "draugais"
+        "ais"
       ],
       "options": [
-        "draugai",
-        "draugų",
-        "draugais"
+        "ai",
+        "ų",
+        "ais",
+        "ams"
       ],
       "level": "A2",
-      "noteRu": "su + Тв. мн. (-as → -ais)."
+      "noteRu": "su + Įnagininkas мн. ч."
     },
     {
       "id": "cd.102",
@@ -1774,18 +1732,14 @@
       "id": "cd.106",
       "case": "INS",
       "lemma": "kompiuteris",
-      "lt": "Jis dirba su nauju ___.",
+      "lt": "Jis dirba su nauju kompiuter___.",
       "ru": "Он работает за новым компьютером.",
       "accepted": [
-        "kompiuteriu"
+        "iu"
       ],
-      "options": [
-        "kompiuteris",
-        "kompiuterio",
-        "kompiuteriu"
-      ],
+      "options": [],
       "level": "A2",
-      "noteRu": "su + Тв. ед.."
+      "noteRu": "su + Įnagininkas ед. ч."
     },
     {
       "id": "cd.107",
@@ -1808,18 +1762,14 @@
       "id": "cd.108",
       "case": "INS",
       "lemma": "tradicija",
-      "lt": "Domimės senomis ___.",
+      "lt": "Domimės senomis tradicij___.",
       "ru": "Интересуемся старыми традициями.",
       "accepted": [
-        "tradicijomis"
+        "omis"
       ],
-      "options": [
-        "tradicijos",
-        "tradicijų",
-        "tradicijomis"
-      ],
+      "options": [],
       "level": "B1",
-      "noteRu": "Тв. мн. -a → -omis."
+      "noteRu": "domėtis + Įnagininkas мн. ч."
     },
     {
       "id": "cd.109",
@@ -1842,35 +1792,32 @@
       "id": "cd.110",
       "case": "INS",
       "lemma": "nuomonė",
-      "lt": "Sutinku su tavo ___.",
+      "lt": "Sutinku su tavo nuomon___.",
       "ru": "Согласен с твоим мнением.",
       "accepted": [
-        "nuomone"
+        "e"
       ],
-      "options": [
-        "nuomonė",
-        "nuomonės",
-        "nuomone"
-      ],
+      "options": [],
       "level": "B1",
-      "noteRu": "su + Тв. ед. (-ė → -e)."
+      "noteRu": "su + Įnagininkas ед. ч."
     },
     {
       "id": "cd.111",
       "case": "LOC",
       "lemma": "kambarys",
-      "lt": "Vaikas žaidžia savo ___.",
+      "lt": "Vaikas žaidžia savo kambar___.",
       "ru": "Ребёнок играет в своей комнате.",
       "accepted": [
-        "kambaryje"
+        "yje"
       ],
       "options": [
-        "kambarys",
-        "kambario",
-        "kambaryje"
+        "ys",
+        "į",
+        "io",
+        "yje"
       ],
       "level": "A1",
-      "noteRu": "-ys → -yje."
+      "noteRu": "Где? — Vietininkas ед. ч."
     },
     {
       "id": "cd.112",
@@ -1893,18 +1840,14 @@
       "id": "cd.113",
       "case": "LOC",
       "lemma": "butas",
-      "lt": "Mes gyvename jaukiame ___.",
+      "lt": "Mes gyvename jaukiame but___.",
       "ru": "Мы живём в уютной квартире.",
       "accepted": [
-        "bute"
+        "e"
       ],
-      "options": [
-        "butas",
-        "butą",
-        "bute"
-      ],
+      "options": [],
       "level": "A2",
-      "noteRu": "-as → -e."
+      "noteRu": "Где? — Vietininkas ед. ч."
     },
     {
       "id": "cd.114",
@@ -1927,18 +1870,14 @@
       "id": "cd.115",
       "case": "LOC",
       "lemma": "ligoninė",
-      "lt": "Gydytoja dirba ___.",
+      "lt": "Gydytoja dirba ligonin___.",
       "ru": "Врач работает в больнице.",
       "accepted": [
-        "ligoninėje"
+        "ėje"
       ],
-      "options": [
-        "ligoninė",
-        "ligoninę",
-        "ligoninėje"
-      ],
+      "options": [],
       "level": "A2",
-      "noteRu": "-ė → -ėje."
+      "noteRu": "Где? — Vietininkas ед. ч."
     },
     {
       "id": "cd.116",
@@ -2029,35 +1968,27 @@
       "id": "cd.121",
       "case": "LOC",
       "lemma": "miestas",
-      "lt": "Gyvenau skirtinguose ___.",
+      "lt": "Gyvenau skirtinguose miest___.",
       "ru": "Я жил в разных городах.",
       "accepted": [
-        "miestuose"
+        "uose"
       ],
-      "options": [
-        "miestai",
-        "miestų",
-        "miestuose"
-      ],
+      "options": [],
       "level": "B1",
-      "noteRu": "Мест. мн. -as → -uose."
+      "noteRu": "Где? — Vietininkas мн. ч."
     },
     {
       "id": "cd.122",
       "case": "LOC",
       "lemma": "knyga",
-      "lt": "___ yra daug naujų žodžių.",
+      "lt": "Knyg___ yra daug naujų žodžių.",
       "ru": "В книгах много новых слов.",
       "accepted": [
-        "Knygose"
+        "ose"
       ],
-      "options": [
-        "Knygos",
-        "Knygų",
-        "Knygose"
-      ],
+      "options": [],
       "level": "B1",
-      "noteRu": "Мест. мн. -a → -ose."
+      "noteRu": "Где? — Vietininkas мн. ч."
     },
     {
       "id": "cd.123",
@@ -2080,69 +2011,63 @@
       "id": "cd.124",
       "case": "LOC",
       "lemma": "jūra",
-      "lt": "Vasarą maudomės ___.",
+      "lt": "Vasarą maudomės jūr___.",
       "ru": "Летом купаемся в море.",
       "accepted": [
-        "jūroje"
+        "oje"
       ],
-      "options": [
-        "jūra",
-        "jūros",
-        "jūroje"
-      ],
+      "options": [],
       "level": "A2",
-      "noteRu": "-a → -oje."
+      "noteRu": "Где? — Vietininkas ед. ч."
     },
     {
       "id": "cd.125",
       "case": "VOC",
       "lemma": "Tomas",
-      "lt": "Labas, ___! Kaip sekasi?",
+      "lt": "Labas, Tom___! Kaip sekasi?",
       "ru": "Привет, Томас! Как дела?",
       "accepted": [
-        "Tomai"
+        "ai"
       ],
       "options": [
-        "Tomas",
-        "Tomai",
-        "Tomu"
+        "as",
+        "ai",
+        "e",
+        "o"
       ],
       "level": "A1",
-      "noteRu": "имя -as → -ai."
+      "noteRu": "Мужское имя в обращении — Šauksmininkas."
     },
     {
       "id": "cd.126",
       "case": "VOC",
       "lemma": "ponas",
-      "lt": "Laba diena, ___!",
+      "lt": "Laba diena, pon___!",
       "ru": "Добрый день, господин!",
       "accepted": [
-        "pone"
+        "e"
       ],
       "options": [
-        "ponas",
-        "pone",
-        "ponui"
+        "as",
+        "e",
+        "ai",
+        "u"
       ],
       "level": "A2",
-      "noteRu": "нарицат. -as → -e."
+      "noteRu": "Нарицательное сущ. в обращении — Šauksmininkas."
     },
     {
       "id": "cd.127",
       "case": "VOC",
       "lemma": "draugas",
-      "lt": "Ateik čia, ___!",
+      "lt": "Ateik čia, draug___!",
       "ru": "Иди сюда, друг!",
       "accepted": [
-        "drauge"
+        "e"
       ],
-      "options": [
-        "draugas",
-        "drauge",
-        "draugai"
-      ],
+      "options": [],
       "level": "A2",
-      "noteRu": "нарицат. -as → -e."
+      "noteRu": "Нарицательное сущ. в обращении — Šauksmininkas."
     },
     {
       "id": "cd.128",
@@ -2165,52 +2090,50 @@
       "id": "cd.129",
       "case": "VOC",
       "lemma": "gydytojas",
-      "lt": "Ačiū jums, ___!",
+      "lt": "Ačiū jums, gydytoj___!",
       "ru": "Спасибо вам, доктор!",
       "accepted": [
-        "gydytojau"
+        "au"
       ],
       "options": [
-        "gydytojas",
-        "gydytojau",
-        "gydytoju"
+        "as",
+        "au",
+        "e",
+        "u"
       ],
       "level": "A2",
-      "noteRu": "-tojas → -tojau."
+      "noteRu": "Обращение (профессия) — Šauksmininkas."
     },
     {
       "id": "cd.130",
       "case": "VOC",
       "lemma": "mokytojas",
-      "lt": "Ar galite paaiškinti, ___?",
+      "lt": "Ar galite paaiškinti, mokytoj___?",
       "ru": "Можете объяснить, учитель?",
       "accepted": [
-        "mokytojau"
+        "au"
       ],
-      "options": [
-        "mokytojas",
-        "mokytojau",
-        "mokytoju"
-      ],
+      "options": [],
       "level": "A2",
-      "noteRu": "-tojas → -tojau."
+      "noteRu": "Обращение (профессия) — Šauksmininkas."
     },
     {
       "id": "cd.131",
       "case": "VOC",
       "lemma": "vadovė",
-      "lt": "Laba diena, ___!",
+      "lt": "Laba diena, vadov___!",
       "ru": "Добрый день, руководительница!",
       "accepted": [
-        "vadove"
+        "e"
       ],
       "options": [
-        "vadovė",
-        "vadove",
-        "vadovę"
+        "ė",
+        "e",
+        "ę",
+        "ės"
       ],
       "level": "A2",
-      "noteRu": "-ė → -e."
+      "noteRu": "Обращение — Šauksmininkas."
     },
     {
       "id": "cd.132",
@@ -2233,35 +2156,27 @@
       "id": "cd.133",
       "case": "VOC",
       "lemma": "brolis",
-      "lt": "Labas rytas, ___!",
+      "lt": "Labas rytas, brol___!",
       "ru": "Доброе утро, брат!",
       "accepted": [
-        "broli"
+        "i"
       ],
-      "options": [
-        "brolis",
-        "broli",
-        "brolio"
-      ],
+      "options": [],
       "level": "A1",
-      "noteRu": "-is → -i."
+      "noteRu": "Обращение — Šauksmininkas."
     },
     {
       "id": "cd.134",
       "case": "VOC",
       "lemma": "sūnus",
-      "lt": "Kur tu buvai, ___?",
+      "lt": "Kur tu buvai, sūn___?",
       "ru": "Где ты был, сын?",
       "accepted": [
-        "sūnau"
+        "au"
       ],
-      "options": [
-        "sūnus",
-        "sūnau",
-        "sūnaus"
-      ],
+      "options": [],
       "level": "A2",
-      "noteRu": "-us → -au."
+      "noteRu": "Обращение — Šauksmininkas."
     },
     {
       "id": "cd.135",
@@ -2301,18 +2216,14 @@
       "id": "cd.137",
       "case": "VOC",
       "lemma": "studentė",
-      "lt": "Klausykite, ___!",
+      "lt": "Klausykite, student___!",
       "ru": "Слушайте, студентка!",
       "accepted": [
-        "studente"
+        "e"
       ],
-      "options": [
-        "studentė",
-        "studente",
-        "studentę"
-      ],
+      "options": [],
       "level": "A2",
-      "noteRu": "-ė → -e."
+      "noteRu": "Обращение — Šauksmininkas."
     },
     {
       "id": "cd.138",

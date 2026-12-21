@@ -56,7 +56,7 @@ fun TranslateContent(
             ),
         lithuanianInput = toLithuanian,
         env = env,
-    ) {
+    ) { _ ->
         PromptCard {
             if (toLithuanian) {
                 Text(exercise.prompt, style = MaterialTheme.typography.headlineSmall)
@@ -74,7 +74,7 @@ fun ListenTypeContent(
     exercise: ListenExercise,
     env: ExerciseEnv,
 ) {
-    TypingBoard(current.key, stringResource(R.string.exercise_listen_type), lithuanianInput = true, env = env) {
+    TypingBoard(current.key, stringResource(R.string.exercise_listen_type), lithuanianInput = true, env = env) { _ ->
         PromptCard {
             ListenButtons(exercise.lt, env)
             if (env.locked) {
@@ -96,7 +96,19 @@ fun ClozeTypeContent(
     exercise: ClozeExercise,
     env: ExerciseEnv,
 ) {
-    TypingBoard(current.key, stringResource(R.string.exercise_cloze), lithuanianInput = true, env = env) {
+    TypingBoard(
+        key = current.key,
+        instruction =
+            stringResource(
+                if (exercise.isEndingGap) R.string.exercise_cloze_ending_type else R.string.exercise_cloze,
+            ),
+        lithuanianInput = true,
+        env = env,
+        inputLabelRes =
+            if (exercise.isEndingGap) R.string.exercise_ending_answer_hint else R.string.exercise_answer_hint,
+        capitalization = if (exercise.isEndingGap) KeyboardCapitalization.None else KeyboardCapitalization.Sentences,
+        singleLine = exercise.isEndingGap,
+    ) { typed ->
         PromptCard {
             grammaticalCaseFromTag(exercise.grammarTag)?.let { grammaticalCase ->
                 CaseTagPill(
@@ -104,7 +116,7 @@ fun ClozeTypeContent(
                     label = "${grammaticalCase.lithuanianName()} · ${grammaticalCase.russianName()}",
                 )
             }
-            ClozeSentence(exercise, filled = null, env = env)
+            ClozeSentence(exercise, filled = typed.ifBlank { null }, env = env)
             Text(
                 exercise.ru,
                 style = MaterialTheme.typography.bodyLarge,
@@ -127,7 +139,10 @@ private fun TypingBoard(
     instruction: String,
     lithuanianInput: Boolean,
     env: ExerciseEnv,
-    prompt: @Composable () -> Unit,
+    inputLabelRes: Int = R.string.exercise_answer_hint,
+    capitalization: KeyboardCapitalization = KeyboardCapitalization.Sentences,
+    singleLine: Boolean = false,
+    prompt: @Composable (currentText: String) -> Unit,
 ) {
     var value by rememberSaveable(key, stateSaver = TextFieldValue.Saver) { mutableStateOf(TextFieldValue()) }
     val focusRequester = remember(key) { FocusRequester() }
@@ -153,14 +168,15 @@ private fun TypingBoard(
             }
         },
     ) {
-        prompt()
+        prompt(value.text)
         OutlinedTextField(
             value = value,
             onValueChange = { value = it },
             enabled = !env.locked,
             shape = MaterialTheme.shapes.medium,
-            maxLines = 4,
-            label = { Text(stringResource(R.string.exercise_answer_hint)) },
+            singleLine = singleLine,
+            maxLines = if (singleLine) 1 else 4,
+            label = { Text(stringResource(inputLabelRes)) },
             supportingText =
                 if (lithuanianInput && !env.locked) {
                     {
@@ -182,7 +198,7 @@ private fun TypingBoard(
                 ),
             keyboardOptions =
                 KeyboardOptions(
-                    capitalization = KeyboardCapitalization.Sentences,
+                    capitalization = capitalization,
                     autoCorrectEnabled = false,
                     imeAction = ImeAction.Done,
                 ),

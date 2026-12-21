@@ -71,16 +71,26 @@ data class CaseDrill(
 )
 
 /** A drill runs in the lesson engine as a cloze with choices; its grammar tag is the case code. */
-fun CaseDrill.toExercise(): ClozeExercise =
-    ClozeExercise(
+fun CaseDrill.toExercise(): ClozeExercise {
+    val endingGap = lt.substringBefore(ClozeExercise.GAP).lastOrNull()?.isLetter() == true
+    val hint =
+        if (endingGap) {
+            listOfNotNull(lemma.takeIf { it.isNotBlank() }, noteRu?.takeIf { it.isNotBlank() })
+                .joinToString(" · ")
+                .ifEmpty { null }
+        } else {
+            noteRu
+        }
+    return ClozeExercise(
         id = id,
         lt = lt,
         ru = ru,
         accepted = accepted,
-        hint = noteRu,
+        hint = hint,
         options = options.ifEmpty { null },
         grammarTag = case.code,
     )
+}
 
 /** Drill ids start with `cd.` (SPEC.md §3.6); "Fix mistakes" uses this to find them. */
 fun isDrillId(id: String): Boolean = id.startsWith("cd.")

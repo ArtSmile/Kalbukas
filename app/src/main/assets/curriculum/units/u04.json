@@ -1,6 +1,6 @@
 {
   "id": "u04",
-  "version": 1,
+  "version": 2,
   "order": 4,
   "level": "A1",
   "title": "Šeima ir diena",
@@ -1227,29 +1227,30 @@
         {
           "id": "u04.l01.e04",
           "type": "cloze",
-          "lt": "Tai mano ___ namas.",
+          "lt": "Tai mano mam___ namas.",
           "ru": "Это дом моей мамы.",
           "accepted": [
-            "mamos"
+            "os"
           ],
           "grammarTag": "GEN.SG",
           "vocabRefs": [
             "v.mama"
           ],
           "options": [
-            "mama",
-            "mamos",
-            "mamą"
+            "a",
+            "os",
+            "ą",
+            "ai"
           ],
-          "hint": "владелец → Kilmininkas (-a → -os)"
+          "hint": "mama · принадлежность (kieno?)"
         },
         {
           "id": "u04.l01.e05",
           "type": "cloze",
-          "lt": "Aš neturiu ___.",
+          "lt": "Aš neturiu brol___.",
           "ru": "У меня нет брата.",
           "accepted": [
-            "brolio"
+            "io"
           ],
           "grammarTag": "GEN.SG",
           "vocabRefs": [
@@ -1257,11 +1258,12 @@
             "v.tureti"
           ],
           "options": [
-            "brolis",
-            "brolį",
-            "brolio"
+            "is",
+            "į",
+            "io",
+            "iui"
           ],
-          "hint": "после отрицания → Kilmininkas"
+          "hint": "brolis · после отрицания — Kilmininkas"
         },
         {
           "id": "u04.l01.e06",
@@ -1454,21 +1456,22 @@
         {
           "id": "u04.l02.e03",
           "type": "cloze",
-          "lt": "Mama yra ___.",
+          "lt": "Mama yra virtuv___.",
           "ru": "Мама на кухне.",
           "accepted": [
-            "virtuvėje"
+            "ėje"
           ],
           "grammarTag": "LOC.SG",
           "vocabRefs": [
             "v.virtuve"
           ],
           "options": [
-            "virtuvė",
-            "virtuvę",
-            "virtuvėje"
+            "ė",
+            "ę",
+            "ės",
+            "ėje"
           ],
-          "hint": "где? → Vietininkas (-ė → -ėje)"
+          "hint": "virtuvė · kur?"
         },
         {
           "id": "u04.l02.e04",
@@ -1543,21 +1546,16 @@
         {
           "id": "u04.l02.e08",
           "type": "cloze",
-          "lt": "Mes gyvename naujame ___.",
+          "lt": "Mes gyvename naujame but___.",
           "ru": "Мы живём в новой квартире.",
           "accepted": [
-            "bute"
+            "e"
           ],
           "grammarTag": "LOC.SG",
           "vocabRefs": [
             "v.butas"
           ],
-          "options": [
-            "butas",
-            "butą",
-            "bute"
-          ],
-          "hint": "где? → Vietininkas (-as → -e)"
+          "hint": "butas · kur?"
         },
         {
           "id": "u04.l02.e09",
@@ -1936,21 +1934,16 @@
         {
           "id": "u04.l04.e03",
           "type": "cloze",
-          "lt": "___ einame į kavinę.",
+          "lt": "Penktadien___ einame į kavinę.",
           "ru": "В пятницу идём в кафе.",
           "accepted": [
-            "Penktadienį"
+            "į"
           ],
           "grammarTag": "ACC.SG",
           "vocabRefs": [
             "v.penktadienis"
           ],
-          "options": [
-            "Penktadienis",
-            "Penktadienį",
-            "Penktadienio"
-          ],
-          "hint": "когда? → Galininkas (-is → -į)"
+          "hint": "penktadienis · день недели (kada?)"
         },
         {
           "id": "u04.l04.e04",

@@ -1,6 +1,6 @@
 {
   "id": "u11",
-  "version": 2,
+  "version": 3,
   "order": 7,
   "level": "A1",
   "title": "Apranga, pomėgiai ir kultūra",
@@ -1232,15 +1232,16 @@
         {
           "id": "u11.l01.e05",
           "type": "cloze",
-          "lt": "Žiemą aš dėviu šiltą ___, šaliką ir kepurę.",
+          "lt": "Žiemą aš dėviu šiltą megztin___, šaliką ir kepurę.",
           "ru": "Зимой я ношу тёплый свитер, шарф и шапку.",
           "accepted": [
-            "megztinį"
+            "į"
           ],
           "options": [
-            "megztinis",
-            "megztinio",
-            "megztinį"
+            "is",
+            "io",
+            "į",
+            "yje"
           ],
           "grammarTag": "ACC.SG",
           "vocabRefs": [
@@ -1249,27 +1250,22 @@
             "v.kepure",
             "v.siltas"
           ],
-          "hint": "носить что → Galininkas"
+          "hint": "megztinis · dėvėti + ką?"
         },
         {
           "id": "u11.l01.e06",
           "type": "cloze",
-          "lt": "Vasarą jis dėvi ___ ir marškinėlius.",
+          "lt": "Vasarą jis dėvi šort___ ir marškinėlius.",
           "ru": "Летом он носит шорты и футболку.",
           "accepted": [
-            "šortus"
-          ],
-          "options": [
-            "šortai",
-            "šortų",
-            "šortus"
+            "us"
           ],
           "grammarTag": "ACC.PL",
           "vocabRefs": [
             "v.sortai",
             "v.marskineliai"
           ],
-          "hint": "Galininkas мн. ч."
+          "hint": "šortai · dėvėti + ką? (мн. ч.)"
         },
         {
           "id": "u11.l01.e07",
@@ -1521,22 +1517,23 @@
         {
           "id": "u11.l02.e05",
           "type": "cloze",
-          "lt": "Į ___ aš rengsiuosi puošnią suknelę.",
+          "lt": "Į koncert___ aš rengsiuosi puošnią suknelę.",
           "ru": "На концерт я надену нарядное платье.",
           "accepted": [
-            "koncertą"
+            "ą"
           ],
           "options": [
-            "koncertas",
-            "koncerto",
-            "koncertą"
+            "as",
+            "o",
+            "ą",
+            "e"
           ],
           "grammarTag": "ACC.SG",
           "vocabRefs": [
             "v.koncertas",
             "v.puosnus"
           ],
-          "hint": "куда (į + Вин.)"
+          "hint": "koncertas · į + ką?"
         },
         {
           "id": "u11.l02.e06",
@@ -2147,22 +2144,18 @@
         {
           "id": "u11.l04.e08",
           "type": "cloze",
-          "lt": "Šį vakarą žiūrėsime ___ ir dramą.",
+          "lt": "Šį vakarą žiūrėsime serial___ ir dramą.",
           "ru": "Этим вечером мы посмотрим сериал и драму.",
           "accepted": [
-            "serialą"
-          ],
-          "options": [
-            "serialas",
-            "serialo",
-            "serialą"
+            "ą"
           ],
           "grammarTag": "ACC.SG",
           "vocabRefs": [
             "v.serialas",
             "v.drama",
             "v.sis"
-          ]
+          ],
+          "hint": "serialas · žiūrėti + ką?"
         },
         {
           "id": "u11.l04.e09",

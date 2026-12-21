@@ -364,7 +364,7 @@ private fun CaseRow(
                             color = caseColor.copy(alpha = 0.12f),
                         ) {
                             Text(
-                                text = info.questions.joinToString(", "),
+                                text = info.questions.joinToString(" · "),
                                 style = MaterialTheme.typography.labelSmall,
                                 color = caseColor,
                                 maxLines = 1,

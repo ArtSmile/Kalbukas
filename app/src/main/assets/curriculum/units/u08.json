@@ -1,6 +1,6 @@
 {
   "id": "u08",
-  "version": 3,
+  "version": 4,
   "order": 12,
   "level": "A2",
   "title": "Gyvenimas Lietuvoje",
@@ -1007,22 +1007,17 @@
         {
           "id": "u08.l01.e03",
           "type": "cloze",
-          "lt": "___ vaikai dažnai žaisdavo parke.",
+          "lt": "Vaikyst___ vaikai dažnai žaisdavo parke.",
           "ru": "В детстве дети часто играли в парке.",
           "accepted": [
-            "Vaikystėje"
+            "ėje"
           ],
           "vocabRefs": [
             "v.vaikyste",
             "v.zaisti"
           ],
           "grammarTag": "LOC.SG",
-          "options": [
-            "Vaikystė",
-            "Vaikystę",
-            "Vaikystėje"
-          ],
-          "hint": "где/когда? → Мест. ед."
+          "hint": "vaikystė · когда / где? (Vietininkas)"
         },
         {
           "id": "u08.l01.e04",
@@ -1726,10 +1721,10 @@
         {
           "id": "u08.l04.e03",
           "type": "cloze",
-          "lt": "Linkiu tau daug ___!",
+          "lt": "Linkiu tau daug sėkm___!",
           "ru": "Желаю тебе много удачи!",
           "accepted": [
-            "sėkmės"
+            "ės"
           ],
           "vocabRefs": [
             "v.linketi",
@@ -1738,11 +1733,12 @@
           ],
           "grammarTag": "GEN.SG",
           "options": [
-            "sėkmė",
-            "sėkmės",
-            "sėkmei"
+            "ė",
+            "ės",
+            "ę",
+            "ei"
           ],
-          "hint": "linkėti + daug + Род. ед."
+          "hint": "sėkmė · linkėti + daug + ko?"
         },
         {
           "id": "u08.l04.e04",

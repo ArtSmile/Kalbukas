@@ -96,6 +96,8 @@
     <string name="exercise_translate_ru_lt">Напиши по-литовски</string>
     <string name="exercise_translate_lt_ru">Напиши по-русски</string>
     <string name="exercise_cloze">Вставь пропущенное слово</string>
+    <string name="exercise_cloze_ending_choice">Выбери падежное окончание</string>
+    <string name="exercise_cloze_ending_type">Впиши падежное окончание</string>
     <string name="exercise_listen_type">Напиши, что услышал</string>
     <string name="exercise_listen_assemble">Собери услышанную фразу</string>
     <string name="exercise_match_lt_ru">Найди пары</string>
@@ -103,6 +105,7 @@
     <string name="exercise_dialogue">Выбери подходящий ответ</string>
     <string name="exercise_shadowing">Послушай и повтори вслух</string>
     <string name="exercise_answer_hint">Твой ответ</string>
+    <string name="exercise_ending_answer_hint">Введи окончание</string>
     <string name="exercise_tiles_empty">Нажимай на слова ниже</string>
     <string name="exercise_hint">Подсказка: %1$s</string>
     <string name="exercise_listen_again">Прослушать</string>

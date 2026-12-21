@@ -1,6 +1,6 @@
 {
   "id": "u12",
-  "version": 2,
+  "version": 3,
   "order": 8,
   "level": "A1",
   "title": "Kelionės, šalys ir egzaminas",
@@ -927,15 +927,16 @@
         {
           "id": "u12.l01.e04",
           "type": "cloze",
-          "lt": "Aš buvau ___, Šiauliuose ir Druskininkuose.",
+          "lt": "Aš buvau Trak___, Šiauliuose ir Druskininkuose.",
           "ru": "Я был в Тракай, Шяуляй и Друскининкай.",
           "accepted": [
-            "Trakuose"
+            "uose"
           ],
           "options": [
-            "Trakai",
-            "Trakuose",
-            "Trakus"
+            "ai",
+            "uose",
+            "us",
+            "ų"
           ],
           "grammarTag": "LOC.PL",
           "vocabRefs": [
@@ -943,27 +944,22 @@
             "v.siauliai",
             "v.druskininkai"
           ],
-          "hint": "города мн. ч. → -uose"
+          "hint": "Trakai · город мн. ч. (kur?)"
         },
         {
           "id": "u12.l01.e05",
           "type": "cloze",
-          "lt": "Vasarą mes ilsėjomės ___ ir Palangoje.",
+          "lt": "Vasarą mes ilsėjomės Klaipėd___ ir Palangoje.",
           "ru": "Летом мы отдыхали в Клайпеде и Паланге.",
           "accepted": [
-            "Klaipėdoje"
-          ],
-          "options": [
-            "Klaipėda",
-            "Klaipėdoje",
-            "Klaipėdą"
+            "oje"
           ],
           "grammarTag": "LOC.SG",
           "vocabRefs": [
             "v.klaipeda",
             "v.palanga"
           ],
-          "hint": "где → Vietininkas"
+          "hint": "Klaipėda · kur?"
         },
         {
           "id": "u12.l01.e06",
@@ -999,21 +995,23 @@
         {
           "id": "u12.l01.e08",
           "type": "cloze",
-          "lt": "Šią vasarą važiuosime į ___ ir Prancūziją.",
+          "lt": "Šią vasarą važiuosime į Ispanij___ ir Prancūziją.",
           "ru": "Этим летом мы поедем в Испанию и Францию.",
           "accepted": [
-            "Ispaniją"
+            "ą"
           ],
           "options": [
-            "Ispanija",
-            "Ispanijoje",
-            "Ispaniją"
+            "a",
+            "os",
+            "oje",
+            "ą"
           ],
           "grammarTag": "ACC.SG",
           "vocabRefs": [
             "v.ispanija",
             "v.prancuzija"
-          ]
+          ],
+          "hint": "Ispanija · į + ką?"
         },
         {
           "id": "u12.l01.e09",
@@ -1497,22 +1495,17 @@
         {
           "id": "u12.l03.e04",
           "type": "cloze",
-          "lt": "Aš dirbu ___ tarptautinėje įmonėje.",
+          "lt": "Aš dirbu vadybinink___ tarptautinėje įmonėje.",
           "ru": "Я работаю менеджером в международной компании.",
           "accepted": [
-            "vadybininku"
-          ],
-          "options": [
-            "vadybininkas",
-            "vadybininko",
-            "vadybininku"
+            "u"
           ],
           "grammarTag": "INS.SG",
           "vocabRefs": [
             "v.vadybininkas",
             "v.imone"
           ],
-          "hint": "кем работаете → Įnagininkas"
+          "hint": "vadybininkas · dirbti + kuo?"
         },
         {
           "id": "u12.l03.e05",

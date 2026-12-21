@@ -1,6 +1,6 @@
 {
   "id": "u10",
-  "version": 2,
+  "version": 3,
   "order": 6,
   "level": "A1",
   "title": "Namai, laikas ir buitis",
@@ -1391,42 +1391,44 @@
         {
           "id": "u10.l01.e05",
           "type": "cloze",
-          "lt": "Aš gyvenu ___ aukšte.",
+          "lt": "Aš gyvenu treč___ aukšte.",
           "ru": "Я живу на третьем этаже.",
           "accepted": [
-            "trečiame"
+            "iame"
           ],
           "options": [
-            "trečias",
-            "trečią",
-            "trečiame"
+            "ias",
+            "ią",
+            "iame",
+            "io"
           ],
           "grammarTag": "LOC.SG",
           "vocabRefs": [
             "v.trecias",
             "v.aukstas_namas"
           ],
-          "hint": "порядковое число в Vietininkas"
+          "hint": "trečias · на каком этаже (Vietininkas)"
         },
         {
           "id": "u10.l01.e06",
           "type": "cloze",
-          "lt": "Butas yra ___ aukšte, o biuras — penktame aukšte.",
+          "lt": "Butas yra antr___ aukšte, o biuras — penktame aukšte.",
           "ru": "Квартира на втором этаже, а офис — на пятом.",
           "accepted": [
-            "antrame"
+            "ame"
           ],
           "options": [
-            "antras",
-            "antrame",
-            "antrą"
+            "as",
+            "ame",
+            "ą",
+            "o"
           ],
           "grammarTag": "LOC.SG",
           "vocabRefs": [
             "v.antras",
             "v.penktas"
           ],
-          "hint": "согласование с aukšte"
+          "hint": "antras · согласование с aukšte (Vietininkas)"
         },
         {
           "id": "u10.l01.e07",
@@ -2319,22 +2321,17 @@
         {
           "id": "u10.l04.e06",
           "type": "cloze",
-          "lt": "Ką šiandien gaminsite ___?",
+          "lt": "Ką šiandien gaminsite vakarien___?",
           "ru": "Что вы сегодня приготовите на ужин?",
           "accepted": [
-            "vakarienei"
-          ],
-          "options": [
-            "vakarienė",
-            "vakarienę",
-            "vakarienei"
+            "ei"
           ],
           "grammarTag": "DAT.SG",
           "vocabRefs": [
             "v.vakariene",
             "v.gaminti"
           ],
-          "hint": "для/на что → Naudininkas"
+          "hint": "vakarienė · на/для чего (Naudininkas)"
         },
         {
           "id": "u10.l04.e07",
