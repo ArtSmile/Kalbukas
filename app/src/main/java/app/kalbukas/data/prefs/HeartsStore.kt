@@ -32,6 +32,13 @@ class HeartsStore
             }
         }
 
+        override suspend fun clear() {
+            store.edit {
+                it.remove(HEARTS)
+                it.remove(UPDATED_AT)
+            }
+        }
+
         private companion object {
             val HEARTS = intPreferencesKey("hearts")
             val UPDATED_AT = longPreferencesKey("hearts_updated_at")

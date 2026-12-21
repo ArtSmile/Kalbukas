@@ -5,6 +5,7 @@ import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
@@ -52,7 +53,6 @@ import app.kalbukas.R
 import app.kalbukas.data.content.AssetSource
 import app.kalbukas.di.IoDispatcher
 import app.kalbukas.domain.model.ThemeMode
-import app.kalbukas.ui.components.KalbukasMascot
 import app.kalbukas.ui.components.TintedPill
 import app.kalbukas.ui.components.rememberKalbukasHaptics
 import app.kalbukas.ui.theme.KalbukasTheme
@@ -160,15 +160,19 @@ fun AboutScreen(
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(16.dp),
                 ) {
-                    Box(
-                        contentAlignment = Alignment.Center,
-                        modifier =
-                            Modifier
-                                .size(
-                                    72.dp,
-                                ).background(scheme.primaryContainer.copy(alpha = 0.55f), CircleShape),
+                    Surface(
+                        shape = CircleShape,
+                        color = scheme.surfaceContainerLow,
+                        border = BorderStroke(1.dp, scheme.outlineVariant),
+                        modifier = Modifier.size(72.dp),
                     ) {
-                        KalbukasMascot(equippedIds = setOf("acc.scarf_amber"), size = 60.dp, animated = true)
+                        Box(contentAlignment = Alignment.Center) {
+                            Image(
+                                painter = painterResource(R.drawable.ic_launcher_foreground),
+                                contentDescription = null,
+                                modifier = Modifier.size(64.dp),
+                            )
+                        }
                     }
                     Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                         Text(stringResource(R.string.app_name), style = MaterialTheme.typography.headlineSmall)

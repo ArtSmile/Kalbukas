@@ -3,6 +3,8 @@ package app.kalbukas.ui.settings
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import app.kalbukas.domain.model.UserSettings
+import app.kalbukas.domain.repository.GamificationRepository
+import app.kalbukas.domain.repository.LeagueRepository
 import app.kalbukas.domain.repository.SettingsRepository
 import app.kalbukas.domain.update.AppUpdateManager
 import app.kalbukas.domain.update.ReleaseInfo
@@ -19,6 +21,7 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
+import java.time.Clock
 import javax.inject.Inject
 
 data class SettingsUiState(
@@ -31,6 +34,8 @@ data class SettingsUiState(
 
 sealed interface SettingsEffect {
     data class UpdateInstallError(val message: String) : SettingsEffect
+
+    data object ProgressReset : SettingsEffect
 }
 
 @HiltViewModel
@@ -38,9 +43,12 @@ class SettingsViewModel
     @Inject
     constructor(
         private val repository: SettingsRepository,
+        private val gamification: GamificationRepository,
+        private val league: LeagueRepository,
         private val speech: SpeechOutput,
         private val reminders: ReminderScheduler,
         private val appUpdateManager: AppUpdateManager,
+        private val clock: Clock,
     ) : ViewModel() {
         val state: StateFlow<SettingsUiState> =
             combine(
@@ -92,6 +100,15 @@ class SettingsViewModel
 
         fun notifyInstallError(message: String) {
             viewModelScope.launch { _effects.send(SettingsEffect.UpdateInstallError(message)) }
+        }
+
+        fun resetProgress() {
+            viewModelScope.launch {
+                val now = clock.instant()
+                gamification.resetProgress(now)
+                league.sync(now)
+                _effects.send(SettingsEffect.ProgressReset)
+            }
         }
 
         override fun onCleared() = speech.stop()

@@ -7,8 +7,12 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import app.kalbukas.data.content.AndroidAssetSource
 import app.kalbukas.data.content.ContentImporter
 import app.kalbukas.data.db.KalbukasDatabase
+import app.kalbukas.data.db.entity.ActivityDayEntity
 import app.kalbukas.data.db.entity.DailyQuestEntity
+import app.kalbukas.data.db.entity.LessonProgressEntity
+import app.kalbukas.data.db.entity.MistakeEntity
 import app.kalbukas.data.db.entity.WalletTxEntity
+import app.kalbukas.data.db.entity.XpEventEntity
 import app.kalbukas.domain.engine.gamification.DomainEventBus
 import app.kalbukas.domain.engine.lesson.HeartsPolicy
 import app.kalbukas.domain.engine.lesson.HeartsState
@@ -16,6 +20,7 @@ import app.kalbukas.domain.model.DomainEvent
 import app.kalbukas.domain.model.LocalCalendar
 import app.kalbukas.domain.model.PurchaseResult
 import app.kalbukas.domain.model.StreakState
+import app.kalbukas.domain.model.ThemeMode
 import app.kalbukas.domain.model.UserSettings
 import app.kalbukas.domain.model.WeekDayStatus
 import app.kalbukas.domain.model.XpSource
@@ -84,14 +89,17 @@ class GamificationAndShopRepositoryTest {
         }
 
     @Test
-    fun `shop enforces balance, max freezes, heart refill, no themes, and accessory slots`() =
+    fun `shop enforces balance, max freezes, heart refill, and excludes themes and accessories`() =
         runBlocking {
             val shop = ShopRepositoryImpl(db, hearts, clock)
+            val ids = shop.observeCatalog().first().map { it.item.id }
 
-            assertThat(shop.observeCatalog().first().map { it.item.id })
-                .doesNotContain("theme.baltic_night")
-            assertThat(shop.observeCatalog().first().map { it.item.id })
-                .doesNotContain("theme.linen_meadow")
+            assertThat(ids).doesNotContain("theme.baltic_night")
+            assertThat(ids).doesNotContain("theme.linen_meadow")
+            assertThat(ids).doesNotContain("acc.hat_straw")
+            assertThat(ids).doesNotContain("acc.crown_oak")
+            assertThat(ids).doesNotContain("acc.scarf_amber")
+            assertThat(ids).doesNotContain("acc.glasses_round")
 
             assertThat(shop.buy("shop.freeze", t1)).isEqualTo(PurchaseResult.NotEnoughGintarai)
 
@@ -108,15 +116,7 @@ class GamificationAndShopRepositoryTest {
             assertThat(shop.buy("shop.hearts", t1)).isEqualTo(PurchaseResult.HeartsAlreadyFull)
 
             assertThat(shop.buy("theme.baltic_night", t1)).isEqualTo(PurchaseResult.ItemNotFound)
-
-            assertThat(shop.buy("acc.hat_straw", t1)).isInstanceOf(PurchaseResult.Success::class.java)
-            assertThat(shop.buy("acc.crown_oak", t1)).isInstanceOf(PurchaseResult.Success::class.java)
-            shop.toggleAccessory("acc.hat_straw")
-            assertThat(db.walletDao().getInventoryItem("acc.hat_straw")?.equipped).isTrue()
-            shop.toggleAccessory("acc.crown_oak")
-            // Same HEAD slot: hat_straw unequips automatically.
-            assertThat(db.walletDao().getInventoryItem("acc.hat_straw")?.equipped).isFalse()
-            assertThat(db.walletDao().getInventoryItem("acc.crown_oak")?.equipped).isTrue()
+            assertThat(shop.buy("acc.hat_straw", t1)).isEqualTo(PurchaseResult.ItemNotFound)
         }
 
     @Test
@@ -172,6 +172,61 @@ class GamificationAndShopRepositoryTest {
             assertThat(repo.streakCelebration.value).isNull()
         }
 
+    @Test
+    fun `resetProgress clears all user progress while preserving settings and curriculum`() =
+        runBlocking {
+            val repo = GamificationRepositoryImpl(db, streak, settings, hearts, eventBus, clock)
+            settings.update { it.copy(themeMode = ThemeMode.DARK, dailyGoalXp = 50, onboardingDone = true) }
+            streak.update { StreakState(current = 4, longest = 9, lastActiveDate = "2026-12-16") }
+            db.lessonProgressDao().upsert(LessonProgressEntity("u01.l01", "COMPLETED", 1f, 1, t1.toEpochMilli()))
+            db.xpDao().insertEvent(
+                XpEventEntity(
+                    amount = 40,
+                    multiplier = 1.0,
+                    source = "LESSON",
+                    weekId = "2026-W51",
+                    localDate = "2026-12-16",
+                    at = t1.toEpochMilli(),
+                ),
+            )
+            db.xpDao().upsertDay(ActivityDayEntity("2026-12-16", 40, 1, 0, false))
+            db.walletDao().insertTx(WalletTxEntity(delta = 200, reason = "TEST", refId = null, at = t1.toEpochMilli()))
+            db.mistakeDao().insert(
+                MistakeEntity(
+                    exerciseId = "u01.l01.e01",
+                    drillId = null,
+                    grammarTag = null,
+                    vocabRefsJson = "[]",
+                    userAnswer = "a",
+                    expected = "b",
+                    createdAt = t1.toEpochMilli(),
+                    fixedAt = null,
+                    fixCount = 0,
+                ),
+            )
+
+            repo.resetProgress(t1)
+
+            assertThat(db.xpDao().getTotalXp()).isEqualTo(0)
+            assertThat(db.lessonProgressDao().countCompleted()).isEqualTo(0)
+            assertThat(db.mistakeDao().getOpen()).isEmpty()
+            assertThat(db.walletDao().getBalance()).isEqualTo(0)
+            assertThat(streak.streak.first()).isEqualTo(StreakState())
+            assertThat(hearts.load()).isNull()
+            assertThat(repo.streakCelebration.value).isNull()
+
+            val today = LocalCalendar.localDate(t1, ZoneOffset.UTC).toString()
+            val freshQuests = db.gamificationDao().getQuests(today)
+            assertThat(freshQuests).hasSize(3)
+            assertThat(freshQuests.all { it.progress == 0 && !it.claimed }).isTrue()
+            assertThat(db.contentDao().counts().units).isEqualTo(12)
+
+            val savedSettings = settings.settings.first()
+            assertThat(savedSettings.themeMode).isEqualTo(ThemeMode.DARK)
+            assertThat(savedSettings.dailyGoalXp).isEqualTo(50)
+            assertThat(savedSettings.onboardingDone).isTrue()
+        }
+
     private class FakeSettings : SettingsRepository {
         private val flow = MutableStateFlow(UserSettings())
         override val settings = flow
@@ -188,6 +243,10 @@ class GamificationAndShopRepositoryTest {
 
         override suspend fun save(state: HeartsState) {
             this.state = state
+        }
+
+        override suspend fun clear() {
+            this.state = null
         }
     }
 

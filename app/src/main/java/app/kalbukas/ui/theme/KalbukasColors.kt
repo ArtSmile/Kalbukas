@@ -44,11 +44,6 @@ data class KalbukasColors(
     val bronze: Color,
     val silver: Color,
     val gold: Color,
-    val mascotFeather: Color,
-    val mascotBelly: Color,
-    val mascotBeak: Color,
-    val mascotStraw: Color,
-    val mascotEyeInk: Color,
     val speakerColors: List<Color>,
     private val cases: Map<GrammaticalCase, Color>,
 ) {
@@ -93,11 +88,6 @@ internal val LightKalbukasColors =
         bronze = Color(0xFFB56E3E),
         silver = Color(0xFF7D8B97),
         gold = Color(0xFFD69A1C),
-        mascotFeather = Color(0xFF256B56),
-        mascotBelly = Color(0xFFF6EFE0),
-        mascotBeak = Color(0xFFE29327),
-        mascotStraw = Color(0xFFE6C87D),
-        mascotEyeInk = Color(0xFF1A2226),
         speakerColors =
             listOf(
                 Color(0xFF0072E3),
@@ -156,11 +146,6 @@ internal val DarkKalbukasColors =
         bronze = Color(0xFFE09F6B),
         silver = Color(0xFFB5C4D0),
         gold = Color(0xFFF4C553),
-        mascotFeather = Color(0xFF5FA990),
-        mascotBelly = Color(0xFFEDE6D6),
-        mascotBeak = Color(0xFFF2B45A),
-        mascotStraw = Color(0xFFEDD18A),
-        mascotEyeInk = Color(0xFF1A2226),
         speakerColors =
             listOf(
                 Color(0xFF4DA3FF),

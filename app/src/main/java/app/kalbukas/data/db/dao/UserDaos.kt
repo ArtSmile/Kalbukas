@@ -260,6 +260,51 @@ interface GamificationDao {
 
     @Query("SELECT COUNT(*) FROM duel_result WHERE won = 1")
     suspend fun countDuelsWon(): Int
+
+    @Query("DELETE FROM lesson_progress")
+    suspend fun clearLessonProgress()
+
+    @Query("DELETE FROM fsrs_card")
+    suspend fun clearFsrsCards()
+
+    @Query("DELETE FROM fsrs_review_log")
+    suspend fun clearFsrsLogs()
+
+    @Query("DELETE FROM mistake")
+    suspend fun clearMistakes()
+
+    @Query("DELETE FROM xp_event")
+    suspend fun clearXpEvents()
+
+    @Query("DELETE FROM wallet_tx")
+    suspend fun clearWalletTx()
+
+    @Query("DELETE FROM inventory")
+    suspend fun clearInventory()
+
+    @Query("DELETE FROM league_state")
+    suspend fun clearLeagueState()
+
+    @Query("DELETE FROM league_member")
+    suspend fun clearLeagueMembers()
+
+    @Query("DELETE FROM league_history")
+    suspend fun clearLeagueHistory()
+
+    @Query("DELETE FROM daily_quest")
+    suspend fun clearDailyQuests()
+
+    @Query("DELETE FROM achievement_progress")
+    suspend fun clearAchievementProgress()
+
+    @Query("DELETE FROM duel_result")
+    suspend fun clearDuels()
+
+    @Query("DELETE FROM activity_day")
+    suspend fun clearActivityDays()
+
+    @Query("DELETE FROM story_progress")
+    suspend fun clearStoryProgress()
 }
 
 @Dao

@@ -188,7 +188,6 @@ private fun LearnTopHeader(
     openMistakes: Int,
     onOpenMistakes: () -> Unit,
 ) {
-    val hasMistakes = openMistakes > 0
     val tokens = KalbukasTheme.colors
     Row(
         verticalAlignment = Alignment.CenterVertically,
@@ -199,38 +198,27 @@ private fun LearnTopHeader(
             subtitle = stringResource(R.string.learn_subtitle),
             modifier = Modifier.weight(1f),
         )
-        FilledTonalButton(
-            onClick = onOpenMistakes,
-            shape = CircleShape,
-            border = if (!hasMistakes) BorderStroke(1.dp, MaterialTheme.colorScheme.onBackground) else null,
-            contentPadding = PaddingValues(horizontal = 14.dp, vertical = 10.dp),
-            colors =
-                if (hasMistakes) {
+        if (openMistakes > 0) {
+            FilledTonalButton(
+                onClick = onOpenMistakes,
+                shape = CircleShape,
+                contentPadding = PaddingValues(horizontal = 14.dp, vertical = 10.dp),
+                colors =
                     ButtonDefaults.filledTonalButtonColors(
                         containerColor = tokens.pillOrangeBg,
                         contentColor = tokens.pillOrangeFg,
-                    )
-                } else {
-                    ButtonDefaults.filledTonalButtonColors(
-                        containerColor = Color.Transparent,
-                        contentColor = MaterialTheme.colorScheme.onBackground,
-                    )
-                },
-            modifier = Modifier.heightIn(min = 48.dp),
-        ) {
-            Icon(painterResource(R.drawable.ic_mistakes), contentDescription = null, Modifier.size(18.dp))
-            Spacer(Modifier.width(6.dp))
-            Text(
-                text =
-                    if (hasMistakes) {
-                        stringResource(R.string.learn_mistakes_count, openMistakes)
-                    } else {
-                        stringResource(R.string.learn_mistakes)
-                    },
-                maxLines = 1,
-                softWrap = false,
-                overflow = TextOverflow.Ellipsis,
-            )
+                    ),
+                modifier = Modifier.heightIn(min = 48.dp),
+            ) {
+                Icon(painterResource(R.drawable.ic_mistakes), contentDescription = null, Modifier.size(18.dp))
+                Spacer(Modifier.width(6.dp))
+                Text(
+                    text = stringResource(R.string.learn_mistakes_count, openMistakes),
+                    maxLines = 1,
+                    softWrap = false,
+                    overflow = TextOverflow.Ellipsis,
+                )
+            }
         }
     }
 }

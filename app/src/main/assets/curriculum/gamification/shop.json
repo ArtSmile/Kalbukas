@@ -1,5 +1,5 @@
 {
-  "version": 2,
+  "version": 3,
   "items": [
     {
       "id": "shop.freeze",
@@ -24,38 +24,6 @@
       "price": 50,
       "titleRu": "Полные сердца",
       "descriptionRu": "Восстанавливает 5 сердец в режиме вызова"
-    },
-    {
-      "id": "acc.scarf_amber",
-      "kind": "MASCOT_ACCESSORY",
-      "price": 150,
-      "slot": "NECK",
-      "titleRu": "Янтарный шарф",
-      "descriptionRu": "Тёплый шарф для Kalbukas"
-    },
-    {
-      "id": "acc.hat_straw",
-      "kind": "MASCOT_ACCESSORY",
-      "price": 200,
-      "slot": "HEAD",
-      "titleRu": "Соломенная шляпа",
-      "descriptionRu": "Для прогулок по Тракаю"
-    },
-    {
-      "id": "acc.glasses_round",
-      "kind": "MASCOT_ACCESSORY",
-      "price": 250,
-      "slot": "FACE",
-      "titleRu": "Круглые очки",
-      "descriptionRu": "Для чтения мини-историй"
-    },
-    {
-      "id": "acc.crown_oak",
-      "kind": "MASCOT_ACCESSORY",
-      "price": 400,
-      "slot": "HEAD",
-      "titleRu": "Дубовый венок",
-      "descriptionRu": "Для чемпионов Vyčio lyga"
     }
   ]
 }

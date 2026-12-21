@@ -32,9 +32,6 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.SegmentedButton
-import androidx.compose.material3.SegmentedButtonDefaults
-import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -78,11 +75,9 @@ import app.kalbukas.domain.model.buildMonthCalendarWeeks
 import app.kalbukas.domain.model.computeStreakChallenge
 import app.kalbukas.domain.model.selectClosestAchievements
 import app.kalbukas.domain.repository.GamificationRepository
-import app.kalbukas.domain.repository.SettingsRepository
 import app.kalbukas.ui.components.BannerProgressBar
 import app.kalbukas.ui.components.KalbukasCard
 import app.kalbukas.ui.components.KalbukasHeroBanner
-import app.kalbukas.ui.components.KalbukasMascot
 import app.kalbukas.ui.components.ScreenHeader
 import app.kalbukas.ui.components.TintedPill
 import app.kalbukas.ui.components.rememberKalbukasHaptics
@@ -103,15 +98,9 @@ import javax.inject.Inject
 class ProfileViewModel
     @Inject
     constructor(
-        private val settings: SettingsRepository,
         private val gamification: GamificationRepository,
         private val clock: Clock,
     ) : ViewModel() {
-        val themeMode: StateFlow<ThemeMode> =
-            settings.settings
-                .map { it.themeMode }
-                .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), ThemeMode.SYSTEM)
-
         val stats: StateFlow<ProfileStats?> =
             gamification
                 .observeProfileStats()
@@ -135,10 +124,6 @@ class ProfileViewModel
             }
         }
 
-        fun setThemeMode(mode: ThemeMode) {
-            viewModelScope.launch { settings.update { it.copy(themeMode = mode) } }
-        }
-
         fun claimQuest(slot: Int) {
             viewModelScope.launch { gamification.claimQuest(slot, clock.instant()) }
         }
@@ -155,7 +140,6 @@ fun ProfileScreenRoute(
     onOpenAbout: () -> Unit,
     viewModel: ProfileViewModel = hiltViewModel(),
 ) {
-    val themeMode by viewModel.themeMode.collectAsStateWithLifecycle()
     val stats by viewModel.stats.collectAsStateWithLifecycle()
     val questBoard by viewModel.questBoard.collectAsStateWithLifecycle()
     val achievements by viewModel.achievements.collectAsStateWithLifecycle()
@@ -165,13 +149,8 @@ fun ProfileScreenRoute(
         onPauseOrDispose { }
     }
     ProfileScreen(
-        themeMode = themeMode,
         stats = stats,
         questBoard = questBoard,
-        onThemeModeChange = {
-            haptics.tap()
-            viewModel.setThemeMode(it)
-        },
         onClaimQuest = { slot ->
             haptics.confirm()
             viewModel.claimQuest(slot)
@@ -210,10 +189,8 @@ fun ProfileScreenRoute(
 
 @Composable
 fun ProfileScreen(
-    themeMode: ThemeMode,
     stats: ProfileStats?,
     questBoard: QuestBoard?,
-    onThemeModeChange: (ThemeMode) -> Unit,
     onClaimQuest: (Int) -> Unit,
     onOpenAchievements: () -> Unit,
     onOpenShop: () -> Unit,
@@ -257,26 +234,6 @@ fun ProfileScreen(
                 modifier = Modifier.padding(top = 14.dp),
             )
         }
-        Text(
-            stringResource(R.string.profile_theme),
-            style = MaterialTheme.typography.titleMedium,
-            modifier = Modifier.padding(start = 20.dp, end = 20.dp, top = 20.dp, bottom = 8.dp).semantics { heading() },
-        )
-        val modes =
-            listOf(
-                ThemeMode.SYSTEM to R.string.theme_system,
-                ThemeMode.LIGHT to R.string.theme_light,
-                ThemeMode.DARK to R.string.theme_dark,
-            )
-        SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth().padding(horizontal = 16.dp)) {
-            modes.forEachIndexed { index, (mode, label) ->
-                SegmentedButton(
-                    selected = themeMode == mode,
-                    onClick = { onThemeModeChange(mode) },
-                    shape = SegmentedButtonDefaults.itemShape(index, modes.size),
-                ) { Text(stringResource(label)) }
-            }
-        }
         KalbukasCard(
             modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 18.dp),
         ) {
@@ -312,7 +269,6 @@ private fun ProfileHeroCard(
     onOpenLeague: () -> Unit,
 ) {
     val baltic = KalbukasTheme.colors
-    val equippedIds = stats.equippedAccessories.map { it.id }.toSet()
     val goalTarget = (stats.todayXp.toFloat() / stats.dailyGoalXp.coerceAtLeast(1)).coerceIn(0f, 1f)
     val goalProgress by animateFloatAsState(goalTarget, KalbukasMotion.gentleSpring(), label = "daily-goal")
     val hasLeague = stats.currentTier != null
@@ -331,11 +287,16 @@ private fun ProfileHeroCard(
                 contentAlignment = Alignment.Center,
                 modifier =
                     Modifier
-                        .size(72.dp)
+                        .size(56.dp)
                         .background(contentColor.copy(alpha = 0.14f), CircleShape)
                         .border(1.dp, contentColor.copy(alpha = 0.28f), CircleShape),
             ) {
-                KalbukasMascot(equippedIds = equippedIds, size = 60.dp, animated = true)
+                Icon(
+                    painter = painterResource(R.drawable.ic_tab_profile),
+                    contentDescription = null,
+                    tint = contentColor,
+                    modifier = Modifier.size(30.dp),
+                )
             }
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 Text(
@@ -1177,7 +1138,6 @@ private val previewProfileStats =
                 )
             },
         todayDate = "2026-12-19",
-        equippedAccessories = emptyList(),
     )
 
 private val previewQuestBoard =
@@ -1268,10 +1228,8 @@ private val previewAchievements =
 private fun ProfileLightPreview() {
     KalbukasTheme(ThemeMode.LIGHT) {
         ProfileScreen(
-            themeMode = ThemeMode.LIGHT,
             stats = previewProfileStats,
             questBoard = previewQuestBoard,
-            onThemeModeChange = {},
             onClaimQuest = {},
             onOpenAchievements = {},
             onOpenShop = {},
@@ -1287,10 +1245,8 @@ private fun ProfileLightPreview() {
 private fun ProfileDarkPreview() {
     KalbukasTheme(ThemeMode.DARK) {
         ProfileScreen(
-            themeMode = ThemeMode.DARK,
             stats = previewProfileStats,
             questBoard = previewQuestBoard,
-            onThemeModeChange = {},
             onClaimQuest = {},
             onOpenAchievements = {},
             onOpenShop = {},

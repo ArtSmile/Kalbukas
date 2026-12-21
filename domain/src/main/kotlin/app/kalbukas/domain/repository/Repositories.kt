@@ -167,6 +167,8 @@ interface HeartsRepository {
     suspend fun load(): HeartsState?
 
     suspend fun save(state: HeartsState)
+
+    suspend fun clear()
 }
 
 /** Imports bundled curriculum JSON into the local database (SPEC.md ADR-6). */
@@ -236,6 +238,9 @@ interface GamificationRepository {
     val streakCelebration: StateFlow<StreakCelebration?>
 
     fun dismissStreakCelebration()
+
+    /** Clears all user progress (DB user tables, streak, hearts) while preserving settings and curriculum. */
+    suspend fun resetProgress(now: Instant)
 }
 
 /** Gintarai shop and inventory (SPEC.md §3.8). */
@@ -246,6 +251,4 @@ interface ShopRepository {
         itemId: String,
         now: Instant,
     ): PurchaseResult
-
-    suspend fun toggleAccessory(itemId: String)
 }

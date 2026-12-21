@@ -8,6 +8,7 @@ import android.os.Build
 import android.speech.tts.TextToSpeech
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -17,6 +18,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
@@ -33,6 +36,7 @@ import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -82,6 +86,7 @@ fun SettingsRoute(
     val haptics = rememberKalbukasHaptics()
     val sample = stringResource(R.string.voice_sample_text)
     val msgInstallErrFmt = stringResource(R.string.update_err_install)
+    val msgResetDone = stringResource(R.string.settings_reset_done)
 
     var autoInstallAfterDownload by remember { mutableStateOf(false) }
 
@@ -102,6 +107,11 @@ fun SettingsRoute(
                 is SettingsEffect.UpdateInstallError -> {
                     haptics.reject()
                     snackbar.showSnackbar(String.format(Locale.ROOT, msgInstallErrFmt, effect.message))
+                }
+
+                SettingsEffect.ProgressReset -> {
+                    haptics.confirm()
+                    snackbar.showSnackbar(msgResetDone)
                 }
             }
         }
@@ -142,6 +152,7 @@ fun SettingsRoute(
                 // No TTS engine offers an installer; the card already explains the situation.
             }
         },
+        onResetProgress = viewModel::resetProgress,
         onBack = onBack,
     )
 }
@@ -159,10 +170,12 @@ fun SettingsScreen(
     onInstallUpdate: (File) -> Unit,
     onPlaySample: (slow: Boolean) -> Unit,
     onInstallVoice: () -> Unit,
+    onResetProgress: () -> Unit,
     onBack: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val s = state.settings
+    var showResetDialog by remember { mutableStateOf(false) }
     Scaffold(
         modifier = modifier,
         snackbarHost = { SnackbarHost(snackbarHostState) },
@@ -184,6 +197,23 @@ fun SettingsScreen(
             Modifier.padding(padding).verticalScroll(rememberScrollState()).padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
+            Section(stringResource(R.string.profile_theme))
+            val themeModes =
+                listOf(
+                    ThemeMode.SYSTEM to R.string.theme_system,
+                    ThemeMode.LIGHT to R.string.theme_light,
+                    ThemeMode.DARK to R.string.theme_dark,
+                )
+            SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
+                themeModes.forEachIndexed { index, (mode, label) ->
+                    SegmentedButton(
+                        selected = s.themeMode == mode,
+                        onClick = { onUpdate { it.copy(themeMode = mode) } },
+                        shape = SegmentedButtonDefaults.itemShape(index, themeModes.size),
+                    ) { Text(stringResource(label)) }
+                }
+            }
+
             Section(stringResource(R.string.settings_section_answers))
             Text(stringResource(R.string.settings_strictness), style = MaterialTheme.typography.titleMedium)
             SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
@@ -294,7 +324,48 @@ fun SettingsScreen(
                 onDownload = onDownloadUpdate,
                 onInstall = onInstallUpdate,
             )
+
+            Section(stringResource(R.string.settings_section_progress))
+            Text(
+                stringResource(R.string.settings_reset_progress_body),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.outline,
+            )
+            OutlinedButton(
+                onClick = { showResetDialog = true },
+                border = BorderStroke(1.dp, MaterialTheme.colorScheme.error.copy(alpha = 0.6f)),
+                colors = ButtonDefaults.outlinedButtonColors(contentColor = MaterialTheme.colorScheme.error),
+                modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
+            ) {
+                Text(stringResource(R.string.settings_reset_progress))
+            }
         }
+    }
+
+    if (showResetDialog) {
+        AlertDialog(
+            onDismissRequest = { showResetDialog = false },
+            title = { Text(stringResource(R.string.settings_reset_dialog_title)) },
+            text = { Text(stringResource(R.string.settings_reset_dialog_body)) },
+            confirmButton = {
+                TextButton(
+                    onClick = {
+                        showResetDialog = false
+                        onResetProgress()
+                    },
+                ) {
+                    Text(
+                        stringResource(R.string.settings_reset_dialog_confirm),
+                        color = MaterialTheme.colorScheme.error,
+                    )
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { showResetDialog = false }) {
+                    Text(stringResource(R.string.settings_reset_dialog_cancel))
+                }
+            },
+        )
     }
 }
 
@@ -539,6 +610,7 @@ private fun SettingsLightPreview() {
             {},
             {},
             {},
+            {},
         )
     }
 }
@@ -554,6 +626,7 @@ private fun SettingsDarkPreview() {
                 currentVersion = "0.2.0",
             ),
             SnackbarHostState(),
+            {},
             {},
             {},
             {},

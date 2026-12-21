@@ -134,7 +134,6 @@ enum class ShopItemKind {
     STREAK_FREEZE,
     XP_BOOST,
     HEART_REFILL,
-    MASCOT_ACCESSORY,
 }
 
 data class ShopItem(
@@ -226,7 +225,6 @@ data class ProfileStats(
     val achievementsUnlocked: Int,
     val achievementsTotal: Int,
     val activityDays: List<ActivityDay>,
-    val equippedAccessories: List<ShopItem>,
     val todayDate: String = "",
 )
 

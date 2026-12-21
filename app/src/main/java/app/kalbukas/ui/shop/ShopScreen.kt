@@ -64,7 +64,6 @@ import app.kalbukas.domain.repository.GamificationRepository
 import app.kalbukas.domain.repository.ShopRepository
 import app.kalbukas.ui.components.KalbukasCard
 import app.kalbukas.ui.components.KalbukasHeroBanner
-import app.kalbukas.ui.components.KalbukasMascot
 import app.kalbukas.ui.components.PrimaryPillButton
 import app.kalbukas.ui.components.SectionHeading
 import app.kalbukas.ui.components.TintedPill
@@ -115,10 +114,6 @@ class ShopViewModel
                 val res = shop.buy(itemId, clock.instant())
                 _effects.send(res)
             }
-        }
-
-        fun toggleAccessory(itemId: String) {
-            viewModelScope.launch { shop.toggleAccessory(itemId) }
         }
 
         fun remainingBoosterMinutes(until: Instant): Long =
@@ -178,10 +173,6 @@ fun ShopRoute(
         boosterMinutes = state.activeBoosterUntil?.let(viewModel::remainingBoosterMinutes),
         snackbarHostState = snackbar,
         onBuy = viewModel::buy,
-        onToggleAccessory = {
-            haptics.tap()
-            viewModel.toggleAccessory(it)
-        },
         onBack = {
             haptics.tap()
             onBack()
@@ -196,7 +187,6 @@ fun ShopScreen(
     boosterMinutes: Long?,
     snackbarHostState: SnackbarHostState,
     onBuy: (String) -> Unit,
-    onToggleAccessory: (String) -> Unit,
     onBack: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -206,8 +196,6 @@ fun ShopScreen(
                 it.item.kind == ShopItemKind.XP_BOOST ||
                 it.item.kind == ShopItemKind.HEART_REFILL
         }
-    val accessories = state.items.filter { it.item.kind == ShopItemKind.MASCOT_ACCESSORY }
-    val equippedAccessories = accessories.filter { it.equipped }.map { it.item.id }.toSet()
 
     Scaffold(
         modifier = modifier,
@@ -263,7 +251,7 @@ fun ShopScreen(
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
             item(key = "hero") {
-                ShopHeroCard(state.balance, equippedAccessories)
+                ShopHeroCard(state.balance)
             }
             item(key = "booster-banner") {
                 AnimatedVisibility(
@@ -310,23 +298,6 @@ fun ShopScreen(
                         catalog = catalog,
                         canAfford = state.balance >= catalog.item.price,
                         onBuy = { onBuy(catalog.item.id) },
-                        onToggleAccessory = {},
-                    )
-                }
-            }
-            if (accessories.isNotEmpty()) {
-                item(key = "sec-acc") {
-                    SectionHeading(
-                        stringResource(R.string.shop_section_accessories),
-                        modifier = Modifier.padding(start = 4.dp, top = 8.dp, bottom = 2.dp),
-                    )
-                }
-                items(accessories, key = { it.item.id }) { catalog ->
-                    ShopItemCard(
-                        catalog = catalog,
-                        canAfford = state.balance >= catalog.item.price,
-                        onBuy = { onBuy(catalog.item.id) },
-                        onToggleAccessory = { onToggleAccessory(catalog.item.id) },
                     )
                 }
             }
@@ -335,10 +306,7 @@ fun ShopScreen(
 }
 
 @Composable
-private fun ShopHeroCard(
-    balance: Int,
-    equippedIds: Set<String>,
-) {
+private fun ShopHeroCard(balance: Int) {
     val baltic = KalbukasTheme.colors
     KalbukasHeroBanner(dark = true, modifier = Modifier.fillMaxWidth()) {
         Row(
@@ -349,26 +317,24 @@ private fun ShopHeroCard(
                 contentAlignment = Alignment.Center,
                 modifier =
                     Modifier
-                        .size(80.dp)
+                        .size(64.dp)
                         .background(baltic.unitBanner, RoundedCornerShape(20.dp))
                         .border(1.5.dp, baltic.bannerAccent.copy(alpha = 0.45f), RoundedCornerShape(20.dp)),
             ) {
-                KalbukasMascot(equippedIds = equippedIds, size = 68.dp, animated = true)
+                Icon(
+                    painter = painterResource(R.drawable.ic_star),
+                    contentDescription = null,
+                    tint = baltic.bannerAccent,
+                    modifier = Modifier.size(34.dp),
+                )
             }
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                Text(stringResource(R.string.shop_mascot_preview), style = MaterialTheme.typography.titleLarge)
+                Text(stringResource(R.string.shop_title), style = MaterialTheme.typography.titleLarge)
                 Text(
                     stringResource(R.string.shop_balance, balance),
                     style = MaterialTheme.typography.titleSmall,
                     color = baltic.bannerAccent,
                 )
-                if (equippedIds.isEmpty()) {
-                    Text(
-                        stringResource(R.string.shop_mascot_none),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = baltic.darkCardMuted,
-                    )
-                }
             }
         }
     }
@@ -379,7 +345,6 @@ private fun ShopItemCard(
     catalog: ShopCatalogItem,
     canAfford: Boolean,
     onBuy: () -> Unit,
-    onToggleAccessory: () -> Unit,
 ) {
     val item = catalog.item
     val scheme = MaterialTheme.colorScheme
@@ -408,28 +373,9 @@ private fun ShopItemCard(
                 }
                 if (item.kind == ShopItemKind.STREAK_FREEZE) {
                     TintedPill(text = stringResource(R.string.shop_owned_count, catalog.ownedCount, item.maxOwned ?: 2))
-                } else if (catalog.equipped) {
-                    TintedPill(
-                        text = stringResource(R.string.shop_equipped),
-                        containerColor = baltic.successContainer,
-                        contentColor = baltic.onSuccessContainer,
-                    )
                 }
             }
             when (item.kind) {
-                ShopItemKind.MASCOT_ACCESSORY -> {
-                    if (catalog.isOwned) {
-                        OutlinedButton(
-                            onClick = onToggleAccessory,
-                            modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
-                        ) {
-                            Text(stringResource(if (catalog.equipped) R.string.shop_unequip else R.string.shop_equip))
-                        }
-                    } else {
-                        BuyButton(item.price, canAfford, interactionSource, onBuy)
-                    }
-                }
-
                 ShopItemKind.STREAK_FREEZE -> {
                     val maxed = catalog.ownedCount >= (item.maxOwned ?: 2)
                     if (!maxed) BuyButton(item.price, canAfford, interactionSource, onBuy)
@@ -448,15 +394,6 @@ private fun ShopItemLeading(item: ShopItem) {
     val scheme = MaterialTheme.colorScheme
     val baltic = KalbukasTheme.colors
     when (item.kind) {
-        ShopItemKind.MASCOT_ACCESSORY -> {
-            Box(
-                contentAlignment = Alignment.Center,
-                modifier = Modifier.size(44.dp).background(scheme.primaryContainer.copy(alpha = 0.55f), CircleShape),
-            ) {
-                KalbukasMascot(equippedIds = setOf(item.id), size = 38.dp)
-            }
-        }
-
         ShopItemKind.STREAK_FREEZE -> {
             IconBadge(R.drawable.ic_lock, scheme.tertiary)
         }
@@ -523,19 +460,19 @@ private val previewShop =
                 ),
                 ShopCatalogItem(
                     ShopItem(
-                        "acc.scarf_amber",
-                        ShopItemKind.MASCOT_ACCESSORY,
-                        150,
-                        "Янтарный шарф",
-                        "Для Kalbukas",
+                        "shop.boost2x",
+                        ShopItemKind.XP_BOOST,
+                        100,
+                        "Бустер ×2 XP",
+                        "Двойной опыт на 15 минут",
                         null,
+                        2.0,
+                        15,
                         null,
-                        null,
-                        "NECK",
                     ),
                     ownedCount = 1,
                     activeUntil = null,
-                    equipped = true,
+                    equipped = false,
                 ),
             ),
     )
@@ -544,7 +481,7 @@ private val previewShop =
 @Composable
 private fun ShopLightPreview() {
     KalbukasTheme(ThemeMode.LIGHT) {
-        ShopScreen(previewShop, 12L, SnackbarHostState(), {}, {}, {})
+        ShopScreen(previewShop, 12L, SnackbarHostState(), {}, {})
     }
 }
 
@@ -552,6 +489,6 @@ private fun ShopLightPreview() {
 @Composable
 private fun ShopDarkPreview() {
     KalbukasTheme(ThemeMode.DARK) {
-        ShopScreen(previewShop, null, SnackbarHostState(), {}, {}, {})
+        ShopScreen(previewShop, null, SnackbarHostState(), {}, {})
     }
 }

@@ -10,7 +10,6 @@ import app.kalbukas.data.db.entity.ActivityDayEntity
 import app.kalbukas.data.db.entity.DailyQuestEntity
 import app.kalbukas.data.db.entity.InventoryEntity
 import app.kalbukas.data.db.entity.QuestTemplateEntity
-import app.kalbukas.data.db.entity.ShopItemEntity
 import app.kalbukas.data.db.entity.WalletTxEntity
 import app.kalbukas.domain.engine.gamification.AchievementEngine
 import app.kalbukas.domain.engine.gamification.DomainEventBus
@@ -31,9 +30,8 @@ import app.kalbukas.domain.model.QuestDifficulty
 import app.kalbukas.domain.model.QuestMetric
 import app.kalbukas.domain.model.QuestRewards
 import app.kalbukas.domain.model.QuestTemplate
-import app.kalbukas.domain.model.ShopItem
-import app.kalbukas.domain.model.ShopItemKind
 import app.kalbukas.domain.model.StreakCelebration
+import app.kalbukas.domain.model.StreakState
 import app.kalbukas.domain.model.XpSource
 import app.kalbukas.domain.model.buildStreakWeekDays
 import app.kalbukas.domain.repository.GamificationRepository
@@ -94,6 +92,30 @@ class GamificationRepositoryImpl
 
         override fun dismissStreakCelebration() {
             _streakCelebration.value = null
+        }
+
+        override suspend fun resetProgress(now: Instant) {
+            db.withTransaction {
+                gamificationDao.clearLessonProgress()
+                gamificationDao.clearFsrsCards()
+                gamificationDao.clearFsrsLogs()
+                gamificationDao.clearMistakes()
+                gamificationDao.clearXpEvents()
+                gamificationDao.clearWalletTx()
+                gamificationDao.clearInventory()
+                gamificationDao.clearLeagueState()
+                gamificationDao.clearLeagueMembers()
+                gamificationDao.clearLeagueHistory()
+                gamificationDao.clearDailyQuests()
+                gamificationDao.clearAchievementProgress()
+                gamificationDao.clearDuels()
+                gamificationDao.clearActivityDays()
+                gamificationDao.clearStoryProgress()
+            }
+            streakRepo.update { StreakState() }
+            heartsRepo.clear()
+            _streakCelebration.value = null
+            refreshDaily(now)
         }
 
         init {
@@ -322,12 +344,11 @@ class GamificationRepositoryImpl
             val progressFlow =
                 combine(
                     walletDao.observeInventory(),
-                    contentDao.observeShopItems(),
                     fsrsDao.observeLearnedCount(),
                     gamificationDao.observeDuelsWon(),
                     storyDao.observeCompletedCount(),
-                ) { inventory, shopItems, learned, duelsWon, stories ->
-                    ProgressBundle(inventory, shopItems, learned, duelsWon, stories)
+                ) { inventory, learned, duelsWon, stories ->
+                    ProgressBundle(inventory, learned, duelsWon, stories)
                 }
 
             val metaFlow =
@@ -356,12 +377,6 @@ class GamificationRepositoryImpl
                         ?.activeUntil
                         ?.let(Instant::ofEpochMilli)
                         ?.takeIf { it.isAfter(now) }
-                val equippedAccessories =
-                    prog.shopItems
-                        .filter { item ->
-                            item.kind == ShopItemKind.MASCOT_ACCESSORY.name &&
-                                prog.inventory.any { it.itemId == item.id && it.equipped }
-                        }.map { it.toDomain() }
                 val currentTier =
                     meta.leagues
                         .firstOrNull { it.tier == meta.tier }
@@ -403,7 +418,6 @@ class GamificationRepositoryImpl
                     achievementsUnlocked = meta.achievements.count { it.tierReached > 0 },
                     achievementsTotal = meta.achievements.size,
                     activityDays = calendar,
-                    equippedAccessories = equippedAccessories,
                     todayDate = toDate,
                 )
             }
@@ -610,30 +624,16 @@ class GamificationRepositoryImpl
                 icon = icon,
             )
 
-        private fun ShopItemEntity.toDomain() =
-            ShopItem(
-                id = id,
-                kind = ShopItemKind.entries.firstOrNull { it.name == kind } ?: ShopItemKind.MASCOT_ACCESSORY,
-                price = price,
-                titleRu = titleRu,
-                descriptionRu = descriptionRu,
-                maxOwned = maxOwned,
-                multiplier = multiplier,
-                durationMin = durationMin,
-                slot = slot,
-            )
-
         private data class CoreStats(
             val totalXp: Int,
             val todayXp: Int,
             val settings: app.kalbukas.domain.model.UserSettings,
-            val streak: app.kalbukas.domain.model.StreakState,
+            val streak: StreakState,
             val balance: Int,
         )
 
         private data class ProgressBundle(
             val inventory: List<InventoryEntity>,
-            val shopItems: List<ShopItemEntity>,
             val learned: Int,
             val duelsWon: Int,
             val stories: Int,

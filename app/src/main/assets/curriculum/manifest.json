@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "contentVersion": 8,
+  "contentVersion": 9,
   "modules": [
     {
       "id": "u01",
@@ -167,8 +167,8 @@
     {
       "id": "shop",
       "file": "gamification/shop.json",
-      "version": 2,
-      "sha256": "d26209803a3bb0fcc52228719b9a1a3406f6084f7e0f32cb9c1aa3adcaca1cd3"
+      "version": 3,
+      "sha256": "5507aff7410f2cc3ba8db4f271d002fd8362de59b542348fd211e0fd7545a44c"
     }
   ]
 }

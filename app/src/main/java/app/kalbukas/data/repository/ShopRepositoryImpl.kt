@@ -42,12 +42,11 @@ class ShopRepositoryImpl
                     val inv = byId[entity.id]
                     val activeUntil =
                         inv?.activeUntil?.let(Instant::ofEpochMilli)?.takeIf { it.isAfter(now) }
-                    val equipped = kind == ShopItemKind.MASCOT_ACCESSORY && inv?.equipped == true
                     ShopCatalogItem(
                         item = entity.toDomain(kind),
                         ownedCount = inv?.count ?: 0,
                         activeUntil = activeUntil,
-                        equipped = equipped,
+                        equipped = false,
                     )
                 }
             }
@@ -95,11 +94,6 @@ class ShopRepositoryImpl
                         }
 
                         ShopItemKind.HEART_REFILL -> {}
-
-                        ShopItemKind.MASCOT_ACCESSORY -> {
-                            if ((existing?.count ?: 0) > 0) return@withTransaction PurchaseResult.AlreadyOwned
-                            walletDao.upsertInventory(InventoryEntity(itemId, 1, null, false))
-                        }
                     }
 
                     walletDao.insertTx(
@@ -117,29 +111,6 @@ class ShopRepositoryImpl
                 heartsRepo.save(HeartsState(HeartsPolicy.MAX_HEARTS, now))
             }
             return result
-        }
-
-        override suspend fun toggleAccessory(itemId: String) {
-            val target = contentDao.getShopItem(itemId) ?: return
-            if (target.kind != ShopItemKind.MASCOT_ACCESSORY.name) return
-            db.withTransaction {
-                val inv = walletDao.getInventoryItem(itemId) ?: return@withTransaction
-                if (inv.count <= 0) return@withTransaction
-                val equipNow = !inv.equipped
-                // Keep at most one accessory equipped per slot (HEAD, NECK, FACE).
-                if (equipNow && target.slot != null) {
-                    val allInv = walletDao.getInventory()
-                    for (other in allInv) {
-                        if (other.itemId != itemId && other.equipped) {
-                            val otherDef = contentDao.getShopItem(other.itemId)
-                            if (otherDef?.slot == target.slot) {
-                                walletDao.upsertInventory(other.copy(equipped = false))
-                            }
-                        }
-                    }
-                }
-                walletDao.upsertInventory(inv.copy(equipped = equipNow))
-            }
         }
 
         private fun ShopItemEntity.toDomain(parsedKind: ShopItemKind) =

@@ -80,7 +80,6 @@ import app.kalbukas.domain.model.DuelQuestion
 import app.kalbukas.domain.model.ThemeMode
 import app.kalbukas.domain.repository.DuelRepository
 import app.kalbukas.ui.components.BotAvatarBadge
-import app.kalbukas.ui.components.KalbukasMascot
 import app.kalbukas.ui.components.PlaceholderContent
 import app.kalbukas.ui.components.TintedPill
 import app.kalbukas.ui.components.rememberKalbukasHaptics
@@ -417,7 +416,19 @@ private fun LiveRaceCard(state: DuelUiState) {
                 score = state.playerScore,
                 fraction = playerFrac,
                 color = scheme.primary,
-                avatar = { KalbukasMascot(emptySet(), size = 28.dp) },
+                avatar = {
+                    Box(
+                        contentAlignment = Alignment.Center,
+                        modifier = Modifier.size(28.dp).background(scheme.primary, CircleShape),
+                    ) {
+                        Icon(
+                            painterResource(R.drawable.ic_tab_profile),
+                            contentDescription = null,
+                            tint = scheme.onPrimary,
+                            modifier = Modifier.size(15.dp),
+                        )
+                    }
+                },
             )
             RaceTrackRow(
                 label = state.bot?.name ?: "Bot",

@@ -74,7 +74,6 @@ import app.kalbukas.ui.components.BotAvatarBadge
 import app.kalbukas.ui.components.GlassPill
 import app.kalbukas.ui.components.KalbukasCard
 import app.kalbukas.ui.components.KalbukasHeroBanner
-import app.kalbukas.ui.components.KalbukasMascot
 import app.kalbukas.ui.components.ScreenHeader
 import app.kalbukas.ui.components.TintedPill
 import app.kalbukas.ui.components.rememberKalbukasHaptics
@@ -503,7 +502,17 @@ private fun StandingRow(standing: LeagueStanding) {
                 }
             }
             if (standing.isPlayer) {
-                KalbukasMascot(equippedIds = emptySet(), size = 36.dp)
+                Box(
+                    contentAlignment = Alignment.Center,
+                    modifier = Modifier.size(34.dp).background(scheme.primary, CircleShape),
+                ) {
+                    Icon(
+                        painterResource(R.drawable.ic_tab_profile),
+                        contentDescription = null,
+                        tint = scheme.onPrimary,
+                        modifier = Modifier.size(18.dp),
+                    )
+                }
             } else {
                 BotAvatarBadge(name = standing.name, avatarKey = standing.avatar, size = 34.dp)
             }

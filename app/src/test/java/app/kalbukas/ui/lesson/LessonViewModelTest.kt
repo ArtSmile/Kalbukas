@@ -460,6 +460,10 @@ class LessonViewModelTest {
         override suspend fun save(state: HeartsState) {
             this.state = state
         }
+
+        override suspend fun clear() {
+            state = null
+        }
     }
 
     private class FakeStreak : StreakRepository {

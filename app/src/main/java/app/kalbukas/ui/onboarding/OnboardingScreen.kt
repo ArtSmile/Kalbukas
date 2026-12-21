@@ -8,6 +8,7 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -57,13 +58,12 @@ import androidx.core.content.ContextCompat
 import app.kalbukas.R
 import app.kalbukas.domain.model.ThemeMode
 import app.kalbukas.domain.model.UserSettings
-import app.kalbukas.ui.components.KalbukasMascot
 import app.kalbukas.ui.components.TintedPill
 import app.kalbukas.ui.components.rememberKalbukasHaptics
 import app.kalbukas.ui.theme.KalbukasMotion
 import app.kalbukas.ui.theme.KalbukasTheme
 
-/** First-launch welcome screen with mascot, daily goal, AI voice disclosure, and optional notification permission. */
+/** First-launch welcome screen with daily goal, AI voice disclosure, and optional notification permission. */
 @Composable
 fun OnboardingScreen(
     onFinish: (dailyGoalXp: Int, notificationsEnabled: Boolean) -> Unit,
@@ -134,20 +134,22 @@ private fun OnboardingContent(
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(18.dp, Alignment.CenterVertically),
     ) {
-        Box(
-            contentAlignment = Alignment.Center,
+        Surface(
+            shape = CircleShape,
+            color = scheme.surface,
+            border = BorderStroke(2.dp, scheme.primary.copy(alpha = 0.35f)),
             modifier =
                 Modifier
                     .scale(0.85f + entrance.value * 0.15f)
-                    .size(124.dp)
-                    .background(scheme.primaryContainer.copy(alpha = 0.55f), CircleShape)
-                    .border(2.dp, scheme.primary.copy(alpha = 0.4f), CircleShape),
+                    .size(124.dp),
         ) {
-            KalbukasMascot(
-                equippedIds = setOf("acc.scarf_amber"),
-                size = 104.dp,
-                animated = true,
-            )
+            Box(contentAlignment = Alignment.Center) {
+                Image(
+                    painter = painterResource(R.drawable.ic_launcher_foreground),
+                    contentDescription = null,
+                    modifier = Modifier.size(108.dp),
+                )
+            }
         }
 
         Column(
