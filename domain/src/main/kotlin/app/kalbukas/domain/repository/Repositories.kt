@@ -33,10 +33,12 @@ import app.kalbukas.domain.model.ShopCatalogItem
 import app.kalbukas.domain.model.Story
 import app.kalbukas.domain.model.StoryProgress
 import app.kalbukas.domain.model.StorySummary
+import app.kalbukas.domain.model.StreakCelebration
 import app.kalbukas.domain.model.StreakState
 import app.kalbukas.domain.model.UserSettings
 import app.kalbukas.domain.model.XpSource
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.StateFlow
 import java.time.Instant
 
 interface CurriculumRepository {
@@ -230,6 +232,10 @@ interface GamificationRepository {
     suspend fun evaluateAchievements(now: Instant)
 
     fun observeProfileStats(): Flow<ProfileStats>
+
+    val streakCelebration: StateFlow<StreakCelebration?>
+
+    fun dismissStreakCelebration()
 }
 
 /** Gintarai shop and inventory (SPEC.md §3.8). */

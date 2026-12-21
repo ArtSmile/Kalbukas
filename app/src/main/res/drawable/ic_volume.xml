@@ -3,8 +3,15 @@
     android:width="24dp"
     android:height="24dp"
     android:viewportWidth="24"
-    android:viewportHeight="24" android:autoMirrored="true">
+    android:viewportHeight="24"
+    android:autoMirrored="true">
     <path
         android:fillColor="#FF000000"
-        android:pathData="M3,9v6h4l5,5V4L7,9H3zM16.5,12c0,-1.77 -1.02,-3.29 -2.5,-4.03v8.05c1.48,-0.73 2.5,-2.25 2.5,-4.02zM14,3.23v2.06c2.89,0.86 5,3.54 5,6.71s-2.11,5.85 -5,6.71v2.06c4.01,-0.91 7,-4.49 7,-8.77s-2.99,-7.86 -7,-8.77z" />
+        android:pathData="M3.20,11.07 Q3.20,9.20 5.07,9.20 L6.30,9.20 Q7.10,9.20 7.71,8.68 L11.05,5.87 Q12.20,4.90 12.20,6.40 L12.20,17.60 Q12.20,19.10 11.05,18.13 L7.71,15.32 Q7.10,14.80 6.30,14.80 L5.07,14.80 Q3.20,14.80 3.20,12.93 Z" />
+    <path
+        android:strokeColor="#FF000000"
+        android:strokeWidth="2.0"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M15.4,9.0A4.2,4.2 0 0,1 15.4,15.0 M18.1,6.5A7.6,7.6 0 0,1 18.1,17.5" />
 </vector>

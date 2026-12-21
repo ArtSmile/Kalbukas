@@ -1,6 +1,8 @@
 package app.kalbukas.domain.model
 
+import java.time.DayOfWeek
 import java.time.Instant
+import java.time.LocalDate
 
 enum class QuestDifficulty { EASY, MEDIUM, HARD }
 
@@ -225,4 +227,126 @@ data class ProfileStats(
     val achievementsTotal: Int,
     val activityDays: List<ActivityDay>,
     val equippedAccessories: List<ShopItem>,
+    val todayDate: String = "",
 )
+
+data class MonthCalendarCell(
+    val localDate: String,
+    val dayOfMonth: Int,
+    val xp: Int,
+    val frozen: Boolean,
+    val isToday: Boolean,
+    val isFuture: Boolean,
+)
+
+enum class WeekDayStatus { DONE, TODAY_DONE, FROZEN, MISSED, UPCOMING }
+
+data class StreakWeekDay(
+    val localDate: String,
+    /** ISO-8601 day of week: 1 = Monday .. 7 = Sunday. */
+    val dayOfWeek: Int,
+    val status: WeekDayStatus,
+)
+
+data class StreakCelebration(
+    val streakDays: Int,
+    val longestStreak: Int,
+    val weekDays: List<StreakWeekDay>,
+    val hoursLeftToday: Int,
+    val isNewRecord: Boolean,
+)
+
+/** Builds Monday-first calendar rows (7 cells per row) for [today]'s month with `null` padding outside the month. */
+fun buildMonthCalendarWeeks(
+    today: LocalDate,
+    activityDays: List<ActivityDay>,
+): List<List<MonthCalendarCell?>> {
+    val firstDay = today.withDayOfMonth(1)
+    val daysByDate = activityDays.associateBy { it.localDate }
+    val leadingNulls = firstDay.dayOfWeek.value - 1
+    val cells = mutableListOf<MonthCalendarCell?>()
+    repeat(leadingNulls) { cells += null }
+    for (dayOfMonth in 1..today.lengthOfMonth()) {
+        val date = firstDay.withDayOfMonth(dayOfMonth)
+        val dateStr = date.toString()
+        val activity = daysByDate[dateStr]
+        cells +=
+            MonthCalendarCell(
+                localDate = dateStr,
+                dayOfMonth = dayOfMonth,
+                xp = activity?.xp ?: 0,
+                frozen = activity?.frozen ?: false,
+                isToday = date == today,
+                isFuture = date.isAfter(today),
+            )
+    }
+    val remainder = cells.size % 7
+    if (remainder != 0) {
+        repeat(7 - remainder) { cells += null }
+    }
+    return cells.chunked(7)
+}
+
+/** Builds the 7 Monday..Sunday day badges for the streak celebration splash screen. */
+fun buildStreakWeekDays(
+    today: LocalDate,
+    days: List<ActivityDay>,
+): List<StreakWeekDay> {
+    val weekStart = today.with(DayOfWeek.MONDAY)
+    val byDate = days.associateBy { it.localDate }
+    return (0..6).map { offset ->
+        val date = weekStart.plusDays(offset.toLong())
+        val dateStr = date.toString()
+        val day = byDate[dateStr]
+        val status =
+            when {
+                date == today -> WeekDayStatus.TODAY_DONE
+                date.isAfter(today) -> WeekDayStatus.UPCOMING
+                (day?.xp ?: 0) > 0 -> WeekDayStatus.DONE
+                day?.frozen == true -> WeekDayStatus.FROZEN
+                else -> WeekDayStatus.MISSED
+            }
+        StreakWeekDay(localDate = dateStr, dayOfWeek = date.dayOfWeek.value, status = status)
+    }
+}
+
+/** Progressive streak challenge ladder (7 → 14 → 30 → 50 → 100 days). */
+data class StreakChallengeProgress(
+    val currentDays: Int,
+    val firstMilestone: Int,
+    val secondMilestone: Int,
+    val firstSegmentProgress: Float,
+    val secondSegmentProgress: Float,
+    val activeTarget: Int,
+    val allCompleted: Boolean,
+)
+
+private val STREAK_MILESTONES = listOf(7, 14, 30, 50, 100)
+
+fun computeStreakChallenge(currentStreak: Int): StreakChallengeProgress {
+    val days = currentStreak.coerceAtLeast(0)
+    // Pick the pair (firstMilestone, secondMilestone) & floor so the active bar is always visible:
+    // 0..13 -> (0, 7, 14); 14..29 -> (7, 14, 30); 30..49 -> (14, 30, 50); 50+ -> (30, 50, 100).
+    val pairIndex =
+        when {
+            days < STREAK_MILESTONES[1] -> 0
+            days < STREAK_MILESTONES[2] -> 1
+            days < STREAK_MILESTONES[3] -> 2
+            else -> 3
+        }
+    val segmentStart = if (pairIndex == 0) 0 else STREAK_MILESTONES[pairIndex - 1]
+    val first = STREAK_MILESTONES[pairIndex]
+    val second = STREAK_MILESTONES[pairIndex + 1]
+    val firstProgress = ((days - segmentStart).toFloat() / (first - segmentStart)).coerceIn(0f, 1f)
+    val secondProgress = ((days - first).toFloat() / (second - first)).coerceIn(0f, 1f)
+    val activeTarget = if (days < first) first else second
+    return StreakChallengeProgress(
+        currentDays = days,
+        firstMilestone = first,
+        secondMilestone = second,
+        firstSegmentProgress = firstProgress,
+        secondSegmentProgress = secondProgress,
+        activeTarget = activeTarget,
+        allCompleted = days >= second,
+    )
+}

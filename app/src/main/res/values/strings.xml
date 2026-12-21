@@ -421,11 +421,58 @@
     <string name="profile_stat_gintarai">Gintarai</string>
     <string name="profile_stat_cards">Карточки</string>
     <string name="profile_stat_duels">Дуэли</string>
-    <string name="profile_stat_freezes">Заморозки: %1$d</string>
-    <string name="profile_stat_longest">Рекорд серии: %1$d дн</string>
     <string name="profile_today_goal">Цель дня: %1$d / %2$d XP</string>
-    <string name="profile_calendar_title">Активность (28 дней)</string>
+    <string name="profile_calendar_title">Активность</string>
     <string name="profile_calendar_legend">Занятие · Заморозка</string>
+    <string name="profile_calendar_footer_meta">Рекорд: %1$d дн · Заморозки: %2$d</string>
+    <string name="profile_streak_challenge_title">Челлендж серии</string>
+    <string name="profile_streak_challenge_progress">День %1$d из %2$d</string>
+    <string name="profile_streak_challenge_done">Пройден · %1$d дн</string>
+    <plurals name="profile_streak_badge">
+        <item quantity="one">%1$d день подряд</item>
+        <item quantity="few">%1$d дня подряд</item>
+        <item quantity="many">%1$d дней подряд</item>
+        <item quantity="other">%1$d дней подряд</item>
+    </plurals>
+    <plurals name="streak_splash_days_label">
+        <item quantity="one">день подряд</item>
+        <item quantity="few">дня подряд</item>
+        <item quantity="many">дней подряд</item>
+        <item quantity="other">дней подряд</item>
+    </plurals>
+    <plurals name="streak_splash_hours_left">
+        <item quantity="one">Серия продлена! До конца дня ещё %1$d час — отличная работа.</item>
+        <item quantity="few">Серия продлена! До конца дня ещё %1$d часа — отличная работа.</item>
+        <item quantity="many">Серия продлена! До конца дня ещё %1$d часов — отличная работа.</item>
+        <item quantity="other">Серия продлена! До конца дня ещё %1$d часов — отличная работа.</item>
+    </plurals>
+    <string name="streak_splash_day_one">Отличное начало! Занимайся каждый день, чтобы собрать серию.</string>
+    <string name="streak_splash_last_hour">Серия продлена прямо перед полуночью — отличная работа!</string>
+    <string name="streak_splash_new_record">Новый рекорд!</string>
+    <string name="streak_splash_continue">Продолжить</string>
+    <string-array name="weekday_short_labels">
+        <item>Пн</item>
+        <item>Вт</item>
+        <item>Ср</item>
+        <item>Чт</item>
+        <item>Пт</item>
+        <item>Сб</item>
+        <item>Вс</item>
+    </string-array>
+    <string-array name="month_names_nominative">
+        <item>Январь</item>
+        <item>Февраль</item>
+        <item>Март</item>
+        <item>Апрель</item>
+        <item>Май</item>
+        <item>Июнь</item>
+        <item>Июль</item>
+        <item>Август</item>
+        <item>Сентябрь</item>
+        <item>Октябрь</item>
+        <item>Ноябрь</item>
+        <item>Декабрь</item>
+    </string-array>
     <string name="profile_hearts_status">Режим вызова: %1$d / %2$d сердец</string>
     <string name="profile_hearts_refill">Следующее сердце через %1$d мин</string>
 

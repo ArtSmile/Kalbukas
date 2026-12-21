@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -45,6 +46,8 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringArrayResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
@@ -71,6 +74,8 @@ import app.kalbukas.domain.model.QuestDifficulty
 import app.kalbukas.domain.model.QuestMetric
 import app.kalbukas.domain.model.StreakState
 import app.kalbukas.domain.model.ThemeMode
+import app.kalbukas.domain.model.buildMonthCalendarWeeks
+import app.kalbukas.domain.model.computeStreakChallenge
 import app.kalbukas.domain.model.selectClosestAchievements
 import app.kalbukas.domain.repository.GamificationRepository
 import app.kalbukas.domain.repository.SettingsRepository
@@ -91,6 +96,7 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import java.time.Clock
+import java.time.LocalDate
 import javax.inject.Inject
 
 @HiltViewModel
@@ -233,7 +239,13 @@ fun ProfileScreen(
             if (stats.challengeMode) {
                 HeartsStatusCard(stats, Modifier.padding(top = 10.dp))
             }
-            StreakCalendarCard(stats.activityDays, stats.streak, stats.freezes, Modifier.padding(top = 12.dp))
+            StreakCalendarCard(
+                days = stats.activityDays,
+                todayDate = stats.todayDate,
+                streak = stats.streak,
+                freezes = stats.freezes,
+                modifier = Modifier.padding(top = 12.dp),
+            )
         }
         if (questBoard != null && questBoard.quests.isNotEmpty()) {
             DailyQuestsSection(questBoard, onClaimQuest, Modifier.padding(top = 14.dp))
@@ -525,62 +537,120 @@ private fun HeartsStatusCard(
 @Composable
 private fun StreakCalendarCard(
     days: List<ActivityDay>,
+    todayDate: String,
     streak: StreakState,
     freezes: Int,
     modifier: Modifier = Modifier,
 ) {
     val scheme = MaterialTheme.colorScheme
     val baltic = KalbukasTheme.colors
+    val today = runCatching { LocalDate.parse(todayDate) }.getOrNull() ?: LocalDate.now()
+    val weeks = buildMonthCalendarWeeks(today, days)
+    val weekdayLabels = stringArrayResource(R.array.weekday_short_labels)
+    val monthNames = stringArrayResource(R.array.month_names_nominative)
+    val monthTitle = "${monthNames.getOrElse(today.monthValue - 1) { "" }} ${today.year}"
+
     KalbukasCard(
         modifier = modifier.fillMaxWidth().padding(horizontal = 16.dp),
     ) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                Icon(
-                    painterResource(R.drawable.ic_flame),
-                    contentDescription = null,
-                    tint = baltic.streak,
-                    modifier = Modifier.size(20.dp),
-                )
-                Text(
-                    stringResource(R.string.profile_calendar_title),
-                    style = MaterialTheme.typography.titleSmall,
-                    modifier = Modifier.weight(1f).padding(start = 6.dp),
-                )
-                TintedPill(
-                    text = stringResource(R.string.profile_stat_freezes, freezes),
-                    containerColor = scheme.tertiary.copy(alpha = 0.14f),
-                    contentColor = scheme.tertiary,
-                )
+            Row(
+                Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(10.dp),
+            ) {
+                Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                    Text(
+                        stringResource(R.string.profile_calendar_title),
+                        style = MaterialTheme.typography.titleSmall,
+                        fontWeight = FontWeight.Bold,
+                    )
+                    Text(
+                        monthTitle,
+                        style = MaterialTheme.typography.labelSmall,
+                        color = scheme.onSurfaceVariant,
+                    )
+                }
+                StreakDaysBadge(streakDays = streak.current)
             }
-            val rows = days.chunked(7)
-            val lastIdx = days.lastIndex
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                weekdayLabels.forEach { label ->
+                    Text(
+                        text = label,
+                        style = MaterialTheme.typography.labelSmall,
+                        color = scheme.onSurfaceVariant,
+                        textAlign = TextAlign.Center,
+                        maxLines = 1,
+                        modifier = Modifier.weight(1f),
+                    )
+                }
+            }
             Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                rows.forEachIndexed { rIdx, week ->
+                weeks.forEach { week ->
                     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                        week.forEachIndexed { cIdx, day ->
-                            val isToday = rIdx * 7 + cIdx == lastIdx
-                            val bg =
-                                when {
-                                    day.xp >= 40 -> baltic.streak
-                                    day.xp > 0 -> baltic.streak.copy(alpha = 0.62f)
-                                    day.frozen -> scheme.tertiary
-                                    else -> scheme.surfaceContainerHighest
-                                }
-                            Box(
-                                Modifier
-                                    .weight(1f)
-                                    .aspectRatio(1.35f)
-                                    .clip(RoundedCornerShape(7.dp))
-                                    .background(bg)
-                                    .then(
-                                        if (isToday) {
-                                            Modifier.border(2.dp, scheme.onBackground, RoundedCornerShape(7.dp))
-                                        } else {
+                        week.forEach { cell ->
+                            if (cell == null) {
+                                Spacer(Modifier.weight(1f).aspectRatio(1.18f))
+                            } else {
+                                val bg =
+                                    when {
+                                        cell.xp >= 40 -> baltic.streak
+                                        cell.xp > 0 -> baltic.streak.copy(alpha = 0.65f)
+                                        cell.frozen -> scheme.tertiary
+                                        cell.isFuture -> scheme.surfaceContainerLow
+                                        else -> scheme.surfaceContainerHighest
+                                    }
+                                val fg =
+                                    when {
+                                        cell.xp > 0 -> baltic.pillOrangeFg
+                                        cell.frozen -> scheme.onTertiary
+                                        cell.isFuture -> scheme.onSurfaceVariant.copy(alpha = 0.45f)
+                                        else -> scheme.onSurfaceVariant
+                                    }
+                                val borderMod =
+                                    when {
+                                        cell.isToday -> {
+                                            Modifier.border(2.dp, scheme.onBackground, RoundedCornerShape(8.dp))
+                                        }
+
+                                        cell.isFuture -> {
+                                            Modifier.border(
+                                                1.dp,
+                                                scheme.outlineVariant.copy(alpha = 0.45f),
+                                                RoundedCornerShape(8.dp),
+                                            )
+                                        }
+
+                                        else -> {
                                             Modifier
-                                        },
-                                    ),
-                            )
+                                        }
+                                    }
+                                Box(
+                                    contentAlignment = Alignment.Center,
+                                    modifier =
+                                        Modifier
+                                            .weight(1f)
+                                            .aspectRatio(1.18f)
+                                            .clip(RoundedCornerShape(8.dp))
+                                            .background(bg)
+                                            .then(borderMod),
+                                ) {
+                                    Text(
+                                        text = cell.dayOfMonth.toString(),
+                                        style = MaterialTheme.typography.labelSmall,
+                                        fontWeight =
+                                            if (cell.isToday ||
+                                                cell.xp > 0
+                                            ) {
+                                                FontWeight.Bold
+                                            } else {
+                                                FontWeight.Medium
+                                            },
+                                        color = fg,
+                                        maxLines = 1,
+                                    )
+                                }
+                            }
                         }
                     }
                 }
@@ -591,7 +661,7 @@ private fun StreakCalendarCard(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Text(
-                    stringResource(R.string.profile_stat_longest, streak.longest),
+                    stringResource(R.string.profile_calendar_footer_meta, streak.longest, freezes),
                     style = MaterialTheme.typography.labelSmall,
                     color = scheme.onSurfaceVariant,
                 )
@@ -608,6 +678,186 @@ private fun StreakCalendarCard(
                     )
                 }
             }
+            HorizontalDivider(color = scheme.outlineVariant.copy(alpha = 0.65f))
+            StreakChallengeBlock(streakDays = streak.current)
+        }
+    }
+}
+
+@Composable
+private fun StreakChallengeBlock(streakDays: Int) {
+    val scheme = MaterialTheme.colorScheme
+    val baltic = KalbukasTheme.colors
+    val challenge = computeStreakChallenge(streakDays)
+    val seg1 by animateFloatAsState(
+        targetValue = challenge.firstSegmentProgress,
+        animationSpec = KalbukasMotion.gentleSpring(),
+        label = "streak-challenge-seg1",
+    )
+    val seg2 by animateFloatAsState(
+        targetValue = challenge.secondSegmentProgress,
+        animationSpec = KalbukasMotion.gentleSpring(),
+        label = "streak-challenge-seg2",
+    )
+
+    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        Row(
+            Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.SpaceBetween,
+        ) {
+            Text(
+                text = stringResource(R.string.profile_streak_challenge_title),
+                style = MaterialTheme.typography.titleSmall,
+                fontWeight = FontWeight.Bold,
+                modifier = Modifier.weight(1f),
+            )
+            Text(
+                text =
+                    if (challenge.allCompleted) {
+                        stringResource(R.string.profile_streak_challenge_done, challenge.currentDays)
+                    } else {
+                        stringResource(
+                            R.string.profile_streak_challenge_progress,
+                            challenge.currentDays,
+                            challenge.activeTarget,
+                        )
+                    },
+                style = MaterialTheme.typography.labelSmall,
+                fontWeight = FontWeight.Medium,
+                color = scheme.onSurfaceVariant,
+            )
+        }
+        Row(
+            Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            ChallengeSegmentBar(progress = seg1, modifier = Modifier.weight(1f))
+            MilestoneCalendarBadge(
+                days = challenge.firstMilestone,
+                reached = challenge.currentDays >= challenge.firstMilestone,
+                active = challenge.activeTarget == challenge.firstMilestone,
+            )
+            ChallengeSegmentBar(progress = seg2, modifier = Modifier.weight(1f))
+            MilestoneCalendarBadge(
+                days = challenge.secondMilestone,
+                reached = challenge.currentDays >= challenge.secondMilestone,
+                active = challenge.activeTarget == challenge.secondMilestone,
+            )
+        }
+    }
+}
+
+@Composable
+private fun ChallengeSegmentBar(
+    progress: Float,
+    modifier: Modifier = Modifier,
+) {
+    val scheme = MaterialTheme.colorScheme
+    val baltic = KalbukasTheme.colors
+    Box(
+        modifier =
+            modifier
+                .height(14.dp)
+                .clip(CircleShape)
+                .background(scheme.surfaceContainerHighest),
+    ) {
+        if (progress > 0f) {
+            Box(
+                modifier =
+                    Modifier
+                        .fillMaxWidth(progress.coerceIn(0f, 1f))
+                        .height(14.dp)
+                        .clip(CircleShape)
+                        .background(baltic.streak),
+            )
+        }
+    }
+}
+
+@Composable
+private fun MilestoneCalendarBadge(
+    days: Int,
+    reached: Boolean,
+    active: Boolean,
+) {
+    val scheme = MaterialTheme.colorScheme
+    val baltic = KalbukasTheme.colors
+    val highlighted = active || reached
+    val borderColor = if (highlighted) baltic.pillYellowBg else scheme.outlineVariant.copy(alpha = 0.7f)
+    val borderWidth = if (highlighted) 2.dp else 1.dp
+    val containerColor = if (reached) baltic.pillYellowBg.copy(alpha = 0.22f) else scheme.surface
+    val stripColor = if (highlighted) baltic.streak else scheme.surfaceContainerHighest
+    val textColor = if (highlighted) scheme.onSurface else scheme.onSurfaceVariant.copy(alpha = 0.7f)
+    val shape = RoundedCornerShape(10.dp)
+
+    Surface(
+        shape = shape,
+        color = containerColor,
+        border = BorderStroke(borderWidth, borderColor),
+        modifier = Modifier.size(36.dp),
+    ) {
+        Column(
+            modifier = Modifier.fillMaxSize(),
+            horizontalAlignment = Alignment.CenterHorizontally,
+        ) {
+            Box(
+                Modifier
+                    .fillMaxWidth()
+                    .height(9.dp)
+                    .background(stripColor),
+            )
+            Box(
+                contentAlignment = Alignment.Center,
+                modifier = Modifier.weight(1f).fillMaxWidth(),
+            ) {
+                Text(
+                    text = days.toString(),
+                    style = MaterialTheme.typography.labelMedium,
+                    fontWeight = FontWeight.ExtraBold,
+                    color = textColor,
+                    maxLines = 1,
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun StreakDaysBadge(streakDays: Int) {
+    val scheme = MaterialTheme.colorScheme
+    val baltic = KalbukasTheme.colors
+    val active = streakDays >= 2
+    val container = if (active) baltic.pillYellowBg else scheme.surfaceContainerHighest
+    val content = if (active) baltic.pillYellowFg else scheme.onSurfaceVariant
+    val border = if (active) BorderStroke(1.dp, baltic.pillYellowFg.copy(alpha = 0.14f)) else null
+    Surface(
+        shape = CircleShape,
+        color = container,
+        contentColor = content,
+        border = border,
+    ) {
+        Row(
+            modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(4.dp),
+        ) {
+            if (active) {
+                Icon(
+                    painterResource(R.drawable.ic_flame),
+                    contentDescription = null,
+                    tint = baltic.pillYellowFg,
+                    modifier = Modifier.size(15.dp),
+                )
+            }
+            Text(
+                text = pluralStringResource(R.plurals.profile_streak_badge, streakDays, streakDays),
+                style = MaterialTheme.typography.labelMedium,
+                fontWeight = if (active) FontWeight.Bold else FontWeight.Medium,
+                maxLines = 1,
+                softWrap = false,
+            )
         }
     }
 }
@@ -911,23 +1161,22 @@ private val previewProfileStats =
         achievementsUnlocked = 3,
         achievementsTotal = 14,
         activityDays =
-            List(28) { i ->
+            List(31) { i ->
+                val dayNum = i + 1
                 ActivityDay(
-                    "d$i",
-                    if (i % 3 ==
-                        0
-                    ) {
-                        45
-                    } else if (i % 2 == 0) {
-                        15
-                    } else {
-                        0
+                    "2026-12-${dayNum.toString().padStart(2, '0')}",
+                    when {
+                        dayNum > 19 -> 0
+                        dayNum % 3 == 0 -> 45
+                        dayNum % 2 == 0 -> 15
+                        else -> 0
                     },
                     0,
                     0,
-                    i == 5,
+                    dayNum == 5,
                 )
             },
+        todayDate = "2026-12-19",
         equippedAccessories = emptyList(),
     )
 

@@ -12,10 +12,13 @@ import app.kalbukas.data.db.entity.WalletTxEntity
 import app.kalbukas.domain.engine.gamification.DomainEventBus
 import app.kalbukas.domain.engine.lesson.HeartsPolicy
 import app.kalbukas.domain.engine.lesson.HeartsState
+import app.kalbukas.domain.model.DomainEvent
 import app.kalbukas.domain.model.LocalCalendar
 import app.kalbukas.domain.model.PurchaseResult
 import app.kalbukas.domain.model.StreakState
 import app.kalbukas.domain.model.UserSettings
+import app.kalbukas.domain.model.WeekDayStatus
+import app.kalbukas.domain.model.XpSource
 import app.kalbukas.domain.repository.HeartsRepository
 import app.kalbukas.domain.repository.SettingsRepository
 import app.kalbukas.domain.repository.StreakRepository
@@ -137,6 +140,36 @@ class GamificationAndShopRepositoryTest {
             assertThat(db.walletDao().getBalance()).isEqualTo(60)
             // Re-claiming yields 0.
             assertThat(repo.claimQuest(2, t1)).isEqualTo(0)
+        }
+
+    @Test
+    fun `profile calendar covers current month and streak splash triggers once per day`() =
+        runBlocking {
+            val repo = GamificationRepositoryImpl(db, streak, settings, hearts, eventBus, clock)
+            repo.refreshDaily(t1)
+
+            val stats = repo.observeProfileStats().first()
+            assertThat(stats.todayDate).isEqualTo("2026-12-16")
+            assertThat(stats.activityDays).hasSize(31)
+            assertThat(stats.activityDays.first().localDate).isEqualTo("2026-12-01")
+            assertThat(stats.activityDays.last().localDate).isEqualTo("2026-12-31")
+
+            assertThat(repo.streakCelebration.value).isNull()
+            eventBus.publish(DomainEvent.XpGained(10, XpSource.LESSON, t1))
+            val deadline = System.currentTimeMillis() + 2_000
+            while (repo.streakCelebration.value == null && System.currentTimeMillis() < deadline) {
+                kotlinx.coroutines.delay(15)
+            }
+            val first = repo.streakCelebration.value
+            assertThat(first).isNotNull()
+            assertThat(first!!.streakDays).isEqualTo(1)
+            assertThat(first.hoursLeftToday).isEqualTo(14)
+            assertThat(first.weekDays.first { it.dayOfWeek == 3 }.status).isEqualTo(WeekDayStatus.TODAY_DONE)
+
+            repo.dismissStreakCelebration()
+            eventBus.publish(DomainEvent.XpGained(15, XpSource.REVIEW, t1.plusSeconds(60)))
+            kotlinx.coroutines.delay(120)
+            assertThat(repo.streakCelebration.value).isNull()
         }
 
     private class FakeSettings : SettingsRepository {

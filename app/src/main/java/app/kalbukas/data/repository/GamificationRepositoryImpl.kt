@@ -33,6 +33,9 @@ import app.kalbukas.domain.model.QuestRewards
 import app.kalbukas.domain.model.QuestTemplate
 import app.kalbukas.domain.model.ShopItem
 import app.kalbukas.domain.model.ShopItemKind
+import app.kalbukas.domain.model.StreakCelebration
+import app.kalbukas.domain.model.XpSource
+import app.kalbukas.domain.model.buildStreakWeekDays
 import app.kalbukas.domain.repository.GamificationRepository
 import app.kalbukas.domain.repository.HeartsRepository
 import app.kalbukas.domain.repository.SettingsRepository
@@ -41,6 +44,9 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flow
@@ -50,6 +56,7 @@ import kotlinx.serialization.builtins.ListSerializer
 import kotlinx.serialization.builtins.MapSerializer
 import kotlinx.serialization.builtins.serializer
 import java.time.Clock
+import java.time.DayOfWeek
 import java.time.Duration
 import java.time.Instant
 import java.time.LocalDate
@@ -82,6 +89,12 @@ class GamificationRepositoryImpl
         private val stringIntMapSerializer = MapSerializer(String.serializer(), Int.serializer())
 
         private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+        private val _streakCelebration = MutableStateFlow<StreakCelebration?>(null)
+        override val streakCelebration: StateFlow<StreakCelebration?> = _streakCelebration.asStateFlow()
+
+        override fun dismissStreakCelebration() {
+            _streakCelebration.value = null
+        }
 
         init {
             scope.launch {
@@ -290,7 +303,9 @@ class GamificationRepositoryImpl
 
         override fun observeProfileStats(): Flow<ProfileStats> {
             val today = LocalCalendar.localDate(clock.instant(), clock.zone)
-            val fromDate = today.minusDays(CALENDAR_DAYS - 1L).toString()
+            val firstDay = today.withDayOfMonth(1)
+            val lastDay = today.withDayOfMonth(today.lengthOfMonth())
+            val fromDate = firstDay.toString()
             val toDate = today.toString()
 
             val coreFlow =
@@ -321,7 +336,7 @@ class GamificationRepositoryImpl
                     leagueDao.observeState(),
                     contentDao.observeLeagues(),
                     observeAchievements(),
-                    xpDao.observeDays(fromDate, toDate),
+                    xpDao.observeDays(fromDate, lastDay.toString()),
                 ) { lessons, leagueState, leagues, achievements, days ->
                     MetaBundle(lessons, leagueState?.currentTier ?: 1, leagues, achievements, days)
                 }
@@ -362,8 +377,8 @@ class GamificationRepositoryImpl
                     }
                 val daysByDate = meta.days.associateBy { it.localDate }
                 val calendar =
-                    (CALENDAR_DAYS - 1 downTo 0).map { offset ->
-                        val d = today.minusDays(offset.toLong()).toString()
+                    (0 until today.lengthOfMonth()).map { offset ->
+                        val d = firstDay.plusDays(offset.toLong()).toString()
                         val e = daysByDate[d]
                         ActivityDay(d, e?.xp ?: 0, e?.lessons ?: 0, e?.reviews ?: 0, e?.frozen ?: false)
                     }
@@ -389,6 +404,7 @@ class GamificationRepositoryImpl
                     achievementsTotal = meta.achievements.size,
                     activityDays = calendar,
                     equippedAccessories = equippedAccessories,
+                    todayDate = toDate,
                 )
             }
         }
@@ -400,7 +416,8 @@ class GamificationRepositoryImpl
             when (event) {
                 is DomainEvent.XpGained -> {
                     if (event.amount > 0) {
-                        recordStreakActivity(today)
+                        val isTraining = event.source in TRAINING_XP_SOURCES
+                        recordStreakActivity(today, event.at, isTraining)
                         advanceQuests(today, QuestMetric.XP_TODAY, event.amount)
                     }
                 }
@@ -455,9 +472,14 @@ class GamificationRepositoryImpl
             evaluateAchievements(event.at)
         }
 
-        private suspend fun recordStreakActivity(today: LocalDate) {
+        private suspend fun recordStreakActivity(
+            today: LocalDate,
+            at: Instant,
+            triggerCelebration: Boolean,
+        ) {
             val freezes = walletDao.getInventoryItem(ITEM_FREEZE)?.count ?: 0
             val current = streakRepo.streak.first()
+            val wasNewDay = current.lastActiveDate != today.toString()
             val eval = StreakEngine.onActivity(current, today, freezes)
             if (eval.freezesUsed > 0) {
                 db.withTransaction {
@@ -476,6 +498,28 @@ class GamificationRepositoryImpl
             }
             if (eval.state != current) {
                 streakRepo.update { eval.state }
+            }
+            if (triggerCelebration && wasNewDay && eval.state.lastActiveDate == today.toString()) {
+                val weekStart = today.with(DayOfWeek.MONDAY)
+                val weekEnd = weekStart.plusDays(6)
+                val weekRows = xpDao.observeDays(weekStart.toString(), weekEnd.toString()).first()
+                val weekActivity =
+                    weekRows.map { ActivityDay(it.localDate, it.xp, it.lessons, it.reviews, it.frozen) }
+                val endOfDay = today.plusDays(1).atStartOfDay(clock.zone).toInstant()
+                val hoursLeft =
+                    Duration
+                        .between(at, endOfDay)
+                        .toHours()
+                        .toInt()
+                        .coerceIn(0, 23)
+                _streakCelebration.value =
+                    StreakCelebration(
+                        streakDays = eval.state.current,
+                        longestStreak = eval.state.longest,
+                        weekDays = buildStreakWeekDays(today, weekActivity),
+                        hoursLeftToday = hoursLeft,
+                        isNewRecord = eval.state.current >= 2 && eval.state.current >= eval.state.longest,
+                    )
             }
         }
 
@@ -609,7 +653,15 @@ class GamificationRepositoryImpl
             private const val REASON_QUEST = "QUEST"
             private const val REASON_QUEST_BONUS = "QUEST_BONUS"
             private const val REASON_ACHIEVEMENT = "ACHIEVEMENT"
-            private const val CALENDAR_DAYS = 28
+            private val TRAINING_XP_SOURCES =
+                setOf(
+                    XpSource.LESSON,
+                    XpSource.MISTAKES,
+                    XpSource.REVIEW,
+                    XpSource.STORY,
+                    XpSource.DRILL,
+                    XpSource.DUEL,
+                )
             private val DEFAULT_QUEST_REWARDS = QuestRewards(10, 15, 20, 15)
         }
     }

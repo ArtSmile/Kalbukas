@@ -6,8 +6,10 @@ import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.shrinkVertically
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.consumeWindowInsets
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
@@ -34,6 +36,7 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
 import app.kalbukas.R
+import app.kalbukas.domain.model.StreakCelebration
 import app.kalbukas.domain.update.ReleaseInfo
 import app.kalbukas.domain.update.UpdateState
 import app.kalbukas.ui.components.KalbukasFloatingNavBar
@@ -42,6 +45,7 @@ import app.kalbukas.ui.placeholder.StubScreen
 import app.kalbukas.ui.profile.ProfileScreenRoute
 import app.kalbukas.ui.review.ReviewScreenRoute
 import app.kalbukas.ui.stories.StoriesScreenRoute
+import app.kalbukas.ui.streak.StreakCelebrationOverlay
 import app.kalbukas.ui.theme.KalbukasMotion
 import app.kalbukas.ui.update.UpdateAvailableBanner
 import app.kalbukas.ui.update.UpdateDetailsDialog
@@ -68,6 +72,8 @@ fun KalbukasApp(
     onDownloadUpdate: (ReleaseInfo) -> Unit = {},
     onRetryUpdateCheck: () -> Unit = {},
     onDismissUpdateBanner: (String) -> Unit = {},
+    streakCelebration: StreakCelebration? = null,
+    onDismissStreakCelebration: () -> Unit = {},
     navController: NavHostController = rememberNavController(),
 ) {
     val backStackEntry by navController.currentBackStackEntryAsState()
@@ -104,102 +110,131 @@ fun KalbukasApp(
             else -> null
         }
     val showBanner = showBottomBar && bannerTag != null && bannerTag != dismissedUpdateTag
+    var shownCelebration by remember { mutableStateOf(streakCelebration) }
+    if (streakCelebration != null) {
+        shownCelebration = streakCelebration
+    }
 
-    Scaffold(
-        snackbarHost = { SnackbarHost(snackbarHostState) },
-        bottomBar = {
-            if (showBottomBar) {
-                KalbukasFloatingNavBar(
-                    isSelected = { currentDestination.isOn(it) },
-                    onSelect = { navController.navigateToTab(it) },
-                )
-            }
-        },
-    ) { padding ->
-        Column(Modifier.padding(padding).consumeWindowInsets(padding)) {
-            AnimatedVisibility(
-                visible = showBanner,
-                enter = expandVertically(tween(KalbukasMotion.SHORT_MS)) + fadeIn(tween(KalbukasMotion.SHORT_MS)),
-                exit = shrinkVertically(tween(KalbukasMotion.FAST_MS)) + fadeOut(tween(KalbukasMotion.FAST_MS)),
-            ) {
-                UpdateAvailableBanner(
-                    state = updateState,
-                    onActionClick = {
-                        if (updateState is UpdateState.ReadyToInstall) {
-                            installLauncher(File(updateState.filePath))
-                        } else {
-                            showUpdateDialog = true
-                        }
-                    },
-                    onDismiss = {
-                        if (bannerTag != null) onDismissUpdateBanner(bannerTag)
-                    },
-                )
-            }
-            NavHost(
-                navController = navController,
-                startDestination = LearnRoute,
-                enterTransition = { fadeIn(tween(KalbukasMotion.SHORT_MS)) },
-                exitTransition = { fadeOut(tween(KalbukasMotion.FAST_MS)) },
-                popEnterTransition = { fadeIn(tween(KalbukasMotion.SHORT_MS)) },
-                popExitTransition = { fadeOut(tween(KalbukasMotion.FAST_MS)) },
-                modifier = Modifier.weight(1f),
-            ) {
-                composable<LearnRoute> {
-                    LearnScreenRoute(
-                        snackbarHostState = snackbarHostState,
-                        onOpenLesson = { navController.navigate(LessonRoute(it)) },
-                        onOpenCheatSheet = { navController.navigate(CheatSheetRoute(it)) },
-                        onOpenMistakes = { navController.navigate(MistakesRoute) },
+    Box(Modifier.fillMaxSize()) {
+        Scaffold(
+            snackbarHost = { SnackbarHost(snackbarHostState) },
+            bottomBar = {
+                if (showBottomBar) {
+                    KalbukasFloatingNavBar(
+                        isSelected = { currentDestination.isOn(it) },
+                        onSelect = { navController.navigateToTab(it) },
                     )
                 }
-                composable<ReviewRoute> {
-                    ReviewScreenRoute(
-                        onStartReview = { navController.navigate(ReviewSessionRoute) },
-                        onOpenCase = { navController.navigate(CaseRoute(it)) },
-                        onMixedDrill = { navController.navigate(CaseDrillRoute(CaseDrillRoute.MIXED)) },
-                    )
-                }
-                composable<StoriesRoute> {
-                    StoriesScreenRoute(onOpenStory = { navController.navigate(StoryRoute(it)) })
-                }
-                composable<LeagueRoute> {
-                    LeagueScreenRoute(
-                        scrollToUserSignal = leagueScrollSignal,
-                        onOpenDuel = { navController.navigate(DuelRoute) },
-                    )
-                }
-                composable<ProfileRoute> {
-                    ProfileScreenRoute(
-                        onOpenLeague = {
-                            leagueScrollSignal++
-                            navController.navigateToTab(TopLevelDestination.LEAGUE)
+            },
+        ) { padding ->
+            Column(Modifier.padding(padding).consumeWindowInsets(padding)) {
+                AnimatedVisibility(
+                    visible = showBanner,
+                    enter =
+                        expandVertically(tween(KalbukasMotion.SHORT_MS)) +
+                            fadeIn(tween(KalbukasMotion.SHORT_MS)),
+                    exit =
+                        shrinkVertically(tween(KalbukasMotion.FAST_MS)) +
+                            fadeOut(tween(KalbukasMotion.FAST_MS)),
+                ) {
+                    UpdateAvailableBanner(
+                        state = updateState,
+                        onActionClick = {
+                            if (updateState is UpdateState.ReadyToInstall) {
+                                installLauncher(File(updateState.filePath))
+                            } else {
+                                showUpdateDialog = true
+                            }
                         },
-                        onOpenCards = { navController.navigate(ReviewSessionRoute) },
-                        onOpenDuels = { navController.navigate(DuelRoute) },
-                        onOpenAchievements = { navController.navigate(AchievementsRoute) },
-                        onOpenShop = { navController.navigate(ShopRoute) },
-                        onOpenSettings = { navController.navigate(SettingsRoute) },
-                        onOpenAbout = { navController.navigate(AboutRoute) },
+                        onDismiss = {
+                            if (bannerTag != null) onDismissUpdateBanner(bannerTag)
+                        },
                     )
                 }
-                composable<LessonRoute> { LessonScreenRoute(onClose = { navController.popBackStack() }) }
-                composable<MistakesRoute> { LessonScreenRoute(onClose = { navController.popBackStack() }) }
-                composable<CheatSheetRoute> { CheatSheetScreenRoute(onBack = { navController.popBackStack() }) }
-                composable<StoryRoute> { StoryScreenRoute(onBack = { navController.popBackStack() }) }
-                composable<CaseRoute> {
-                    CaseScreenRoute(
-                        onBack = { navController.popBackStack() },
-                        onTrain = { navController.navigate(CaseDrillRoute(it)) },
-                    )
+                NavHost(
+                    navController = navController,
+                    startDestination = LearnRoute,
+                    enterTransition = { fadeIn(tween(KalbukasMotion.SHORT_MS)) },
+                    exitTransition = { fadeOut(tween(KalbukasMotion.FAST_MS)) },
+                    popEnterTransition = { fadeIn(tween(KalbukasMotion.SHORT_MS)) },
+                    popExitTransition = { fadeOut(tween(KalbukasMotion.FAST_MS)) },
+                    modifier = Modifier.weight(1f),
+                ) {
+                    composable<LearnRoute> {
+                        LearnScreenRoute(
+                            snackbarHostState = snackbarHostState,
+                            onOpenLesson = { navController.navigate(LessonRoute(it)) },
+                            onOpenCheatSheet = { navController.navigate(CheatSheetRoute(it)) },
+                            onOpenMistakes = { navController.navigate(MistakesRoute) },
+                        )
+                    }
+                    composable<ReviewRoute> {
+                        ReviewScreenRoute(
+                            onStartReview = { navController.navigate(ReviewSessionRoute) },
+                            onOpenCase = { navController.navigate(CaseRoute(it)) },
+                            onMixedDrill = { navController.navigate(CaseDrillRoute(CaseDrillRoute.MIXED)) },
+                        )
+                    }
+                    composable<StoriesRoute> {
+                        StoriesScreenRoute(onOpenStory = { navController.navigate(StoryRoute(it)) })
+                    }
+                    composable<LeagueRoute> {
+                        LeagueScreenRoute(
+                            scrollToUserSignal = leagueScrollSignal,
+                            onOpenDuel = { navController.navigate(DuelRoute) },
+                        )
+                    }
+                    composable<ProfileRoute> {
+                        ProfileScreenRoute(
+                            onOpenLeague = {
+                                leagueScrollSignal++
+                                navController.navigateToTab(TopLevelDestination.LEAGUE)
+                            },
+                            onOpenCards = { navController.navigate(ReviewSessionRoute) },
+                            onOpenDuels = { navController.navigate(DuelRoute) },
+                            onOpenAchievements = { navController.navigate(AchievementsRoute) },
+                            onOpenShop = { navController.navigate(ShopRoute) },
+                            onOpenSettings = { navController.navigate(SettingsRoute) },
+                            onOpenAbout = { navController.navigate(AboutRoute) },
+                        )
+                    }
+                    composable<LessonRoute> { LessonScreenRoute(onClose = { navController.popBackStack() }) }
+                    composable<MistakesRoute> { LessonScreenRoute(onClose = { navController.popBackStack() }) }
+                    composable<CheatSheetRoute> {
+                        CheatSheetScreenRoute(onBack = { navController.popBackStack() })
+                    }
+                    composable<StoryRoute> { StoryScreenRoute(onBack = { navController.popBackStack() }) }
+                    composable<CaseRoute> {
+                        CaseScreenRoute(
+                            onBack = { navController.popBackStack() },
+                            onTrain = { navController.navigate(CaseDrillRoute(it)) },
+                        )
+                    }
+                    composable<CaseDrillRoute> { LessonScreenRoute(onClose = { navController.popBackStack() }) }
+                    composable<ReviewSessionRoute> {
+                        ReviewSessionScreenRoute(onClose = { navController.popBackStack() })
+                    }
+                    composable<DuelRoute> { DuelScreenRoute(onBack = { navController.popBackStack() }) }
+                    composable<AchievementsRoute> {
+                        AchievementsScreenRoute(onBack = { navController.popBackStack() })
+                    }
+                    composable<ShopRoute> { ShopScreenRoute(onBack = { navController.popBackStack() }) }
+                    composable<SettingsRoute> { SettingsScreenRoute(onBack = { navController.popBackStack() }) }
+                    composable<AboutRoute> { AboutScreenRoute(onBack = { navController.popBackStack() }) }
                 }
-                composable<CaseDrillRoute> { LessonScreenRoute(onClose = { navController.popBackStack() }) }
-                composable<ReviewSessionRoute> { ReviewSessionScreenRoute(onClose = { navController.popBackStack() }) }
-                composable<DuelRoute> { DuelScreenRoute(onBack = { navController.popBackStack() }) }
-                composable<AchievementsRoute> { AchievementsScreenRoute(onBack = { navController.popBackStack() }) }
-                composable<ShopRoute> { ShopScreenRoute(onBack = { navController.popBackStack() }) }
-                composable<SettingsRoute> { SettingsScreenRoute(onBack = { navController.popBackStack() }) }
-                composable<AboutRoute> { AboutScreenRoute(onBack = { navController.popBackStack() }) }
+            }
+        }
+
+        AnimatedVisibility(
+            visible = streakCelebration != null,
+            enter = fadeIn(tween(KalbukasMotion.MEDIUM_MS)),
+            exit = fadeOut(tween(KalbukasMotion.SHORT_MS)),
+        ) {
+            shownCelebration?.let { celebration ->
+                StreakCelebrationOverlay(
+                    celebration = celebration,
+                    onContinue = onDismissStreakCelebration,
+                )
             }
         }
     }

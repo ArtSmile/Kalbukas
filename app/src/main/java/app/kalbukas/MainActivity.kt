@@ -39,6 +39,7 @@ class MainActivity : ComponentActivity() {
             val startup by viewModel.startup.collectAsStateWithLifecycle()
             val updateState by viewModel.updateState.collectAsStateWithLifecycle()
             val dismissedUpdateTag by viewModel.dismissedUpdateTag.collectAsStateWithLifecycle()
+            val streakCelebration by viewModel.streakCelebration.collectAsStateWithLifecycle()
             KalbukasTheme(themeMode) {
                 Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
                     when (val s = startup) {
@@ -63,6 +64,8 @@ class MainActivity : ComponentActivity() {
                                         onDownloadUpdate = viewModel::downloadUpdate,
                                         onRetryUpdateCheck = viewModel::checkForUpdatesManual,
                                         onDismissUpdateBanner = viewModel::dismissUpdateBanner,
+                                        streakCelebration = streakCelebration,
+                                        onDismissStreakCelebration = viewModel::dismissStreakCelebration,
                                     )
                                 }
                             }

@@ -2,6 +2,7 @@ package app.kalbukas.ui.main
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import app.kalbukas.domain.model.StreakCelebration
 import app.kalbukas.domain.model.ThemeMode
 import app.kalbukas.domain.repository.GamificationRepository
 import app.kalbukas.domain.repository.LeagueRepository
@@ -60,10 +61,13 @@ class MainViewModel
 
         val updateState: StateFlow<UpdateState> = appUpdateManager.state
         val dismissedUpdateTag: StateFlow<String?> = appUpdateManager.dismissedTag
+        val streakCelebration: StateFlow<StreakCelebration?> = gamification.streakCelebration
 
         init {
             sync()
         }
+
+        fun dismissStreakCelebration() = gamification.dismissStreakCelebration()
 
         fun downloadUpdate(release: ReleaseInfo) {
             viewModelScope.launch { appUpdateManager.downloadUpdate(release) }
