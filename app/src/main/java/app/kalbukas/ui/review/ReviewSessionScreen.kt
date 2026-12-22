@@ -402,8 +402,6 @@ private fun FlashcardBody(
                                 onClick = { onSpeak(card.wordAudio) },
                                 playing = speaking == card.wordAudio,
                                 size = 48.dp,
-                                containerColor = scheme.secondaryContainer,
-                                contentColor = scheme.onSecondaryContainer,
                             )
                         }
                         if (card.contextRu.isNotBlank()) {

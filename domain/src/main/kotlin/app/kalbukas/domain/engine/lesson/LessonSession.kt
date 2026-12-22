@@ -122,9 +122,7 @@ class LessonSession(
                 hearts = hearts?.minus(1)
             }
 
-            Grade.NEUTRAL -> {
-                Unit
-            }
+            Grade.NEUTRAL -> {}
         }
         state = active.copy(queueSize = queue.size, hearts = hearts, combo = combo, lastGrade = grade)
         return state

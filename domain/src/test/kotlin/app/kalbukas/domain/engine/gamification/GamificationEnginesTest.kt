@@ -2,6 +2,8 @@ package app.kalbukas.domain.engine.gamification
 
 import app.kalbukas.domain.model.AchievementDefinition
 import app.kalbukas.domain.model.AchievementMetric
+import app.kalbukas.domain.model.DailyQuest
+import app.kalbukas.domain.model.QuestBoard
 import app.kalbukas.domain.model.QuestDifficulty
 import app.kalbukas.domain.model.QuestMetric
 import app.kalbukas.domain.model.QuestTemplate
@@ -89,5 +91,58 @@ class GamificationEnginesTest {
         assertThat(again.newTierReached).isEqualTo(2)
         assertThat(again.rewardGintarai).isEqualTo(0)
         assertThat(again.newlyUnlocked).isFalse()
+    }
+
+    @Test
+    fun `quest board isAllDone requires all completed claimed and bonus granted for three quests`() {
+        fun quest(
+            slot: Int,
+            completed: Boolean,
+            claimed: Boolean,
+        ) = DailyQuest(
+            localDate = "2026-12-22",
+            slot = slot,
+            templateId = "t$slot",
+            difficulty = QuestDifficulty.EASY,
+            metric = QuestMetric.XP_TODAY,
+            titleRu = "Quest $slot",
+            target = 10,
+            progress = if (completed) 10 else 5,
+            rewardGintarai = 10,
+            claimed = claimed,
+        )
+
+        val empty = QuestBoard("2026-12-22", emptyList(), allThreeBonus = 25, bonusClaimed = false)
+        assertThat(empty.isAllDone).isFalse()
+
+        val oneUnclaimed =
+            QuestBoard(
+                "2026-12-22",
+                listOf(quest(0, true, true), quest(1, true, true), quest(2, true, false)),
+                allThreeBonus = 25,
+                bonusClaimed = false,
+            )
+        assertThat(oneUnclaimed.isAllDone).isFalse()
+
+        val claimedNoBonus =
+            QuestBoard(
+                "2026-12-22",
+                listOf(quest(0, true, true), quest(1, true, true), quest(2, true, true)),
+                allThreeBonus = 25,
+                bonusClaimed = false,
+            )
+        assertThat(claimedNoBonus.isAllDone).isFalse()
+
+        val allDone = claimedNoBonus.copy(bonusClaimed = true)
+        assertThat(allDone.isAllDone).isTrue()
+
+        val twoDone =
+            QuestBoard(
+                "2026-12-22",
+                listOf(quest(0, true, true), quest(1, true, true)),
+                allThreeBonus = 25,
+                bonusClaimed = false,
+            )
+        assertThat(twoDone.isAllDone).isTrue()
     }
 }

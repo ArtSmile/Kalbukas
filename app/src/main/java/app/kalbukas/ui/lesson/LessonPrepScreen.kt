@@ -14,8 +14,6 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
-import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -73,7 +71,6 @@ import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import app.kalbukas.R
 import app.kalbukas.domain.model.CheatSheet
-import app.kalbukas.domain.model.GrammaticalCase
 import app.kalbukas.domain.model.LessonVocab
 import app.kalbukas.ui.components.AudioButton
 import app.kalbukas.ui.components.CheatSheetPageBody
@@ -82,7 +79,6 @@ import app.kalbukas.ui.components.KalbukasCard
 import app.kalbukas.ui.components.TintedPill
 import app.kalbukas.ui.components.rememberKalbukasHaptics
 import app.kalbukas.ui.theme.KalbukasMotion
-import app.kalbukas.ui.theme.KalbukasTheme
 import kotlinx.coroutines.launch
 
 /** Two-step pre-lesson preparation screen: Step 1 (Theory) → Step 2 (New Words) → Practice. */
@@ -142,9 +138,7 @@ fun LessonPrepScreen(
                 )
             }
 
-            LessonStage.PRACTICE -> {
-                Unit
-            }
+            LessonStage.PRACTICE -> {}
         }
     }
 }
@@ -528,7 +522,6 @@ private fun VocabPrepStep(
     }
 }
 
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun VocabFlashCard(
     item: LessonVocab,
@@ -593,14 +586,10 @@ private fun VocabFlashCard(
             )
 
             if (item.forms.isNotEmpty()) {
-                FlowRow(
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    verticalArrangement = Arrangement.spacedBy(8.dp),
-                ) {
-                    item.forms.forEach { (key, value) ->
-                        VocabFormPill(formKey = key, formValue = value)
-                    }
-                }
+                VocabFormsBlock(
+                    forms = item.forms,
+                    headword = item.lt,
+                )
             }
 
             val exLt = item.exampleLt
@@ -651,7 +640,6 @@ private fun VocabFlashCard(
     }
 }
 
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun VocabListCard(
     item: LessonVocab,
@@ -700,14 +688,11 @@ fun VocabListCard(
                 }
             }
             if (item.forms.isNotEmpty()) {
-                FlowRow(
-                    horizontalArrangement = Arrangement.spacedBy(6.dp),
-                    verticalArrangement = Arrangement.spacedBy(6.dp),
-                ) {
-                    item.forms.forEach { (key, value) ->
-                        VocabFormPill(formKey = key, formValue = value)
-                    }
-                }
+                VocabFormsBlock(
+                    forms = item.forms,
+                    headword = item.lt,
+                    compact = true,
+                )
             }
             val exLt = item.exampleLt
             if (!exLt.isNullOrBlank()) {
@@ -840,26 +825,6 @@ fun LessonReferenceSheet(
 }
 
 @Composable
-private fun VocabFormPill(
-    formKey: String,
-    formValue: String,
-) {
-    val scheme = MaterialTheme.colorScheme
-    val tokens = KalbukasTheme.colors
-    val label = formatFormLabel(formKey)
-    val case = formKeyToCase(formKey)
-    val container = case?.let { tokens.case(it).copy(alpha = 0.14f) } ?: scheme.surfaceContainerHigh
-    val content = case?.let { tokens.case(it) } ?: scheme.onSurface
-    val text = if (label != null) "$label $formValue" else formValue
-    TintedPill(
-        text = text,
-        containerColor = container,
-        contentColor = content,
-        borderColor = case?.let { tokens.case(it).copy(alpha = 0.35f) },
-    )
-}
-
-@Composable
 private fun vocabMetaLabel(
     pos: String?,
     gender: String?,
@@ -885,116 +850,6 @@ private fun vocabMetaLabel(
             else -> null
         }
     return listOfNotNull(posLabel, genderLabel).takeIf { it.isNotEmpty() }?.joinToString(" · ")
-}
-
-private fun formKeyToCase(key: String): GrammaticalCase? {
-    val prefix = key.uppercase().substringBefore('.')
-    return GrammaticalCase.fromCode(prefix)
-}
-
-@Composable
-private fun formatFormLabel(rawKey: String): String? {
-    val upper = rawKey.uppercase()
-    val parts = upper.split('.')
-    val plural = if ("PL" in parts) stringResource(R.string.vocab_form_plural) else null
-    val base =
-        when (upper) {
-            "INF" -> {
-                stringResource(R.string.vocab_form_inf)
-            }
-
-            "PRES.1", "PRES.1SG" -> {
-                stringResource(R.string.vocab_form_pres1)
-            }
-
-            "PRES.2", "PRES.2SG" -> {
-                stringResource(R.string.vocab_form_pres2)
-            }
-
-            "PRES.3" -> {
-                stringResource(R.string.vocab_form_pres3)
-            }
-
-            "PRES.1PL" -> {
-                stringResource(R.string.vocab_form_pres1pl)
-            }
-
-            "PRES.2PL" -> {
-                stringResource(R.string.vocab_form_pres2pl)
-            }
-
-            "NEG.PRES.3" -> {
-                stringResource(R.string.vocab_form_neg_pres3)
-            }
-
-            "PAST.1", "PAST.1SG" -> {
-                stringResource(R.string.vocab_form_past1)
-            }
-
-            "PAST.2PL" -> {
-                stringResource(R.string.vocab_form_past2pl)
-            }
-
-            "PAST.3" -> {
-                stringResource(R.string.vocab_form_past3)
-            }
-
-            "PAST_FREQ.1" -> {
-                stringResource(R.string.vocab_form_past_freq1)
-            }
-
-            "FUT.1", "FUT.1SG" -> {
-                stringResource(R.string.vocab_form_fut1)
-            }
-
-            "FUT.1PL" -> {
-                stringResource(R.string.vocab_form_fut1pl)
-            }
-
-            "FUT.2PL" -> {
-                stringResource(R.string.vocab_form_fut2pl)
-            }
-
-            "FUT.3" -> {
-                stringResource(R.string.vocab_form_fut3)
-            }
-
-            "IMP.2" -> {
-                stringResource(R.string.vocab_form_imp2)
-            }
-
-            "IMP.2PL", "IMP.2.PL" -> {
-                stringResource(R.string.vocab_form_imp2pl)
-            }
-
-            "COND.1SG" -> {
-                stringResource(R.string.vocab_form_cond1)
-            }
-
-            "COND.2PL" -> {
-                stringResource(R.string.vocab_form_cond2pl)
-            }
-
-            else -> {
-                val caseLabel =
-                    when (parts.firstOrNull()) {
-                        "NOM" -> stringResource(R.string.vocab_form_nom)
-                        "GEN" -> stringResource(R.string.vocab_form_gen)
-                        "DAT" -> stringResource(R.string.vocab_form_dat)
-                        "ACC" -> stringResource(R.string.vocab_form_acc)
-                        "INS" -> stringResource(R.string.vocab_form_ins)
-                        "LOC" -> stringResource(R.string.vocab_form_loc)
-                        "VOC" -> stringResource(R.string.vocab_form_voc)
-                        else -> null
-                    }
-                if (caseLabel != null && plural != null) {
-                    "$caseLabel $plural"
-                } else {
-                    caseLabel
-                }
-            }
-        }
-    return base ?: rawKey
 }
 
 private fun highlightExample(

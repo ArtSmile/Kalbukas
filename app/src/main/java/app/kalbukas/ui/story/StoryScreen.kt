@@ -64,7 +64,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.scale
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
@@ -93,6 +92,7 @@ import app.kalbukas.domain.model.StoryLine
 import app.kalbukas.domain.model.StoryQuestion
 import app.kalbukas.domain.model.StoryToken
 import app.kalbukas.domain.model.ThemeMode
+import app.kalbukas.platform.audio.LocalSoundEffects
 import app.kalbukas.ui.components.AudioButton
 import app.kalbukas.ui.components.CaseTagPill
 import app.kalbukas.ui.components.GlassPill
@@ -705,49 +705,14 @@ private fun StoryActionRow(
 ) {
     val scheme = MaterialTheme.colorScheme
     val haptics = rememberKalbukasHaptics()
-    val audioScale =
-        if (playing) {
-            val audioPulseTransition = rememberInfiniteTransition(label = "line-audio-pulse")
-            val animated by audioPulseTransition.animateFloat(
-                initialValue = 1f,
-                targetValue = 1.10f,
-                animationSpec = infiniteRepeatable(tween(KalbukasMotion.LONG_MS), RepeatMode.Reverse),
-                label = "line-audio-scale",
-            )
-            animated
-        } else {
-            1f
-        }
 
     Row(verticalAlignment = Alignment.CenterVertically) {
         content()
-        IconButton(
-            onClick = {
-                haptics.tap()
-                onPlay()
-            },
-        ) {
-            Box(
-                contentAlignment = Alignment.Center,
-                modifier =
-                    Modifier
-                        .graphicsLayer {
-                            scaleX = audioScale
-                            scaleY = audioScale
-                        }.size(36.dp)
-                        .background(
-                            if (playing) scheme.primary else scheme.surfaceVariant.copy(alpha = 0.7f),
-                            CircleShape,
-                        ),
-            ) {
-                Icon(
-                    painterResource(R.drawable.ic_volume),
-                    contentDescription = stringResource(R.string.audio_play),
-                    tint = if (playing) scheme.onPrimary else scheme.onSurfaceVariant,
-                    modifier = Modifier.size(20.dp),
-                )
-            }
-        }
+        AudioButton(
+            onClick = onPlay,
+            playing = playing,
+            size = 36.dp,
+        )
         IconButton(
             onClick = {
                 haptics.tap()
@@ -1238,6 +1203,7 @@ private fun QuestionsFooter(
     actions: StoryActions,
 ) {
     val haptics = rememberKalbukasHaptics()
+    val sfx = LocalSoundEffects.current
     val baltic = KalbukasTheme.colors
     Column(
         Modifier.fillMaxWidth().padding(top = 8.dp, bottom = 16.dp),
@@ -1247,7 +1213,13 @@ private fun QuestionsFooter(
             !state.checked -> {
                 PrimaryPillButton(
                     onClick = {
-                        haptics.confirm()
+                        if (total > 0 && state.correctCount == total) {
+                            haptics.confirm()
+                            sfx.playCorrect()
+                        } else {
+                            haptics.reject()
+                            sfx.playWrong()
+                        }
                         actions.onCheck()
                     },
                     enabled = state.allAnswered,

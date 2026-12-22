@@ -52,6 +52,8 @@ import app.kalbukas.domain.repository.StoryRepository
 import app.kalbukas.domain.repository.StreakRepository
 import app.kalbukas.domain.update.AppUpdateManager
 import app.kalbukas.platform.audio.CascadingSpeechOutput
+import app.kalbukas.platform.audio.SoundEffects
+import app.kalbukas.platform.audio.SoundPoolSoundEffects
 import app.kalbukas.platform.audio.SpeechOutput
 import app.kalbukas.platform.update.AppUpdateManagerImpl
 import app.kalbukas.platform.update.GitHubReleaseClient
@@ -180,6 +182,10 @@ abstract class BindingsModule {
     @Binds abstract fun hearts(impl: HeartsStore): HeartsRepository
 
     @Binds abstract fun speechOutput(impl: CascadingSpeechOutput): SpeechOutput
+
+    @Binds
+    @Singleton
+    abstract fun soundEffects(impl: SoundPoolSoundEffects): SoundEffects
 
     @Binds
     @Singleton

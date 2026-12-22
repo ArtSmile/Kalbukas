@@ -48,6 +48,7 @@ import androidx.compose.ui.unit.sp
 import app.kalbukas.R
 import app.kalbukas.domain.model.MatchKind
 import app.kalbukas.domain.model.MatchPairsExercise
+import app.kalbukas.platform.audio.LocalSoundEffects
 import app.kalbukas.ui.components.rememberKalbukasHaptics
 import app.kalbukas.ui.lesson.CurrentExercise
 import app.kalbukas.ui.theme.KalbukasMotion
@@ -66,6 +67,7 @@ fun MatchPairsContent(
     env: ExerciseEnv,
 ) {
     val haptics = rememberKalbukasHaptics()
+    val sfx = LocalSoundEffects.current
     var left by rememberSaveable(current.key) { mutableStateOf<Int?>(null) }
     var right by rememberSaveable(current.key) { mutableStateOf<Int?>(null) }
     var matched by rememberSaveable(current.key) { mutableStateOf(emptyList<Int>()) }
@@ -78,11 +80,16 @@ fun MatchPairsContent(
         if (l == r) {
             matched = matched + l
             haptics.confirm()
-            if (matched.size == exercise.pairs.size) env.actions.submitMatch(mistakes.toSet())
+            if (matched.size == exercise.pairs.size) {
+                env.actions.submitMatch(mistakes.toSet())
+            } else {
+                sfx.playCorrect()
+            }
         } else {
             mistakes = (mistakes + l + r).distinct()
             flash = listOf(l, r)
             haptics.reject()
+            sfx.playWrong()
         }
         left = null
         right = null

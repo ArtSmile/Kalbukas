@@ -16,6 +16,10 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
@@ -142,24 +146,31 @@ fun ListenButtons(
     modifier: Modifier = Modifier,
     large: Boolean = true,
 ) {
-    val scheme = MaterialTheme.colorScheme
+    var lastClickSlow by remember(text) { mutableStateOf(false) }
+    val isSpeaking = env.speakingText == text
     Row(
         modifier = modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.spacedBy(18.dp, Alignment.CenterHorizontally),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         AudioButton(
-            onClick = { env.actions.speak(text, false) },
-            playing = env.speakingText == text,
+            onClick = {
+                lastClickSlow = false
+                env.actions.speak(text, false)
+            },
+            playing = isSpeaking && !lastClickSlow,
             size = if (large) 70.dp else 48.dp,
             contentDescription = stringResource(R.string.exercise_listen_again),
         )
         AudioButton(
-            onClick = { env.actions.speak(text, true) },
+            onClick = {
+                lastClickSlow = true
+                env.actions.speak(text, true)
+            },
+            playing = isSpeaking && lastClickSlow,
             size = if (large) 52.dp else 42.dp,
             icon = R.drawable.ic_volume_slow,
-            containerColor = scheme.secondaryContainer,
-            contentColor = scheme.onSecondaryContainer,
+            slow = true,
             contentDescription = stringResource(R.string.exercise_listen_slow),
         )
     }

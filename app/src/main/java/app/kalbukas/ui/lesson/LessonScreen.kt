@@ -86,6 +86,7 @@ import app.kalbukas.domain.model.ShadowingExercise
 import app.kalbukas.domain.model.ThemeMode
 import app.kalbukas.domain.model.TranslateExercise
 import app.kalbukas.domain.model.WordBankExercise
+import app.kalbukas.platform.audio.LocalSoundEffects
 import app.kalbukas.ui.components.AudioButton
 import app.kalbukas.ui.components.PlaceholderContent
 import app.kalbukas.ui.components.rememberKalbukasHaptics
@@ -262,13 +263,22 @@ private fun ActiveLesson(
 ) {
     val current = state.current ?: return
     val haptics = rememberKalbukasHaptics()
+    val sfx = LocalSoundEffects.current
     var showReference by rememberSaveable { mutableStateOf(false) }
     val hasReference = state.cheatSheet?.pages?.isNotEmpty() == true || state.newVocab.isNotEmpty()
     LaunchedEffect(state.feedback) {
         when (state.feedback?.grade) {
-            Grade.CORRECT -> haptics.confirm()
-            Grade.WRONG -> haptics.reject()
-            else -> Unit
+            Grade.CORRECT -> {
+                haptics.confirm()
+                sfx.playCorrect()
+            }
+
+            Grade.WRONG -> {
+                haptics.reject()
+                sfx.playWrong()
+            }
+
+            else -> {}
         }
     }
     // Autoplay the phrase the exercise is about, once per exercise.

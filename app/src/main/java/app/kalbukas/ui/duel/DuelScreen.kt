@@ -79,6 +79,7 @@ import app.kalbukas.domain.model.DuelOutcome
 import app.kalbukas.domain.model.DuelQuestion
 import app.kalbukas.domain.model.ThemeMode
 import app.kalbukas.domain.repository.DuelRepository
+import app.kalbukas.platform.audio.LocalSoundEffects
 import app.kalbukas.ui.components.BotAvatarBadge
 import app.kalbukas.ui.components.PlaceholderContent
 import app.kalbukas.ui.components.TintedPill
@@ -519,6 +520,7 @@ private fun DuelQuestionPanel(
 ) {
     val scheme = MaterialTheme.colorScheme
     val baltic = KalbukasTheme.colors
+    val sfx = LocalSoundEffects.current
     Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
         Surface(
             shape = MaterialTheme.shapes.large,
@@ -578,7 +580,13 @@ private fun DuelQuestionPanel(
                 }
                 Surface(
                     onClick = {
-                        if (idx == question.correctIndex) haptics.confirm() else haptics.reject()
+                        if (idx == question.correctIndex) {
+                            haptics.confirm()
+                            sfx.playCorrect()
+                        } else {
+                            haptics.reject()
+                            sfx.playWrong()
+                        }
                         onAnswer(idx)
                     },
                     enabled = state.selectedOption == null,

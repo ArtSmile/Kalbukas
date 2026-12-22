@@ -55,6 +55,7 @@ import androidx.core.content.ContextCompat
 import app.kalbukas.R
 import app.kalbukas.domain.engine.answer.SpeechMatchResult
 import app.kalbukas.domain.model.ShadowingExercise
+import app.kalbukas.platform.audio.LocalSoundEffects
 import app.kalbukas.platform.speech.RecognitionEvent
 import app.kalbukas.platform.speech.SpeakingMode
 import app.kalbukas.platform.speech.supportsRecognition
@@ -243,6 +244,7 @@ private fun RecognitionPanel(
     onSwitchToSelfCheck: () -> Unit,
 ) {
     val haptics = rememberKalbukasHaptics()
+    val sfx = LocalSoundEffects.current
     var status by rememberSaveable(current.key) { mutableStateOf(RecognitionUi.IDLE) }
     var heard by rememberSaveable(current.key) { mutableStateOf<String?>(null) }
     val scope = rememberCoroutineScope()
@@ -288,6 +290,7 @@ private fun RecognitionPanel(
                                 env.actions.submitSpeaking(true)
                             } else {
                                 haptics.reject()
+                                sfx.playWrong()
                                 status = RecognitionUi.NOT_MATCHED
                             }
                         }

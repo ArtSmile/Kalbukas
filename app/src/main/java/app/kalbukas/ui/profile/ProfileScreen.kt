@@ -2,6 +2,7 @@ package app.kalbukas.ui.profile
 
 import androidx.annotation.DrawableRes
 import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.SizeTransform
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
@@ -834,53 +835,91 @@ private fun DailyQuestsSection(
     KalbukasCard(
         modifier = modifier.fillMaxWidth().padding(horizontal = 16.dp),
     ) {
-        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                Text(
-                    stringResource(R.string.quests_title),
-                    style = MaterialTheme.typography.titleMedium,
-                    modifier = Modifier.weight(1f).semantics { heading() },
-                )
-                TintedPill(
-                    text = "${board.quests.count { it.completed }}/${board.quests.size}",
-                    containerColor =
-                        if (board.quests.all { it.completed }) {
-                            baltic.successContainer
-                        } else {
-                            scheme.primaryContainer
-                        },
-                    contentColor =
-                        if (board.quests.all { it.completed }) {
-                            baltic.onSuccessContainer
-                        } else {
-                            scheme.onPrimaryContainer
-                        },
-                )
-            }
-            board.quests.forEach { quest ->
-                QuestRow(quest, onClaim = { onClaim(quest.slot) })
-            }
-            Surface(
-                shape = MaterialTheme.shapes.small,
-                color =
-                    if (board.bonusClaimed) {
-                        baltic.successContainer
-                    } else {
-                        scheme.primaryContainer.copy(
-                            alpha = 0.45f,
+        AnimatedContent(
+            targetState = board.isAllDone,
+            transitionSpec = {
+                (
+                    fadeIn(tween(KalbukasMotion.MEDIUM_MS)) togetherWith
+                        fadeOut(tween(KalbukasMotion.FAST_MS))
+                ).using(SizeTransform(clip = false))
+            },
+            label = "daily-quests-compact",
+        ) { allDone ->
+            if (allDone) {
+                Row(
+                    Modifier.fillMaxWidth().padding(16.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(12.dp),
+                ) {
+                    Box(
+                        contentAlignment = Alignment.Center,
+                        modifier = Modifier.size(36.dp).background(baltic.successContainer, CircleShape),
+                    ) {
+                        Icon(
+                            painterResource(R.drawable.ic_check),
+                            contentDescription = null,
+                            tint = baltic.success,
+                            modifier = Modifier.size(20.dp),
                         )
-                    },
-                modifier = Modifier.fillMaxWidth(),
-            ) {
-                Text(
-                    stringResource(
-                        if (board.bonusClaimed) R.string.quest_all_bonus_claimed else R.string.quest_all_bonus,
-                        board.allThreeBonus,
-                    ),
-                    style = MaterialTheme.typography.labelMedium,
-                    color = if (board.bonusClaimed) baltic.onSuccessContainer else scheme.onPrimaryContainer,
-                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
-                )
+                    }
+                    Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                        Text(
+                            stringResource(R.string.quests_all_done_title),
+                            style = MaterialTheme.typography.titleMedium,
+                            modifier = Modifier.semantics { heading() },
+                        )
+                        Text(
+                            stringResource(R.string.quests_all_done_subtitle, board.allThreeBonus),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = scheme.onSurfaceVariant,
+                        )
+                    }
+                    TintedPill(
+                        text = "${board.quests.size}/${board.quests.size}",
+                        containerColor = baltic.successContainer,
+                        contentColor = baltic.onSuccessContainer,
+                    )
+                }
+            } else {
+                Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                        Text(
+                            stringResource(R.string.quests_title),
+                            style = MaterialTheme.typography.titleMedium,
+                            modifier = Modifier.weight(1f).semantics { heading() },
+                        )
+                        TintedPill(
+                            text = "${board.quests.count { it.completed }}/${board.quests.size}",
+                            containerColor =
+                                if (board.quests.all { it.completed }) {
+                                    baltic.successContainer
+                                } else {
+                                    scheme.primaryContainer
+                                },
+                            contentColor =
+                                if (board.quests.all { it.completed }) {
+                                    baltic.onSuccessContainer
+                                } else {
+                                    scheme.onPrimaryContainer
+                                },
+                        )
+                    }
+                    board.quests.forEach { quest ->
+                        QuestRow(quest, onClaim = { onClaim(quest.slot) })
+                    }
+                    Surface(
+                        shape = MaterialTheme.shapes.small,
+                        color = scheme.primaryContainer.copy(alpha = 0.45f),
+                        modifier = Modifier.fillMaxWidth(),
+                    ) {
+                        Text(
+                            stringResource(R.string.quest_all_bonus, board.allThreeBonus),
+                            style = MaterialTheme.typography.labelMedium,
+                            color = scheme.onPrimaryContainer,
+                            modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
+                        )
+                    }
+                }
             }
         }
     }

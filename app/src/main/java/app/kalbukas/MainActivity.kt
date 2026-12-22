@@ -8,10 +8,13 @@ import androidx.activity.viewModels
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import app.kalbukas.platform.audio.LocalSoundEffects
+import app.kalbukas.platform.audio.SoundEffects
 import app.kalbukas.ui.main.MainViewModel
 import app.kalbukas.ui.main.StartupError
 import app.kalbukas.ui.main.StartupLoading
@@ -20,9 +23,11 @@ import app.kalbukas.ui.navigation.KalbukasApp
 import app.kalbukas.ui.onboarding.OnboardingScreen
 import app.kalbukas.ui.theme.KalbukasTheme
 import dagger.hilt.android.AndroidEntryPoint
+import javax.inject.Inject
 
 @AndroidEntryPoint
 class MainActivity : ComponentActivity() {
+    @Inject lateinit var soundEffects: SoundEffects
     private val viewModel: MainViewModel by viewModels()
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -41,38 +46,40 @@ class MainActivity : ComponentActivity() {
             val dismissedUpdateTag by viewModel.dismissedUpdateTag.collectAsStateWithLifecycle()
             val streakCelebration by viewModel.streakCelebration.collectAsStateWithLifecycle()
             KalbukasTheme(themeMode) {
-                Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
-                    when (val s = startup) {
-                        StartupState.Loading -> {
-                            StartupLoading()
-                        }
+                CompositionLocalProvider(LocalSoundEffects provides soundEffects) {
+                    Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
+                        when (val s = startup) {
+                            StartupState.Loading -> {
+                                StartupLoading()
+                            }
 
-                        StartupState.Ready -> {
-                            when (onboardingDone) {
-                                null -> {
-                                    StartupLoading()
-                                }
+                            StartupState.Ready -> {
+                                when (onboardingDone) {
+                                    null -> {
+                                        StartupLoading()
+                                    }
 
-                                false -> {
-                                    OnboardingScreen(onFinish = viewModel::completeOnboarding)
-                                }
+                                    false -> {
+                                        OnboardingScreen(onFinish = viewModel::completeOnboarding)
+                                    }
 
-                                true -> {
-                                    KalbukasApp(
-                                        updateState = updateState,
-                                        dismissedUpdateTag = dismissedUpdateTag,
-                                        onDownloadUpdate = viewModel::downloadUpdate,
-                                        onRetryUpdateCheck = viewModel::checkForUpdatesManual,
-                                        onDismissUpdateBanner = viewModel::dismissUpdateBanner,
-                                        streakCelebration = streakCelebration,
-                                        onDismissStreakCelebration = viewModel::dismissStreakCelebration,
-                                    )
+                                    true -> {
+                                        KalbukasApp(
+                                            updateState = updateState,
+                                            dismissedUpdateTag = dismissedUpdateTag,
+                                            onDownloadUpdate = viewModel::downloadUpdate,
+                                            onRetryUpdateCheck = viewModel::checkForUpdatesManual,
+                                            onDismissUpdateBanner = viewModel::dismissUpdateBanner,
+                                            streakCelebration = streakCelebration,
+                                            onDismissStreakCelebration = viewModel::dismissStreakCelebration,
+                                        )
+                                    }
                                 }
                             }
-                        }
 
-                        is StartupState.Failed -> {
-                            StartupError(s.reason, onRetry = viewModel::sync)
+                            is StartupState.Failed -> {
+                                StartupError(s.reason, onRetry = viewModel::sync)
+                            }
                         }
                     }
                 }

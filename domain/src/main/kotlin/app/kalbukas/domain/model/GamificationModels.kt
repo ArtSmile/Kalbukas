@@ -63,6 +63,8 @@ data class QuestBoard(
     val bonusClaimed: Boolean,
 ) {
     val allClaimed: Boolean get() = quests.isNotEmpty() && quests.all { it.claimed }
+    val isAllDone: Boolean
+        get() = quests.isNotEmpty() && quests.all { it.completed && it.claimed } && (quests.size < 3 || bonusClaimed)
 }
 
 enum class AchievementMetric {
