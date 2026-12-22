@@ -37,6 +37,7 @@ import app.kalbukas.domain.model.VocabFormGroup
 import app.kalbukas.domain.model.VocabFormLabel
 import app.kalbukas.domain.model.VocabFormOrganizer
 import app.kalbukas.domain.model.VocabFormSectionKind
+import app.kalbukas.ui.components.lithuanianName
 import app.kalbukas.ui.theme.KalbukasTheme
 
 /**
@@ -145,7 +146,7 @@ private fun VocabFormRow(
             when (val label = entry.label) {
                 is VocabFormLabel.CaseForm -> {
                     val caseColor = tokens.case(label.case)
-                    val caseName = caseNameRu(label.case)
+                    val caseName = label.case.lithuanianName()
                     val modifiers =
                         buildList {
                             if (label.number == FormNumber.PL) add(stringResource(R.string.vocab_form_plural))
@@ -310,20 +311,6 @@ private fun groupTitle(kind: VocabFormSectionKind): String =
             VocabFormSectionKind.CONJUGATION_IMPERATIVE -> R.string.vocab_forms_mood_imperative
             VocabFormSectionKind.CONJUGATION_CONDITIONAL -> R.string.vocab_forms_mood_conditional
             VocabFormSectionKind.OTHER -> R.string.vocab_forms_other
-        },
-    )
-
-@Composable
-private fun caseNameRu(case: GrammaticalCase): String =
-    stringResource(
-        when (case) {
-            GrammaticalCase.NOMINATIVE -> R.string.vocab_form_nom
-            GrammaticalCase.GENITIVE -> R.string.vocab_form_gen
-            GrammaticalCase.DATIVE -> R.string.vocab_form_dat
-            GrammaticalCase.ACCUSATIVE -> R.string.vocab_form_acc
-            GrammaticalCase.INSTRUMENTAL -> R.string.vocab_form_ins
-            GrammaticalCase.LOCATIVE -> R.string.vocab_form_loc
-            GrammaticalCase.VOCATIVE -> R.string.vocab_form_voc
         },
     )
 

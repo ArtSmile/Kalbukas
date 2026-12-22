@@ -1,5 +1,5 @@
 {
-  "version": 2,
+  "version": 3,
   "cases": [
     {
       "code": "NOM",
@@ -77,7 +77,7 @@
       ],
       "usageRu": [
         "Принадлежность: Rūtos namas — дом Руты.",
-        "После отрицания вместо винительного: Neturiu laiko. — У меня нет времени.",
+        "После отрицания вместо Galininkas (винительного падежа): Neturiu laiko. — У меня нет времени.",
         "Количество и меры: daug žmonių, kilogramas obuolių, dešimt eurų.",
         "Глаголы norėti, laukti, ieškoti, reikėti и предлоги be, iš, prie, nuo, iki, po (через): be pieno, prie lango.",
         "Предлоги ant (на), po (после), dėl (из-за), pasak (по словам), už (за пределами): ant stalo, dėl lietaus."
@@ -345,7 +345,7 @@
       ],
       "usageRu": [
         "Где — без предлога: Gyvenu Vilniuje. Sėdime kavinėje.",
-        "Русское «в/на» + предложный обычно передаётся Vietininkas: stotyje — на вокзале, turguje — на рынке.",
+        "Русское «в/на» + предложный обычно передаётся Vietininkas (местным падежом): stotyje — на вокзале, turguje — на рынке.",
         "Абстрактное время и состояния: vaikystėje (в детстве), darbe (на работе), atostogose (в отпуске)."
       ],
       "endings": [
@@ -409,7 +409,7 @@
       "usageRu": [
         "Обращение: Labas, Jonai! Broli, ateik!",
         "Мужские имена на -as → -ai (Jonas → Jonai), нарицательные на -as → -e (ponas → pone).",
-        "Во множественном числе совпадает с именительным: Labas, draugai!",
+        "Во множественном числе совпадает с Vardininkas (именительным падежом): Labas, draugai!",
         "Вежливые обращения в диалоге и письмах: Laba diena, pone! Ačiū, gydytoja! Sveikas, drauge!"
       ],
       "endings": [

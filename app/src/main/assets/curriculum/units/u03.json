@@ -1,6 +1,6 @@
 {
   "id": "u03",
-  "version": 2,
+  "version": 3,
   "order": 3,
   "level": "A1",
   "title": "Mieste",
@@ -14,7 +14,7 @@
         "blocks": [
           {
             "type": "text",
-            "ru": "Местный падеж отвечает на вопрос «где?». Предлог не нужен: «в городе» — просто mieste."
+            "ru": "Vietininkas (местный падеж) отвечает на вопрос «где?». Предлог не нужен: «в городе» — просто mieste."
           },
           {
             "type": "table",
@@ -78,7 +78,7 @@
         "blocks": [
           {
             "type": "text",
-            "ru": "«Где?» — Vietininkas без предлога. «Куда?» — предлог į + Galininkas."
+            "ru": "«Где?» — Vietininkas (местный падеж) без предлога. «Куда?» — предлог į + Galininkas (винительный падеж)."
           },
           {
             "type": "table",
@@ -129,7 +129,7 @@
         "blocks": [
           {
             "type": "text",
-            "ru": "Средство передвижения после važiuoti стоит в творительном падеже, без предлога: važiuoti autobusu — «ехать на автобусе». Taksi не склоняется, а «пешком» — pėsčiomis."
+            "ru": "Средство передвижения после važiuoti стоит в Įnagininkas (творительном падеже), без предлога: važiuoti autobusu — «ехать на автобусе». Taksi не склоняется, а «пешком» — pėsčiomis."
           },
           {
             "type": "table",
@@ -2105,7 +2105,7 @@
           "accepted": [
             "minutės"
           ],
-          "hint": "penkios + им. п. мн. ч.; после 10 — minučių",
+          "hint": "penkios + Vardininkas мн. ч.; после 10 — minučių",
           "options": [
             "minutė",
             "minutės",

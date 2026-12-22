@@ -1,6 +1,6 @@
 {
   "id": "u12",
-  "version": 3,
+  "version": 4,
   "order": 8,
   "level": "A1",
   "title": "Kelionės, šalys ir egzaminas",
@@ -10,17 +10,17 @@
     "id": "u12.cs",
     "pages": [
       {
-        "title": "Местный падеж мн. ч. и города Литвы",
+        "title": "Vietininkas мн. ч. и города Литвы",
         "blocks": [
           {
             "type": "text",
-            "ru": "На экзамене спрашивают: Kuriose šalyse / kokiuose miestuose jūs buvote? Некоторые города Литвы имеют форму только множественного числа (Trakai, Šiauliai, Druskininkai), поэтому в Vietininkas у них окончание -uose."
+            "ru": "На экзамене спрашивают: Kuriose šalyse / kokiuose miestuose jūs buvote? Некоторые города Литвы имеют форму только множественного числа (Trakai, Šiauliai, Druskininkai), поэтому в Vietininkas (местном падеже) у них окончание -uose."
           },
           {
             "type": "table",
             "case": "LOC",
             "header": [
-              "Именительный",
+              "Vardininkas",
               "Где? (Vietininkas)",
               "Тип"
             ],
@@ -59,7 +59,7 @@
           },
           {
             "type": "tip",
-            "ru": "«Со своей страной» = su savo šalimi (Įnagininkas). Слово savo не меняется ни по роду, ни по числу, ни по падежу!"
+            "ru": "«Со своей страной» = su savo šalimi (Įnagininkas — творительный падеж). Слово savo не меняется ни по роду, ни по числу, ни по падежу!"
           }
         ]
       },
@@ -82,7 +82,7 @@
               [
                 "palyginti su savo šalimi",
                 "сравнить со своей страной",
-                "su + Тв."
+                "su + Įnagininkas"
               ],
               [
                 "didesnis / mažesnis nei",
@@ -113,7 +113,7 @@
           },
           {
             "type": "tip",
-            "ru": "«В следующем году» — kitais metais (Įnagininkas мн. ч.), «этим летом» — šią vasarą (Galininkas)."
+            "ru": "«В следующем году» — kitais metais (Įnagininkas — творительный падеж мн. ч.), «этим летом» — šią vasarą (Galininkas — винительный падеж)."
           }
         ]
       },
@@ -122,7 +122,7 @@
         "blocks": [
           {
             "type": "text",
-            "ru": "Обратите внимание на разницу падежей: Kas jūs esate pagal specialybę? — Aš esu buhalterė / dizaineris (Vardininkas). Но: Kuo jūs dirbate? — Aš dirbu vadybininku / programuotoju (Įnagininkas)."
+            "ru": "Обратите внимание на разницу падежей: Kas jūs esate pagal specialybę? — Aš esu buhalterė / dizaineris (Vardininkas — именительный падеж). Но: Kuo jūs dirbate? — Aš dirbu vadybininku / programuotoju (Įnagininkas — творительный падеж)."
           },
           {
             "type": "table",
@@ -1859,7 +1859,7 @@
             "p.palyginti_su",
             "v.savo"
           ],
-          "hint": "palyginti su + Тв."
+          "hint": "palyginti su + Įnagininkas"
         },
         {
           "id": "u12.l04.e07",

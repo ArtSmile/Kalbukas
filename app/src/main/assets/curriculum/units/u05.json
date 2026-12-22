@@ -1,6 +1,6 @@
 {
   "id": "u05",
-  "version": 4,
+  "version": 5,
   "order": 9,
   "level": "A2",
   "title": "Darbas ir laisvalaikis",
@@ -149,9 +149,9 @@
             "case": "NOM",
             "header": [
               "Род / тип",
-              "Им. мн.",
-              "Вин. мн.",
-              "Род. мн."
+              "Vardininkas (мн.)",
+              "Galininkas (мн.)",
+              "Kilmininkas (мн.)"
             ],
             "rows": [
               [
@@ -1433,7 +1433,7 @@
             "patinka",
             "padeda"
           ],
-          "hint": "reikėti + Род."
+          "hint": "reikėti + Kilmininkas"
         },
         {
           "id": "u05.l02.e05",
@@ -1889,7 +1889,7 @@
             "žmonių",
             "žmones"
           ],
-          "hint": "daug + Род. мн."
+          "hint": "daug + Kilmininkas мн. ч."
         },
         {
           "id": "u05.l04.e04",

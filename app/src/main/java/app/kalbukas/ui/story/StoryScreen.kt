@@ -952,7 +952,7 @@ private fun WordSheet(
                     if (case != null && caseName != null) {
                         CaseTagPill(
                             case = case,
-                            label = stringResource(R.string.word_case, caseName.first, caseName.second),
+                            label = caseName.first,
                         )
                     }
                     labels.forEach { label ->

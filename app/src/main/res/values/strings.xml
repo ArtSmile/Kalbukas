@@ -323,7 +323,6 @@
     <string name="word_lemma">Начальная форма: %1$s</string>
     <string name="word_add">Добавить в повторение</string>
     <string name="word_in_deck">Уже в повторении</string>
-    <string name="word_case">%1$s · %2$s</string>
     <string name="grammar_pos_NOUN">существительное</string>
     <string name="grammar_pos_VERB">глагол</string>
     <string name="grammar_pos_ADJ">прилагательное</string>
@@ -601,13 +600,6 @@
     <string name="vocab_form_plural">мн. ч.</string>
     <string name="vocab_form_gender_m_full">Мужской род</string>
     <string name="vocab_form_gender_f_full">Женский род</string>
-    <string name="vocab_form_nom">Именительный</string>
-    <string name="vocab_form_gen">Родительный</string>
-    <string name="vocab_form_dat">Дательный</string>
-    <string name="vocab_form_acc">Винительный</string>
-    <string name="vocab_form_ins">Творительный</string>
-    <string name="vocab_form_loc">Местный</string>
-    <string name="vocab_form_voc">Звательный</string>
     <string name="vocab_form_slot_sg1">я</string>
     <string name="vocab_form_slot_sg2">ты</string>
     <string name="vocab_form_slot_p3">он/она</string>

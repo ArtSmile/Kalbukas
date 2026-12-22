@@ -1,6 +1,6 @@
 {
   "id": "u09",
-  "version": 3,
+  "version": 4,
   "order": 5,
   "level": "A1",
   "title": "Apie save ir kalbas",
@@ -21,7 +21,7 @@
             "case": "DAT",
             "header": [
               "Кто?",
-              "Naudininkas (Дат.)",
+              "Naudininkas",
               "Пример"
             ],
             "rows": [
@@ -64,7 +64,7 @@
           },
           {
             "type": "tip",
-            "ru": "Для чисел 2–9 со словом metai часто используют собирательные формы (dveji metai, treji metai, penkeri metai), а с 10 и выше всегда родительный множественного числа: metų (vienuolika metų, trisdešimt metų)."
+            "ru": "Для чисел 2–9 со словом metai часто используют собирательные формы (dveji metai, treji metai, penkeri metai), а с 10 и выше всегда Kilmininkas (родительный падеж) множественного числа: metų (vienuolika metų, trisdešimt metų)."
           }
         ]
       },
@@ -73,16 +73,16 @@
         "blocks": [
           {
             "type": "text",
-            "ru": "Чтобы сказать, в каком месяце вы родились, используйте винительный падеж (Galininkas) месяца: kovas → kovą (в марте), gegužė → gegužę (в мае). Для точной даты — родительный месяца + день: kovo penktą dieną."
+            "ru": "Чтобы сказать, в каком месяце вы родились, используйте Galininkas (винительный падеж) месяца: kovas → kovą (в марте), gegužė → gegužę (в мае). Для точной даты — Kilmininkas (родительный падеж) месяца + день: kovo penktą dieną."
           },
           {
             "type": "table",
             "case": "ACC",
             "header": [
-              "Месяц (Им.)",
-              "Когда? (Вин.)",
-              "Месяц (Им.)",
-              "Когда? (Вин.)"
+              "Месяц (Vardininkas)",
+              "Когда? (Galininkas)",
+              "Месяц (Vardininkas)",
+              "Когда? (Galininkas)"
             ],
             "rows": [
               [
@@ -134,7 +134,7 @@
           },
           {
             "type": "tip",
-            "ru": "При отрицании наличия (нет брата, нет детей, нет домашних животных) ставьте существительное в Kilmininkas: Aš neturiu brolio / vaikų / naminių gyvūnų."
+            "ru": "При отрицании наличия (нет брата, нет детей, нет домашних животных) ставьте существительное в Kilmininkas (родительный падеж): Aš neturiu brolio / vaikų / naminių gyvūnų."
           }
         ]
       },
@@ -143,7 +143,7 @@
         "blocks": [
           {
             "type": "text",
-            "ru": "В литовском различают «знать язык» (mokėti + Galininkas), «учиться языку» (mokytis + Kilmininkas) и «изучать в вузе/систематически» (studijuoti + Galininkas)."
+            "ru": "В литовском различают «знать язык» (mokėti + Galininkas, винительный падеж), «учиться языку» (mokytis + Kilmininkas, родительный падеж) и «изучать в вузе/систематически» (studijuoti + Galininkas, винительный падеж)."
           },
           {
             "type": "table",
@@ -156,17 +156,17 @@
             "rows": [
               [
                 "mokėti (знать)",
-                "Galininkas (Вин.)",
+                "Galininkas",
                 "Aš moku anglų ir rusų kalbas."
               ],
               [
                 "mokytis (учить)",
-                "Kilmininkas (Род.)",
+                "Kilmininkas",
                 "Kur mokėtės lietuvių kalbos?"
               ],
               [
                 "studijuoti (изучать)",
-                "Galininkas (Вин.)",
+                "Galininkas",
                 "Studijuoju lietuvių kalbą."
               ],
               [
@@ -1292,7 +1292,7 @@
             "v.jusu",
             "v.pavarde"
           ],
-          "hint": "женский род, именительный падеж"
+          "hint": "женский род, Vardininkas"
         },
         {
           "id": "u09.l01.e05",
@@ -2224,7 +2224,7 @@
             "v.pagal",
             "v.vadovelis"
           ],
-          "hint": "предлог «по» → pagal + Вин."
+          "hint": "предлог «по» → pagal + Galininkas"
         },
         {
           "id": "u09.l04.e06",

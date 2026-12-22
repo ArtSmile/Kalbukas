@@ -1,6 +1,6 @@
 {
   "id": "u08",
-  "version": 4,
+  "version": 5,
   "order": 12,
   "level": "A2",
   "title": "Gyvenimas Lietuvoje",
@@ -117,7 +117,7 @@
           },
           {
             "type": "tip",
-            "ru": "В Vietininkas: vandenyje, seseryje, šunyje, kambaryje, traukinyje."
+            "ru": "В Vietininkas (местном падеже): vandenyje, seseryje, šunyje, kambaryje, traukinyje."
           }
         ]
       },
@@ -1275,7 +1275,7 @@
             "apie",
             "pasak"
           ],
-          "hint": "dėl + Род. ед. («из-за»)"
+          "hint": "dėl + Kilmininkas ед. ч. («из-за»)"
         },
         {
           "id": "u08.l02.e05",
@@ -1345,7 +1345,7 @@
             "Dėl",
             "Apie"
           ],
-          "hint": "pasak + Род. ед."
+          "hint": "pasak + Kilmininkas ед. ч."
         },
         {
           "id": "u08.l02.e09",
@@ -1496,7 +1496,7 @@
             "šuns",
             "šunimi"
           ],
-          "hint": "šuo → Тв. ед. šunimi"
+          "hint": "šuo → Įnagininkas ед. ч. šunimi"
         },
         {
           "id": "u08.l03.e04",
@@ -1515,7 +1515,7 @@
             "akmens",
             "akmenį"
           ],
-          "hint": "подлежащее → Им. ед."
+          "hint": "подлежащее → Vardininkas ед. ч."
         },
         {
           "id": "u08.l03.e05",
@@ -1587,7 +1587,7 @@
             "šviesus",
             "tikras"
           ],
-          "hint": "м. р. Им. ед."
+          "hint": "м. р. Vardininkas ед. ч."
         },
         {
           "id": "u08.l03.e09",
@@ -1757,7 +1757,7 @@
             "lietuvį draugą",
             "lietuvio draugo"
           ],
-          "hint": "Вин. ед. прил. + сущ."
+          "hint": "Galininkas ед. ч. прил. + сущ."
         },
         {
           "id": "u08.l04.e05",

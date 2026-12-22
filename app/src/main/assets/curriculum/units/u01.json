@@ -1,6 +1,6 @@
 {
   "id": "u01",
-  "version": 3,
+  "version": 4,
   "order": 1,
   "level": "A1",
   "title": "Sveiki!",
@@ -1828,7 +1828,7 @@
               "lt": "Aš iš Armėnija.",
               "ru": "Я из Армения.",
               "correct": false,
-              "why": "После «iš» нужен родительный падеж: iš Armėnijos."
+              "why": "После «iš» нужен Kilmininkas: iš Armėnijos."
             },
             {
               "lt": "Aš esu Armėnija.",

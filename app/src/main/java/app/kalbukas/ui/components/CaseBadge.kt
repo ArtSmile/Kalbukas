@@ -85,18 +85,6 @@ fun GrammaticalCase.lithuanianName(): String =
         GrammaticalCase.VOCATIVE -> "Šauksmininkas"
     }
 
-/** Russian display name of each grammatical case. */
-fun GrammaticalCase.russianName(): String =
-    when (this) {
-        GrammaticalCase.NOMINATIVE -> "Именительный"
-        GrammaticalCase.GENITIVE -> "Родительный"
-        GrammaticalCase.DATIVE -> "Дательный"
-        GrammaticalCase.ACCUSATIVE -> "Винительный"
-        GrammaticalCase.INSTRUMENTAL -> "Творительный"
-        GrammaticalCase.LOCATIVE -> "Местный"
-        GrammaticalCase.VOCATIVE -> "Звательный"
-    }
-
 /** Soft tinted pill for non-case grammar metadata or questions. */
 @Composable
 fun TintedPill(

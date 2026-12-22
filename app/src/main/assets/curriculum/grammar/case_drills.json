@@ -1,5 +1,5 @@
 {
-  "version": 4,
+  "version": 5,
   "drills": [
     {
       "id": "cd.001",
@@ -783,7 +783,7 @@
         "vandenį"
       ],
       "level": "A2",
-      "noteRu": "Слово на -uo в Им. ед.."
+      "noteRu": "Слово на -uo в Vardininkas ед. ч."
     },
     {
       "id": "cd.046",
@@ -800,7 +800,7 @@
         "seserį"
       ],
       "level": "A2",
-      "noteRu": "Слово на -uo (ж. р.) в Им. ед.."
+      "noteRu": "Слово на -uo (ж. р.) в Vardininkas ед. ч."
     },
     {
       "id": "cd.047",
@@ -817,7 +817,7 @@
         "šunį"
       ],
       "level": "A2",
-      "noteRu": "Особое склонение šuo в Им. ед.."
+      "noteRu": "Особое склонение šuo в Vardininkas ед. ч."
     },
     {
       "id": "cd.048",
@@ -860,7 +860,7 @@
         "projektų"
       ],
       "level": "A2",
-      "noteRu": "Согласование Им. мн.."
+      "noteRu": "Согласование Vardininkas мн. ч."
     },
     {
       "id": "cd.051",
@@ -903,7 +903,7 @@
         "miestų"
       ],
       "level": "B1",
-      "noteRu": "Им. мн. с определением в Род.."
+      "noteRu": "Vardininkas мн. ч. с определением в Kilmininkas."
     },
     {
       "id": "cd.054",
@@ -920,7 +920,7 @@
         "vandenį"
       ],
       "level": "A2",
-      "noteRu": "vanduo → Род. ед. vandens."
+      "noteRu": "vanduo → Kilmininkas ед. ч. vandens."
     },
     {
       "id": "cd.055",
@@ -937,7 +937,7 @@
         "seserį"
       ],
       "level": "A2",
-      "noteRu": "sesuo → Род. ед. sesers."
+      "noteRu": "sesuo → Kilmininkas ед. ч. sesers."
     },
     {
       "id": "cd.056",
@@ -954,7 +954,7 @@
         "šunį"
       ],
       "level": "B1",
-      "noteRu": "šuo → Род. ед. šuns."
+      "noteRu": "šuo → Kilmininkas ед. ч. šuns."
     },
     {
       "id": "cd.057",
@@ -984,7 +984,7 @@
         "kambarį"
       ],
       "level": "A2",
-      "noteRu": "kambarys → Род. ед. kambario."
+      "noteRu": "kambarys → Kilmininkas ед. ч. kambario."
     },
     {
       "id": "cd.059",
@@ -1001,7 +1001,7 @@
         "žodžius"
       ],
       "level": "A2",
-      "noteRu": "mokytis + Род. мн. (-ių)."
+      "noteRu": "mokytis + Kilmininkas мн. ч. (-ių)."
     },
     {
       "id": "cd.060",
@@ -1075,7 +1075,7 @@
         "laiką"
       ],
       "level": "A1",
-      "noteRu": "После отрицания neturiu → Род. ед.."
+      "noteRu": "После отрицания neturiu → Kilmininkas ед. ч."
     },
     {
       "id": "cd.065",
@@ -1105,7 +1105,7 @@
         "mokytoją"
       ],
       "level": "B1",
-      "noteRu": "pasak + Род. ед.."
+      "noteRu": "pasak + Kilmininkas ед. ч."
     },
     {
       "id": "cd.067",
@@ -1135,7 +1135,7 @@
         "brolio"
       ],
       "level": "A2",
-      "noteRu": "кому? → Дат. ед. (-is → -iui)."
+      "noteRu": "кому? → Naudininkas ед. ч. (-is → -iui)."
     },
     {
       "id": "cd.069",
@@ -1152,7 +1152,7 @@
         "sesers"
       ],
       "level": "B1",
-      "noteRu": "sesuo → Дат. ед. seseriai."
+      "noteRu": "sesuo → Naudininkas ед. ч. seseriai."
     },
     {
       "id": "cd.070",
@@ -1218,7 +1218,7 @@
         "draugais"
       ],
       "level": "A2",
-      "noteRu": "Дат. мн. -as → -ams."
+      "noteRu": "Naudininkas мн. ч. -as → -ams."
     },
     {
       "id": "cd.074",
@@ -1279,7 +1279,7 @@
         "šuns"
       ],
       "level": "B1",
-      "noteRu": "šuo → Дат. ед. šuniui."
+      "noteRu": "šuo → Naudininkas ед. ч. šuniui."
     },
     {
       "id": "cd.078",
@@ -1296,7 +1296,7 @@
         "žmonių"
       ],
       "level": "B1",
-      "noteRu": "žmonės → Дат. мн. žmonėms."
+      "noteRu": "žmonės → Naudininkas мн. ч. žmonėms."
     },
     {
       "id": "cd.079",
@@ -1313,7 +1313,7 @@
         "savaitgalį"
       ],
       "level": "A2",
-      "noteRu": "цель/предназначение: Дат. ед.."
+      "noteRu": "цель/предназначение: Naudininkas ед. ч."
     },
     {
       "id": "cd.080",
@@ -1343,7 +1343,7 @@
         "žmoną"
       ],
       "level": "A2",
-      "noteRu": "Дат. ед. -a → -ai."
+      "noteRu": "Naudininkas ед. ч. -a → -ai."
     },
     {
       "id": "cd.082",
@@ -1373,7 +1373,7 @@
         "vandenį"
       ],
       "level": "A2",
-      "noteRu": "vanduo → Вин. ед. vandenį."
+      "noteRu": "vanduo → Galininkas ед. ч. vandenį."
     },
     {
       "id": "cd.084",
@@ -1390,7 +1390,7 @@
         "seserį"
       ],
       "level": "A2",
-      "noteRu": "sesuo → Вин. ед. seserį."
+      "noteRu": "sesuo → Galininkas ед. ч. seserį."
     },
     {
       "id": "cd.085",
@@ -1407,7 +1407,7 @@
         "šunį"
       ],
       "level": "A2",
-      "noteRu": "šuo → Вин. ед. šunį."
+      "noteRu": "šuo → Galininkas ед. ч. šunį."
     },
     {
       "id": "cd.086",
@@ -1468,7 +1468,7 @@
         "Pirmadienio"
       ],
       "level": "A1",
-      "noteRu": "день недели: Вин. ед.."
+      "noteRu": "день недели: Galininkas ед. ч."
     },
     {
       "id": "cd.090",
@@ -1498,7 +1498,7 @@
         "Rudenį"
       ],
       "level": "A2",
-      "noteRu": "ruduo → Вин. ед. rudenį."
+      "noteRu": "ruduo → Galininkas ед. ч. rudenį."
     },
     {
       "id": "cd.092",
@@ -1515,7 +1515,7 @@
         "galvą"
       ],
       "level": "A2",
-      "noteRu": "skaudėti + Вин. ед.."
+      "noteRu": "skaudėti + Galininkas ед. ч."
     },
     {
       "id": "cd.093",
@@ -1545,7 +1545,7 @@
         "tikslą"
       ],
       "level": "B1",
-      "noteRu": "pasiekti + Вин. ед.."
+      "noteRu": "pasiekti + Galininkas ед. ч."
     },
     {
       "id": "cd.095",
@@ -1562,7 +1562,7 @@
         "žodžius"
       ],
       "level": "A2",
-      "noteRu": "Вин. мн. -is → -ius."
+      "noteRu": "Galininkas мн. ч. -is → -ius."
     },
     {
       "id": "cd.096",
@@ -1579,7 +1579,7 @@
         "gydytojos"
       ],
       "level": "A2",
-      "noteRu": "профессия с dirbti → Тв. ед.."
+      "noteRu": "профессия с dirbti → Įnagininkas ед. ч."
     },
     {
       "id": "cd.097",
@@ -1640,7 +1640,7 @@
         "kultūrą"
       ],
       "level": "A2",
-      "noteRu": "domėtis + Тв. ед.."
+      "noteRu": "domėtis + Įnagininkas ед. ч."
     },
     {
       "id": "cd.101",
@@ -1675,7 +1675,7 @@
         "šunimi"
       ],
       "level": "B1",
-      "noteRu": "šuo → Тв. ед. šunimi."
+      "noteRu": "šuo → Įnagininkas ед. ч. šunimi."
     },
     {
       "id": "cd.103",
@@ -1692,7 +1692,7 @@
         "seserimi"
       ],
       "level": "B1",
-      "noteRu": "sesuo → Тв. ед. seserimi."
+      "noteRu": "sesuo → Įnagininkas ед. ч. seserimi."
     },
     {
       "id": "cd.104",
@@ -1709,7 +1709,7 @@
         "vandeniu"
       ],
       "level": "B1",
-      "noteRu": "vanduo → Тв. ед. vandeniu."
+      "noteRu": "vanduo → Įnagininkas ед. ч. vandeniu."
     },
     {
       "id": "cd.105",
@@ -1726,7 +1726,7 @@
         "traukiniu"
       ],
       "level": "A2",
-      "noteRu": "транспорт: Тв. ед. (-ys → -iu)."
+      "noteRu": "транспорт: Įnagininkas ед. ч. (-ys → -iu)."
     },
     {
       "id": "cd.106",
@@ -1756,7 +1756,7 @@
         "kambariu"
       ],
       "level": "B1",
-      "noteRu": "kambarys → Тв. ед. kambariu."
+      "noteRu": "kambarys → Įnagininkas ед. ч. kambariu."
     },
     {
       "id": "cd.108",
@@ -1786,7 +1786,7 @@
         "nuotraukomis"
       ],
       "level": "B1",
-      "noteRu": "Тв. мн. -a → -omis."
+      "noteRu": "Įnagininkas мн. ч. -a → -omis."
     },
     {
       "id": "cd.110",
@@ -2084,7 +2084,7 @@
         "seserį"
       ],
       "level": "B1",
-      "noteRu": "sesuo → Зв. ед. seserie."
+      "noteRu": "sesuo → Šauksmininkas ед. ч. seserie."
     },
     {
       "id": "cd.129",
@@ -2193,7 +2193,7 @@
         "draugų"
       ],
       "level": "A1",
-      "noteRu": "во мн. ч. совпадает с Им. мн.."
+      "noteRu": "во мн. ч. совпадает с Vardininkas мн. ч."
     },
     {
       "id": "cd.136",
@@ -2210,7 +2210,7 @@
         "Vaikus"
       ],
       "level": "A2",
-      "noteRu": "Зв. мн. = Им. мн.."
+      "noteRu": "Šauksmininkas мн. ч. = Vardininkas мн. ч."
     },
     {
       "id": "cd.137",

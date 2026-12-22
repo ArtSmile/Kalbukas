@@ -1,6 +1,6 @@
 {
   "id": "u07",
-  "version": 4,
+  "version": 5,
   "order": 11,
   "level": "A2",
   "title": "Sveikata ir paslaugos",
@@ -1372,7 +1372,7 @@
             "siuntinio",
             "siuntinyje"
           ],
-          "hint": "atsiimti + Род. ед."
+          "hint": "atsiimti + Kilmininkas ед. ч."
         },
         {
           "id": "u07.l02.e05",
@@ -1440,7 +1440,7 @@
             "parašą",
             "parašo"
           ],
-          "hint": "reikėti + Род. ед."
+          "hint": "reikėti + Kilmininkas ед. ч."
         },
         {
           "id": "u07.l02.e09",
@@ -1600,7 +1600,7 @@
             "didesnio",
             "pigesnio"
           ],
-          "hint": "didesnis → Род. ед."
+          "hint": "didesnis → Kilmininkas ед. ч."
         },
         {
           "id": "u07.l03.e04",

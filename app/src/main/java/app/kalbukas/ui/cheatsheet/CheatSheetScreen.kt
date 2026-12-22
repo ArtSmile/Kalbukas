@@ -202,7 +202,7 @@ private val previewState =
                     CheatSheetPage(
                         "Galininkas",
                         listOf(
-                            CheatSheetBlock.Text("Прямое дополнение стоит в винительном падеже."),
+                            CheatSheetBlock.Text("Прямое дополнение стоит в Galininkas (винительном падеже)."),
                             CheatSheetBlock.Table(
                                 listOf("Vard.", "Gal."),
                                 listOf(listOf("kava", "kavą")),

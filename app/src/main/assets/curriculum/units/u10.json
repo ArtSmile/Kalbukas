@@ -1,6 +1,6 @@
 {
   "id": "u10",
-  "version": 3,
+  "version": 4,
   "order": 6,
   "level": "A1",
   "title": "Namai, laikas ir buitis",
@@ -14,7 +14,7 @@
         "blocks": [
           {
             "type": "text",
-            "ru": "Этаж отвечает на вопрос kelintame aukšte? (Vietininkas): pirmame, antrame, trečiame, ketvirtame, penktame aukšte. Время действия отвечает на вопрос kelintą valandą? (Galininkas): septintą valandą, pusę aštuonių (в 7:30)."
+            "ru": "Этаж отвечает на вопрос kelintame aukšte? (Vietininkas — местный падеж): pirmame, antrame, trečiame, ketvirtame, penktame aukšte. Время действия отвечает на вопрос kelintą valandą? (Galininkas — винительный падеж): septintą valandą, pusę aštuonių (в 7:30)."
           },
           {
             "type": "table",
@@ -22,7 +22,7 @@
             "header": [
               "Числительное",
               "На каком этаже? (Мест.)",
-              "Во сколько? (Вин.)"
+              "Во сколько? (Galininkas)"
             ],
             "rows": [
               [
@@ -68,7 +68,7 @@
           },
           {
             "type": "tip",
-            "ru": "Обратите внимание: после pusė («половина следующего часа») всегда идёт Kilmininkas: pusę aštuonių = 7:30, pusę devynių = 8:30."
+            "ru": "Обратите внимание: после pusė («половина следующего часа») всегда идёт Kilmininkas (родительный падеж): pusę aštuonių = 7:30, pusę devynių = 8:30."
           }
         ]
       },
@@ -77,7 +77,7 @@
         "blocks": [
           {
             "type": "text",
-            "ru": "Для описания распорядка дня используйте наречия ryte (утром), vakare (вечером), naktį (ночью) и предлог po + Kilmininkas (после чего): po darbo (после работы), po egzamino (после экзамена)."
+            "ru": "Для описания распорядка дня используйте наречия ryte (утром), vakare (вечером), naktį (ночью) и предлог po + Kilmininkas (родительный падеж, «после чего»): po darbo (после работы), po egzamino (после экзамена)."
           },
           {
             "type": "table",
@@ -90,7 +90,7 @@
             "rows": [
               [
                 "Kuo važiuojate į darbą?",
-                "Įnagininkas (Тв.)",
+                "Įnagininkas",
                 "autobusu / troleibusu / automobiliu / dviračiu"
               ],
               [
@@ -100,7 +100,7 @@
               ],
               [
                 "Kada darbo dienomis keliatės?",
-                "Galininkas (Вин.)",
+                "Galininkas",
                 "Keliuosi septintą valandą."
               ]
             ]
@@ -121,7 +121,7 @@
         ]
       },
       {
-        "title": "Приёмы пищи и дательный цели (vakarienei)",
+        "title": "Приёмы пищи и Naudininkas цели (vakarienei)",
         "blocks": [
           {
             "type": "text",
@@ -132,7 +132,7 @@
             "case": "DAT",
             "header": [
               "Приём пищи",
-              "«На ...?» (Дат.)",
+              "«На ...?» (Naudininkas)",
               "Глагол"
             ],
             "rows": [
@@ -1776,7 +1776,7 @@
             "v.lempa",
             "v.fotelis"
           ],
-          "hint": "именительный падеж"
+          "hint": "Vardininkas"
         },
         {
           "id": "u10.l02.e10",
@@ -1990,7 +1990,7 @@
             "v.po",
             "v.namo"
           ],
-          "hint": "предлог «после» → po + Род."
+          "hint": "предлог «после» → po + Kilmininkas"
         },
         {
           "id": "u10.l03.e06",

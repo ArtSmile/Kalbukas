@@ -1,6 +1,6 @@
 {
   "id": "u02",
-  "version": 3,
+  "version": 4,
   "order": 2,
   "level": "A1",
   "title": "Kavinėje",
@@ -70,7 +70,7 @@
         "blocks": [
           {
             "type": "text",
-            "ru": "Родительный падеж нужен: 1) после отрицания — Negeriu kavos; 2) после norėti, ieškoti, laukti — Noriu arbatos; 3) после слов количества (daug, mažai, kiek, kilogramas, butelis) — butelis vandens; 4) после предлогов iš, be, prie, šalia — be cukraus."
+            "ru": "Kilmininkas (родительный падеж) нужен: 1) после отрицания — Negeriu kavos; 2) после norėti, ieškoti, laukti — Noriu arbatos; 3) после слов количества (daug, mažai, kiek, kilogramas, butelis) — butelis vandens; 4) после предлогов iš, be, prie, šalia — be cukraus."
           },
           {
             "type": "table",
@@ -131,7 +131,7 @@
         "blocks": [
           {
             "type": "text",
-            "ru": "После 1 — единственное число, после 2–9 — множественное, после 10–20 и круглых десятков — родительный падеж мн. ч. Глагол kainuoti («стоить») требует винительного падежа."
+            "ru": "После 1 — единственное число, после 2–9 — множественное, после 10–20 и круглых десятков — Kilmininkas (родительный падеж) мн. ч. Глагол kainuoti («стоить») требует Galininkas (винительного падежа)."
           },
           {
             "type": "table",
@@ -188,7 +188,7 @@
           },
           {
             "type": "tip",
-            "ru": "Короткий ответ на «Kiek kainuoja?» без глагола: правильно «Du eurus.» (Galininkas, как после kainuoja). В живой речи часто говорят «Du eurai.» — это тоже засчитывается."
+            "ru": "Короткий ответ на «Kiek kainuoja?» без глагола: правильно «Du eurus.» (Galininkas — винительный падеж, как после kainuoja). В живой речи часто говорят «Du eurai.» — это тоже засчитывается."
           }
         ]
       }
@@ -1159,7 +1159,7 @@
               "lt": "Norėčiau kava su pienas.",
               "ru": "Я бы хотел кофе с молоко.",
               "correct": false,
-              "why": "После norėti нужен родительный падеж (kavos), после su — творительный (pienu)."
+              "why": "После norėti нужен Kilmininkas (kavos), после su — Įnagininkas (pienu)."
             },
             {
               "lt": "Aš esu kava.",
@@ -1783,7 +1783,7 @@
           "accepted": [
             "ų"
           ],
-          "hint": "euras · после 10, 20, 100 — родительный мн. ч.",
+          "hint": "euras · после 10, 20, 100 — Kilmininkas мн. ч.",
           "options": [
             "as",
             "ai",
@@ -1879,7 +1879,7 @@
               "lt": "Dešimt eurus.",
               "ru": "Десять евро.",
               "correct": false,
-              "why": "После «dešimt» — родительный мн. ч.: dešimt eurų."
+              "why": "После «dešimt» — Kilmininkas мн. ч.: dešimt eurų."
             }
           ],
           "vocabRefs": [

@@ -1,6 +1,6 @@
 {
   "id": "u04",
-  "version": 2,
+  "version": 3,
   "order": 4,
   "level": "A1",
   "title": "Šeima ir diena",
@@ -80,7 +80,7 @@
           },
           {
             "type": "tip",
-            "ru": "После отрицания (neturiu, nematau, nėra) всегда ставьте Kilmininkas вместо Galininkas!"
+            "ru": "После отрицания (neturiu, nematau, nėra) всегда ставьте Kilmininkas (родительный падеж) вместо Galininkas (винительного)!"
           }
         ]
       },

@@ -1,6 +1,6 @@
 {
   "id": "u11",
-  "version": 3,
+  "version": 4,
   "order": 7,
   "level": "A1",
   "title": "Apranga, pomėgiai ir kultūra",
@@ -63,7 +63,7 @@
           },
           {
             "type": "tip",
-            "ru": "Времена года как «когда?» ставятся в Galininkas: vasarą (летом), žiemą (зимой), rudenį (осенью), pavasarį (весной)."
+            "ru": "Времена года как «когда?» ставятся в Galininkas (винительный падеж): vasarą (летом), žiemą (зимой), rudenį (осенью), pavasarį (весной)."
           }
         ]
       },
@@ -80,7 +80,7 @@
             "header": [
               "Цвет (м. р.)",
               "ж. р.",
-              "Род. мн. (-ų)"
+              "Kilmininkas мн. (-ų)"
             ],
             "rows": [
               [
@@ -135,7 +135,7 @@
         "blocks": [
           {
             "type": "text",
-            "ru": "О свободном времени говорят через Įnagininkas (laisvalaikiu), а «во время отпуска» — per atostogas (per + Вин.). Для прошлого воскресенья и этого месяца/лета используйте Galininkas."
+            "ru": "О свободном времени говорят через Įnagininkas (творительный падеж: laisvalaikiu), а «во время отпуска» — per atostogas (per + Galininkas, винительный падеж). Для прошлого воскресенья и этого месяца/лета тоже используйте Galininkas (винительный падеж)."
           },
           {
             "type": "table",
@@ -149,17 +149,17 @@
               [
                 "per atostogas",
                 "во время отпуска",
-                "per + Вин. мн."
+                "per + Galininkas (мн.)"
               ],
               [
                 "praėjusį sekmadienį",
                 "в прошлое воскресенье",
-                "Вин. ед."
+                "Galininkas ед."
               ],
               [
                 "šį mėnesį / šią vasarą",
                 "в этом месяце / этим летом",
-                "Вин. ед."
+                "Galininkas ед."
               ],
               [
                 "šįmet",
@@ -169,7 +169,7 @@
               [
                 "po egzamino",
                 "после экзамена",
-                "po + Род. ед."
+                "po + Kilmininkas ед."
               ]
             ]
           },
@@ -1796,7 +1796,7 @@
             "v.per",
             "v.atostogos"
           ],
-          "hint": "во время → per + Вин."
+          "hint": "во время → per + Galininkas"
         },
         {
           "id": "u11.l03.e05",
@@ -1816,7 +1816,7 @@
             "v.sporto_sale",
             "v.po"
           ],
-          "hint": "куда → į + Вин."
+          "hint": "куда → į + Galininkas"
         },
         {
           "id": "u11.l03.e06",
