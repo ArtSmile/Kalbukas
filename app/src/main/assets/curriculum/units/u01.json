@@ -1,6 +1,6 @@
 {
   "id": "u01",
-  "version": 2,
+  "version": 3,
   "order": 1,
   "level": "A1",
   "title": "Sveiki!",
@@ -675,22 +675,22 @@
       }
     },
     {
-      "id": "v.rusija",
-      "lt": "Rusija",
-      "ru": "Россия",
+      "id": "v.armenija",
+      "lt": "Armėnija",
+      "ru": "Армения",
       "pos": "NOUN",
       "gender": "F",
       "forms": {
-        "GEN.SG": "Rusijos",
-        "ACC.SG": "Rusiją",
-        "INS.SG": "Rusija",
-        "LOC.SG": "Rusijoje"
+        "GEN.SG": "Armėnijos",
+        "ACC.SG": "Armėniją",
+        "INS.SG": "Armėnija",
+        "LOC.SG": "Armėnijoje"
       },
       "example": {
-        "lt": "Jis iš Rusijos.",
-        "ru": "Он из России.",
+        "lt": "Jis iš Armėnijos.",
+        "ru": "Он из Армении.",
         "highlight": [
-          "Rusijos"
+          "Armėnijos"
         ]
       }
     },
@@ -889,8 +889,8 @@
         "ACC.PL": "mus"
       },
       "example": {
-        "lt": "Mes esame iš Rusijos.",
-        "ru": "Мы из России.",
+        "lt": "Mes esame iš Ukrainos.",
+        "ru": "Мы из Украины.",
         "highlight": [
           "Mes"
         ]
@@ -1757,7 +1757,7 @@
         "p.is_kur_tu",
         "v.is",
         "v.lietuva",
-        "v.rusija",
+        "v.armenija",
         "v.lietuvis",
         "v.lietuve",
         "v.gyventi",
@@ -1783,8 +1783,8 @@
               "Литва"
             ],
             [
-              "Rusija",
-              "Россия"
+              "Armėnija",
+              "Армения"
             ],
             [
               "lietuvis",
@@ -1801,7 +1801,7 @@
           ],
           "vocabRefs": [
             "v.lietuva",
-            "v.rusija",
+            "v.armenija",
             "v.lietuvis",
             "v.lietuve",
             "v.is"
@@ -1820,27 +1820,27 @@
           ],
           "options": [
             {
-              "lt": "Aš iš Rusijos.",
-              "ru": "Я из России.",
+              "lt": "Aš iš Armėnijos.",
+              "ru": "Я из Армении.",
               "correct": true
             },
             {
-              "lt": "Aš iš Rusija.",
-              "ru": "Я из Россия.",
+              "lt": "Aš iš Armėnija.",
+              "ru": "Я из Армения.",
               "correct": false,
-              "why": "После «iš» нужен родительный падеж: iš Rusijos."
+              "why": "После «iš» нужен родительный падеж: iš Armėnijos."
             },
             {
-              "lt": "Aš esu Rusija.",
-              "ru": "Я — Россия.",
+              "lt": "Aš esu Armėnija.",
+              "ru": "Я — Армения.",
               "correct": false,
-              "why": "Получилось «я — Россия». Нужно: Aš iš Rusijos."
+              "why": "Получилось «я — Армения». Нужно: Aš iš Armėnijos."
             }
           ],
           "vocabRefs": [
             "p.is_kur_tu",
             "v.is",
-            "v.rusija"
+            "v.armenija"
           ]
         },
         {

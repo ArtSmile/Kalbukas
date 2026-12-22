@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "contentVersion": 9,
+  "contentVersion": 10,
   "modules": [
     {
       "id": "u01",
       "file": "units/u01.json",
-      "version": 2,
-      "sha256": "dbfcf2432ef616c2924e44d30f173e08f5926a64263329996dc5bec3886b42f7"
+      "version": 3,
+      "sha256": "6d486928a0091b0cf146de4a8f31de50d64fc23b5b8f2fb486a35e11007585ba"
     },
     {
       "id": "u02",

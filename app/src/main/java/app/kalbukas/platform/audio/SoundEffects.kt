@@ -3,10 +3,12 @@ package app.kalbukas.platform.audio
 import android.content.Context
 import android.media.AudioAttributes
 import android.media.SoundPool
+import android.util.Log
 import androidx.compose.runtime.staticCompositionLocalOf
 import app.kalbukas.R
 import dagger.hilt.android.qualifiers.ApplicationContext
 import java.util.concurrent.ConcurrentHashMap
+import java.util.concurrent.atomic.AtomicInteger
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -29,8 +31,9 @@ interface SoundEffects {
 val LocalSoundEffects = staticCompositionLocalOf<SoundEffects> { SoundEffects.NoOp }
 
 /**
- * [SoundPool]-backed implementation using [AudioAttributes.USAGE_ASSISTANCE_SONIFICATION] so short
- * feedback chimes mix cleanly with voice playback without stealing audio focus.
+ * [SoundPool]-backed implementation using [AudioAttributes.USAGE_MEDIA] so feedback chimes follow the media
+ * volume stream (matching speech playback even when the device ringer is silent or on vibrate) and mix cleanly
+ * with voice playback without stealing audio focus.
  */
 @Singleton
 class SoundPoolSoundEffects
@@ -39,6 +42,7 @@ class SoundPoolSoundEffects
         @ApplicationContext context: Context,
     ) : SoundEffects {
         private val loadedIds = ConcurrentHashMap.newKeySet<Int>()
+        private val pendingSampleId = AtomicInteger(0)
 
         private val soundPool: SoundPool? =
             runCatching {
@@ -48,35 +52,60 @@ class SoundPoolSoundEffects
                     .setAudioAttributes(
                         AudioAttributes
                             .Builder()
-                            .setUsage(AudioAttributes.USAGE_ASSISTANCE_SONIFICATION)
-                            .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
+                            .setUsage(AudioAttributes.USAGE_MEDIA)
+                            .setContentType(AudioAttributes.CONTENT_TYPE_MUSIC)
                             .build(),
                     ).build()
                     .apply {
-                        setOnLoadCompleteListener { _, sampleId, status ->
-                            if (status == 0) loadedIds.add(sampleId)
+                        setOnLoadCompleteListener { pool, sampleId, status ->
+                            if (status == 0) {
+                                loadedIds.add(sampleId)
+                                if (pendingSampleId.compareAndSet(sampleId, 0)) {
+                                    runCatching {
+                                        pool.play(sampleId, SFX_VOLUME, SFX_VOLUME, 1, 0, 1f)
+                                    }.onFailure { err ->
+                                        Log.w(TAG, "Failed playing deferred sound $sampleId", err)
+                                    }
+                                }
+                            } else {
+                                Log.w(TAG, "Failed loading sound sample $sampleId (status=$status)")
+                            }
                         }
                     }
+            }.onFailure { err ->
+                Log.w(TAG, "Failed creating SoundPool", err)
             }.getOrNull()
 
         private val correctId: Int =
-            runCatching { soundPool?.load(context, R.raw.sfx_correct, 1) ?: 0 }.getOrDefault(0)
+            runCatching { soundPool?.load(context, R.raw.sfx_correct, 1) ?: 0 }
+                .onFailure { err -> Log.w(TAG, "Failed loading sfx_correct", err) }
+                .getOrDefault(0)
 
         private val wrongId: Int =
-            runCatching { soundPool?.load(context, R.raw.sfx_wrong, 1) ?: 0 }.getOrDefault(0)
+            runCatching { soundPool?.load(context, R.raw.sfx_wrong, 1) ?: 0 }
+                .onFailure { err -> Log.w(TAG, "Failed loading sfx_wrong", err) }
+                .getOrDefault(0)
 
         override fun playCorrect() = play(correctId)
 
         override fun playWrong() = play(wrongId)
 
         private fun play(sampleId: Int) {
-            if (sampleId == 0 || sampleId !in loadedIds) return
+            if (sampleId == 0) return
+            val pool = soundPool ?: return
+            if (sampleId !in loadedIds) {
+                pendingSampleId.set(sampleId)
+                return
+            }
             runCatching {
-                soundPool?.play(sampleId, SFX_VOLUME, SFX_VOLUME, 1, 0, 1f)
+                pool.play(sampleId, SFX_VOLUME, SFX_VOLUME, 1, 0, 1f)
+            }.onFailure { err ->
+                Log.w(TAG, "Failed playing sound $sampleId", err)
             }
         }
 
         private companion object {
-            const val SFX_VOLUME = 0.6f
+            const val TAG = "SoundEffects"
+            const val SFX_VOLUME = 1.0f
         }
     }

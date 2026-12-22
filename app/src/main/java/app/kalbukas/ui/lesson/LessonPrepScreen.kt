@@ -69,6 +69,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import app.kalbukas.R
 import app.kalbukas.domain.model.CheatSheet
 import app.kalbukas.domain.model.LessonVocab
@@ -540,50 +541,63 @@ private fun VocabFlashCard(
             modifier = Modifier.fillMaxWidth().padding(20.dp),
             verticalArrangement = Arrangement.spacedBy(14.dp),
         ) {
-            Row(
+            Column(
                 modifier = Modifier.fillMaxWidth(),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalArrangement = Arrangement.spacedBy(if (metaLabel != null) 10.dp else 6.dp),
             ) {
-                if (metaLabel != null) {
-                    TintedPill(
-                        text = metaLabel,
-                        containerColor = scheme.secondaryContainer,
-                        contentColor = scheme.onSecondaryContainer,
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                ) {
+                    if (metaLabel != null) {
+                        TintedPill(
+                            text = metaLabel,
+                            containerColor = scheme.secondaryContainer,
+                            contentColor = scheme.onSecondaryContainer,
+                        )
+                    } else {
+                        Spacer(Modifier.width(1.dp))
+                    }
+                    Text(
+                        text = "${index + 1} / $total",
+                        style = MaterialTheme.typography.labelLarge,
+                        color = scheme.onSurfaceVariant,
                     )
-                } else {
-                    Spacer(Modifier.width(1.dp))
                 }
-                Text(
-                    text = "${index + 1} / $total",
-                    style = MaterialTheme.typography.labelLarge,
-                    color = scheme.onSurfaceVariant,
-                )
-            }
 
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(12.dp),
-            ) {
-                Text(
-                    text = displayLt,
-                    style = MaterialTheme.typography.headlineMedium,
-                    color = scheme.onSurface,
-                    modifier = Modifier.weight(1f),
-                )
-                AudioButton(
-                    onClick = { onSpeak(item.lt, false) },
-                    playing = speakingText == item.lt,
-                    size = 56.dp,
-                )
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(12.dp),
+                ) {
+                    Column(
+                        modifier = Modifier.weight(1f),
+                        verticalArrangement = Arrangement.spacedBy(6.dp),
+                    ) {
+                        Text(
+                            text = displayLt,
+                            style = MaterialTheme.typography.headlineMedium,
+                            color = scheme.onSurface,
+                        )
+                        Text(
+                            text = item.ru,
+                            style =
+                                MaterialTheme.typography.titleMedium.copy(
+                                    fontSize = 18.sp,
+                                    lineHeight = 24.sp,
+                                    fontWeight = FontWeight.Medium,
+                                ),
+                            color = scheme.onSurfaceVariant,
+                        )
+                    }
+                    AudioButton(
+                        onClick = { onSpeak(item.lt, false) },
+                        playing = speakingText == item.lt,
+                        size = 52.dp,
+                    )
+                }
             }
-
-            Text(
-                text = item.ru,
-                style = MaterialTheme.typography.titleLarge,
-                color = scheme.onSurfaceVariant,
-            )
 
             if (item.forms.isNotEmpty()) {
                 VocabFormsBlock(
