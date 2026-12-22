@@ -134,6 +134,12 @@
 
     <!-- Speaking -->
     <string name="speaking_tap_to_speak">Нажми и скажи фразу</string>
+    <string name="speaking_tap_to_stop">Нажми, чтобы остановить</string>
+    <string name="speaking_listen_normal">Слушать</string>
+    <string name="speaking_listen_slow">Медленно</string>
+    <string name="speaking_status_ready">Микрофон готов</string>
+    <string name="speaking_status_retry">Попробуй ещё раз</string>
+    <string name="speaking_status_error">Не удалось распознать</string>
     <string name="speaking_listening">Слушаю…</string>
     <string name="speaking_heard">Распознано: «%1$s»</string>
     <string name="speaking_not_matched">Похоже, не совсем. Попробуй ещё раз или продолжай.</string>

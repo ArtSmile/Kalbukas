@@ -41,6 +41,8 @@ sealed interface RecognitionEvent {
 
     data class Partial(val text: String) : RecognitionEvent
 
+    data class Rms(val level: Float) : RecognitionEvent
+
     data class Result(val alternatives: List<String>) : RecognitionEvent
 
     /** @property languageUnavailable the recognizer has no Lithuanian model: fall back to the next mode. */
@@ -150,7 +152,10 @@ class SpeechRecognition
 
                         override fun onBeginningOfSpeech() = Unit
 
-                        override fun onRmsChanged(rmsdB: Float) = Unit
+                        override fun onRmsChanged(rmsdB: Float) {
+                            val normalized = ((rmsdB + 2f) / 12f).coerceIn(0f, 1f)
+                            trySend(RecognitionEvent.Rms(normalized))
+                        }
 
                         override fun onBufferReceived(buffer: ByteArray?) = Unit
 
