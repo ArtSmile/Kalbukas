@@ -19,7 +19,14 @@
 
     <!-- Learn -->
     <string name="learn_subtitle">Литовский язык, шаг за шагом</string>
-    <string name="learn_mistakes_count">Ошибки · %1$d</string>
+    <plurals name="learn_mistakes_banner_title">
+        <item quantity="one">Осталась %1$d ошибка</item>
+        <item quantity="few">Осталось %1$d ошибки</item>
+        <item quantity="many">Осталось %1$d ошибок</item>
+        <item quantity="other">Осталось %1$d ошибок</item>
+    </plurals>
+    <string name="learn_mistakes_banner_body">Разбери их сейчас, чтобы закрепить материал и двигаться дальше без пробелов</string>
+    <string name="learn_mistakes_banner_cta">Исправить</string>
     <string name="learn_cheat_sheet">Шпаргалка</string>
     <string name="learn_unit_number">Модуль %1$d</string>
     <plurals name="learn_unit_progress">
@@ -520,7 +527,7 @@
     <!-- OTA updates (GitHub Releases) -->
     <string name="settings_section_updates">Обновления</string>
     <string name="settings_updates_auto_title">Проверять автоматически</string>
-    <string name="settings_updates_auto_body">Раз в сутки проверять новые релизы на GitHub.</string>
+    <string name="settings_updates_auto_body">Проверять новые релизы на GitHub в фоне при каждом запуске.</string>
     <string name="settings_updates_version">Текущая версия: %1$s</string>
     <string name="settings_updates_check">Проверить обновления</string>
     <string name="settings_updates_checking">Проверяем…</string>
@@ -541,6 +548,8 @@
     <string name="update_banner_action">Обновить</string>
     <string name="update_banner_dismiss">Скрыть уведомление об обновлении</string>
     <string name="update_dialog_title">Обновление Kalbukas %1$s</string>
+    <string name="update_dialog_subtitle">Доступна новая версия приложения (сейчас %1$s)</string>
+    <string name="update_dialog_whats_new">Что нового</string>
     <string name="update_perm_title">Разрешить установку обновлений</string>
     <string name="update_perm_body">Android требует один раз разрешить Kalbukas установку APK из этого источника, чтобы обновления ставились поверх текущей версии без потери прогресса.</string>
     <string name="update_perm_open_settings">Открыть настройки</string>

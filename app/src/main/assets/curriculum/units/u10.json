@@ -1,6 +1,6 @@
 {
   "id": "u10",
-  "version": 4,
+  "version": 5,
   "order": 6,
   "level": "A1",
   "title": "Namai, laikas ir buitis",
@@ -10,50 +10,158 @@
     "id": "u10.cs",
     "pages": [
       {
-        "title": "Порядковые числа, этажи и точное время",
+        "title": "Квартира, порядковые числительные и этажи",
+        "lessonIds": [
+          "u10.l01"
+        ],
         "blocks": [
           {
             "type": "text",
-            "ru": "Этаж отвечает на вопрос kelintame aukšte? (Vietininkas — местный падеж): pirmame, antrame, trečiame, ketvirtame, penktame aukšte. Время действия отвечает на вопрос kelintą valandą? (Galininkas — винительный падеж): septintą valandą, pusę aštuonių (в 7:30)."
+            "ru": "Этаж отвечает на вопрос Kelintame aukšte? в Vietininkas (местном падеже): твёрдая основа числительного получает окончание -ame (pirmame, antrame), а мягкая основа trečias — окончание -iame (trečiame aukšte)."
           },
           {
             "type": "table",
             "case": "LOC",
             "header": [
-              "Числительное",
-              "На каком этаже? (Мест.)",
-              "Во сколько? (Galininkas)"
+              "Vardininkas",
+              "Где? (Vietininkas)"
             ],
             "rows": [
               [
-                "pirmas (1)",
-                "pirmame aukšte",
-                "pirmą valandą"
+                "pirmas / antras aukštas",
+                "pirmame / antrame aukšte"
               ],
               [
-                "antras (2)",
-                "antrame aukšte",
-                "antrą valandą"
+                "trečias aukštas (мягк.!)",
+                "trečiame aukšte"
               ],
               [
-                "trečias (3)",
-                "trečiame aukšte",
-                "trečią valandą"
+                "ketvirtas / penktas aukštas",
+                "ketvirtame / penktame aukšte"
               ],
               [
-                "ketvirtas (4)",
-                "ketvirtame aukšte",
-                "ketvirtą valandą"
+                "svetainė / balkonas",
+                "svetainėje / balkone"
               ],
               [
-                "penktas (5)",
-                "penktame aukšte",
-                "penktą valandą"
+                "miegamasis (местоим. тип!)",
+                "miegamajame (в спальне)"
+              ]
+            ]
+          },
+          {
+            "type": "example",
+            "lt": "Mano butas yra trečiame aukšte. Miegamajame yra didelė lova.",
+            "ru": "Моя квартира на третьем этаже. В спальне есть большая кровать.",
+            "highlight": [
+              "trečiame aukšte",
+              "Miegamajame"
+            ]
+          },
+          {
+            "type": "tip",
+            "ru": "Слово miegamasis («спальня») склоняется как полное местоименное прилагательное, поэтому в Vietininkas (местном падеже) имеет окончание -ajame: miegamajame! После вопроса Kiek? («Сколько?») всегда ставится Kilmininkas (родительный падеж) мн. ч.: Kiek kambarių yra jūsų bute?"
+          }
+        ]
+      },
+      {
+        "title": "Мебель, уют и расположение предметов",
+        "lessonIds": [
+          "u10.l02"
+        ],
+        "blocks": [
+          {
+            "type": "text",
+            "ru": "О предметах в интерьере говорят с глаголами yra, stovi («стоит»), sėdi («сидит»): внутри помещения или мебели — Vietininkas (местный падеж: fotelyje, spintoje, prieškambaryje), а на поверхности — предлог ant + Kilmininkas (родительный падеж: ant stalo, ant grindų)."
+          },
+          {
+            "type": "table",
+            "header": [
+              "Где?",
+              "Падеж",
+              "Пример"
+            ],
+            "rows": [
+              [
+                "В прихожей / в кресле",
+                "Vietininkas (-yje)",
+                "prieškambaryje, sėdžiu fotelyje"
               ],
               [
-                "pusė (половина)",
-                "—",
-                "pusę aštuonių (7:30)"
+                "В шкафу / на полке",
+                "Vietininkas (-oje)",
+                "drabužiai spintoje, lentynoje"
+              ],
+              [
+                "На столе / на полу",
+                "ant + Kilmininkas",
+                "ant stalo, kilimas ant grindų"
+              ],
+              [
+                "Убирать квартиру",
+                "tvarkyti + Galininkas",
+                "tvarkau butą ir kambarį"
+              ]
+            ]
+          },
+          {
+            "type": "example",
+            "lt": "Prieškambaryje stovi spinta, o svetainėje — minkšta sofa.",
+            "ru": "В прихожей стоит шкаф, а в гостиной — мягкий диван.",
+            "highlight": [
+              "Prieškambaryje",
+              "stovi",
+              "svetainėje"
+            ]
+          },
+          {
+            "type": "tip",
+            "ru": "Два подлежащих женского рода с союзом ir требуют прилагательного во множественном числе женского рода (-os) в Vardininkas (именительном падеже): Spinta ir lentyna yra švarios («Шкаф и полка чистые»)."
+          }
+        ]
+      },
+      {
+        "title": "Точное время, части суток и будни (darbo dienomis)",
+        "lessonIds": [
+          "u10.l03"
+        ],
+        "blocks": [
+          {
+            "type": "text",
+            "ru": "Точный час на вопрос Kelintą valandą? ставится в Galininkas (винительный падеж): septintą valandą, pusę aštuonių (7:30 — после pusę идёт Kilmininkas, родительный падеж следующего часа). Повторяющиеся дни («по будням») ставятся в Įnagininkas (творительный падеж) мн. ч.: darbo dienomis!"
+          },
+          {
+            "type": "table",
+            "header": [
+              "Смысл",
+              "Форма",
+              "Падеж"
+            ],
+            "rows": [
+              [
+                "В 7:00 / в 7:30",
+                "septintą valandą / pusę aštuonių",
+                "Galininkas (+ Kilmininkas)"
+              ],
+              [
+                "Утром / вечером",
+                "ryte / vakare",
+                "Vietininkas (-e)"
+              ],
+              [
+                "Днём / ночью",
+                "dieną / naktį",
+                "Galininkas (-ą / -į)!"
+              ],
+              [
+                "По рабочим дням",
+                "darbo dienomis",
+                "Įnagininkas мн. (-omis)"
+              ],
+              [
+                "На работу / после работы",
+                "autobusu / po darbo",
+                "Įnagininkas / po + Kilmininkas"
               ]
             ]
           },
@@ -67,45 +175,6 @@
             ]
           },
           {
-            "type": "tip",
-            "ru": "Обратите внимание: после pusė («половина следующего часа») всегда идёт Kilmininkas (родительный падеж): pusę aštuonių = 7:30, pusę devynių = 8:30."
-          }
-        ]
-      },
-      {
-        "title": "Части дня, транспорт (Įnagininkas) и предлог po",
-        "blocks": [
-          {
-            "type": "text",
-            "ru": "Для описания распорядка дня используйте наречия ryte (утром), vakare (вечером), naktį (ночью) и предлог po + Kilmininkas (родительный падеж, «после чего»): po darbo (после работы), po egzamino (после экзамена)."
-          },
-          {
-            "type": "table",
-            "case": "INS",
-            "header": [
-              "Вопрос",
-              "Падеж",
-              "Ответ"
-            ],
-            "rows": [
-              [
-                "Kuo važiuojate į darbą?",
-                "Įnagininkas",
-                "autobusu / troleibusu / automobiliu / dviračiu"
-              ],
-              [
-                "Ką darote po darbo?",
-                "po + Kilmininkas",
-                "Po darbo grįžtu namo ir ilsiuosi."
-              ],
-              [
-                "Kada darbo dienomis keliatės?",
-                "Galininkas",
-                "Keliuosi septintą valandą."
-              ]
-            ]
-          },
-          {
             "type": "example",
             "lt": "Į darbą važiuoju autobusu, o po darbo einu namo.",
             "ru": "На работу я еду на автобусе, а после работы иду домой.",
@@ -116,23 +185,26 @@
           },
           {
             "type": "tip",
-            "ru": "Не путайте namie (где? — дома) и namo (куда? — домой)."
+            "ru": "Запомните падежный контраст частей суток: ryte («утром») и vakare («вечером») имеют окончание -e в Vietininkas (местном падеже), а dieną («днём») и naktį («ночью») стоят в Galininkas (винительном падеже)! Различайте также namie («дома») и namo («домой»)."
           }
         ]
       },
       {
-        "title": "Приёмы пищи и Naudininkas цели (vakarienei)",
+        "title": "Приёмы пищи и Naudininkas назначения (vakarienei)",
+        "lessonIds": [
+          "u10.l04"
+        ],
         "blocks": [
           {
             "type": "text",
-            "ru": "Чтобы сказать «на завтрак / на обед / на ужин», в литовском ставят слово в дательный падеж (Naudininkas): pusryčiams, pietums, vakarienei. Превосходная степень образуется суффиксом -iausias: mėgstamiausias patiekalas (любимое блюдо)."
+            "ru": "Чтобы сказать «на завтрак / на обед / на ужин», в литовском ставят название приёма пищи в Naudininkas (дательный падеж): pusryčiams, pietums, vakarienei. Превосходная степень образуется суффиксом -iausias: mėgstamiausias patiekalas («любимое блюдо»)."
           },
           {
             "type": "table",
             "case": "DAT",
             "header": [
               "Приём пищи",
-              "«На ...?» (Naudininkas)",
+              "На … (Naudininkas)",
               "Глагол"
             ],
             "rows": [
@@ -159,12 +231,13 @@
             "ru": "Сегодня на ужин я приготовлю курицу со свежими овощами.",
             "highlight": [
               "vakarienei",
-              "vištieną"
+              "vištieną",
+              "su šviežiomis daržovėmis"
             ]
           },
           {
             "type": "tip",
-            "ru": "В Литве популярны национальные блюда: cepelinai (цепелины), šaltibarščiai (холодный борщ), blynai (блины)."
+            "ru": "Литовские блюда cepelinai и šaltibarščiai («холодный борщ») употребляются только во множественном числе мужского рода, поэтому в Vardininkas (именительном падеже) прилагательное при них получает окончание -ūs / -i: šaltibarščiai yra skanūs!"
           }
         ]
       }

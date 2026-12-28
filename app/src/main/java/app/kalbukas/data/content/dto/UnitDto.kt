@@ -28,6 +28,7 @@ data class CheatSheetDto(
 data class CheatSheetPageDto(
     val title: String,
     val blocks: List<JsonObject> = emptyList(),
+    val lessonIds: List<String> = emptyList(),
 )
 
 @Serializable

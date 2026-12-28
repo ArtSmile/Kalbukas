@@ -3,14 +3,19 @@ package app.kalbukas.ui.update
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
@@ -28,12 +33,16 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import app.kalbukas.BuildConfig
 import app.kalbukas.R
 import app.kalbukas.domain.model.ThemeMode
 import app.kalbukas.domain.update.AppVersion
@@ -195,7 +204,8 @@ fun UpdateAvailableBanner(
     }
 }
 
-/** Dialog with release notes, APK size, download progress, and install action. */
+/** Modal dialog with release notes, APK size, download progress, and install action. */
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun UpdateDetailsDialog(
     state: UpdateState,
@@ -203,7 +213,10 @@ fun UpdateDetailsDialog(
     onInstall: (File) -> Unit,
     onRetry: () -> Unit,
     onDismiss: () -> Unit,
+    currentVersionName: String = BuildConfig.VERSION_NAME,
 ) {
+    val scheme = MaterialTheme.colorScheme
+    val tokens = KalbukasTheme.colors
     val release =
         when (state) {
             is UpdateState.Available -> state.release
@@ -220,31 +233,115 @@ fun UpdateDetailsDialog(
 
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text(title) },
+        containerColor = scheme.surface,
+        shape = MaterialTheme.shapes.large,
+        icon = {
+            Box(
+                contentAlignment = Alignment.Center,
+                modifier = Modifier.size(48.dp).background(tokens.unitBanner, CircleShape),
+            ) {
+                Icon(
+                    painter = painterResource(R.drawable.ic_arrow_up),
+                    contentDescription = null,
+                    tint = tokens.onUnitBanner,
+                    modifier = Modifier.size(24.dp),
+                )
+            }
+        },
+        title = {
+            Text(
+                text = title,
+                style = MaterialTheme.typography.titleLarge,
+                fontWeight = FontWeight.Bold,
+                textAlign = TextAlign.Center,
+            )
+        },
         text = {
             Column(
-                Modifier.verticalScroll(rememberScrollState()),
-                verticalArrangement = Arrangement.spacedBy(10.dp),
+                modifier = Modifier.fillMaxWidth(),
+                verticalArrangement = Arrangement.spacedBy(12.dp),
             ) {
                 if (release != null) {
-                    if (release.apkSizeBytes > 0L) {
-                        Text(
-                            stringResource(R.string.settings_updates_size, formatMegabytes(release.apkSizeBytes)),
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        )
-                    }
-                    if (release.expectedSha256 != null) {
-                        Text(
-                            stringResource(R.string.settings_updates_checksum_ok),
-                            style = MaterialTheme.typography.bodySmall,
-                            color = KalbukasTheme.colors.success,
-                        )
-                    }
                     Text(
-                        release.releaseNotes.ifBlank { stringResource(R.string.settings_updates_no_notes) },
-                        style = MaterialTheme.typography.bodyMedium,
+                        text = stringResource(R.string.update_dialog_subtitle, currentVersionName),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = scheme.onSurfaceVariant,
+                        textAlign = TextAlign.Center,
+                        modifier = Modifier.fillMaxWidth(),
                     )
+                    if (release.apkSizeBytes > 0L || release.expectedSha256 != null) {
+                        FlowRow(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
+                            verticalArrangement = Arrangement.spacedBy(6.dp),
+                        ) {
+                            if (release.apkSizeBytes > 0L) {
+                                Surface(
+                                    shape = CircleShape,
+                                    color = tokens.grayCardBg,
+                                    border = BorderStroke(1.dp, scheme.outlineVariant),
+                                ) {
+                                    Text(
+                                        text =
+                                            stringResource(
+                                                R.string.settings_updates_size,
+                                                formatMegabytes(release.apkSizeBytes),
+                                            ),
+                                        style = MaterialTheme.typography.labelSmall,
+                                        color = scheme.onSurfaceVariant,
+                                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp),
+                                    )
+                                }
+                            }
+                            if (release.expectedSha256 != null) {
+                                Surface(
+                                    shape = CircleShape,
+                                    color = tokens.successContainer,
+                                    border = BorderStroke(1.dp, tokens.success.copy(alpha = 0.35f)),
+                                ) {
+                                    Text(
+                                        text = stringResource(R.string.settings_updates_checksum_ok),
+                                        style = MaterialTheme.typography.labelSmall,
+                                        color = tokens.onSuccessContainer,
+                                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp),
+                                    )
+                                }
+                            }
+                        }
+                    }
+                    Surface(
+                        shape = MaterialTheme.shapes.medium,
+                        color = scheme.surfaceContainerLow,
+                        border = BorderStroke(1.dp, scheme.outlineVariant),
+                        modifier = Modifier.fillMaxWidth(),
+                    ) {
+                        Column(
+                            modifier =
+                                Modifier
+                                    .fillMaxWidth()
+                                    .heightIn(max = 220.dp)
+                                    .verticalScroll(rememberScrollState())
+                                    .padding(12.dp),
+                            verticalArrangement = Arrangement.spacedBy(6.dp),
+                        ) {
+                            Text(
+                                text = stringResource(R.string.update_dialog_whats_new),
+                                style = MaterialTheme.typography.labelLarge,
+                                fontWeight = FontWeight.Bold,
+                                color = scheme.onSurface,
+                            )
+                            Text(
+                                text =
+                                    release.releaseNotes.ifBlank {
+                                        stringResource(
+                                            R.string.settings_updates_no_notes,
+                                        )
+                                    },
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = scheme.onSurfaceVariant,
+                            )
+                        }
+                    }
                 }
                 when (state) {
                     is UpdateState.Downloading -> {
@@ -258,9 +355,16 @@ fun UpdateDetailsDialog(
                             style = MaterialTheme.typography.labelLarge,
                         )
                         if (p != null) {
-                            LinearProgressIndicator(progress = { p }, modifier = Modifier.fillMaxWidth())
+                            LinearProgressIndicator(
+                                progress = { p },
+                                strokeCap = StrokeCap.Round,
+                                modifier = Modifier.fillMaxWidth().clip(CircleShape),
+                            )
                         } else {
-                            LinearProgressIndicator(modifier = Modifier.fillMaxWidth())
+                            LinearProgressIndicator(
+                                strokeCap = StrokeCap.Round,
+                                modifier = Modifier.fillMaxWidth().clip(CircleShape),
+                            )
                         }
                     }
 
@@ -268,7 +372,9 @@ fun UpdateDetailsDialog(
                         Text(
                             stringResource(R.string.settings_updates_ready, state.release.versionName),
                             style = MaterialTheme.typography.labelLarge,
-                            color = KalbukasTheme.colors.success,
+                            color = tokens.success,
+                            textAlign = TextAlign.Center,
+                            modifier = Modifier.fillMaxWidth(),
                         )
                     }
 
@@ -276,7 +382,7 @@ fun UpdateDetailsDialog(
                         Text(
                             updateErrorMessage(state.reason, state.detail),
                             style = MaterialTheme.typography.bodyMedium,
-                            color = MaterialTheme.colorScheme.error,
+                            color = scheme.error,
                         )
                     }
 
@@ -287,19 +393,28 @@ fun UpdateDetailsDialog(
         confirmButton = {
             when (state) {
                 is UpdateState.Available -> {
-                    Button(onClick = { onDownload(state.release) }) {
+                    Button(
+                        onClick = { onDownload(state.release) },
+                        shape = CircleShape,
+                    ) {
                         Text(stringResource(R.string.settings_updates_download))
                     }
                 }
 
                 is UpdateState.ReadyToInstall -> {
-                    Button(onClick = { onInstall(File(state.filePath)) }) {
+                    Button(
+                        onClick = { onInstall(File(state.filePath)) },
+                        shape = CircleShape,
+                    ) {
                         Text(stringResource(R.string.settings_updates_install))
                     }
                 }
 
                 is UpdateState.Error -> {
-                    Button(onClick = onRetry) {
+                    Button(
+                        onClick = onRetry,
+                        shape = CircleShape,
+                    ) {
                         Text(stringResource(R.string.settings_updates_retry))
                     }
                 }

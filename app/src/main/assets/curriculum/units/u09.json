@@ -1,6 +1,6 @@
 {
   "id": "u09",
-  "version": 4,
+  "version": 5,
   "order": 5,
   "level": "A1",
   "title": "Apie save ir kalbas",
@@ -10,45 +10,99 @@
     "id": "u09.cs",
     "pages": [
       {
-        "title": "Анкета, семейное положение и возраст",
+        "title": "О себе: семейное положение и длительность проживания",
+        "lessonIds": [
+          "u09.l01"
+        ],
         "blocks": [
           {
             "type": "text",
-            "ru": "На устном экзамене A1 часто спрашивают ваше имя, фамилию, откуда вы, сколько лет живёте в Литве и семейное положение. В литовском возраст выражается через дательный падеж (Naudininkas): кому сколько лет."
+            "ru": "В рассказе о себе на экзамене A1 различайте слова для семейного положения мужчин и женщин в Vardininkas (именительном падеже). А длительность на вопрос Kaip ilgai? («Как долго живёте в Литве?») выражается без предлога через Galininkas (винительный падеж): šešis mėnesius, dvejus metus."
+          },
+          {
+            "type": "table",
+            "header": [
+              "Тема",
+              "Мужчина / модель",
+              "Женщина / пример"
+            ],
+            "rows": [
+              [
+                "В браке",
+                "vedęs (женат)",
+                "ištekėjusi (замужем)"
+              ],
+              [
+                "Не в браке",
+                "nevedęs (холост)",
+                "neištekėjusi (не замужем)"
+              ],
+              [
+                "Откуда? (iš + Kilmininkas)",
+                "iš Sakartvelo / iš Ukrainos",
+                "iš Baltarusijos / iš Armėnijos"
+              ],
+              [
+                "Как долго? (Galininkas)",
+                "šešis mėnesius (6 мес.)",
+                "dvejus metus (2 года)"
+              ]
+            ]
+          },
+          {
+            "type": "example",
+            "lt": "Aš esu vedęs ir jau dvejus metus gyvenu Lietuvoje.",
+            "ru": "Я женат и уже два года живу в Литве.",
+            "highlight": [
+              "vedęs",
+              "dvejus metus",
+              "Lietuvoje"
+            ]
+          },
+          {
+            "type": "tip",
+            "ru": "Не путайте род: vedęs / nevedęs говорят только о мужчине, а ištekėjusi / neištekėjusi — только о женщине! Слово metai («годы») не имеет единственного числа, поэтому для «2–9 лет» используются особые собирательные числительные: в Galininkas (винительном падеже) — dvejus metus, trejus metus."
+          }
+        ]
+      },
+      {
+        "title": "Возраст (Naudininkas), месяцы и дата рождения",
+        "lessonIds": [
+          "u09.l02"
+        ],
+        "blocks": [
+          {
+            "type": "text",
+            "ru": "Возраст выражается через Naudininkas (дательный падеж — «кому сколько лет»): man, broliui, seseriai, sūnui, dukrai. Месяц рождения («в марте») стоит в Galininkas (винительном падеже: kovą), а в точной дате («пятого марта») месяц ставится в Kilmininkas (родительный падеж: kovo penktą dieną)."
           },
           {
             "type": "table",
             "case": "DAT",
             "header": [
-              "Кто?",
-              "Naudininkas",
+              "Модель",
+              "Форма",
               "Пример"
             ],
             "rows": [
               [
-                "aš",
-                "man",
+                "Возраст 2–9 лет",
+                "Naudininkas + dveji…devyneri metai",
+                "Dukrai penkeri metai."
+              ],
+              [
+                "Возраст 10+ лет",
+                "Naudininkas + metų (Kilmininkas мн.)",
                 "Man trisdešimt metų."
               ],
               [
-                "brolis",
-                "broliui",
-                "Mano broliui dvidešimt metų."
+                "В каком месяце?",
+                "Galininkas (-į / -ą / -ę)",
+                "sausį, kovą, gegužę, gruodį"
               ],
               [
-                "sesuo",
-                "seseriai",
-                "Seseriai penkiolika metų."
-              ],
-              [
-                "sūnus",
-                "sūnui",
-                "Sūnui vienuolika metų."
-              ],
-              [
-                "duktė / dukra",
-                "dukteriai / dukrai",
-                "Dukrai penkeri metai."
+                "Какого числа?",
+                "Kilmininkas мес. + Galininkas дня",
+                "kovo penktą dieną"
               ]
             ]
           },
@@ -63,67 +117,6 @@
             ]
           },
           {
-            "type": "tip",
-            "ru": "Для чисел 2–9 со словом metai часто используют собирательные формы (dveji metai, treji metai, penkeri metai), а с 10 и выше всегда Kilmininkas (родительный падеж) множественного числа: metų (vienuolika metų, trisdešimt metų)."
-          }
-        ]
-      },
-      {
-        "title": "Месяцы, даты рождения и отрицание",
-        "blocks": [
-          {
-            "type": "text",
-            "ru": "Чтобы сказать, в каком месяце вы родились, используйте Galininkas (винительный падеж) месяца: kovas → kovą (в марте), gegužė → gegužę (в мае). Для точной даты — Kilmininkas (родительный падеж) месяца + день: kovo penktą dieną."
-          },
-          {
-            "type": "table",
-            "case": "ACC",
-            "header": [
-              "Месяц (Vardininkas)",
-              "Когда? (Galininkas)",
-              "Месяц (Vardininkas)",
-              "Когда? (Galininkas)"
-            ],
-            "rows": [
-              [
-                "sausis",
-                "sausį (янв)",
-                "liepa",
-                "liepą (июль)"
-              ],
-              [
-                "vasaris",
-                "vasarį (фев)",
-                "rugpjūtis",
-                "rugpjūtį (авг)"
-              ],
-              [
-                "kovas",
-                "kovą (март)",
-                "rugsėjis",
-                "rugsėjį (сен)"
-              ],
-              [
-                "balandis",
-                "balandį (апр)",
-                "spalis",
-                "spalį (окт)"
-              ],
-              [
-                "gegužė",
-                "gegužę (май)",
-                "lapkritis",
-                "lapkritį (ноя)"
-              ],
-              [
-                "birželis",
-                "birželį (июнь)",
-                "gruodis",
-                "gruodį (дек)"
-              ]
-            ]
-          },
-          {
             "type": "example",
             "lt": "Aš gimiau kovą, o mano gimtadienis yra kovo penktą dieną.",
             "ru": "Я родился в марте, а мой день рождения пятого марта.",
@@ -134,60 +127,114 @@
           },
           {
             "type": "tip",
-            "ru": "При отрицании наличия (нет брата, нет детей, нет домашних животных) ставьте существительное в Kilmininkas (родительный падеж): Aš neturiu brolio / vaikų / naminių gyvūnų."
+            "ru": "Десять из двенадцати литовских месяцев мужского рода на -is / -as и в Galininkas (винительном падеже) меняют их на -į / -ą (sausis → sausį, vasaris → vasarį, kovas → kovą, balandis → balandį, birželis → birželį, rugpjūtis → rugpjūtį, rugsėjis → rugsėjį, spalis → spalį, lapkritis → lapkritį, gruodis → gruodį); женского рода только gegužė → gegužę и liepa → liepą."
           }
         ]
       },
       {
-        "title": "Три глагола для языков и предлог pagal",
+        "title": "Характер (-as/-a и -us/-i), семья и животные",
+        "lessonIds": [
+          "u09.l03"
+        ],
         "blocks": [
           {
             "type": "text",
-            "ru": "В литовском различают «знать язык» (mokėti + Galininkas, винительный падеж), «учиться языку» (mokytis + Kilmininkas, родительный падеж) и «изучать в вузе/систематически» (studijuoti + Galininkas, винительный падеж)."
+            "ru": "При описании характера в Vardininkas (именительном падеже) различайте два типа прилагательных: основа на -as в женском роде получает -a (draugiškas → draugiška), а основа на -us меняет окончание на -i (malonus → maloni, darbštus → darbšti)!"
           },
           {
             "type": "table",
-            "case": "GEN",
             "header": [
-              "Глагол",
-              "Падеж",
-              "Пример"
+              "Мужской род (jis)",
+              "Женский род (ji)",
+              "Перевод"
             ],
             "rows": [
               [
-                "mokėti (знать)",
-                "Galininkas",
-                "Aš moku anglų ir rusų kalbas."
+                "draugiškas / linksmas",
+                "draugiška / linksma",
+                "дружелюбный / весёлый"
               ],
               [
-                "mokytis (учить)",
-                "Kilmininkas",
-                "Kur mokėtės lietuvių kalbos?"
+                "malonus / ramus",
+                "maloni / rami",
+                "приятный / спокойный"
               ],
               [
-                "studijuoti (изучать)",
-                "Galininkas",
-                "Studijuoju lietuvių kalbą."
-              ],
-              [
-                "kalbėti (говорить)",
-                "наречие",
-                "Kalbėti lietuviškai / angliškai."
+                "aktyvus / darbštus",
+                "aktyvi / darbšti",
+                "активный / трудолюбивый"
               ]
             ]
           },
           {
             "type": "example",
-            "lt": "Aš mokiausi lietuvių kalbos kursuose pagal gerą vadovėlį.",
-            "ru": "Я учил литовский язык на курсах по хорошему учебнику.",
+            "lt": "Mano sesuo labai draugiška ir darbšti. Neturiu naminių gyvūnų.",
+            "ru": "Моя сестра очень дружелюбная и трудолюбивая. У меня нет домашних животных.",
             "highlight": [
-              "lietuvių kalbos",
-              "pagal"
+              "draugiška",
+              "darbšti",
+              "naminių gyvūnų"
             ]
           },
           {
             "type": "tip",
-            "ru": "Предлог pagal (по) всегда требует винительного падежа (Galininkas): pagal vadovėlį (по учебнику), pagal vadovėlius (по учебникам)."
+            "ru": "При отрицании наличия и в вопросе о животных в целом ставьте Kilmininkas (родительный падеж): Ar turite naminių gyvūnų? — Aš neturiu brolio / vaikų / naminių gyvūnų. Притяжательное savo («свой») не склоняется: myliu savo šeimą."
+          }
+        ]
+      },
+      {
+        "title": "Три глагола для языков и предлог pagal",
+        "lessonIds": [
+          "u09.l04"
+        ],
+        "blocks": [
+          {
+            "type": "text",
+            "ru": "В литовском чётко различают «знать язык» (mokėti + Galininkas, винительный падеж), «учить язык» (возвратный mokytis + Kilmininkas, родительный падеж) и «изучать в вузе» (studijuoti + Galininkas, винительный падеж)."
+          },
+          {
+            "type": "table",
+            "case": "GEN",
+            "header": [
+              "Глагол / предлог",
+              "Падеж",
+              "Пример"
+            ],
+            "rows": [
+              [
+                "mokėti (владеть)",
+                "Galininkas",
+                "Moku anglų ir lietuvių kalbas."
+              ],
+              [
+                "mokytis (учить)",
+                "Kilmininkas",
+                "Mokausi lietuvių kalbos."
+              ],
+              [
+                "lankyti / studijuoti",
+                "Galininkas",
+                "Lankau lietuvių kalbos kursus."
+              ],
+              [
+                "pagal (по чему-л.)",
+                "Galininkas",
+                "Dirbu pagal specialybę."
+              ]
+            ]
+          },
+          {
+            "type": "example",
+            "lt": "Dabar mokausi lietuvių kalbos ir lankau kursus.",
+            "ru": "Сейчас я учу литовский язык и посещаю курсы.",
+            "highlight": [
+              "mokausi lietuvių kalbos",
+              "lankau kursus"
+            ]
+          },
+          {
+            "type": "tip",
+            "ru": "Само определение языка (lietuvių, anglų, rusų) стоит в Kilmininkas (родительном падеже) мн. ч. ПЕРЕД словом kalba и никогда не меняется; склоняется только слово kalba: moku lietuvių kalbą — в Galininkas (винительном падеже), но mokausi lietuvių kalbos — в Kilmininkas (родительном падеже)! Предлог pagal требует Galininkas (винительного падежа)."
           }
         ]
       }

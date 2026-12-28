@@ -1,6 +1,6 @@
 {
   "id": "u06",
-  "version": 5,
+  "version": 6,
   "order": 10,
   "level": "A2",
   "title": "Vakar ir rytoj",
@@ -11,10 +11,13 @@
     "pages": [
       {
         "title": "Būtasis kartinis laikas — прошедшее время",
+        "lessonIds": [
+          "u06.l01"
+        ],
         "blocks": [
           {
             "type": "text",
-            "ru": "Простое прошедшее время образуется от основы с суффиксом -o или -ė. В 1-м лице -au/-iau, во 2-м -ai/-ei."
+            "ru": "Однократное прошедшее время образуется от основы 3-го лица с гласным -o или -ė. В 1-м лице (aš) окончание -au (тип -o) или -iau (тип -ė), во 2-м лице (tu) — -ai или -ei."
           },
           {
             "type": "table",
@@ -22,38 +25,38 @@
               "Лицо",
               "dirbti (-o)",
               "skaityti (-ė)",
-              "būti (неправ.)"
+              "būti / eiti"
             ],
             "rows": [
               [
                 "aš",
                 "dirbau",
                 "skaičiau",
-                "buvau"
+                "buvau / ėjau"
               ],
               [
                 "tu",
                 "dirbai",
                 "skaitei",
-                "buvai"
+                "buvai / ėjai"
               ],
               [
                 "jis / ji",
                 "dirbo",
                 "skaitė",
-                "buvo"
+                "buvo / ėjo"
               ],
               [
                 "mes",
                 "dirbome",
                 "skaitėme",
-                "buvome"
+                "buvome / ėjome"
               ],
               [
                 "jūs",
                 "dirbote",
                 "skaitėte",
-                "buvote"
+                "buvote / ėjote"
               ]
             ]
           },
@@ -68,55 +71,171 @@
           },
           {
             "type": "tip",
-            "ru": "Запомните исключения: eiti → ėjau, ėjo; valgyti → valgiau, valgė; matyti → mačiau, matė."
+            "ru": "У глаголов на -yti перед окончанием 1-го лица -iau согласный t переходит в č: skaityti → skaičiau, matyti → mačiau. Глаголы на -ėti сохраняют суффикс -ėj-: girdėti → girdėjau, pradėti → pradėjau. Запомните частые формы 3-го лица: atėjo / išėjo («пришёл / ушёл»), liko («остался»), baigė («закончил»)."
           }
         ]
       },
       {
-        "title": "Būsimasis laikas — будущее время (-s-)",
+        "title": "Погода и времена года",
+        "lessonIds": [
+          "u06.l02"
+        ],
         "blocks": [
           {
             "type": "text",
-            "ru": "Будущее время образуется очень просто: к основе инфинитива добавляется -s- и личные окончания (-iu, -i, -s, -ime, -ite)."
+            "ru": "Названия времён года в ответе на вопрос kada? («когда?») ставятся в Galininkas (винительный падеж) без предлога: pavasarį, vasarą, rudenį, žiemą."
+          },
+          {
+            "type": "table",
+            "case": "ACC",
+            "header": [
+              "Vardininkas",
+              "Kada? (Galininkas)",
+              "Погода"
+            ],
+            "rows": [
+              [
+                "pavasaris",
+                "pavasarį",
+                "šilta, šviečia saulė"
+              ],
+              [
+                "vasara",
+                "vasarą",
+                "karšta"
+              ],
+              [
+                "ruduo (особ.)",
+                "rudenį",
+                "lyja, pučia vėjas"
+              ],
+              [
+                "žiema",
+                "žiemą",
+                "šalta, sninga"
+              ]
+            ]
+          },
+          {
+            "type": "example",
+            "lt": "Rudenį dažnai lyja ir pučia stiprus vėjas.",
+            "ru": "Осенью часто идёт дождь и дует сильный ветер.",
+            "highlight": [
+              "Rudenį",
+              "lyja",
+              "pučia"
+            ]
+          },
+          {
+            "type": "tip",
+            "ru": "Слово ruduo («осень») в косвенных падежах наращивает основу -en-: rudenį («осенью»). В безличных фразах о погоде в настоящем времени связка не нужна (Šiandien šalta, Lauke sninga), а в прошедшем и будущем ставится buvo / bus: Vakar buvo šalta."
+          }
+        ]
+      },
+      {
+        "title": "Būsimasis laikas (-s-) и союзы nes, todėl, kai",
+        "lessonIds": [
+          "u06.l03"
+        ],
+        "blocks": [
+          {
+            "type": "text",
+            "ru": "Будущее время образуется от основы инфинитива (без -ti) прибавлением суффикса -s- и окончаний -iu, -i, —, -ime, -ite. В 3-м лице остаётся чистый показатель -s (у būti — укороченное bus)."
           },
           {
             "type": "table",
             "header": [
               "Лицо",
               "būti",
-              "eiti",
-              "dirbti"
+              "eiti / dirbti",
+              "grįžti (ž+s → š!)"
             ],
             "rows": [
               [
                 "aš",
                 "būsiu",
-                "eisiu",
-                "dirbsiu"
+                "eisiu / dirbsiu",
+                "grįšiu"
               ],
               [
                 "tu",
                 "būsi",
-                "eisi",
-                "dirbsi"
+                "eisi / dirbsi",
+                "grįši"
               ],
               [
                 "jis / ji",
                 "bus",
-                "eis",
-                "dirbs"
+                "eis / dirbs",
+                "grįš"
               ],
               [
                 "mes",
                 "būsime",
-                "eisime",
-                "dirbsime"
+                "eisime / dirbsime",
+                "grįšime"
               ],
               [
                 "jūs",
                 "būsite",
-                "eisite",
-                "dirbsite"
+                "eisite / dirbsite",
+                "grįšite"
+              ]
+            ]
+          },
+          {
+            "type": "example",
+            "lt": "Vakare grįšiu namo, nes rytoj anksti dirbsiu.",
+            "ru": "Вечером я вернусь домой, потому что завтра буду рано работать.",
+            "highlight": [
+              "grįšiu",
+              "nes",
+              "dirbsiu"
+            ]
+          },
+          {
+            "type": "tip",
+            "ru": "Если корень инфинитива оканчивается на ž, š или s, этот звук сливается с суффиксом -s-: grįžti («вернуться») → grįšiu, grįš. Глагол laukti («ждать») требует Kilmininkas (родительного падежа): lauksiu tavęs («буду ждать тебя»). Связывайте фразы союзами: nes («потому что»), todėl («поэтому»), kai («когда»)."
+          }
+        ]
+      },
+      {
+        "title": "Выходные, отпуск и отдых на природе",
+        "lessonIds": [
+          "u06.l04"
+        ],
+        "blocks": [
+          {
+            "type": "text",
+            "ru": "Слово «на выходных» отвечает на вопрос «когда?» и стоит в Galininkas (винительном падеже): savaitgalis → savaitgalį. Слово atostogos («отпуск, каникулы») всегда употребляется во множественном числе в Vardininkas (именительном падеже): atostogos prasideda."
+          },
+          {
+            "type": "table",
+            "header": [
+              "Смысл",
+              "Падеж / предлог",
+              "Примеры"
+            ],
+            "rows": [
+              [
+                "Где отдыхаем?",
+                "Vietininkas",
+                "miške, paplūdimyje"
+              ],
+              [
+                "У воды",
+                "prie + Kilmininkas",
+                "prie jūros, prie ežero"
+              ],
+              [
+                "Куда едем?",
+                "į + Galininkas",
+                "į kaimą, į kalnus"
+              ],
+              [
+                "Когда?",
+                "Galininkas",
+                "savaitgalį, vasarą"
               ]
             ]
           },
@@ -125,55 +244,13 @@
             "lt": "Rytoj mes važiuosime prie jūros.",
             "ru": "Завтра мы поедем к морю.",
             "highlight": [
-              "važiuosime"
-            ]
-          }
-        ]
-      },
-      {
-        "title": "Погода, времена года и союзы nes / todėl / kai",
-        "blocks": [
-          {
-            "type": "text",
-            "ru": "Времена года в значении «когда?» ставятся в Galininkas (винительный падеж): pavasarį, vasarą, rudenį, žiemą."
-          },
-          {
-            "type": "table",
-            "header": [
-              "Время года",
-              "Когда?",
-              "Погода"
-            ],
-            "rows": [
-              [
-                "pavasaris",
-                "pavasarį",
-                "šilta (тепло)"
-              ],
-              [
-                "vasara",
-                "vasarą",
-                "karšta (жарко)"
-              ],
-              [
-                "ruduo",
-                "rudenį",
-                "lyja (идёт дождь)"
-              ],
-              [
-                "žiema",
-                "žiemą",
-                "šalta, sninga (холодно, снег)"
-              ]
+              "važiuosime",
+              "prie jūros"
             ]
           },
           {
-            "type": "example",
-            "lt": "Likome namuose, nes lijo.",
-            "ru": "Мы остались дома, потому что шёл дождь.",
-            "highlight": [
-              "nes"
-            ]
+            "type": "tip",
+            "ru": "Существительные на -ys (paplūdimys «пляж», kambarys «комната») в Vietininkas (местном падеже) всегда имеют долгое окончание -yje: paplūdimyje."
           }
         ]
       }

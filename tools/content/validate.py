@@ -265,9 +265,15 @@ def check_unit(path, expected_id):
     cs = req(u, "cheatSheet", rel, dict) or {}
     register_id(cs.get("id"), rel + ".cheatSheet")
     pages = cs.get("pages", [])
-    if not 2 <= len(pages) <= 3:
-        warn(rel, f"cheat sheet has {len(pages)} pages (expected 2-3)")
+    if not 2 <= len(pages) <= 4:
+        warn(rel, f"cheat sheet has {len(pages)} pages (expected 2-4)")
     for pi, pg in enumerate(pages):
+        pw = f"{rel}.cheatSheet.pages[{pi}]"
+        req(pg, "title", pw, str)
+        if "lessonIds" in pg:
+            lids = pg["lessonIds"]
+            if not isinstance(lids, list) or not lids or not all(isinstance(x, str) for x in lids):
+                err(pw, "lessonIds must be a non-empty list of lesson id strings")
         for bi, b in enumerate(pg.get("blocks", [])):
             bw = f"{rel}.cheatSheet.pages[{pi}].blocks[{bi}]"
             if b.get("type") not in ("text", "table", "example", "tip"):
@@ -321,6 +327,24 @@ def check_unit_refs(u, rel):
                 err(lw, f"unknown newVocab {nv!r}")
             elif counts.get(nv, 0) < 2:
                 warn(lw, f"new vocab {nv!r} practised {counts.get(nv, 0)}x (want >= 2)")
+    unit_lesson_ids = {l.get("id") for l in lessons if l.get("id")}
+    pages = (u.get("cheatSheet") or {}).get("pages", [])
+    covered_lessons = set()
+    has_any_lesson_ids = False
+    for pi, pg in enumerate(pages):
+        lids = pg.get("lessonIds")
+        if isinstance(lids, list):
+            has_any_lesson_ids = True
+            pw = f"{rel}.cheatSheet.pages[{pi}]"
+            for lid in lids:
+                if lid not in unit_lesson_ids:
+                    err(pw, f"unknown lessonId {lid!r} for unit {u.get('id')!r}")
+                else:
+                    covered_lessons.add(lid)
+    if has_any_lesson_ids:
+        uncovered = sorted(unit_lesson_ids - covered_lessons)
+        if uncovered:
+            warn(rel, f"lessons without mapped cheatSheet page: {uncovered}")
 
 
 def join_tokens(tokens):

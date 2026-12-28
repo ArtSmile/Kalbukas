@@ -139,10 +139,11 @@ fun BannerProgressBar(
     progress: Float,
     contentColor: Color,
     modifier: Modifier = Modifier,
+    barHeight: Dp = 8.dp,
 ) {
     LinearProgressIndicator(
         progress = { progress },
-        modifier = modifier.fillMaxWidth().height(8.dp).clip(CircleShape),
+        modifier = modifier.fillMaxWidth().height(barHeight).clip(CircleShape),
         color = KalbukasTheme.colors.bannerAccent,
         trackColor = contentColor.copy(alpha = 0.22f),
         strokeCap = StrokeCap.Round,

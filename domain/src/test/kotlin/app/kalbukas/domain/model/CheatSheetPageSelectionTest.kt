@@ -67,4 +67,71 @@ class CheatSheetPageSelectionTest {
         val empty = CheatSheet("u01", "Test", emptyList())
         assertThat(selectRelevantCheatSheetPage(lessonOrder = 2, exercises = emptyList(), sheet = empty)).isEqualTo(0)
     }
+
+    @Test
+    fun `prefers explicit lessonIds mapping even for non-case theory pages`() {
+        val taggedSheet =
+            CheatSheet(
+                unitId = "u04",
+                unitTitle = "Семья и день",
+                pages =
+                    listOf(
+                        CheatSheetPage(
+                            title = "Kilmininkas",
+                            blocks =
+                                listOf(
+                                    CheatSheetBlock.Table(listOf("V", "K"), emptyList(), GrammaticalCase.GENITIVE),
+                                ),
+                            lessonIds = listOf("u04.l01"),
+                        ),
+                        CheatSheetPage(
+                            title = "Три спряжения глагола",
+                            blocks = listOf(CheatSheetBlock.Table(listOf("I", "III"), emptyList(), null)),
+                            lessonIds = listOf("u04.l03"),
+                        ),
+                    ),
+            )
+        val exercisesWithIncidentalCase = listOf(cloze("e1", "GEN.SG"))
+        assertThat(
+            selectRelevantCheatSheetPage(
+                lessonOrder = 3,
+                exercises = exercisesWithIncidentalCase,
+                sheet = taggedSheet,
+                lessonId = "u04.l03",
+            ),
+        ).isEqualTo(1)
+        assertThat(
+            taggedSheet
+                .pagesForLesson(
+                    "u04.l03",
+                    lessonOrder = 3,
+                    exercises = exercisesWithIncidentalCase,
+                ).map { it.title },
+        ).containsExactly("Три спряжения глагола")
+    }
+
+    @Test
+    fun `pagesForLesson returns all mapped pages in order when a lesson spans two micro-pages`() {
+        val taggedSheet =
+            CheatSheet(
+                unitId = "u02",
+                unitTitle = "В кафе",
+                pages =
+                    listOf(
+                        CheatSheetPage("Galininkas", emptyList(), lessonIds = listOf("u02.l01", "u02.l02")),
+                        CheatSheetPage(
+                            "Kilmininkas ir Įnagininkas",
+                            emptyList(),
+                            lessonIds = listOf("u02.l01", "u02.l02"),
+                        ),
+                        CheatSheetPage("Числа и цены", emptyList(), lessonIds = listOf("u02.l03")),
+                    ),
+            )
+        assertThat(
+            taggedSheet.pagesForLesson("u02.l01", lessonOrder = 1, exercises = emptyList()).map { it.title },
+        ).containsExactly("Galininkas", "Kilmininkas ir Įnagininkas").inOrder()
+        assertThat(
+            taggedSheet.pagesForLesson("u02.l03", lessonOrder = 3, exercises = emptyList()).map { it.title },
+        ).containsExactly("Числа и цены")
+    }
 }

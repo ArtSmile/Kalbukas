@@ -38,6 +38,7 @@ data class StoryUiState(
     val loading: Boolean = true,
     val story: Story? = null,
     val playingAll: Boolean = false,
+    val activeLineId: String? = null,
     val showAllTranslations: Boolean = false,
     val openTranslations: Set<String> = emptySet(),
     val selected: SelectedWord? = null,
@@ -113,11 +114,12 @@ class StoryViewModel
             }
         }
 
-        fun speak(text: String) = speakWithVoice(text, ClipKey.DEFAULT_VOICE)
+        fun speak(text: String) = speakWithVoice(text, ClipKey.DEFAULT_VOICE, activeLineId = null)
 
-        fun playLine(line: StoryLine) = speakWithVoice(line.lt, StoryVoices.voiceForSpeaker(line.speaker))
+        fun playLine(line: StoryLine) =
+            speakWithVoice(line.lt, StoryVoices.voiceForSpeaker(line.speaker), activeLineId = line.id)
 
-        /** Plays a merged narrator block sequentially with a brief pause between sentences. */
+        /** Plays a merged speaker block sequentially with a brief pause between sentences. */
         fun playLines(lines: List<StoryLine>) {
             when (lines.size) {
                 0 -> {
@@ -132,9 +134,14 @@ class StoryViewModel
                     stopAll()
                     playJob =
                         viewModelScope.launch {
-                            for ((idx, line) in lines.withIndex()) {
-                                if (!speakAndWait(line.lt, StoryVoices.voiceForSpeaker(line.speaker))) break
-                                if (idx < lines.lastIndex) delay(PAUSE_BETWEEN_BLOCK_SENTENCES_MS)
+                            try {
+                                for ((idx, line) in lines.withIndex()) {
+                                    mutableState.update { it.copy(activeLineId = line.id) }
+                                    if (!speakAndWait(line.lt, StoryVoices.voiceForSpeaker(line.speaker))) break
+                                    if (idx < lines.lastIndex) delay(PAUSE_BETWEEN_BLOCK_SENTENCES_MS)
+                                }
+                            } finally {
+                                mutableState.update { it.copy(activeLineId = null) }
                             }
                         }
                 }
@@ -144,9 +151,28 @@ class StoryViewModel
         private fun speakWithVoice(
             text: String,
             voice: String,
+            activeLineId: String?,
         ) {
             stopAll()
-            speech.speak(text, speed, voice)
+            if (activeLineId != null) {
+                mutableState.update { it.copy(activeLineId = activeLineId) }
+                playJob =
+                    viewModelScope.launch {
+                        try {
+                            speakAndWait(text, voice)
+                        } finally {
+                            mutableState.update { current ->
+                                if (current.activeLineId == activeLineId) {
+                                    current.copy(activeLineId = null)
+                                } else {
+                                    current
+                                }
+                            }
+                        }
+                    }
+            } else {
+                speech.speak(text, speed, voice)
+            }
         }
 
         /** Reads the story line by line; the screen highlights the line being spoken. */
@@ -156,11 +182,15 @@ class StoryViewModel
             mutableState.update { it.copy(playingAll = true) }
             playJob =
                 viewModelScope.launch {
-                    for (line in lines) {
-                        if (!speakAndWait(line.lt, StoryVoices.voiceForSpeaker(line.speaker))) break
-                        delay(PAUSE_BETWEEN_LINES_MS)
+                    try {
+                        for (line in lines) {
+                            mutableState.update { it.copy(activeLineId = line.id) }
+                            if (!speakAndWait(line.lt, StoryVoices.voiceForSpeaker(line.speaker))) break
+                            delay(PAUSE_BETWEEN_LINES_MS)
+                        }
+                    } finally {
+                        mutableState.update { it.copy(playingAll = false, activeLineId = null) }
                     }
-                    mutableState.update { it.copy(playingAll = false) }
                 }
         }
 
@@ -168,7 +198,7 @@ class StoryViewModel
             playJob?.cancel()
             playJob = null
             speech.stop()
-            mutableState.update { it.copy(playingAll = false) }
+            mutableState.update { it.copy(playingAll = false, activeLineId = null) }
         }
 
         private suspend fun speakAndWait(

@@ -241,8 +241,9 @@ assets/
     "pages": [
       {
         "title": "Galininkas — «что? кого?»",
+        "lessonIds": ["u02.l01", "u02.l02"],
         "blocks": [
-          { "type": "text", "ru": "Прямое дополнение после большинства глаголов стоит в винительном падеже." },
+          { "type": "text", "ru": "Прямое дополнение после большинства глаголов стоит в Galininkas (винительном падеже)." },
           { "type": "table", "case": "ACC",
             "header": ["Vardininkas", "Galininkas"],
             "rows": [["kava", "kavą"], ["pienas", "pieną"], ["arbata", "arbatą"], ["sūris", "sūrį"]] },

@@ -1,6 +1,6 @@
 {
   "id": "u04",
-  "version": 3,
+  "version": 4,
   "order": 4,
   "level": "A1",
   "title": "Šeima ir diena",
@@ -10,55 +10,53 @@
     "id": "u04.cs",
     "pages": [
       {
-        "title": "Kilmininkas — принадлежность и «нет кого/чего»",
+        "title": "Семья: принадлежность (Kilmininkas) и turėti",
+        "lessonIds": [
+          "u04.l01"
+        ],
         "blocks": [
           {
             "type": "text",
-            "ru": "В литовском владелец всегда стоит в родительном падеже (Kilmininkas) ПЕРЕД предметом: mamos namas — «дом мамы», brolio kambarys — «комната брата»."
+            "ru": "В литовском владелец («чей?») всегда стоит в Kilmininkas (родительном падеже) строго ПЕРЕД предметом: mamos namas («дом мамы»), brolio kambarys («комната брата»). Глагол turėti («иметь») требует Galininkas (винительного падежа), а отрицание neturiu — Kilmininkas (родительного падежа)."
           },
           {
             "type": "table",
             "case": "GEN",
             "header": [
               "Vardininkas",
-              "Kilmininkas",
-              "Окончание"
+              "Galininkas (turiu…)",
+              "Kilmininkas (neturiu / чей?)"
             ],
             "rows": [
               [
-                "mama",
-                "mamos",
-                "-a → -os"
+                "mama / žmona",
+                "mamą / žmoną",
+                "mamos / žmonos"
               ],
               [
-                "tėvas",
-                "tėvo",
-                "-as → -o"
+                "tėvas / vyras",
+                "tėvą / vyrą",
+                "tėvo / vyro"
               ],
               [
                 "brolis",
-                "brolio",
-                "-is → -io"
-              ],
-              [
-                "sesė",
-                "sesės",
-                "-ė → -ės"
+                "brolį",
+                "brolio"
               ],
               [
                 "sūnus",
-                "sūnaus",
-                "-us → -aus"
+                "sūnų",
+                "sūnaus"
               ],
               [
-                "sesuo",
-                "sesers",
-                "-uo → -ers"
+                "sesuo (особ.)",
+                "seserį",
+                "sesers"
               ],
               [
-                "duktė",
-                "dukters",
-                "-ė → -ers"
+                "duktė (особ.)",
+                "dukterį",
+                "dukters"
               ]
             ]
           },
@@ -72,63 +70,118 @@
           },
           {
             "type": "example",
-            "lt": "Aš neturiu laiko.",
-            "ru": "У меня нет времени.",
+            "lt": "Aš turiu brolį ir seserį, bet neturiu laiko.",
+            "ru": "У меня есть брат и сестра, но нет времени.",
             "highlight": [
+              "brolį",
+              "seserį",
               "laiko"
             ]
           },
           {
             "type": "tip",
-            "ru": "После отрицания (neturiu, nematau, nėra) всегда ставьте Kilmininkas (родительный падеж) вместо Galininkas (винительного)!"
+            "ru": "Слова древнего типа sesuo («сестра») и duktė («дочь») в косвенных падежах получают основу -er-: в Galininkas (винительном падеже) — seserį, dukterį, а в Kilmininkas (родительном падеже) — sesers, dukters."
           }
         ]
       },
       {
-        "title": "Три спряжения глаголов и возвратные глаголы",
+        "title": "Комнаты и мебель: naujame bute и предлог ant",
+        "lessonIds": [
+          "u04.l02"
+        ],
         "blocks": [
           {
             "type": "text",
-            "ru": "В настоящем времени литовские глаголы делятся на три группы по окончанию 3-го лица: -a, -i, -o."
+            "ru": "Нахождение внутри комнаты выражается Vietininkas (местным падежом) без предлога; прилагательное мужского рода в этом падеже получает окончание -ame: naujame bute («в новой квартире»). Нахождение НА поверхности передаётся предлогом ant + Kilmininkas (родительный падеж): ant stalo («на столе»)."
+          },
+          {
+            "type": "table",
+            "header": [
+              "Смысл",
+              "Форма",
+              "Пример"
+            ],
+            "rows": [
+              [
+                "Внутри комнаты",
+                "Vietininkas",
+                "virtuvėje, vonioje, kambaryje"
+              ],
+              [
+                "Прил. + сущ. (м. р.)",
+                "Vietininkas (-ame + -e)",
+                "naujame bute"
+              ],
+              [
+                "На поверхности",
+                "ant + Kilmininkas!",
+                "ant stalo, ant lovos"
+              ]
+            ]
+          },
+          {
+            "type": "example",
+            "lt": "Mes gyvename naujame bute. Knyga yra ant stalo.",
+            "ru": "Мы живём в новой квартире. Книга лежит на столе.",
+            "highlight": [
+              "naujame bute",
+              "ant stalo"
+            ]
+          },
+          {
+            "type": "tip",
+            "ru": "Частая ловушка русскоязычных учеников: Vietininkas (местный падеж) НИКОГДА не употребляется с предлогами! После предлога ant («на») всегда ставьте Kilmininkas (родительный падеж): stalas → ant stalo."
+          }
+        ]
+      },
+      {
+        "title": "Три спряжения глаголов и возвратная частица -si",
+        "lessonIds": [
+          "u04.l03"
+        ],
+        "blocks": [
+          {
+            "type": "text",
+            "ru": "В настоящем времени глаголы делятся на три спряжения по окончанию 3-го лица (jis / ji): I спряжение на -a (dirba, miega), II спряжение на -i (myli, turi), III спряжение на -o (rašo, skaito). Глагол skambinti («звонить кому?») требует Naudininkas (дательного падежа): skambinu mamai."
           },
           {
             "type": "table",
             "header": [
               "Лицо",
-              "dirbti (-a)",
-              "mylėti (-i)",
-              "miegoti (-o)"
+              "I (-a): dirbti",
+              "II (-i): mylėti",
+              "III (-o): rašyti"
             ],
             "rows": [
               [
                 "aš",
                 "dirbu",
                 "myliu",
-                "miegu"
+                "rašau"
               ],
               [
                 "tu",
                 "dirbi",
                 "myli",
-                "miegi"
+                "rašai"
               ],
               [
                 "jis / ji",
                 "dirba",
                 "myli",
-                "miega"
+                "rašo"
               ],
               [
                 "mes",
                 "dirbame",
                 "mylime",
-                "miegome"
+                "rašome"
               ],
               [
                 "jūs",
                 "dirbate",
                 "mylite",
-                "miegote"
+                "rašote"
               ]
             ]
           },
@@ -142,71 +195,73 @@
           },
           {
             "type": "tip",
-            "ru": "Возвратные глаголы имеют -si на конце (keltis → aš keliuosi, tu keliesi, jis keliasi). В отрицании частица -si прыгает внутрь: nesikeliu!"
+            "ru": "Возвратные глаголы имеют на конце -si (keltis → aš keliuosi, tu keliesi, jis keliasi). Как только к глаголу добавляется отрицание ne- или любая приставка, частица -si- переносится сразу после приставки: nesikeliu («я не встаю»)!"
           }
         ]
       },
       {
-        "title": "Дни недели и время",
+        "title": "Дни недели, часы и предлог pas",
+        "lessonIds": [
+          "u04.l04"
+        ],
         "blocks": [
           {
             "type": "text",
-            "ru": "Чтобы сказать «в понедельник», «в субботу», ставьте день недели в винительный падеж (Galininkas): pirmadienis → pirmadienį, šeštadienis → šeštadienį."
+            "ru": "На вопрос kada? («когда?» — в какой день недели и в котором часу) литовский отвечает формой Galininkas (винительного падежа) без предлога: pirmadienis → pirmadienį, aštunta valanda → aštuntą valandą."
           },
           {
             "type": "table",
             "case": "ACC",
             "header": [
-              "День",
-              "Когда?",
-              "Часть дня"
+              "Vardininkas",
+              "Kada? (Galininkas)",
+              "Значение"
             ],
             "rows": [
               [
-                "pirmadienis",
-                "pirmadienį",
-                "rytą (утром)"
+                "pirmadienis / antradienis",
+                "pirmadienį / antradienį",
+                "в понедельник / во вторник"
               ],
               [
-                "antradienis",
-                "antradienį",
-                "dieną (днём)"
+                "trečiadienis / ketvirtadienis",
+                "trečiadienį / ketvirtadienį",
+                "в среду / в четверг"
               ],
               [
-                "trečiadienis",
-                "trečiadienį",
-                "vakarą (вечером)"
-              ],
-              [
-                "ketvirtadienis",
-                "ketvirtadienį",
-                "naktį (ночью)"
-              ],
-              [
-                "penktadienis",
-                "penktadienį",
-                "rytoj (завтра)"
-              ],
-              [
-                "šeštadienis",
-                "šeštadienį",
-                "vakar (вчера)"
+                "penktadienis / šeštadienis",
+                "penktadienį / šeštadienį",
+                "в пятницу / в субботу"
               ],
               [
                 "sekmadienis",
                 "sekmadienį",
-                "šiandien (сегодня)"
+                "в воскресенье"
+              ],
+              [
+                "septinta valanda",
+                "septintą valandą",
+                "в семь часов"
+              ],
+              [
+                "pas + Galininkas",
+                "pas mamą / pas draugą",
+                "у мамы / к другу"
               ]
             ]
           },
           {
             "type": "example",
-            "lt": "Sekmadienį mes aplankome mamą.",
-            "ru": "В воскресенье мы навещаем маму.",
+            "lt": "Šeštadienį buvau pas mamą.",
+            "ru": "В субботу я был у мамы.",
             "highlight": [
-              "Sekmadienį",
-              "mamą"
+              "Šeštadienį",
+              "pas mamą"
             ]
+          },
+          {
+            "type": "tip",
+            "ru": "Предлог pas + Galininkas (винительный падеж) охватывает и пребывание в гостях («у кого?»), и движение к человеку («к кому?»): buvau pas mamą («был у мамы»), einu pas draugą («иду к другу»)."
           }
         ]
       }

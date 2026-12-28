@@ -1,6 +1,6 @@
 {
   "id": "u11",
-  "version": 4,
+  "version": 5,
   "order": 7,
   "level": "A1",
   "title": "Apranga, pomėgiai ir kultūra",
@@ -10,45 +10,48 @@
     "id": "u11.cs",
     "pages": [
       {
-        "title": "Одежда: dėvėti vs rengtis и сезоны",
+        "title": "Одежда: dėvėti и возвратный глагол rengtis",
+        "lessonIds": [
+          "u11.l01"
+        ],
         "blocks": [
           {
             "type": "text",
-            "ru": "dėvėti означает «носить» (состояние): Ką dabar dėvite? — Dėviu džinsus ir megztinį. Возвратный rengtis означает «одеваться / надевать» (действие): Ką rengsitės į teatrą? — Rengsiuosi kostiumą."
+            "ru": "Глагол dėvėti означает «носить» (состояние: Ką dabar dėvite? — Dėviu džinsus), а возвратный глагол rengtis — «одеваться, надевать» (действие: Ką rengsitės į teatrą? — Rengsiuosi kostiumą). С обоими глаголами одежда ставится в Galininkas (винительный падеж)."
           },
           {
             "type": "table",
             "case": "ACC",
             "header": [
-              "Вопрос",
-              "Сезон / место",
-              "Типичный ответ"
+              "Форма / одежда",
+              "Настоящее / Vardininkas",
+              "Будущее / Galininkas"
             ],
             "rows": [
               [
-                "Ką dabar dėvite?",
-                "сейчас",
-                "Dėviu džinsus ir marškinėlius."
+                "aš (rengtis)",
+                "rengiuosi",
+                "rengsiuosi (я надену)"
               ],
               [
-                "Ką dėvite darbe?",
-                "на работе",
-                "Dėviu oficialų kostiumą / kelnes."
+                "jūs (rengtis)",
+                "rengiatės",
+                "rengsitės (вы наденете)"
               ],
               [
-                "Ką dėvite žiemą?",
-                "žiemą (зимой)",
-                "Šiltą paltą, šaliką ir kepurę."
+                "Повседневная (мн.)",
+                "džinsai, šortai",
+                "dėviu džinsus, šortus"
               ],
               [
-                "Ką dėvite vasarą?",
-                "vasarą (летом)",
-                "Šortus ir marškinėlius."
+                "Футболка / брюки",
+                "marškinėliai, kelnės",
+                "dėviu marškinėlius, kelnes"
               ],
               [
-                "Ką rengsitės į teatrą?",
-                "į teatrą (в театр)",
-                "Puošnią suknelę / elegantišką kostiumą."
+                "Нарядная / зимняя",
+                "suknelė, šiltas paltas",
+                "puošnią suknelę, šiltą paltą"
               ]
             ]
           },
@@ -63,16 +66,19 @@
           },
           {
             "type": "tip",
-            "ru": "Времена года как «когда?» ставятся в Galininkas (винительный падеж): vasarą (летом), žiemą (зимой), rudenį (осенью), pavasarį (весной)."
+            "ru": "Многие предметы одежды в литовском всегда множественного числа (kasdieniai drabužiai, džinsai, šortai, marškinėliai «футболка», kelnės «брюки»), поэтому в Galininkas (винительном падеже) имеют окончания -us / -ius / -es. Запомните форму будущего времени для jūs: rengsitės!"
           }
         ]
       },
       {
-        "title": "Цвета и вопрос kokių spalvų drabužiai?",
+        "title": "Цвета и вопрос Kokių spalvų drabužiai?",
+        "lessonIds": [
+          "u11.l02"
+        ],
         "blocks": [
           {
             "type": "text",
-            "ru": "Вопрос «Одежда каких цветов вам нравится?» использует родительный падеж множественного числа (Kilmininkas): kokių spalvų drabužiai? — Man patinka juodų, baltų, pilkų ir žalių spalvų drabužiai."
+            "ru": "В вопросе «Одежда каких цветов вам нравится?» цвет стоит в Kilmininkas (родительном падеже) множественного числа на -ų: Kokių spalvų drabužiai? — juodų, baltų, žalių spalvų. Если же цвет напрямую согласуется со словом drabužiai при patinka, оба слова стоят в Vardininkas (именительном падеже): Man patinka žali drabužiai."
           },
           {
             "type": "table",
@@ -84,41 +90,36 @@
             ],
             "rows": [
               [
-                "žalias (зелёный)",
-                "žalia",
-                "žalių"
+                "juodas / baltas",
+                "juoda / balta",
+                "juodų / baltų"
               ],
               [
-                "raudonas (красный)",
-                "raudona",
-                "raudonų"
+                "žalias / pilkas",
+                "žalia / pilka",
+                "žalių / pilkų"
               ],
               [
-                "geltonas (жёлтый)",
-                "geltona",
-                "geltonų"
+                "raudonas / geltonas",
+                "raudona / geltona",
+                "raudonų / geltonų"
               ],
               [
-                "pilkas (серый)",
-                "pilka",
-                "pilkų"
+                "rudas / mėlynas",
+                "ruda / mėlyna",
+                "rudų / mėlynų"
               ],
               [
-                "rudas (коричневый)",
-                "ruda",
-                "rudų"
-              ],
-              [
-                "tamsus (тёмный)",
-                "tamsi",
-                "tamsių"
+                "tamsus / šviesus",
+                "tamsi / šviesi",
+                "tamsių / šviesių"
               ]
             ]
           },
           {
             "type": "example",
             "lt": "Man patinka tamsių ir smėlio spalvos drabužių stilius.",
-            "ru": "Мне нравится одежда тёмных и бежевых цветов.",
+            "ru": "Мне нравится стиль одежды тёмных и бежевых цветов.",
             "highlight": [
               "tamsių",
               "smėlio spalvos"
@@ -126,65 +127,124 @@
           },
           {
             "type": "tip",
-            "ru": "Бежевый (smėlio spalvos) — неизменяемое сочетание «цвета песка», удобно подходит к любому роду и числу."
+            "ru": "Бежевый цвет по-литовски — smėlio spalvos («цвета песка», в Kilmininkas — родительном падеже): это сочетание не изменяется по родам и числам! Сезоны («летом, зимой») ставятся в Galininkas (винительный падеж): vasarą, žiemą."
           }
         ]
       },
       {
-        "title": "Хобби, предлог per и указательные слова времени",
+        "title": "Спорт, музыка и отдых (per atostogas)",
+        "lessonIds": [
+          "u11.l03"
+        ],
         "blocks": [
           {
             "type": "text",
-            "ru": "О свободном времени говорят через Įnagininkas (творительный падеж: laisvalaikiu), а «во время отпуска» — per atostogas (per + Galininkas, винительный падеж). Для прошлого воскресенья и этого месяца/лета тоже используйте Galininkas (винительный падеж)."
+            "ru": "Запомните управление глаголов досуга: играть в спортивную игру — žaisti + Galininkas (винительный падеж БЕЗ предлога: žaisti krepšinį), слушать музыку — klausytis + Kilmininkas (родительный падеж: klausytis roko muzikos), кататься — važinėti + Įnagininkas (творительный падеж: važinėti dviračiu)."
           },
           {
             "type": "table",
-            "case": "ACC",
             "header": [
-              "Выражение",
-              "Перевод",
-              "Падеж"
+              "Глагол / предлог",
+              "Падеж",
+              "Пример"
             ],
             "rows": [
               [
-                "per atostogas",
-                "во время отпуска",
-                "per + Galininkas (мн.)"
+                "žaisti (в спорт!)",
+                "Galininkas без į!",
+                "žaisti krepšinį, futbolą"
               ],
               [
-                "praėjusį sekmadienį",
-                "в прошлое воскресенье",
-                "Galininkas ед."
+                "klausytis (слушать)",
+                "Kilmininkas",
+                "klausausi roko / džiazo muzikos"
               ],
               [
-                "šį mėnesį / šią vasarą",
-                "в этом месяце / этим летом",
-                "Galininkas ед."
+                "važinėti (кататься)",
+                "Įnagininkas",
+                "važinėju dviračiu"
               ],
               [
-                "šįmet",
-                "в этом году",
-                "наречие"
-              ],
-              [
-                "po egzamino",
-                "после экзамена",
-                "po + Kilmininkas ед."
+                "per (во время)",
+                "per + Galininkas",
+                "per atostogas (в отпуске)"
               ]
             ]
           },
           {
             "type": "example",
-            "lt": "Praėjusį sekmadienį ėjome į kiną, o po egzamino švęsime su draugais.",
-            "ru": "В прошлое воскресенье мы ходили в кино, а после экзамена отпразднуем с друзьями.",
+            "lt": "Per atostogas žaidžiu krepšinį ir važinėju dviračiu.",
+            "ru": "Во время отпуска я играю в баскетбол и катаюсь на велосипеде.",
             "highlight": [
-              "Praėjusį sekmadienį",
-              "po egzamino"
+              "Per atostogas",
+              "žaidžiu krepšinį",
+              "dviračiu"
             ]
           },
           {
             "type": "tip",
-            "ru": "Баскетбол — krepšinis — главный национальный спорт Литвы. Фраза Žaidžiu krepšinį сразу звучит очень естественно!"
+            "ru": "Избегайте кальки с русского «играть В баскетбол»: в литовском после žaisti предлог į не ставится — только прямой Galininkas (винительный падеж): žaisti krepšinį! А «в свободное время» — laisvalaikiu в Įnagininkas (творительном падеже)."
+          }
+        ]
+      },
+      {
+        "title": "Культура и указательные слова времени (šį / šią)",
+        "lessonIds": [
+          "u11.l04"
+        ],
+        "blocks": [
+          {
+            "type": "text",
+            "ru": "Отрезки времени с указательными словами («этим вечером», «в этом месяце», «этим летом», «в прошлое воскресенье») ставятся в Galininkas (винительный падеж) без предлога. Выбор šį или šią зависит от рода существительного!"
+          },
+          {
+            "type": "table",
+            "case": "ACC",
+            "header": [
+              "Род / основа",
+              "Когда? (Galininkas)",
+              "Перевод"
+            ],
+            "rows": [
+              [
+                "Муж. род (šis → šį)",
+                "šį vakarą / šį mėnesį",
+                "этим вечером / в этом месяце"
+              ],
+              [
+                "Муж. род (šis → šį)",
+                "šį savaitgalį",
+                "на этих выходных"
+              ],
+              [
+                "Жен. род (ši → šią)",
+                "šią savaitę / šią vasarą",
+                "на этой неделе / этим летом"
+              ],
+              [
+                "Прошлый (praėjęs → -į)",
+                "praėjusį sekmadienį",
+                "в прошлое воскресенье"
+              ],
+              [
+                "Наречие / предлог po",
+                "šįmet / po egzamino",
+                "в этом году / после экзамена"
+              ]
+            ]
+          },
+          {
+            "type": "example",
+            "lt": "Praėjusį sekmadienį buvau teatre, o šį vakarą eisiu į kiną.",
+            "ru": "В прошлое воскресенье я был в театре, а этим вечером пойду в кино.",
+            "highlight": [
+              "Praėjusį sekmadienį",
+              "šį vakarą"
+            ]
+          },
+          {
+            "type": "tip",
+            "ru": "Проверяйте род слова: vakaras, mėnuo, savaitgalis — мужского рода, поэтому в Galininkas (винительном падеже) берут šį; savaitė и vasara — женского рода, поэтому šią! После предлога po («после») всегда ставится Kilmininkas (родительный падеж): po egzamino."
           }
         ]
       }

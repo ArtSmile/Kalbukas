@@ -44,7 +44,7 @@ class AppUpdateManagerTest {
         }
 
     @Test
-    fun `auto check respects cooldown and stays idle when offline`() =
+    fun `auto check runs on every launch, resets dismissal, respects opt-out, and stays idle when offline`() =
         runTest {
             var calls = 0
             val http =
@@ -59,26 +59,39 @@ class AppUpdateManagerTest {
             val prefs = PreferenceDataStoreFactory.create(scope = backgroundScope) { prefsFile }
             val manager = createManager(http, backgroundScope, prefs = prefs, clock = clock)
 
-            // First auto-check runs and fails silently without leaving Idle.
+            // First auto-check fails silently and stays Idle.
             assertThat(manager.checkForUpdates(manual = false)).isEqualTo(UpdateState.Idle)
             assertThat(calls).isEqualTo(1)
 
-            // Switch server to return a 404 so lastCheckMs gets persisted.
+            // Dismissing a tag in a previous session gets cleared on the next launch auto-check.
+            manager.dismissBanner("v0.3.0")
+            assertThat(manager.dismissedTag.value).isEqualTo("v0.3.0")
+
             http.onGetText = {
                 calls++
                 throw HttpStatusException(404, "Not Found")
             }
             assertThat(manager.checkForUpdates(manual = false)).isEqualTo(UpdateState.Idle)
+            assertThat(manager.dismissedTag.value).isNull()
             assertThat(calls).isEqualTo(2)
 
-            // Within 24h cooldown: skipped.
-            clock.instant = clock.instant.plusMillis(ReleaseUpdatePolicy.AUTO_CHECK_INTERVAL_MS - 1_000L)
+            // Immediate subsequent launch check still runs (no 24h cooldown).
             assertThat(manager.checkForUpdates(manual = false)).isEqualTo(UpdateState.Idle)
-            assertThat(calls).isEqualTo(2)
+            assertThat(calls).isEqualTo(3)
 
-            // After 24h cooldown: runs again.
-            clock.instant = clock.instant.plusMillis(2_000L)
-            assertThat(manager.checkForUpdates(manual = false)).isEqualTo(UpdateState.Idle)
+            // Disabled auto-check skips network call.
+            val disabledManager =
+                AppUpdateManagerImpl(
+                    releaseClient = GitHubReleaseClient("ArtSmile/Kalbukas", http),
+                    httpClient = http,
+                    settingsRepo = FakeSettings(UserSettings(autoCheckUpdates = false)),
+                    prefs = prefs,
+                    clock = clock,
+                    io = Dispatchers.Unconfined,
+                    currentVersionName = "0.2.0",
+                    updatesDir = tmp.newFolder("u_disabled_${System.nanoTime()}"),
+                )
+            assertThat(disabledManager.checkForUpdates(manual = false)).isEqualTo(UpdateState.Idle)
             assertThat(calls).isEqualTo(3)
         }
 

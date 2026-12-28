@@ -1,6 +1,6 @@
 {
   "id": "u02",
-  "version": 4,
+  "version": 5,
   "order": 2,
   "level": "A1",
   "title": "Kavinėje",
@@ -10,49 +10,127 @@
     "id": "u02.cs",
     "pages": [
       {
-        "title": "Galininkas — «что?» (ką?)",
+        "title": "Заказ напитков: Galininkas, Kilmininkas и su / be",
+        "lessonIds": [
+          "u02.l01"
+        ],
         "blocks": [
           {
             "type": "text",
-            "ru": "Прямое дополнение после большинства глаголов (gerti, valgyti, pirkti, mėgti) стоит в винительном падеже — Galininkas."
+            "ru": "После глагола gerti («пить») напиток стоит в Galininkas (винительном падеже): geriu kavą. Но после вежливого Norėčiau… («Я бы хотел…»), noriu («хочу») и любого отрицания (negeriu) обязательно ставится Kilmininkas (родительный падеж): norėčiau kavos, negeriu pieno."
           },
           {
             "type": "table",
             "case": "ACC",
             "header": [
               "Vardininkas",
-              "Galininkas"
+              "Galininkas",
+              "Kilmininkas"
             ],
             "rows": [
               [
-                "kava",
-                "kavą"
-              ],
-              [
-                "arbata",
-                "arbatą"
-              ],
-              [
-                "kavinė",
-                "kavinę"
+                "kava / arbata",
+                "kavą / arbatą",
+                "kavos / arbatos"
               ],
               [
                 "pienas",
-                "pieną"
-              ],
-              [
-                "sūris",
-                "sūrį"
+                "pieną",
+                "pieno"
               ],
               [
                 "cukrus",
-                "cukrų"
+                "cukrų",
+                "cukraus"
+              ],
+              [
+                "vanduo (особ.)",
+                "vandenį",
+                "vandens"
+              ],
+              [
+                "kavinė",
+                "kavinę",
+                "kavinės"
               ]
             ]
           },
           {
+            "type": "example",
+            "lt": "Norėčiau arbatos be cukraus.",
+            "ru": "Я бы выпил чаю без сахара.",
+            "highlight": [
+              "arbatos",
+              "be cukraus"
+            ]
+          },
+          {
+            "type": "example",
+            "lt": "Aš geriu kavą su pienu, bet negeriu pieno.",
+            "ru": "Я пью кофе с молоком, но не пью молока.",
+            "highlight": [
+              "kavą",
+              "su pienu",
+              "pieno"
+            ]
+          },
+          {
             "type": "tip",
-            "ru": "Окончания: -as → -ą, -is → -į, -us → -ų, -a → -ą, -ė → -ę. Носовые буквы ą, ę, į, ų в современном литовском читаются как долгие a, e, i, u."
+            "ru": "Запомните пару добавок в кафе: предлог be («без») требует Kilmininkas (родительного падежа) — be cukraus, а предлог su («с») требует Įnagininkas (творительного падежа) — kava su pienu (pienas → pienu). Носовые буквы ą, ę, į, ų произносятся как простые долгие гласные."
+          }
+        ]
+      },
+      {
+        "title": "Еда: отрицание и слова на -is (sūris, žuvis)",
+        "lessonIds": [
+          "u02.l02"
+        ],
+        "blocks": [
+          {
+            "type": "text",
+            "ru": "Глаголы valgyti («есть») и mėgti («любить») управляют Galininkas (винительным падежом), а при отрицании nevalgau / nemėgstu дополнение переходит в Kilmininkas (родительный падеж). С предлогом su («с») продукт ставится в Įnagininkas (творительный падеж): duona su sūriu."
+          },
+          {
+            "type": "table",
+            "case": "GEN",
+            "header": [
+              "Vardininkas",
+              "Galininkas",
+              "Kilmininkas",
+              "su + Įnagininkas"
+            ],
+            "rows": [
+              [
+                "duona / mėsa",
+                "duoną / mėsą",
+                "duonos / mėsos",
+                "su duona"
+              ],
+              [
+                "pyragas",
+                "pyragą",
+                "pyrago",
+                "su pyragu"
+              ],
+              [
+                "obuolys",
+                "obuolį",
+                "obuolio",
+                "su obuoliu"
+              ],
+              [
+                "sūris (м. р.)",
+                "sūrį",
+                "sūrio",
+                "su sūriu"
+              ],
+              [
+                "žuvis (ж. р.)",
+                "žuvį",
+                "žuvies",
+                "su žuvimi"
+              ]
+            ]
           },
           {
             "type": "example",
@@ -62,82 +140,38 @@
               "kavą",
               "pyragą"
             ]
+          },
+          {
+            "type": "example",
+            "lt": "Valgau duoną su sūriu, bet nevalgau žuvies.",
+            "ru": "Я ем хлеб с сыром, но не ем рыбы.",
+            "highlight": [
+              "duoną",
+              "su sūriu",
+              "žuvies"
+            ]
+          },
+          {
+            "type": "tip",
+            "ru": "Сравните два слова на -is: в Galininkas (винительном падеже) оба имеют -į (sūrį, žuvį), но в Kilmininkas (родительном падеже) мужской род sūris даёт -io (sūrio), а женский род žuvis («рыба») — окончание -ies (nevalgau žuvies)!"
           }
         ]
       },
       {
-        "title": "Kilmininkas — «чего?» (ko?)",
+        "title": "Числа 1–100 и цены с глаголом kainuoti",
+        "lessonIds": [
+          "u02.l03"
+        ],
         "blocks": [
           {
             "type": "text",
-            "ru": "Kilmininkas (родительный падеж) нужен: 1) после отрицания — Negeriu kavos; 2) после norėti, ieškoti, laukti — Noriu arbatos; 3) после слов количества (daug, mažai, kiek, kilogramas, butelis) — butelis vandens; 4) после предлогов iš, be, prie, šalia — be cukraus."
-          },
-          {
-            "type": "table",
-            "case": "GEN",
-            "header": [
-              "Vardininkas",
-              "Kilmininkas"
-            ],
-            "rows": [
-              [
-                "kava",
-                "kavos"
-              ],
-              [
-                "pienas",
-                "pieno"
-              ],
-              [
-                "sūris",
-                "sūrio"
-              ],
-              [
-                "cukrus",
-                "cukraus"
-              ],
-              [
-                "vanduo",
-                "vandens"
-              ],
-              [
-                "obuolys",
-                "obuolio (мн. obuolių)"
-              ]
-            ]
-          },
-          {
-            "type": "example",
-            "lt": "Aš geriu kavą, bet negeriu pieno.",
-            "ru": "Я пью кофе, но не пью молока.",
-            "highlight": [
-              "kavą",
-              "pieno"
-            ]
-          },
-          {
-            "type": "example",
-            "lt": "Norėčiau arbatos be cukraus.",
-            "ru": "Я бы выпил чаю без сахара.",
-            "highlight": [
-              "arbatos",
-              "cukraus"
-            ]
-          }
-        ]
-      },
-      {
-        "title": "Числа и цены",
-        "blocks": [
-          {
-            "type": "text",
-            "ru": "После 1 — единственное число, после 2–9 — множественное, после 10–20 и круглых десятков — Kilmininkas (родительный падеж) мн. ч. Глагол kainuoti («стоить») требует Galininkas (винительного падежа)."
+            "ru": "Числительные 1 и 2 различают род (vienas / viena, du / dvi). После 2–9 стоит множественное число, а после 10–20 и круглых десятков (20, 50, 100) — всегда Kilmininkas (родительный падеж) множественного числа на -ų. Глагол kainuoti («стоить») требует Galininkas (винительного падежа)."
           },
           {
             "type": "table",
             "header": [
               "Число",
-              "Сколько? (Vardininkas)",
+              "Vardininkas",
               "Kainuoja… (Galininkas)"
             ],
             "rows": [
@@ -148,18 +182,13 @@
               ],
               [
                 "2",
-                "du eurai",
+                "du eurai / dvi kavos",
                 "du eurus"
               ],
               [
-                "3",
-                "trys eurai",
-                "tris eurus"
-              ],
-              [
-                "5",
-                "penki eurai",
-                "penkis eurus"
+                "3 / 5",
+                "trys / penki eurai",
+                "tris / penkis eurus"
               ],
               [
                 "10",
@@ -167,28 +196,84 @@
                 "dešimt eurų"
               ],
               [
-                "20",
-                "dvidešimt eurų",
-                "dvidešimt eurų"
+                "12 / 20",
+                "dvylika / dvidešimt eurų",
+                "dvylika / dvidešimt eurų"
               ],
               [
-                "100",
-                "šimtas eurų",
-                "šimtą eurų"
+                "50 / 100",
+                "penkiasdešimt / šimtas eurų",
+                "penkiasdešimt / šimtas eurų"
               ]
             ]
           },
           {
             "type": "example",
-            "lt": "Kava kainuoja du eurus.",
-            "ru": "Кофе стоит два евро.",
+            "lt": "Kava kainuoja tris eurus, o pyragas — penkis eurus.",
+            "ru": "Кофе стоит три евро, а пирог — пять евро.",
             "highlight": [
-              "du eurus"
+              "tris eurus",
+              "penkis eurus"
             ]
           },
           {
             "type": "tip",
-            "ru": "Короткий ответ на «Kiek kainuoja?» без глагола: правильно «Du eurus.» (Galininkas — винительный падеж, как после kainuoja). В живой речи часто говорят «Du eurai.» — это тоже засчитывается."
+            "ru": "С числами 10–20 и круглыми десятками слово eurų уже стоит в Kilmininkas (родительном падеже) множественного числа и после kainuoja не меняется: kainuoja dešimt eurų."
+          }
+        ]
+      },
+      {
+        "title": "В магазине: количество, счёт и оплата картой",
+        "lessonIds": [
+          "u02.l04"
+        ],
+        "blocks": [
+          {
+            "type": "text",
+            "ru": "После слов меры и количества (kilogramas, butelis, daug, mažai, kiek) продукт всегда ставится в Kilmininkas (родительный падеж): единственного числа для вещества (kilogramas sūrio, butelis vandens) и множественного на -ų для исчисляемых предметов (daug obuolių)."
+          },
+          {
+            "type": "table",
+            "header": [
+              "Ситуация",
+              "Падеж",
+              "Пример"
+            ],
+            "rows": [
+              [
+                "Упаковка и вес",
+                "Kilmininkas ед.",
+                "butelis vandens, kilogramas sūrio"
+              ],
+              [
+                "Много / сколько?",
+                "Kilmininkas мн.",
+                "daug obuolių, kiek eurų?"
+              ],
+              [
+                "Просьба Prašom…",
+                "Galininkas",
+                "Prašom sąskaitą! / Prašom vieną butelį."
+              ],
+              [
+                "Оплата картой",
+                "Įnagininkas",
+                "mokėti kortele"
+              ]
+            ]
+          },
+          {
+            "type": "example",
+            "lt": "Prašom sąskaitą! Ar galiu mokėti kortele?",
+            "ru": "Счёт, пожалуйста! Могу ли я заплатить картой?",
+            "highlight": [
+              "sąskaitą",
+              "kortele"
+            ]
+          },
+          {
+            "type": "tip",
+            "ru": "Когда просите конкретный предмет со словом Prašom («Дайте, пожалуйста…»), ставьте Galininkas (винительный падеж): Prašom sąskaitą. Способ оплаты отвечает на вопрос «чем?» и стоит в Įnagininkas (творительном падеже): kortelė → kortele. Прилагательные согласуются по роду: sūris brangus (м. р.), duona pigi (ж. р.)."
           }
         ]
       }

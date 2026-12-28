@@ -16,7 +16,7 @@ class StoryLineGroupingTest {
     }
 
     @Test
-    fun `consecutive narrator lines merge across start middle and end`() {
+    fun `consecutive lines merge for both narrator and dialogue characters`() {
         val lines =
             listOf(
                 line("l1", "Pasakotojas"),
@@ -32,34 +32,38 @@ class StoryLineGroupingTest {
 
         val grouped = groupStoryLines(lines)
 
-        assertThat(grouped).hasSize(6)
+        assertThat(grouped).hasSize(5)
 
-        val firstBlock = grouped[0] as StoryDisplayItem.NarratorBlock
+        val firstBlock = grouped[0]
+        assertThat(firstBlock.speaker).isEqualTo("Pasakotojas")
+        assertThat(firstBlock.isNarrator).isTrue()
         assertThat(firstBlock.lines.map { it.index }).containsExactly(0, 1).inOrder()
         assertThat(firstBlock.lines.map { it.value.id }).containsExactly("l1", "l2").inOrder()
-        assertThat(firstBlock.key).isEqualTo("narrator-l1")
+        assertThat(firstBlock.key).isEqualTo("block-l1")
 
-        val rutaFirst = grouped[1] as StoryDisplayItem.DialogueLine
-        assertThat(rutaFirst.index).isEqualTo(2)
-        assertThat(rutaFirst.showSpeaker).isTrue()
+        val rutaBlock = grouped[1]
+        assertThat(rutaBlock.speaker).isEqualTo("Rūta")
+        assertThat(rutaBlock.isNarrator).isFalse()
+        assertThat(rutaBlock.lines.map { it.index }).containsExactly(2, 3).inOrder()
+        assertThat(rutaBlock.lines.map { it.value.id }).containsExactly("l3", "l4").inOrder()
+        assertThat(rutaBlock.key).isEqualTo("block-l3")
 
-        val rutaSecond = grouped[2] as StoryDisplayItem.DialogueLine
-        assertThat(rutaSecond.index).isEqualTo(3)
-        assertThat(rutaSecond.showSpeaker).isFalse()
-
-        val middleBlock = grouped[3] as StoryDisplayItem.NarratorBlock
+        val middleBlock = grouped[2]
+        assertThat(middleBlock.isNarrator).isTrue()
         assertThat(middleBlock.lines.map { it.index }).containsExactly(4, 5).inOrder()
 
-        val jonas = grouped[4] as StoryDisplayItem.DialogueLine
-        assertThat(jonas.index).isEqualTo(6)
-        assertThat(jonas.showSpeaker).isTrue()
+        val jonasBlock = grouped[3]
+        assertThat(jonasBlock.speaker).isEqualTo("Jonas")
+        assertThat(jonasBlock.isNarrator).isFalse()
+        assertThat(jonasBlock.lines.map { it.index }).containsExactly(6).inOrder()
 
-        val endBlock = grouped[5] as StoryDisplayItem.NarratorBlock
+        val endBlock = grouped[4]
+        assertThat(endBlock.isNarrator).isTrue()
         assertThat(endBlock.lines.map { it.index }).containsExactly(7, 8).inOrder()
     }
 
     @Test
-    fun `single narrator line becomes one-line block and next speaker header shows`() {
+    fun `alternating speakers stay in separate blocks`() {
         val lines =
             listOf(
                 line("l1", "Rūta"),
@@ -70,10 +74,16 @@ class StoryLineGroupingTest {
         val grouped = groupStoryLines(lines)
 
         assertThat(grouped).hasSize(3)
-        assertThat((grouped[0] as StoryDisplayItem.DialogueLine).showSpeaker).isTrue()
-        val narrator = grouped[1] as StoryDisplayItem.NarratorBlock
-        assertThat(narrator.lines).hasSize(1)
-        assertThat(narrator.lines.single().index).isEqualTo(1)
-        assertThat((grouped[2] as StoryDisplayItem.DialogueLine).showSpeaker).isTrue()
+        assertThat(grouped[0].speaker).isEqualTo("Rūta")
+        assertThat(grouped[0].isNarrator).isFalse()
+        assertThat(grouped[0].lines).hasSize(1)
+
+        assertThat(grouped[1].speaker).isEqualTo("Pasakotojas")
+        assertThat(grouped[1].isNarrator).isTrue()
+        assertThat(grouped[1].lines.single().index).isEqualTo(1)
+
+        assertThat(grouped[2].speaker).isEqualTo("Rūta")
+        assertThat(grouped[2].isNarrator).isFalse()
+        assertThat(grouped[2].lines.single().index).isEqualTo(2)
     }
 }

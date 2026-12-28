@@ -6,6 +6,7 @@ import app.kalbukas.domain.engine.lesson.Grade
 import app.kalbukas.domain.engine.lesson.SessionMode
 import app.kalbukas.domain.engine.lesson.SessionSummary
 import app.kalbukas.domain.model.CheatSheet
+import app.kalbukas.domain.model.CheatSheetPage
 import app.kalbukas.domain.model.DailyQuest
 import app.kalbukas.domain.model.Exercise
 import app.kalbukas.domain.model.LessonVocab
@@ -71,6 +72,7 @@ data class LessonUiState(
     val speakingMode: SpeakingMode? = null,
     val stage: LessonStage = LessonStage.PRACTICE,
     val cheatSheet: CheatSheet? = null,
+    val prepTheoryPages: List<CheatSheetPage> = emptyList(),
     val initialTheoryPage: Int = 0,
     val newVocab: List<LessonVocab> = emptyList(),
     val exerciseCount: Int = 0,

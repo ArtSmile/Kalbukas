@@ -310,20 +310,19 @@ private fun StoryContent(
 ) {
     val listState = rememberLazyListState()
     val displayItems = remember(story.lines) { groupStoryLines(story.lines) }
-    val playingIndex = story.lines.indexOfFirst { it.lt == speaking }
+    val playingIndex =
+        state.activeLineId
+            ?.let { id -> story.lines.indexOfFirst { it.id == id } }
+            ?.takeIf { it >= 0 }
+            ?: story.lines.indexOfFirst { it.lt == speaking }
     val playingItemIndex =
         if (playingIndex < 0) {
             -1
         } else {
-            displayItems.indexOfFirst { item ->
-                when (item) {
-                    is StoryDisplayItem.NarratorBlock -> item.lines.any { it.index == playingIndex }
-                    is StoryDisplayItem.DialogueLine -> item.index == playingIndex
-                }
-            }
+            displayItems.indexOfFirst { block -> block.lines.any { it.index == playingIndex } }
         }
     LaunchedEffect(playingItemIndex, state.playingAll) {
-        // Keep the line being read in view while the whole story plays.
+        // Keep the block being read in view while the whole story plays.
         if (state.playingAll && playingItemIndex >= 0) listState.animateScrollToItem(playingItemIndex + 1)
     }
     LazyColumn(
@@ -335,29 +334,13 @@ private fun StoryContent(
         item(key = "story-header") {
             StoryHeaderCard(story = story, state = state, actions = actions)
         }
-        items(displayItems, key = { it.key }) { item ->
-            when (item) {
-                is StoryDisplayItem.NarratorBlock -> {
-                    NarratorBlockCard(
-                        lines = item.lines,
-                        playingIndex = playingIndex,
-                        state = state,
-                        actions = actions,
-                    )
-                }
-
-                is StoryDisplayItem.DialogueLine -> {
-                    LineCard(
-                        line = item.line,
-                        lineIndex = item.index,
-                        showSpeaker = item.showSpeaker,
-                        playing = item.index == playingIndex,
-                        showTranslation = state.showAllTranslations || item.line.id in state.openTranslations,
-                        state = state,
-                        actions = actions,
-                    )
-                }
-            }
+        items(displayItems, key = { it.key }) { block ->
+            StorySpeakerBlockCard(
+                block = block,
+                playingIndex = playingIndex,
+                state = state,
+                actions = actions,
+            )
         }
         if (story.questions.isNotEmpty()) {
             item(key = "questions-header") {
@@ -535,8 +518,8 @@ private fun PlayingBanner(contentColor: Color) {
 }
 
 @Composable
-private fun NarratorBlockCard(
-    lines: List<IndexedValue<StoryLine>>,
+private fun StorySpeakerBlockCard(
+    block: StorySpeakerBlock,
     playingIndex: Int,
     state: StoryUiState,
     actions: StoryActions,
@@ -544,25 +527,28 @@ private fun NarratorBlockCard(
     val scheme = MaterialTheme.colorScheme
     val tokens = KalbukasTheme.colors
     val haptics = rememberKalbukasHaptics()
-    val blockKey = lines.first().value.id
-    val anyPlaying = lines.any { it.index == playingIndex }
+    val blockKey =
+        block.lines
+            .first()
+            .value.id
+    val anyPlaying = block.lines.any { it.index == playingIndex }
     val showTranslation = state.showAllTranslations || blockKey in state.openTranslations
-    val baseBg = tokens.grayCardBg
+    val baseBg = if (block.isNarrator) tokens.grayCardBg else scheme.surface
     val activeBg = lerp(baseBg, scheme.primaryContainer, 0.25f)
     val container by animateColorAsState(
         targetValue = if (anyPlaying) activeBg else baseBg,
         animationSpec = tween(KalbukasMotion.MEDIUM_MS),
-        label = "narrator-bg-$blockKey",
+        label = "speaker-block-bg-$blockKey",
     )
     val borderColor by animateColorAsState(
         targetValue = if (anyPlaying) scheme.primary else scheme.outlineVariant,
         animationSpec = tween(KalbukasMotion.MEDIUM_MS),
-        label = "narrator-border-$blockKey",
+        label = "speaker-block-border-$blockKey",
     )
     val borderWidth by animateDpAsState(
         targetValue = if (anyPlaying) 2.dp else 1.dp,
         animationSpec = tween(KalbukasMotion.MEDIUM_MS),
-        label = "narrator-border-w-$blockKey",
+        label = "speaker-block-border-w-$blockKey",
     )
 
     Surface(
@@ -578,22 +564,42 @@ private fun NarratorBlockCard(
                     .fillMaxWidth()
                     .padding(start = 16.dp, top = 12.dp, bottom = 10.dp, end = 6.dp),
         ) {
-            Text(
-                text = lines.first().value.speaker,
-                style = MaterialTheme.typography.labelMedium,
-                fontStyle = FontStyle.Italic,
-                fontWeight = FontWeight.Medium,
-                color = scheme.onSurfaceVariant,
-                modifier = Modifier.padding(bottom = 4.dp),
-            )
+            if (block.isNarrator) {
+                Text(
+                    text = block.speaker,
+                    style = MaterialTheme.typography.labelMedium,
+                    fontStyle = FontStyle.Italic,
+                    fontWeight = FontWeight.Medium,
+                    color = scheme.onSurfaceVariant,
+                    modifier = Modifier.padding(bottom = 4.dp),
+                )
+            } else {
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(6.dp),
+                    modifier = Modifier.padding(bottom = 4.dp),
+                ) {
+                    val accent = speakerColor(block.speaker)
+                    Box(Modifier.size(8.dp).background(accent, CircleShape))
+                    Text(
+                        text = block.speaker,
+                        style = MaterialTheme.typography.labelMedium,
+                        fontWeight = FontWeight.SemiBold,
+                        color = accent,
+                    )
+                }
+            }
             StoryActionRow(
                 playing = anyPlaying,
                 showTranslation = showTranslation,
-                onPlay = { actions.onPlayLines(lines.map { it.value }) },
+                onPlay = {
+                    val lines = block.lines.map { it.value }
+                    if (lines.size == 1) actions.onPlayLine(lines.first()) else actions.onPlayLines(lines)
+                },
                 onToggleTranslation = { actions.onToggleTranslation(blockKey) },
             ) {
                 InteractiveLines(
-                    lines = lines,
+                    lines = block.lines,
                     playingIndex = playingIndex,
                     state = state,
                     onSelectWord = { lIdx, tIdx ->
@@ -605,91 +611,7 @@ private fun NarratorBlockCard(
             }
             TranslationPanel(
                 visible = showTranslation,
-                text = lines.joinToString(" ") { it.value.ru },
-            )
-        }
-    }
-}
-
-@Composable
-private fun LineCard(
-    line: StoryLine,
-    lineIndex: Int,
-    showSpeaker: Boolean,
-    playing: Boolean,
-    showTranslation: Boolean,
-    state: StoryUiState,
-    actions: StoryActions,
-) {
-    val scheme = MaterialTheme.colorScheme
-    val haptics = rememberKalbukasHaptics()
-    val baseBg = scheme.surface
-    val activeContainer = lerp(baseBg, scheme.primaryContainer, 0.25f)
-    val container by animateColorAsState(
-        targetValue = if (playing) activeContainer else baseBg,
-        animationSpec = tween(KalbukasMotion.MEDIUM_MS),
-        label = "line-bg-${line.id}",
-    )
-    val borderColor by animateColorAsState(
-        targetValue = if (playing) scheme.primary else scheme.outlineVariant,
-        animationSpec = tween(KalbukasMotion.MEDIUM_MS),
-        label = "line-border-${line.id}",
-    )
-    val borderWidth by animateDpAsState(
-        targetValue = if (playing) 2.dp else 1.dp,
-        animationSpec = tween(KalbukasMotion.MEDIUM_MS),
-        label = "line-border-w-${line.id}",
-    )
-
-    Surface(
-        color = container,
-        shape = MaterialTheme.shapes.large,
-        border = BorderStroke(borderWidth, borderColor),
-        shadowElevation = 0.dp,
-        modifier = Modifier.fillMaxWidth(),
-    ) {
-        Column(
-            modifier =
-                Modifier
-                    .fillMaxWidth()
-                    .padding(start = 16.dp, top = 12.dp, bottom = 10.dp, end = 6.dp),
-        ) {
-            if (showSpeaker) {
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(6.dp),
-                    modifier = Modifier.padding(bottom = 4.dp),
-                ) {
-                    val accent = speakerColor(line.speaker)
-                    Box(Modifier.size(8.dp).background(accent, CircleShape))
-                    Text(
-                        text = line.speaker,
-                        style = MaterialTheme.typography.labelMedium,
-                        fontWeight = FontWeight.SemiBold,
-                        color = accent,
-                    )
-                }
-            }
-            StoryActionRow(
-                playing = playing,
-                showTranslation = showTranslation,
-                onPlay = { actions.onPlayLine(line) },
-                onToggleTranslation = { actions.onToggleTranslation(line.id) },
-            ) {
-                InteractiveLine(
-                    line = line,
-                    lineIndex = lineIndex,
-                    state = state,
-                    onSelectWord = { lIdx, tIdx ->
-                        haptics.tap()
-                        actions.onSelectWord(lIdx, tIdx)
-                    },
-                    modifier = Modifier.weight(1f),
-                )
-            }
-            TranslationPanel(
-                visible = showTranslation,
-                text = line.ru,
+                text = block.lines.joinToString(" ") { it.value.ru },
             )
         }
     }
@@ -839,54 +761,6 @@ private fun speakerColor(speaker: String): Color {
     val palette = KalbukasTheme.colors.speakerColors
     val index = (speaker.hashCode() and Int.MAX_VALUE) % palette.size
     return palette[index]
-}
-
-/** Words are links: tapping one opens its pocket dictionary popup. Words already in the deck are underlined. */
-@Composable
-private fun InteractiveLine(
-    line: StoryLine,
-    lineIndex: Int,
-    state: StoryUiState,
-    onSelectWord: (Int, Int) -> Unit,
-    modifier: Modifier,
-) {
-    val selectedColor = MaterialTheme.colorScheme.primary
-    val deckColor = MaterialTheme.colorScheme.primary
-    val text =
-        buildAnnotatedString {
-            line.tokens.forEachIndexed { i, token ->
-                if (token.spaceBefore) append(' ')
-                val shown = if (state.showStress) state.stressMarks[token.text] ?: token.text else token.text
-                if (!token.isWord) {
-                    append(shown)
-                    return@forEachIndexed
-                }
-                val selected = state.selected == SelectedWord(lineIndex, i)
-                val inDeck = token.cardId in state.deckIds
-                val style =
-                    when {
-                        selected -> {
-                            SpanStyle(
-                                color = selectedColor,
-                                fontWeight = FontWeight.Bold,
-                                background = selectedColor.copy(alpha = 0.18f),
-                            )
-                        }
-
-                        inDeck -> {
-                            SpanStyle(textDecoration = TextDecoration.Underline, color = deckColor)
-                        }
-
-                        else -> {
-                            SpanStyle()
-                        }
-                    }
-                withLink(LinkAnnotation.Clickable("w$i", TextLinkStyles(style)) { onSelectWord(lineIndex, i) }) {
-                    append(shown)
-                }
-            }
-        }
-    Text(text, style = KalbukasTextStyles.storyLine, modifier = modifier.padding(vertical = 4.dp))
 }
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
@@ -1304,43 +1178,31 @@ private fun QuestionsFooter(
 
 private const val NARRATOR_SPEAKER = "Pasakotojas"
 
-internal sealed interface StoryDisplayItem {
-    val key: String
-
-    data class NarratorBlock(val lines: List<IndexedValue<StoryLine>>) : StoryDisplayItem {
-        override val key: String = "narrator-${lines.first().value.id}"
-    }
-
-    data class DialogueLine(
-        val index: Int,
-        val line: StoryLine,
-        val showSpeaker: Boolean,
-    ) : StoryDisplayItem {
-        override val key: String = line.id
-    }
+internal data class StorySpeakerBlock(
+    val speaker: String,
+    val isNarrator: Boolean,
+    val lines: List<IndexedValue<StoryLine>>,
+) {
+    val key: String = "block-${lines.first().value.id}"
 }
 
-internal fun groupStoryLines(lines: List<StoryLine>): List<StoryDisplayItem> {
-    val result = mutableListOf<StoryDisplayItem>()
+/** Groups every consecutive run of lines spoken by the same narrator or dialogue character into one block. */
+internal fun groupStoryLines(lines: List<StoryLine>): List<StorySpeakerBlock> {
+    val result = mutableListOf<StorySpeakerBlock>()
     var i = 0
     while (i < lines.size) {
-        if (lines[i].speaker == NARRATOR_SPEAKER) {
-            val block = mutableListOf<IndexedValue<StoryLine>>()
-            while (i < lines.size && lines[i].speaker == NARRATOR_SPEAKER) {
-                block += IndexedValue(i, lines[i])
-                i++
-            }
-            result += StoryDisplayItem.NarratorBlock(block)
-        } else {
-            val previousSpeaker = lines.getOrNull(i - 1)?.speaker
-            result +=
-                StoryDisplayItem.DialogueLine(
-                    index = i,
-                    line = lines[i],
-                    showSpeaker = lines[i].speaker != previousSpeaker,
-                )
+        val speaker = lines[i].speaker
+        val block = mutableListOf<IndexedValue<StoryLine>>()
+        while (i < lines.size && lines[i].speaker == speaker) {
+            block += IndexedValue(i, lines[i])
             i++
         }
+        result +=
+            StorySpeakerBlock(
+                speaker = speaker,
+                isNarrator = speaker == NARRATOR_SPEAKER,
+                lines = block,
+            )
     }
     return result
 }
@@ -1391,12 +1253,27 @@ private val previewStory =
                 StoryLine(
                     "s01.l03",
                     "Rūta",
-                    "Labas rytas! Vieną kavą su pienu, prašom.",
-                    "Доброе утро! Один кофе с молоком, пожалуйста.",
+                    "Labas rytas!",
+                    "Доброе утро!",
                     listOf(
                         previewToken("Labas", "ADJ", "labas", "добрый", GrammaticalCase.NOMINATIVE, space = false),
                         previewToken("rytas", "NOUN", "rytas", "утро", GrammaticalCase.NOMINATIVE),
                         previewToken("!", "PUNCT", space = false),
+                    ),
+                ),
+                StoryLine(
+                    "s01.l04",
+                    "Rūta",
+                    "Vieną kavą su pienu, prašom.",
+                    "Один кофе с молоком, пожалуйста.",
+                    listOf(
+                        previewToken("Vieną", "NUM", "vienas", "один", GrammaticalCase.ACCUSATIVE, space = false),
+                        previewToken("kavą", "NOUN", "kava", "кофе", GrammaticalCase.ACCUSATIVE),
+                        previewToken("su", "PREP", "su", "с"),
+                        previewToken("pienu", "NOUN", "pienas", "молоком", GrammaticalCase.INSTRUMENTAL),
+                        previewToken(",", "PUNCT", space = false),
+                        previewToken("prašom", "PART", "prašom", "пожалуйста"),
+                        previewToken(".", "PUNCT", space = false),
                     ),
                 ),
             ),

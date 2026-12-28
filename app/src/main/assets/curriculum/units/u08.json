@@ -1,6 +1,6 @@
 {
   "id": "u08",
-  "version": 5,
+  "version": 6,
   "order": 12,
   "level": "A2",
   "title": "Gyvenimas Lietuvoje",
@@ -10,11 +10,14 @@
     "id": "u08.cs",
     "pages": [
       {
-        "title": "Būtasis dažninis laikas — «раньше я часто…»",
+        "title": "Būtasis dažninis laikas — многократное прошедшее (-dav-)",
+        "lessonIds": [
+          "u08.l01"
+        ],
         "blocks": [
           {
             "type": "text",
-            "ru": "Уникальное время литовского языка! К основе инфинитива добавляется суффикс -dav- (переводится как «бывало», «раньше часто», «имел обыкновение»)."
+            "ru": "Уникальное время литовского языка для привычек и повторявшихся действий в прошлом («бывало», «раньше часто»). К основе инфинитива без -ti добавляется суффикс -dav- и окончания прошедшего времени (-au, -ai, -o, -ome, -ote)."
           },
           {
             "type": "table",
@@ -64,15 +67,82 @@
             "highlight": [
               "eidavome"
             ]
+          },
+          {
+            "type": "tip",
+            "ru": "Типичные спутники этого времени: vaikystėje («в детстве» — Vietininkas, местный падеж), kas savaitę / kas dieną (kas + Galininkas, винительный падеж — «каждую неделю / каждый день») и двойное отрицание niekada ne- (jis niekada nevėluodavo)."
           }
         ]
       },
       {
-        "title": "Особые склонения -uo и -ys",
+        "title": "Мнение, связки аргументов и предлоги dėl, pasak",
+        "lessonIds": [
+          "u08.l02"
+        ],
         "blocks": [
           {
             "type": "text",
-            "ru": "Слова на -uo (vanduo, akmuo, šuo, sesuo, ruduo) и -ys (kambarys, traukinys) меняют основу в косвенных падежах:"
+            "ru": "Стройте связные высказывания с помощью союзов kad («что»), jeigu («если»), nors («хотя»), tačiau («однако»), а также предлогов причины dėl («из-за») и ссылки на мнение pasak («по словам»), которые требуют Kilmininkas (родительного падежа)."
+          },
+          {
+            "type": "table",
+            "header": [
+              "Связка / предлог",
+              "Значение",
+              "Пример"
+            ],
+            "rows": [
+              [
+                "manau, kad / sutinku",
+                "думаю, что / согласен",
+                "Manau, kad tai gera idėja."
+              ],
+              [
+                "nors … tačiau",
+                "хотя … однако",
+                "Nors buvo šalta, tačiau ėjome."
+              ],
+              [
+                "jeigu + будущее",
+                "если (условие)",
+                "Jeigu lis, liksime namuose."
+              ],
+              [
+                "dėl + Kilmininkas",
+                "из-за чего-либо",
+                "dėl lietaus (из-за дождя)"
+              ],
+              [
+                "pasak + Kilmininkas",
+                "по чьим словам",
+                "pasak mokytojos"
+              ]
+            ]
+          },
+          {
+            "type": "example",
+            "lt": "Pasak mokytojos, dėl lietaus liksime namuose.",
+            "ru": "По словам учительницы, из-за дождя мы останемся дома.",
+            "highlight": [
+              "Pasak mokytojos",
+              "dėl lietaus"
+            ]
+          },
+          {
+            "type": "tip",
+            "ru": "В условных предложениях о будущем после jeigu («если») ставится будущее время (Jeigu lis…), а после предлогов dėl и pasak всегда используйте Kilmininkas (родительный падеж): lietus → dėl lietaus, mokytoja → pasak mokytojos."
+          }
+        ]
+      },
+      {
+        "title": "Основы на -uo / -ys и согласование прилагательных",
+        "lessonIds": [
+          "u08.l03"
+        ],
+        "blocks": [
+          {
+            "type": "text",
+            "ru": "Существительные древнего типа на -uo (vanduo, akmuo, šuo — м. р.; sesuo — ж. р.) меняют основу в косвенных падежах на -en-, -un- или -er-. Прилагательные (включая тип на -us: gražus, šviesus, ramus) всегда согласуются с ними по роду и падежу."
           },
           {
             "type": "table",
@@ -80,91 +150,105 @@
             "header": [
               "Vardininkas",
               "Kilmininkas",
-              "Naudininkas",
               "Galininkas",
               "Įnagininkas"
             ],
             "rows": [
               [
-                "vanduo (вода)",
-                "vandens",
-                "vandeniui",
-                "vandenį",
-                "vandeniu"
+                "vanduo / akmuo",
+                "vandens / akmens",
+                "vandenį / akmenį",
+                "vandeniu / akmeniu"
               ],
               [
-                "sesuo (сестра)",
-                "sesers",
-                "seseriai",
-                "seserį",
-                "seserimi"
-              ],
-              [
-                "šuo (собака)",
+                "šuo (м. р.)",
                 "šuns",
-                "šuniui",
                 "šunį",
                 "šunimi"
               ],
               [
-                "kambarys",
+                "sesuo (ж. р.)",
+                "sesers",
+                "seserį",
+                "seserimi"
+              ],
+              [
+                "kambarys (-ys)",
                 "kambario",
-                "kambariui",
                 "kambarį",
                 "kambariu"
               ]
             ]
           },
           {
+            "type": "example",
+            "lt": "Jis gyvena sename name su mažu šunimi.",
+            "ru": "Он живёт в старом доме с маленькой собакой.",
+            "highlight": [
+              "sename name",
+              "su mažu šunimi"
+            ]
+          },
+          {
             "type": "tip",
-            "ru": "В Vietininkas (местном падеже): vandenyje, seseryje, šunyje, kambaryje, traukinyje."
+            "ru": "Даже если у существительного особое окончание, прилагательное сохраняет своё стандартное окончание того же падежа: в Įnagininkas (творительном падеже) — su mažu šunimi, domiuosi lietuviška kultūra ir tradicijomis; в Vietininkas (местном падеже) — sename name, vandenyje, kambaryje."
           }
         ]
       },
       {
-        "title": "Сложные предложения и мнение (A2+)",
+        "title": "Все семь падежей в живой речи (A2+)",
+        "lessonIds": [
+          "u08.l04"
+        ],
         "blocks": [
           {
             "type": "text",
-            "ru": "Связывайте мысли с помощью союзов kad («что/чтобы»), jeigu («если»), nors («хотя»), nes («потому что»), todėl («поэтому»)."
+            "ru": "В свободной речи опирайтесь на готовые падежные связки: вводное mano nuomone («по моему мнению») стоит в Įnagininkas (творительном падеже), а глагол linkėti («желать») соединяет Naudininkas (дательный падеж — кому?) и Kilmininkas (родительный падеж — чего?)."
           },
           {
             "type": "table",
             "header": [
-              "Литовский",
-              "Перевод",
+              "Речевая формула",
+              "Падежная модель",
               "Пример"
             ],
             "rows": [
               [
-                "manau, kad",
-                "думаю, что",
-                "Manau, kad tai gera idėja."
+                "mano nuomone",
+                "Įnagininkas (ж. р. -e)",
+                "Mano nuomone, čia gražu."
               ],
               [
-                "jeigu",
-                "если",
-                "Jeigu lis, liksime namuose."
+                "linkėti kam? ko?",
+                "Naudininkas + Kilmininkas",
+                "Linkiu tau daug sėkmės!"
               ],
               [
-                "nors",
-                "хотя",
-                "Nors buvo šalta, ėjome."
+                "pasiekti tikslą",
+                "Galininkas",
+                "pasiekti savo tikslą"
               ],
               [
-                "sutinku",
-                "согласен",
-                "Aš visiškai sutinku."
+                "gerą lietuvį draugą",
+                "Galininkas (согласование)",
+                "Turiu gerą lietuvį draugą."
               ]
             ]
           },
           {
             "type": "example",
-            "lt": "Nors lietuvių kalba sunki, ji man labai patinka.",
-            "ru": "Хотя литовский язык трудный, он мне очень нравится.",
+            "lt": "Mano nuomone, pasieksi savo tikslą. Linkiu tau daug sėkmės!",
+            "ru": "По моему мнению, ты достигнешь своей цели. Желаю тебе большой удачи!",
             "highlight": [
-              "Nors"
+              "Mano nuomone",
+              "savo tikslą",
+              "Linkiu tau",
+              "sėkmės"
             ]
+          },
+          {
+            "type": "tip",
+            "ru": "Возвратно-притяжательное местоимение savo («свой, своя, свои») относится к подлежащему любого лица и никогда не изменяется ни по родам, ни по падежам!"
           }
         ]
       }

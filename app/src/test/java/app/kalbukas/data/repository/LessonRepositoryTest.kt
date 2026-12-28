@@ -134,7 +134,13 @@ class LessonRepositoryTest {
                     "u12",
                 ).flatMap { unit ->
                     val sheet = repository.getCheatSheet(unit)!!
-                    assertThat(sheet.pages.size).isIn(2..3)
+                    assertThat(sheet.pages.size).isIn(2..4)
+                    for (lessonIdx in 1..4) {
+                        val lesson = repository.getLesson("$unit.l0$lessonIdx")!!
+                        assertThat(
+                            sheet.pages.filter { lesson.id in it.lessonIds }.ifEmpty { sheet.pages },
+                        ).isNotEmpty()
+                    }
                     sheet.pages.flatMap { it.blocks }
                 }
             assertThat(blocks.map { it::class }.toSet())

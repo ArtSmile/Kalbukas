@@ -1,6 +1,6 @@
 {
   "id": "u07",
-  "version": 5,
+  "version": 6,
   "order": 11,
   "level": "A2",
   "title": "Sveikata ir paslaugos",
@@ -10,11 +10,67 @@
     "id": "u07.cs",
     "pages": [
       {
-        "title": "Liepiamoji nuosaka — повелительное наклонение",
+        "title": "У врача: конструкция Man skauda + Galininkas",
+        "lessonIds": [
+          "u07.l01"
+        ],
         "blocks": [
           {
             "type": "text",
-            "ru": "К основе инфинитива без -ti добавляется -k (ед. ч., «ты»), -kite (мн. ч. / «Вы») или -kime («давайте»)."
+            "ru": "Чтобы сказать, у кого и что болит, в литовском используют безличную модель: человек стоит в Naudininkas (дательном падеже: man, tau, jam, jai), затем неизменяемый глагол skauda, а часть тела — строго в Galininkas (винительном падеже)!"
+          },
+          {
+            "type": "table",
+            "case": "ACC",
+            "header": [
+              "Кому? (Naudininkas)",
+              "Глагол",
+              "Что болит? (Galininkas)"
+            ],
+            "rows": [
+              [
+                "Man / Tau",
+                "skauda",
+                "galvą, gerklę"
+              ],
+              [
+                "Jam / Jai",
+                "skauda",
+                "nugarą, koją"
+              ],
+              [
+                "Kaip jautiesi?",
+                "Jaučiuosi…",
+                "gerai / blogai"
+              ]
+            ]
+          },
+          {
+            "type": "example",
+            "lt": "Man skauda galvą ir gerklę, jaučiuosi blogai.",
+            "ru": "У меня болит голова и горло, чувствую себя плохо.",
+            "highlight": [
+              "Man skauda",
+              "galvą",
+              "gerklę",
+              "jaučiuosi"
+            ]
+          },
+          {
+            "type": "tip",
+            "ru": "Важный контраст с русским: в фразе «болит голова» русское существительное стоит в Vardininkas (именительном падеже), а в литовском skauda ką? требует Galininkas (винительного падежа) — skauda galvą, nugarą, koją! Возвратный глагол jaustis («чувствовать себя»): aš jaučiuosi, tu jautiesi, jis jaučiasi."
+          }
+        ]
+      },
+      {
+        "title": "Liepiamoji nuosaka — повелительное наклонение",
+        "lessonIds": [
+          "u07.l02"
+        ],
+        "blocks": [
+          {
+            "type": "text",
+            "ru": "К основе инфинитива (без -ti) добавляется -k для tu («ты»), -kite для jūs («Вы» или группа) и -kime для mes («давайте…»). В аптеке и учреждениях после reikia всегда ставится Kilmininkas (родительный падеж): reikia recepto, parašo."
           },
           {
             "type": "table",
@@ -26,16 +82,10 @@
             ],
             "rows": [
               [
-                "eiti",
-                "eik",
-                "eikite",
-                "eikime"
-              ],
-              [
-                "ateiti",
-                "ateik",
-                "ateikite",
-                "ateikime"
+                "eiti / ateiti",
+                "eik / ateik",
+                "eikite / ateikite",
+                "eikime / ateikime"
               ],
               [
                 "padėti",
@@ -44,16 +94,16 @@
                 "padėkime"
               ],
               [
-                "gerti",
-                "gerk",
-                "gerkite",
-                "gerkime"
+                "gerti / palaukti",
+                "gerk / palauk",
+                "gerkite / palaukite",
+                "gerkime / palaukime"
               ],
               [
-                "palaukti",
-                "palauk",
-                "palaukite",
-                "palaukime"
+                "ilsėtis (возвр.!)",
+                "ilsėkis",
+                "ilsėkitės",
+                "ilsėkimės"
               ]
             ]
           },
@@ -65,49 +115,111 @@
               "Gerkite",
               "ilsėkitės"
             ]
+          },
+          {
+            "type": "tip",
+            "ru": "У возвратных глаголов в повелительном наклонении конечное -si превращается в -s, а гласный перед ним удлиняется: ilsėtis → ilsėkis, ilsėkitės! После инфинитива цели при глаголе движения дополнение часто стоит в Kilmininkas (родительном падеже): atėjau atsiimti siuntinio («пришёл забрать посылку»)."
           }
         ]
       },
       {
-        "title": "Tariamoji nuosaka и Šauksmininkas",
+        "title": "Одежда и степени сравнения прилагательных",
+        "lessonIds": [
+          "u07.l03"
+        ],
         "blocks": [
           {
             "type": "text",
-            "ru": "Сослагательное наклонение (-čiau, -tum, -tų, -tume, -tumėte) делает просьбы вежливыми: Norėčiau… («Я хотел бы…»), Ar galėtumėte…? («Не могли бы Вы…?»)."
+            "ru": "Сравнительная степень («более…») образуется суффиксом -esnis (м. р.) / -esnė (ж. р.), а превосходная («самый…») — суффиксом -iausias / -iausia (перед ним t → č, d → dž). Степени сравнения склоняются по числам и падежам так же, как обычные прилагательные!"
+          },
+          {
+            "type": "table",
+            "header": [
+              "Базовая форма",
+              "Сравнительная (м. / ж.)",
+              "Превосходная"
+            ],
+            "rows": [
+              [
+                "geras",
+                "geresnis / geresnė",
+                "geriausias / geriausia"
+              ],
+              [
+                "didelis",
+                "didesnis / didesnė",
+                "didžiausias (d → dž)"
+              ],
+              [
+                "šiltas",
+                "šiltesnis / šiltesnė",
+                "šilčiausias (t → č)"
+              ],
+              [
+                "pigus / brangus",
+                "pigesnis / brangesnis",
+                "pigiausias / brangiausias"
+              ]
+            ]
+          },
+          {
+            "type": "example",
+            "lt": "Man reikia didesnio dydžio. Ši striukė šiltesnė.",
+            "ru": "Мне нужен больший размер. Эта куртка теплее.",
+            "highlight": [
+              "didesnio dydžio",
+              "šiltesnė"
+            ]
+          },
+          {
+            "type": "tip",
+            "ru": "Следите за согласованием: во множественном числе Vardininkas (именительного падежа) — šie batai pigesni, а после reikia в Kilmininkas (родительном падеже) — reikia didesnio dydžio! Слово marškiniai («рубашка») всегда множественного числа: в Galininkas (винительном падеже) — perku baltus marškinius."
+          }
+        ]
+      },
+      {
+        "title": "Вежливые просьбы (-čiau / -tumėte) и Šauksmininkas",
+        "lessonIds": [
+          "u07.l04"
+        ],
+        "blocks": [
+          {
+            "type": "text",
+            "ru": "Сослагательное наклонение (Tariamoji nuosaka: -čiau, -tum, -tų, -tume, -tumėte) делает просьбы вежливыми: Norėčiau… («Я хотел бы…»), Ar galėtumėte…? («Не могли бы Вы…?»). Прямое обращение к человеку стоит в седьмом падеже — Šauksmininkas (звательном падеже)."
           },
           {
             "type": "table",
             "case": "VOC",
             "header": [
-              "Обращение",
+              "Тип основы",
               "Vardininkas",
               "Šauksmininkas"
             ],
             "rows": [
               [
                 "нарицат. -as",
-                "gydytojas",
-                "gydytojau / pone"
+                "ponas / draugas",
+                "pone! / drauge!"
               ],
               [
-                "имя -as",
+                "имя собств. -as",
                 "Tomas / Jonas",
-                "Tomai / Jonai"
+                "Tomai! / Jonai!"
+              ],
+              [
+                "-jas / -ius",
+                "gydytojas / mokytojas",
+                "gydytojau! / mokytojau!"
               ],
               [
                 "-is / -ys",
-                "brolis / mokytojas",
-                "broli / mokytojau"
+                "brolis / mokinys",
+                "broli! / mokiny!"
               ],
               [
-                "-ė",
-                "sesė / vadovė",
-                "sese / vadove"
-              ],
-              [
-                "-a",
-                "mama / Rūta",
-                "mama / Rūta"
+                "-ė / -a",
+                "sesė / Rūta, gydytoja",
+                "sese! / Rūta! gydytoja!"
               ]
             ]
           },
@@ -119,59 +231,20 @@
               "galėtumėte",
               "gydytoja"
             ]
-          }
-        ]
-      },
-      {
-        "title": "Степени сравнения прилагательных",
-        "blocks": [
-          {
-            "type": "text",
-            "ru": "Сравнительная степень: основа + -esnis / -esnė («более …»). Превосходная степень: основа + -iausias / -iausia («самый …»)."
-          },
-          {
-            "type": "table",
-            "header": [
-              "Базовая форма",
-              "Сравнительная",
-              "Превосходная"
-            ],
-            "rows": [
-              [
-                "geras (хороший)",
-                "geresnis",
-                "geriausias"
-              ],
-              [
-                "didelis (большой)",
-                "didesnis",
-                "didžiausias"
-              ],
-              [
-                "pigus (дешёвый)",
-                "pigesnis",
-                "pigiausias"
-              ],
-              [
-                "šiltas (тёплый)",
-                "šiltesnis",
-                "šilčiausias"
-              ],
-              [
-                "mažas (маленький)",
-                "mažesnis",
-                "mažiausias"
-              ]
-            ]
           },
           {
             "type": "example",
-            "lt": "Ši striukė šiltesnė ir pigesnė.",
-            "ru": "Эта куртка теплее и дешевле.",
+            "lt": "Prašom kalbėti lėčiau ir garsiau, mokytojau!",
+            "ru": "Пожалуйста, говорите медленнее и громче, учитель!",
             "highlight": [
-              "šiltesnė",
-              "pigesnė"
+              "lėčiau",
+              "garsiau",
+              "mokytojau"
             ]
+          },
+          {
+            "type": "tip",
+            "ru": "Сравнительная степень наречий всегда оканчивается на -iau: lėtai → lėčiau («медленнее»), garsiai → garsiau («громче»), gerai → geriau («лучше»). В Šauksmininkas (звательном падеже) различайте нарицательные на -as (ponas → pone), мужские имена на -as (Tomas → Tomai) и слова на -jas (mokytojas → mokytojau)."
           }
         ]
       }

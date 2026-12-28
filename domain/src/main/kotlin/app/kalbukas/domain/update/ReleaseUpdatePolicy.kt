@@ -1,9 +1,7 @@
 package app.kalbukas.domain.update
 
-/** Pure policy rules for selecting, validating, and throttling GitHub Release updates. */
+/** Pure policy rules for selecting and validating GitHub Release updates. */
 object ReleaseUpdatePolicy {
-    const val AUTO_CHECK_INTERVAL_MS: Long = 24L * 60L * 60L * 1000L
-
     private val TRUSTED_HOSTS =
         setOf(
             "github.com",
@@ -22,17 +20,8 @@ object ReleaseUpdatePolicy {
         return candidate > current
     }
 
-    fun shouldAutoCheck(
-        autoCheckEnabled: Boolean,
-        lastCheckedAtMs: Long,
-        nowMs: Long,
-        minIntervalMs: Long = AUTO_CHECK_INTERVAL_MS,
-    ): Boolean {
-        if (!autoCheckEnabled) return false
-        if (lastCheckedAtMs <= 0L) return true
-        if (nowMs < lastCheckedAtMs) return true
-        return nowMs - lastCheckedAtMs >= minIntervalMs
-    }
+    /** Background update checks run on every app launch whenever automatic checks are enabled. */
+    fun shouldAutoCheck(autoCheckEnabled: Boolean): Boolean = autoCheckEnabled
 
     /** Picks the best installable APK asset and an optional matching `.sha256` sidecar file. */
     fun selectApkAsset(

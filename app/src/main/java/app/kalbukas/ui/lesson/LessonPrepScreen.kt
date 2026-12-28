@@ -94,7 +94,8 @@ fun LessonPrepScreen(
     onClose: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val hasTheory = state.cheatSheet?.pages?.isNotEmpty() == true
+    val prepPages = state.prepTheoryPages.ifEmpty { state.cheatSheet?.pages.orEmpty() }
+    val hasTheory = prepPages.isNotEmpty()
     val hasVocab = state.newVocab.isNotEmpty()
     val totalSteps = (if (hasTheory) 1 else 0) + (if (hasVocab) 1 else 0)
     val currentStep = if (state.stage == LessonStage.THEORY || !hasTheory) 1 else 2
@@ -113,10 +114,10 @@ fun LessonPrepScreen(
         when (state.stage) {
             LessonStage.THEORY -> {
                 val sheet = state.cheatSheet
-                if (sheet != null && sheet.pages.isNotEmpty()) {
+                if (sheet != null && prepPages.isNotEmpty()) {
                     TheoryPrepStep(
                         lessonTitle = state.title,
-                        sheet = sheet,
+                        sheet = sheet.copy(pages = prepPages),
                         vocabCount = state.newVocab.size,
                         exerciseCount = state.exerciseCount,
                         speakingText = speakingText,

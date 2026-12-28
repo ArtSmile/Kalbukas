@@ -1,6 +1,6 @@
 {
   "id": "u12",
-  "version": 4,
+  "version": 5,
   "order": 8,
   "level": "A1",
   "title": "Kelionės, šalys ir egzaminas",
@@ -10,11 +10,14 @@
     "id": "u12.cs",
     "pages": [
       {
-        "title": "Vietininkas мн. ч. и города Литвы",
+        "title": "Vietininkas множественного числа и города Литвы",
+        "lessonIds": [
+          "u12.l01"
+        ],
         "blocks": [
           {
             "type": "text",
-            "ru": "На экзамене спрашивают: Kuriose šalyse / kokiuose miestuose jūs buvote? Некоторые города Литвы имеют форму только множественного числа (Trakai, Šiauliai, Druskininkai), поэтому в Vietininkas (местном падеже) у них окончание -uose."
+            "ru": "На экзамене часто спрашивают: Kuriose šalyse ir kokiuose miestuose jūs buvote? Во множественном числе Vietininkas (местный падеж) имеет окончания -uose / -iuose для мужского рода и -ose / -ėse / -yse для женского рода."
           },
           {
             "type": "table",
@@ -22,28 +25,28 @@
             "header": [
               "Vardininkas",
               "Где? (Vietininkas)",
-              "Тип"
+              "Форма"
             ],
             "rows": [
               [
-                "šalys (страны)",
+                "šalys (страны, ж. р.)",
                 "šalyse",
-                "Мест. мн. (ж. р.)"
+                "Vietininkas мн. (-yse)"
               ],
               [
-                "miestai (города)",
+                "miestai (города, м. р.)",
                 "miestuose",
-                "Мест. мн. (м. р.)"
+                "Vietininkas мн. (-uose)"
               ],
               [
                 "Klaipėda / Palanga / Nida",
                 "Klaipėdoje / Palangoje / Nidoje",
-                "Мест. ед. (-oje)"
+                "Vietininkas ед. (-oje)"
               ],
               [
                 "Trakai / Šiauliai / Druskininkai",
                 "Trakuose / Šiauliuose / Druskininkuose",
-                "Мест. мн. (-uose)"
+                "Vietininkas мн. (-uose)"
               ]
             ]
           },
@@ -59,45 +62,102 @@
           },
           {
             "type": "tip",
-            "ru": "«Со своей страной» = su savo šalimi (Įnagininkas — творительный падеж). Слово savo не меняется ни по роду, ни по числу, ни по падежу!"
+            "ru": "Названия городов Trakai, Šiauliai, Druskininkai, Anykščiai в литовском всегда множественного числа мужского рода, поэтому в Vietininkas (местном падеже) они получают окончание -uose / -iuose: buvau Trakuose, Druskininkuose!"
           }
         ]
       },
       {
-        "title": "Сравнение стран и сослагательное наклонение",
+        "title": "Рассказ о своей стране (apie + Galininkas) и сравнение",
+        "lessonIds": [
+          "u12.l02"
+        ],
         "blocks": [
           {
             "type": "text",
-            "ru": "Для сравнения используют суффикс -esnis / -esnė и союз nei («чем»): Italija yra šiltesnė nei Lietuva. Чтобы вежливо сказать «я хотел бы посетить», ставьте norėčiau + инфинитив (aplankyti)."
+            "ru": "Предлог apie («о, об») всегда требует Galininkas (винительного падежа): Papasakokite apie savo šalį («Расскажите о своей стране»). При сравнении стран используйте оборот palyginti su + Įnagininkas (творительный падеж: su savo šalimi) и сравнительную степень на -esnis / -esnė nei («…чем»)."
           },
           {
             "type": "table",
-            "case": "INS",
             "header": [
-              "Конструкция",
-              "Перевод",
+              "Модель",
+              "Слово šalis (ж. р.)",
               "Пример"
             ],
             "rows": [
               [
-                "palyginti su savo šalimi",
-                "сравнить со своей страной",
-                "su + Įnagininkas"
+                "Vardininkas",
+                "šalis / šalys (мн.)",
+                "Kuri šalis labiausiai patiko?"
               ],
               [
-                "didesnis / mažesnis nei",
-                "больше / меньше, чем",
-                "Lietuva mažesnė nei Ispanija."
+                "apie + Galininkas",
+                "apie savo šalį",
+                "Papasakokite apie savo šalį."
               ],
               [
-                "šiltesnis / ramesnis",
-                "теплее / спокойнее",
+                "su + Įnagininkas",
+                "su savo šalimi",
+                "palyginti su savo šalimi"
+              ],
+              [
+                "Сравнение (-esnis/-esnė)",
+                "mažesnė / ramesnė nei",
                 "Nida ramesnė nei Vilnius."
+              ]
+            ]
+          },
+          {
+            "type": "example",
+            "lt": "Mano šalis ir Lietuva yra panašios, bet žmonės čia ramesni.",
+            "ru": "Моя страна и Литва похожи, но люди здесь спокойнее.",
+            "highlight": [
+              "panašios",
+              "ramesni"
+            ]
+          },
+          {
+            "type": "tip",
+            "ru": "Слово šalis («страна») — женского рода на -is! Поэтому во множественном числе Vardininkas (именительного падежа) прилагательное при нём оканчивается на -os (šalys yra panašios), тогда как со словом žmonės («люди», м. р. мн. ч.) — на -i (žmonės yra skirtingi). Слово savo никогда не склоняется."
+          }
+        ]
+      },
+      {
+        "title": "Планы и мечты: norėčiau aplankyti и svajoti apie",
+        "lessonIds": [
+          "u12.l03"
+        ],
+        "blocks": [
+          {
+            "type": "text",
+            "ru": "О желаемых поездках говорят через вежливое Norėčiau aplankyti… («Я хотел бы посетить…») + Galininkas (винительный падеж) или svajoti apie («мечтать о…») + Galininkas (винительный падеж). Выражение «в следующем году» стоит в Įnagininkas (творительном падеже) мн. ч.: kitais metais."
+          },
+          {
+            "type": "table",
+            "header": [
+              "Выражение",
+              "Падеж",
+              "Пример"
+            ],
+            "rows": [
+              [
+                "kitais metais",
+                "Įnagininkas мн.",
+                "в следующем году"
               ],
               [
-                "Norėčiau aplankyti…",
-                "Я хотел(а) бы посетить…",
+                "šią vasarą",
+                "Galininkas ед.",
+                "этим летом"
+              ],
+              [
+                "norėčiau aplankyti",
+                "Galininkas",
                 "Norėčiau aplankyti Prancūziją."
+              ],
+              [
+                "svajoti apie",
+                "apie + Galininkas",
+                "Svajoju apie jūrą ir kalnus."
               ]
             ]
           },
@@ -113,16 +173,19 @@
           },
           {
             "type": "tip",
-            "ru": "«В следующем году» — kitais metais (Įnagininkas — творительный падеж мн. ч.), «этим летом» — šią vasarą (Galininkas — винительный падеж)."
+            "ru": "Ловушка предлога apie («о»): в русском «мечтать о море» — предложный падеж, а в литовском после apie всегда ставится Galininkas (винительный падеж) — svajoju apie jūrą, apie kelionę!"
           }
         ]
       },
       {
-        "title": "Профессия и формула полного ответа на экзамене A1",
+        "title": "Специальность и формула ответа на экзамене A1",
+        "lessonIds": [
+          "u12.l04"
+        ],
         "blocks": [
           {
             "type": "text",
-            "ru": "Обратите внимание на разницу падежей: Kas jūs esate pagal specialybę? — Aš esu buhalterė / dizaineris (Vardininkas — именительный падеж). Но: Kuo jūs dirbate? — Aš dirbu vadybininku / programuotoju (Įnagininkas — творительный падеж)."
+            "ru": "Различайте падежи в двух экзаменационных вопросах о профессии: Kas jūs esate pagal specialybę? требует связки esu + Vardininkas (именительный падеж), а Kuo jūs dirbate? — глагола dirbu + Įnagininkas (творительный падеж)."
           },
           {
             "type": "table",
@@ -133,16 +196,16 @@
             ],
             "rows": [
               [
-                "Kuo jūs dirbate?",
-                "Aš dirbu + Įnagininkas (vadybininku / dizaineriu)."
-              ],
-              [
                 "Kas esate pagal specialybę?",
                 "Pagal specialybę esu + Vardininkas (buhalterė)."
               ],
               [
-                "Papasakokite apie savo šalį.",
-                "Sostinė, gyventojai, kalnai/upė, oras."
+                "Kuo jūs dirbate?",
+                "Aš dirbu + Įnagininkas (vadybininku / dizaineriu)."
+              ],
+              [
+                "Kur jūs dirbate?",
+                "Vietininkas (tarptautinėje įmonėje) / iš namų."
               ],
               [
                 "Ką darysite po egzamino?",
@@ -162,7 +225,7 @@
           },
           {
             "type": "tip",
-            "ru": "На устном экзамене всегда отвечайте полным предложением, добавляя 1–2 детали (почему, где, с кем)."
+            "ru": "Золотое правило устного экзамена A1: не ограничивайтесь одним словом! Стройте ответ из 2 предложений по модели «Факт + причина или деталь» с союзами nes («потому что»), todėl («поэтому»), bet («но») или taip pat («также»)."
           }
         ]
       }

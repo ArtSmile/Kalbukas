@@ -22,15 +22,9 @@ class ReleaseUpdatePolicyTest {
     }
 
     @Test
-    fun `shouldAutoCheck honors opt-out, cooldown, and clock rollback`() {
-        val t0 = 1_000_000_000L
-        assertThat(ReleaseUpdatePolicy.shouldAutoCheck(false, 0L, t0)).isFalse()
-        assertThat(ReleaseUpdatePolicy.shouldAutoCheck(true, 0L, t0)).isTrue()
-        assertThat(ReleaseUpdatePolicy.shouldAutoCheck(true, t0, t0 + ReleaseUpdatePolicy.AUTO_CHECK_INTERVAL_MS - 1))
-            .isFalse()
-        assertThat(ReleaseUpdatePolicy.shouldAutoCheck(true, t0, t0 + ReleaseUpdatePolicy.AUTO_CHECK_INTERVAL_MS))
-            .isTrue()
-        assertThat(ReleaseUpdatePolicy.shouldAutoCheck(true, t0, t0 - 1_000L)).isTrue()
+    fun `shouldAutoCheck follows the auto-check preference without cooldown`() {
+        assertThat(ReleaseUpdatePolicy.shouldAutoCheck(false)).isFalse()
+        assertThat(ReleaseUpdatePolicy.shouldAutoCheck(true)).isTrue()
     }
 
     @Test

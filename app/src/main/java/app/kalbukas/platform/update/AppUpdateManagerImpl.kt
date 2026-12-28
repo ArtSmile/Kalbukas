@@ -80,9 +80,9 @@ class AppUpdateManagerImpl(
         mutex.withLock {
             val nowMs = clock.instant().toEpochMilli()
             if (!manual) {
+                _dismissedTag.value = null
                 val settings = settingsRepo.settings.first()
-                val lastCheckMs = prefs.data.first()[KEY_LAST_CHECK_MS] ?: 0L
-                if (!ReleaseUpdatePolicy.shouldAutoCheck(settings.autoCheckUpdates, lastCheckMs, nowMs)) {
+                if (!ReleaseUpdatePolicy.shouldAutoCheck(settings.autoCheckUpdates)) {
                     return@withLock _state.value
                 }
             } else {
@@ -112,10 +112,10 @@ class AppUpdateManagerImpl(
                     throw e
                 } catch (e: IOException) {
                     logWarning("Update check failed (IO)", e)
-                    if (manual) UpdateState.Error(UpdateError.NETWORK, e.message) else _state.value
+                    if (manual) UpdateState.Error(UpdateError.NETWORK, e.message) else UpdateState.Idle
                 } catch (e: SerializationException) {
                     logWarning("Update check failed (JSON)", e)
-                    if (manual) UpdateState.Error(UpdateError.NETWORK, e.message) else _state.value
+                    if (manual) UpdateState.Error(UpdateError.NETWORK, e.message) else UpdateState.Idle
                 }
 
             _state.value = nextState

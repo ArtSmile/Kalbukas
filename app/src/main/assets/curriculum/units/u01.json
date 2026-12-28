@@ -1,6 +1,6 @@
 {
   "id": "u01",
-  "version": 4,
+  "version": 5,
   "order": 1,
   "level": "A1",
   "title": "Sveiki!",
@@ -10,76 +10,137 @@
     "id": "u01.cs",
     "pages": [
       {
-        "title": "Род существительных",
+        "title": "Приветствия, прощания и вежливость",
+        "lessonIds": [
+          "u01.l01"
+        ],
         "blocks": [
           {
             "type": "text",
-            "ru": "В литовском два рода — мужской и женский. Род почти всегда видно по окончанию в именительном падеже (Vardininkas)."
+            "ru": "Приветствие в литовском зависит от времени суток и дистанции общения (tu или jūs). Прилагательное согласуется с родом слова в Vardininkas (именительном падеже): rytas и vakaras — мужского рода (Labas), а diena — женского (Laba)."
           },
           {
             "type": "table",
-            "case": "NOM",
             "header": [
-              "Окончание",
-              "Род",
-              "Примеры"
+              "Ситуация",
+              "По-литовски",
+              "По-русски"
             ],
             "rows": [
               [
-                "-as",
-                "мужской",
-                "vardas, studentas"
+                "Другу (tu)",
+                "Labas! / Iki!",
+                "Привет! / Пока!"
               ],
               [
-                "-is",
-                "мужской",
-                "lietuvis, brolis"
+                "Группе или на «вы»",
+                "Sveiki! / Viso gero!",
+                "Здравствуйте! / Всего доброго!"
               ],
               [
-                "-ys",
-                "мужской",
-                "kambarys, traukinys"
+                "Утром / вечером",
+                "Labas rytas! / Labas vakaras!",
+                "Доброе утро! / Добрый вечер!"
               ],
               [
-                "-us",
-                "мужской",
-                "turgus, sūnus"
+                "Днём (ж. р.)",
+                "Laba diena!",
+                "Добрый день!"
               ],
               [
-                "-a",
-                "женский",
-                "mama, Lietuva"
-              ],
-              [
-                "-ė",
-                "женский",
-                "lietuvė, studentė"
+                "Благодарность",
+                "Ačiū! — Prašom!",
+                "Спасибо! — Пожалуйста!"
               ]
             ]
           },
           {
-            "type": "tip",
-            "ru": "Профессии и национальности мужского рода на -as/-is часто имеют женскую пару на -a/-ė: mokytojas → mokytoja, studentas → studentė, lietuvis → lietuvė."
+            "type": "example",
+            "lt": "Laba diena! Prašom! — Labai ačiū!",
+            "ru": "Добрый день! Пожалуйста (возьмите)! — Большое спасибо!",
+            "highlight": [
+              "Laba diena",
+              "Prašom"
+            ]
           },
           {
-            "type": "text",
-            "ru": "Исключений немного: например, dėdė («дядя») — мужского рода, хотя оканчивается на -ė."
+            "type": "tip",
+            "ru": "Слово Prašom! универсально: его говорят и когда протягивают что-то («пожалуйста, возьмите»), и в ответ на Ačiū! («не за что»), и как вежливое «прошу»."
           }
         ]
       },
       {
-        "title": "Глагол būti — «быть»",
+        "title": "Как дела и базовый этикет",
+        "lessonIds": [
+          "u01.l02"
+        ],
         "blocks": [
           {
             "type": "text",
-            "ru": "В отличие от русского, в настоящем времени связка «есть» обычно произносится: Aš esu studentas — «Я студент»."
+            "ru": "Вопрос «Как дела?» строится с безличным глаголом sekasi и местоимением в Naudininkas (дательном падеже): tau («тебе») или jums («вам»). Наречия оценки оканчиваются на -ai / -iai."
+          },
+          {
+            "type": "table",
+            "header": [
+              "На «ты» (tu)",
+              "Вежливо (jūs)",
+              "Значение"
+            ],
+            "rows": [
+              [
+                "Kaip tau sekasi?",
+                "Kaip jums sekasi?",
+                "Как у тебя / у вас дела?"
+              ],
+              [
+                "O tau?",
+                "O jums?",
+                "А у тебя? / А у вас?"
+              ],
+              [
+                "Puikiai / gerai",
+                "Neblogai / blogai",
+                "Отлично, хорошо / неплохо, плохо"
+              ],
+              [
+                "Atsiprašau!",
+                "Nieko tokio.",
+                "Извините! — Ничего страшного."
+              ]
+            ]
+          },
+          {
+            "type": "example",
+            "lt": "Kaip tau sekasi? — Gerai, ačiū! O tau?",
+            "ru": "Как у тебя дела? — Хорошо, спасибо! А у тебя?",
+            "highlight": [
+              "tau",
+              "Gerai",
+              "O tau"
+            ]
+          },
+          {
+            "type": "tip",
+            "ru": "Чтобы встречно спросить собеседника, используйте короткую формулу O tau? или O jums? (литовский союз o соответствует русскому сопоставительному «а»)."
+          }
+        ]
+      },
+      {
+        "title": "Род существительных и глагол būti",
+        "lessonIds": [
+          "u01.l03"
+        ],
+        "blocks": [
+          {
+            "type": "text",
+            "ru": "В литовском два рода — мужской и женский. Их видно по окончанию в Vardininkas (именительном падеже): -as, -is, -ys, -us — мужской род (vardas, lietuvis), -a, -ė — женский (mama, studentė; редкое исключение — dėdė «дядя»). Связка būti («быть») в настоящем времени обычно не опускается."
           },
           {
             "type": "table",
             "header": [
               "Лицо",
-              "būti",
-              "Отрицание"
+              "būti (+)",
+              "Отрицание (ne-)"
             ],
             "rows": [
               [
@@ -125,54 +186,69 @@
           },
           {
             "type": "tip",
-            "ru": "Отрицание пишется слитно с глаголом: ne + esu = nesu, ne + yra = nėra."
+            "ru": "Профессии и национальности меняют окончание по роду (studentas → studentė, mokytojas → mokytoja, lietuvis → lietuvė), а притяжательные mano («мой/моя/мои») и tavo («твой/твоя/твои») не изменяются никогда: mano vardas, mano mama. Отрицание с глаголом пишется слитно: nesu, nėra."
           }
         ]
       },
       {
-        "title": "Вежливость: tu и jūs",
+        "title": "Откуда вы и на каких языках говорите",
+        "lessonIds": [
+          "u01.l04"
+        ],
         "blocks": [
           {
             "type": "text",
-            "ru": "К другу, ребёнку или ровеснику обращаются на «tu». К незнакомому взрослому, продавцу, врачу — на «jūs»."
+            "ru": "Происхождение («из какой страны?») выражается предлогом iš + Kilmininkas (родительный падеж): страны на -a меняют окончание на -os (Lietuva → iš Lietuvos, Armėnija → iš Armėnijos). Место проживания передаётся формой Vietininkas (местного падежа) без предлога: gyvenu Lietuvoje («живу в Литве»)."
           },
           {
             "type": "table",
             "header": [
-              "С другом (tu)",
-              "Вежливо (jūs)"
+              "Лицо",
+              "kalbėti",
+              "gyventi / suprasti"
             ],
             "rows": [
               [
-                "Labas!",
-                "Laba diena!"
+                "aš (-u)",
+                "kalbu",
+                "gyvenu / suprantu"
               ],
               [
-                "Kaip tau sekasi?",
-                "Kaip jums sekasi?"
+                "tu (-i)",
+                "kalbi",
+                "gyveni / supranti"
               ],
               [
-                "Iš kur tu?",
-                "Iš kur jūs?"
+                "jis / ji (-a)",
+                "kalba",
+                "gyvena / supranta"
               ],
               [
-                "Ar tu kalbi rusiškai?",
-                "Ar jūs kalbate rusiškai?"
+                "mes (-ame)",
+                "kalbame",
+                "gyvename / suprantame"
+              ],
+              [
+                "jūs (-ate)",
+                "kalbate",
+                "gyvenate / suprantate"
               ]
             ]
           },
           {
             "type": "example",
-            "lt": "Atsiprašau, ar jūs kalbate rusiškai?",
-            "ru": "Извините, вы говорите по-русски?",
+            "lt": "Aš esu iš Lietuvos. Ar jūs kalbate lietuviškai?",
+            "ru": "Я из Литвы. Вы говорите по-литовски?",
             "highlight": [
-              "Atsiprašau",
-              "jūs"
+              "iš Lietuvos",
+              "Ar",
+              "kalbate",
+              "lietuviškai"
             ]
           },
           {
             "type": "tip",
-            "ru": "«Atsiprašau» — это и «извините» (чтобы обратиться к человеку), и «простите» (извинение)."
+            "ru": "Вопрос «да/нет» начинается с частицы Ar (Ar tu supranti?), а названия языков после kalbėti имеют суффикс наречия -iškai: lietuviškai, angliškai, rusiškai. Отрицание присоединяется к глаголу слитно: nesuprantu («я не понимаю»)."
           }
         ]
       }

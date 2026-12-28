@@ -94,7 +94,12 @@ fun ExerciseDto.toDomain(): Exercise =
 private fun direction(value: String): Direction = if (value == "LT_RU") Direction.LT_RU else Direction.RU_LT
 
 /** Cheat-sheet blocks (SPEC.md §3.3); unknown block types from newer content are skipped. */
-fun CheatSheetPageDto.toDomain(): CheatSheetPage = CheatSheetPage(title, blocks.mapNotNull { it.toBlock() })
+fun CheatSheetPageDto.toDomain(): CheatSheetPage =
+    CheatSheetPage(
+        title = title,
+        blocks = blocks.mapNotNull { it.toBlock() },
+        lessonIds = lessonIds,
+    )
 
 private fun JsonObject.toBlock(): CheatSheetBlock? =
     when (string("type")) {

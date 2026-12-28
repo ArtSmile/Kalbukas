@@ -18,6 +18,7 @@ import app.kalbukas.domain.engine.lesson.SessionState
 import app.kalbukas.domain.engine.random.SplitMix64
 import app.kalbukas.domain.model.AnswerStrictness
 import app.kalbukas.domain.model.CheatSheet
+import app.kalbukas.domain.model.CheatSheetPage
 import app.kalbukas.domain.model.ClozeExercise
 import app.kalbukas.domain.model.DialogueChoiceExercise
 import app.kalbukas.domain.model.Direction
@@ -33,6 +34,7 @@ import app.kalbukas.domain.model.ShadowingExercise
 import app.kalbukas.domain.model.TranslateExercise
 import app.kalbukas.domain.model.UserSettings
 import app.kalbukas.domain.model.WordBankExercise
+import app.kalbukas.domain.model.pagesForLesson
 import app.kalbukas.domain.model.selectRelevantCheatSheetPage
 import app.kalbukas.domain.model.toExercise
 import app.kalbukas.domain.repository.CaseLabRepository
@@ -113,6 +115,7 @@ class LessonViewModel
             val title: String
             val stress: Map<String, String>
             var cheatSheet: CheatSheet? = null
+            var prepTheoryPages: List<CheatSheetPage> = emptyList()
             var initialTheoryPage = 0
             var newVocab: List<LessonVocab> = emptyList()
             var initialStage = LessonStage.PRACTICE
@@ -128,11 +131,13 @@ class LessonViewModel
                 cheatSheet = lesson.cheatSheet
                 newVocab = lesson.newVocab
                 initialTheoryPage =
-                    cheatSheet?.let { selectRelevantCheatSheetPage(lesson.order, lesson.exercises, it) } ?: 0
+                    cheatSheet?.let { selectRelevantCheatSheetPage(lesson.order, lesson.exercises, it, lesson.id) } ?: 0
+                prepTheoryPages =
+                    cheatSheet?.pagesForLesson(lesson.id, lesson.order, lesson.exercises).orEmpty()
                 val alreadyCompleted = (progress.observeLessonProgress().first()[lessonId]?.completions ?: 0) > 0
                 initialStage =
                     when {
-                        !alreadyCompleted && cheatSheet?.pages?.isNotEmpty() == true -> LessonStage.THEORY
+                        !alreadyCompleted && prepTheoryPages.isNotEmpty() -> LessonStage.THEORY
                         !alreadyCompleted && newVocab.isNotEmpty() -> LessonStage.VOCAB
                         else -> LessonStage.PRACTICE
                     }
@@ -186,6 +191,7 @@ class LessonViewModel
                     prefs = prefs,
                     stage = initialStage,
                     cheatSheet = cheatSheet,
+                    prepTheoryPages = prepTheoryPages,
                     initialTheoryPage = initialTheoryPage,
                     newVocab = newVocab,
                     exerciseCount = exercises.size,
@@ -249,8 +255,10 @@ class LessonViewModel
         fun previousPrepStep() {
             speech.stop()
             mutableState.update { current ->
+                val hasTheory =
+                    current.prepTheoryPages.isNotEmpty() || current.cheatSheet?.pages?.isNotEmpty() == true
                 val previous =
-                    if (current.stage == LessonStage.VOCAB && current.cheatSheet?.pages?.isNotEmpty() == true) {
+                    if (current.stage == LessonStage.VOCAB && hasTheory) {
                         LessonStage.THEORY
                     } else {
                         current.stage

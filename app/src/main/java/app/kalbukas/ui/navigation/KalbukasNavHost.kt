@@ -82,7 +82,7 @@ fun KalbukasApp(
     val snackbarHostState = remember { SnackbarHostState() }
     val scope = rememberCoroutineScope()
     val installErrorFmt = stringResource(R.string.update_err_install)
-    var showUpdateDialog by remember { mutableStateOf(false) }
+    var manualDialogOpen by remember { mutableStateOf(false) }
     var autoInstallAfterDownload by remember { mutableStateOf(false) }
     var leagueScrollSignal by remember { mutableIntStateOf(0) }
     val installLauncher =
@@ -95,21 +95,34 @@ fun KalbukasApp(
     LaunchedEffect(updateState, autoInstallAfterDownload) {
         if (autoInstallAfterDownload && updateState is UpdateState.ReadyToInstall) {
             autoInstallAfterDownload = false
-            showUpdateDialog = false
+            manualDialogOpen = false
+            onDismissUpdateBanner(updateState.release.tagName)
             installLauncher(File(updateState.filePath))
         } else if (updateState is UpdateState.Error) {
             autoInstallAfterDownload = false
         }
     }
 
-    val bannerTag =
+    val activeReleaseTag =
         when (updateState) {
             is UpdateState.Available -> updateState.release.tagName
             is UpdateState.Downloading -> updateState.release.tagName
             is UpdateState.ReadyToInstall -> updateState.release.tagName
             else -> null
         }
-    val showBanner = showBottomBar && bannerTag != null && bannerTag != dismissedUpdateTag
+    val shouldAutoPromptModal =
+        showBottomBar &&
+            streakCelebration == null &&
+            activeReleaseTag != null &&
+            activeReleaseTag != dismissedUpdateTag &&
+            (updateState is UpdateState.Available || updateState is UpdateState.ReadyToInstall)
+    val isUpdateModalVisible = manualDialogOpen || shouldAutoPromptModal
+    val showDownloadBanner =
+        showBottomBar &&
+            !isUpdateModalVisible &&
+            activeReleaseTag != null &&
+            activeReleaseTag != dismissedUpdateTag &&
+            updateState is UpdateState.Downloading
     var shownCelebration by remember { mutableStateOf(streakCelebration) }
     if (streakCelebration != null) {
         shownCelebration = streakCelebration
@@ -129,7 +142,7 @@ fun KalbukasApp(
         ) { padding ->
             Column(Modifier.padding(padding).consumeWindowInsets(padding)) {
                 AnimatedVisibility(
-                    visible = showBanner,
+                    visible = showDownloadBanner,
                     enter =
                         expandVertically(tween(KalbukasMotion.SHORT_MS)) +
                             fadeIn(tween(KalbukasMotion.SHORT_MS)),
@@ -139,15 +152,9 @@ fun KalbukasApp(
                 ) {
                     UpdateAvailableBanner(
                         state = updateState,
-                        onActionClick = {
-                            if (updateState is UpdateState.ReadyToInstall) {
-                                installLauncher(File(updateState.filePath))
-                            } else {
-                                showUpdateDialog = true
-                            }
-                        },
+                        onActionClick = { manualDialogOpen = true },
                         onDismiss = {
-                            if (bannerTag != null) onDismissUpdateBanner(bannerTag)
+                            if (activeReleaseTag != null) onDismissUpdateBanner(activeReleaseTag)
                         },
                     )
                 }
@@ -239,19 +246,24 @@ fun KalbukasApp(
         }
     }
 
-    if (showUpdateDialog) {
+    if (isUpdateModalVisible) {
         UpdateDetailsDialog(
             state = updateState,
             onDownload = { release ->
+                manualDialogOpen = true
                 autoInstallAfterDownload = true
                 onDownloadUpdate(release)
             },
             onInstall = { file ->
-                showUpdateDialog = false
+                manualDialogOpen = false
+                if (activeReleaseTag != null) onDismissUpdateBanner(activeReleaseTag)
                 installLauncher(file)
             },
             onRetry = onRetryUpdateCheck,
-            onDismiss = { showUpdateDialog = false },
+            onDismiss = {
+                manualDialogOpen = false
+                if (activeReleaseTag != null) onDismissUpdateBanner(activeReleaseTag)
+            },
         )
     }
 }

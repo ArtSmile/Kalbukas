@@ -1,6 +1,6 @@
 {
   "id": "u03",
-  "version": 3,
+  "version": 4,
   "order": 3,
   "level": "A1",
   "title": "Mieste",
@@ -10,11 +10,14 @@
     "id": "u03.cs",
     "pages": [
       {
-        "title": "Vietininkas — «где?» (kur?)",
+        "title": "Vietininkas — «где?» без предлога",
+        "lessonIds": [
+          "u03.l01"
+        ],
         "blocks": [
           {
             "type": "text",
-            "ru": "Vietininkas (местный падеж) отвечает на вопрос «где?». Предлог не нужен: «в городе» — просто mieste."
+            "ru": "На вопрос kur? («где?») отвечает Vietininkas (местный падеж). В отличие от русского «в городе / в аптеке», в литовском предлог не используется вовсе — значение места заложено в самом окончании."
           },
           {
             "type": "table",
@@ -22,17 +25,17 @@
             "header": [
               "Vardininkas",
               "Vietininkas",
-              "Окончание"
+              "Модель"
             ],
             "rows": [
               [
-                "miestas",
-                "mieste",
+                "miestas / parkas",
+                "mieste / parke",
                 "-as → -e"
               ],
               [
-                "senamiestis",
-                "senamiestyje",
+                "senamiestis / viešbutis",
+                "senamiestyje / viešbutyje",
                 "-is → -yje"
               ],
               [
@@ -46,14 +49,9 @@
                 "-us → -uje"
               ],
               [
-                "Lietuva",
-                "Lietuvoje",
-                "-a → -oje"
-              ],
-              [
-                "gatvė",
-                "gatvėje",
-                "-ė → -ėje"
+                "Lietuva / vaistinė",
+                "Lietuvoje / vaistinėje",
+                "-a → -oje, -ė → -ėje"
               ],
               [
                 "stotis (ж. р.)",
@@ -70,15 +68,146 @@
               "Vilniuje",
               "senamiestyje"
             ]
+          },
+          {
+            "type": "tip",
+            "ru": "Наречия места čia («здесь») и ten («там») сочетаются с yra / nėra: Čia yra vaistinė («Здесь есть аптека»)."
           }
         ]
       },
       {
-        "title": "Где? или куда?",
+        "title": "Транспорт: važiuoti + Įnagininkas",
+        "lessonIds": [
+          "u03.l02"
+        ],
         "blocks": [
           {
             "type": "text",
-            "ru": "«Где?» — Vietininkas (местный падеж) без предлога. «Куда?» — предлог į + Galininkas (винительный падеж)."
+            "ru": "Вид транспорта после глагола važiuoti («ехать») ставится в Įnagininkas (творительный падеж) без предлога: važiuoti autobusu («ехать на автобусе»). Цель поездки («куда?») оформляется предлогом į + Galininkas (винительный падеж): į centrą, į darbą."
+          },
+          {
+            "type": "table",
+            "case": "INS",
+            "header": [
+              "Vardininkas",
+              "Įnagininkas",
+              "Модель"
+            ],
+            "rows": [
+              [
+                "autobusas / troleibusas",
+                "autobusu / troleibusu",
+                "-as → -u"
+              ],
+              [
+                "traukinys",
+                "traukiniu",
+                "-ys → -iu"
+              ],
+              [
+                "automobilis",
+                "automobiliu",
+                "-is → -iu"
+              ],
+              [
+                "dviratis",
+                "dviračiu",
+                "t + iu → čiu!"
+              ],
+              [
+                "taksi / pėsčiomis",
+                "taksi / pėsčiomis",
+                "неизм. / «пешком»"
+              ]
+            ]
+          },
+          {
+            "type": "example",
+            "lt": "Aš važiuoju į darbą autobusu arba dviračiu.",
+            "ru": "Я езжу на работу на автобусе или на велосипеде.",
+            "highlight": [
+              "į darbą",
+              "autobusu",
+              "dviračiu"
+            ]
+          },
+          {
+            "type": "tip",
+            "ru": "Важный закон литовской фонетики: перед мягкими окончаниями на -iu / -iau согласный t переходит в č (dviratis → dviračiu), а d — в dž. Слово taksi не склоняется, а «идти пешком» — eiti pėsčiomis."
+          }
+        ]
+      },
+      {
+        "title": "Ориентация и предлоги prie, šalia, netoli, iki",
+        "lessonIds": [
+          "u03.l03"
+        ],
+        "blocks": [
+          {
+            "type": "text",
+            "ru": "Предлоги пространственной ориентации prie («у, возле»), šalia («рядом с»), netoli («недалеко от») и iki («до») всегда требуют Kilmininkas (родительного падежа). Спросить дорогу помогает формула Kaip nueiti į…? с Galininkas (винительным падежом)."
+          },
+          {
+            "type": "table",
+            "case": "GEN",
+            "header": [
+              "Конструкция",
+              "Пример",
+              "Перевод"
+            ],
+            "rows": [
+              [
+                "prie + Kilmininkas",
+                "prie tilto / prie parko",
+                "у моста / у парка"
+              ],
+              [
+                "šalia + Kilmininkas",
+                "šalia banko / šalia muziejaus",
+                "рядом с банком / музеем"
+              ],
+              [
+                "netoli + Kilmininkas",
+                "netoli stoties",
+                "недалеко от вокзала"
+              ],
+              [
+                "iki + Kilmininkas",
+                "iki sankryžos / iki stoties",
+                "до перекрёстка / до вокзала"
+              ],
+              [
+                "Указания (jūs)",
+                "Eikite tiesiai / Pasukite kairėn",
+                "Идите прямо / Поверните налево"
+              ]
+            ]
+          },
+          {
+            "type": "example",
+            "lt": "Eikite tiesiai iki sankryžos ir pasukite dešinėn.",
+            "ru": "Идите прямо до перекрёстка и поверните направо.",
+            "highlight": [
+              "Eikite tiesiai",
+              "iki sankryžos",
+              "pasukite dešinėn"
+            ]
+          },
+          {
+            "type": "tip",
+            "ru": "Слово stotis («вокзал») — женского рода на -is, поэтому в Kilmininkas (родительном падеже) оно имеет окончание -ies: iki stoties, netoli stoties. Для поворотов используйте компактные наречия kairėn («налево») и dešinėn («направо»)."
+          }
+        ]
+      },
+      {
+        "title": "Где? или куда? Маршруты и поездки",
+        "lessonIds": [
+          "u03.l04"
+        ],
+        "blocks": [
+          {
+            "type": "text",
+            "ru": "Различайте статичное место и направление движения: «где?» — всегда Vietininkas (местный падеж) без предлога, а «куда?» — предлог į + Galininkas (винительный падеж)."
           },
           {
             "type": "table",
@@ -88,24 +217,24 @@
             ],
             "rows": [
               [
-                "mieste",
-                "į miestą"
+                "mieste / parke",
+                "į miestą / į parką"
               ],
               [
-                "stotyje",
-                "į stotį"
+                "Vilniuje / Kaune",
+                "į Vilnių / į Kauną"
               ],
               [
-                "parke",
-                "į parką"
+                "stotyje / oro uoste",
+                "į stotį / į oro uostą"
               ],
               [
-                "Vilniuje",
-                "į Vilnių"
+                "viešbutyje / gatvėje",
+                "į viešbutį / į gatvę"
               ],
               [
-                "gatvėje",
-                "į gatvę"
+                "namie / namuose",
+                "namo (без предлога)"
               ]
             ]
           },
@@ -120,54 +249,7 @@
           },
           {
             "type": "tip",
-            "ru": "«Домой» — namo, «дома» — namie или namuose."
-          }
-        ]
-      },
-      {
-        "title": "На чём? — Įnagininkas",
-        "blocks": [
-          {
-            "type": "text",
-            "ru": "Средство передвижения после važiuoti стоит в Įnagininkas (творительном падеже), без предлога: važiuoti autobusu — «ехать на автобусе». Taksi не склоняется, а «пешком» — pėsčiomis."
-          },
-          {
-            "type": "table",
-            "case": "INS",
-            "header": [
-              "Vardininkas",
-              "Įnagininkas"
-            ],
-            "rows": [
-              [
-                "autobusas",
-                "autobusu"
-              ],
-              [
-                "troleibusas",
-                "troleibusu"
-              ],
-              [
-                "traukinys",
-                "traukiniu"
-              ],
-              [
-                "dviratis",
-                "dviračiu"
-              ],
-              [
-                "automobilis",
-                "automobiliu"
-              ]
-            ]
-          },
-          {
-            "type": "example",
-            "lt": "Į centrą važiuoju autobusu.",
-            "ru": "В центр я еду на автобусе.",
-            "highlight": [
-              "autobusu"
-            ]
+            "ru": "Запомните особые наречия для дома: «дома» — namie (или namuose), «домой» — namo без предлога. Числительные 4–9 согласуются с родом существительного: penki eurai (м. р.), но penkios minutės (ж. р., «пять минут»)."
           }
         ]
       }

@@ -1,6 +1,6 @@
 {
   "id": "u05",
-  "version": 5,
+  "version": 6,
   "order": 9,
   "level": "A2",
   "title": "Darbas ir laisvalaikis",
@@ -10,11 +10,74 @@
     "id": "u05.cs",
     "pages": [
       {
-        "title": "Naudininkas — «кому?» и конструкция «мне нравится»",
+        "title": "Профессии и работа: dirbti + Įnagininkas",
+        "lessonIds": [
+          "u05.l01"
+        ],
         "blocks": [
           {
             "type": "text",
-            "ru": "Дательный падеж (Naudininkas) отвечает на вопрос kam? («кому?»). С глаголами patikti («нравиться»), reikėti («нужно»), padėti («помогать») и skambinti («звонить») лицо всегда ставится в Naudininkas."
+            "ru": "С глаголом dirbti («работать кем?») название профессии ставится в Įnagininkas (творительный падеж, вопрос kuo?). Тот же Įnagininkas (творительный падеж) нужен после предлога su («с чем? с кем?»): dirbu su kompiuteriu."
+          },
+          {
+            "type": "table",
+            "case": "INS",
+            "header": [
+              "Vardininkas",
+              "Įnagininkas (ед.)",
+              "Модель"
+            ],
+            "rows": [
+              [
+                "gydytojas / programuotojas",
+                "gydytoju / programuotoju",
+                "-as → -u"
+              ],
+              [
+                "pardavėjas / vadybininkas",
+                "pardavėju / vadybininku",
+                "-jas / -as → -ju / -u"
+              ],
+              [
+                "inžinierius",
+                "inžinieriumi",
+                "-ius → -iumi"
+              ],
+              [
+                "gydytoja / mokytoja",
+                "gydytoja / mokytoja",
+                "-a → -a"
+              ],
+              [
+                "žurnalistė",
+                "žurnaliste",
+                "-ė → -e"
+              ]
+            ]
+          },
+          {
+            "type": "example",
+            "lt": "Ji dirba gydytoja.",
+            "ru": "Она работает врачом.",
+            "highlight": [
+              "gydytoja"
+            ]
+          },
+          {
+            "type": "tip",
+            "ru": "Сравните две конструкции о профессии: со связкой esu / yra используется Vardininkas (именительный падеж) — Jis yra inžinierius, а с глаголом dirbti — Įnagininkas (творительный падеж) — Jis dirba inžinieriumi."
+          }
+        ]
+      },
+      {
+        "title": "Naudininkas: конструкции patinka и reikia",
+        "lessonIds": [
+          "u05.l02"
+        ],
+        "blocks": [
+          {
+            "type": "text",
+            "ru": "Naudininkas (дательный падеж) отвечает на вопрос kam? («кому?») и используется с глаголами padėti («помогать»), duoti («давать»), skambinti («звонить»), а также для лица в безличных моделях Man patinka… и Man reikia…"
           },
           {
             "type": "table",
@@ -36,24 +99,14 @@
                 "jiems / joms"
               ],
               [
-                "draugas",
-                "draugui",
-                "draugams"
+                "draugas / brolis",
+                "draugui / broliui",
+                "draugams / broliams"
               ],
               [
-                "brolis",
-                "broliui",
-                "broliams"
-              ],
-              [
-                "mama",
-                "mamai",
-                "mamoms"
-              ],
-              [
-                "sesė",
-                "sesei",
-                "sesėms"
+                "mama / sesė",
+                "mamai / sesei",
+                "mamoms / sesėms"
               ]
             ]
           },
@@ -72,58 +125,51 @@
             "highlight": [
               "draugams"
             ]
+          },
+          {
+            "type": "tip",
+            "ru": "Не путайте падеж предмета в двух безличных конструкциях: с patinka («нравится») предмет стоит в Vardininkas (именительном падеже) — Man patinka Vilnius, а с reikia («нужно») всегда требуется Kilmininkas (родительный падеж) — Ar tau reikia pagalbos?"
           }
         ]
       },
       {
-        "title": "Įnagininkas — «кем? чем? с кем?»",
+        "title": "Хобби: laisvalaikiu и управление глаголов",
+        "lessonIds": [
+          "u05.l03"
+        ],
         "blocks": [
           {
             "type": "text",
-            "ru": "Творительный падеж (Įnagininkas) отвечает на вопрос kuo?. В литовском он используется для профессий с dirbti, транспорта (važiuoti autobusu), хобби (domėtis muzika) и с предлогом su."
+            "ru": "Слово «в свободное время» — это форма Įnagininkas (творительного падежа) от laisvalaikis: laisvalaikiu. Глаголы досуга требуют разных падежей: domėtis и groti — Įnagininkas (творительного падежа), klausytis — Kilmininkas (родительного падежа), а žiūrėti и skaityti — Galininkas (винительного падежа)."
           },
           {
             "type": "table",
-            "case": "INS",
             "header": [
-              "Vardininkas",
-              "Įnagininkas (ед.)",
-              "Įnagininkas (мн.)"
+              "Глагол",
+              "Падеж",
+              "Пример"
             ],
             "rows": [
               [
-                "inžinierius",
-                "inžinieriumi",
-                "inžinieriais"
+                "domėtis (интересоваться)",
+                "Įnagininkas",
+                "domiuosi sportu, kinu"
               ],
               [
-                "gydytojas",
-                "gydytoju",
-                "gydytojais"
+                "groti (на инструменте)",
+                "Įnagininkas",
+                "groju gitara"
               ],
               [
-                "programuotojas",
-                "programuotoju",
-                "programuotojais"
+                "klausytis (слушать!)",
+                "Kilmininkas",
+                "klausausi muzikos"
               ],
               [
-                "muzika",
-                "muzika",
-                "muzikomis"
-              ],
-              [
-                "žurnalistė",
-                "žurnaliste",
-                "žurnalistėmis"
+                "žiūrėti / skaityti",
+                "Galininkas",
+                "žiūriu filmą, skaitau knygą"
               ]
-            ]
-          },
-          {
-            "type": "example",
-            "lt": "Ji dirba gydytoja.",
-            "ru": "Она работает врачом.",
-            "highlight": [
-              "gydytoja"
             ]
           },
           {
@@ -134,61 +180,87 @@
               "sportu",
               "kinu"
             ]
+          },
+          {
+            "type": "example",
+            "lt": "Laisvalaikiu klausausi muzikos ir žiūriu filmą.",
+            "ru": "В свободное время я слушаю музыку и смотрю фильм.",
+            "highlight": [
+              "Laisvalaikiu",
+              "klausausi muzikos",
+              "filmą"
+            ]
+          },
+          {
+            "type": "tip",
+            "ru": "Обратите особое внимание на возвратный глагол klausytis («слушать»): в отличие от русского Galininkas (винительного падежа) в «слушаю музыку», по-литовски здесь обязателен Kilmininkas (родительный падеж) — klausausi muzikos!"
           }
         ]
       },
       {
         "title": "Множественное число (Daugiskaita)",
+        "lessonIds": [
+          "u05.l04"
+        ],
         "blocks": [
           {
             "type": "text",
-            "ru": "Запомните главные окончания множественного числа для именительного (Vardininkas), родительного (Kilmininkas) и винительного (Galininkas) падежей во множественном числе:"
+            "ru": "Запомните ключевые окончания множественного числа для Vardininkas (именительного), Galininkas (винительного), Kilmininkas (родительного) и Įnagininkas (творительного) падежей. В Kilmininkas (родительном падеже) мн. ч. ВСЕ слова оканчиваются на -ų / -ių!"
           },
           {
             "type": "table",
             "case": "NOM",
             "header": [
-              "Род / тип",
-              "Vardininkas (мн.)",
-              "Galininkas (мн.)",
-              "Kilmininkas (мн.)"
+              "Ед. ч.",
+              "Vardininkas мн.",
+              "Galininkas мн.",
+              "Kilmininkas мн."
             ],
             "rows": [
               [
-                "-as (draugas)",
+                "draugas (-as)",
                 "draugai",
                 "draugus",
                 "draugų"
               ],
               [
-                "-is (brolis)",
-                "broliai",
-                "brolius",
-                "brolių"
+                "žodis (-is)",
+                "žodžiai",
+                "žodžius",
+                "žodžių"
               ],
               [
-                "-us (turgus)",
-                "turgūs",
-                "turgus",
-                "turgų"
-              ],
-              [
-                "-a (knyga)",
+                "knyga (-a)",
                 "knygos",
                 "knygas",
                 "knygų"
               ],
               [
-                "-ė (kėdė)",
-                "kėdės",
-                "kėdes",
-                "kėdžių"
+                "gatvė (-ė)",
+                "gatvės",
+                "gatves",
+                "gatvių"
+              ],
+              [
+                "žmogus (особ.)",
+                "žmonės",
+                "žmones",
+                "žmonių"
               ]
             ]
           },
           {
+            "type": "example",
+            "lt": "Aš skaitau naujas lietuviškas knygas su draugais.",
+            "ru": "Я читаю новые литовские книги с друзьями.",
+            "highlight": [
+              "naujas lietuviškas knygas",
+              "su draugais"
+            ]
+          },
+          {
             "type": "tip",
-            "ru": "У всех существительных в родительном падеже мн. ч. (Kilmininkas) окончание -ų (или -ių)!"
+            "ru": "С предлогом su во множественном числе используется Įnagininkas (творительный падеж) на -ais / -iais (м. р.: su draugais) и -omis / -ėmis (ж. р.). Прилагательные полностью согласуются с существительным: visi atsakymai teisingi — в Vardininkas (именительном падеже), naujas knygas — в Galininkas (винительном), daug naujų lietuviškų žodžių — в Kilmininkas (родительном)."
           }
         ]
       }
