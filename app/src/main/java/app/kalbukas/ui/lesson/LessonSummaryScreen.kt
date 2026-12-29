@@ -18,6 +18,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.systemBarsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
@@ -111,7 +112,7 @@ fun LessonSummaryScreen(
             else -> R.string.summary_title_lesson
         }
 
-    Box(modifier.fillMaxSize()) {
+    Box(modifier.fillMaxSize().systemBarsPadding()) {
         BalticConfetti(progress = confetti.value, modifier = Modifier.fillMaxSize())
         Column(
             modifier =

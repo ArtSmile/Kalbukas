@@ -32,31 +32,25 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
-import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.scale
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
@@ -80,8 +74,12 @@ import app.kalbukas.domain.engine.fsrs.Rating
 import app.kalbukas.domain.model.ReviewCard
 import app.kalbukas.domain.model.ThemeMode
 import app.kalbukas.ui.components.AudioButton
+import app.kalbukas.ui.components.BalticCapsuleProgressBar
+import app.kalbukas.ui.components.KalbukasBottomActionBar
 import app.kalbukas.ui.components.KalbukasHaptics
 import app.kalbukas.ui.components.PlaceholderContent
+import app.kalbukas.ui.components.PrimaryPillButton
+import app.kalbukas.ui.components.SessionRoundIconButton
 import app.kalbukas.ui.components.TintedPill
 import app.kalbukas.ui.components.highlighted
 import app.kalbukas.ui.components.rememberKalbukasHaptics
@@ -112,7 +110,6 @@ fun ReviewSessionRoute(
     )
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ReviewSessionScreen(
     state: ReviewSessionUiState,
@@ -124,69 +121,83 @@ fun ReviewSessionScreen(
     modifier: Modifier = Modifier,
 ) {
     val haptics = rememberKalbukasHaptics()
-    Scaffold(
-        modifier = modifier,
-        containerColor = MaterialTheme.colorScheme.background,
-        topBar = {
-            TopAppBar(
-                title = { Text(stringResource(R.string.review_session_title)) },
-                navigationIcon = {
-                    IconButton(
-                        onClick = {
-                            haptics.tap()
-                            onClose()
-                        },
-                    ) {
-                        Icon(
-                            painterResource(R.drawable.ic_close),
-                            contentDescription = stringResource(R.string.action_close),
-                        )
-                    }
-                },
-                actions = {
-                    if (state.card != null) {
-                        Surface(
-                            shape = CircleShape,
-                            color = MaterialTheme.colorScheme.primaryContainer,
-                            modifier = Modifier.padding(end = 16.dp),
-                        ) {
-                            Text(
-                                stringResource(R.string.review_remaining, state.remaining),
-                                style = MaterialTheme.typography.labelMedium,
-                                fontWeight = FontWeight.SemiBold,
-                                color = MaterialTheme.colorScheme.onPrimaryContainer,
-                                modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp),
-                            )
-                        }
-                    }
+    val scheme = MaterialTheme.colorScheme
+    val card = state.card
+    val finished = state.finished
+    val done = (state.total - state.remaining).coerceAtLeast(0)
+    val progress = if (state.total == 0) 0f else done.toFloat() / state.total
+
+    Surface(
+        modifier = modifier.fillMaxSize(),
+        color = scheme.background,
+    ) {
+        Column(Modifier.fillMaxSize()) {
+            ReviewSessionTopBar(
+                progress = progress,
+                remaining = if (card != null) state.remaining else null,
+                onClose = {
+                    haptics.tap()
+                    onClose()
                 },
             )
-        },
-    ) { padding ->
-        val card = state.card
-        val finished = state.finished
-        Box(Modifier.fillMaxSize().padding(padding)) {
-            when {
-                state.loading -> {
-                    CircularProgressIndicator(Modifier.align(Alignment.Center))
-                }
+            Box(Modifier.weight(1f).fillMaxWidth()) {
+                when {
+                    state.loading -> {
+                        CircularProgressIndicator(Modifier.align(Alignment.Center))
+                    }
 
-                state.empty -> {
-                    PlaceholderContent(
-                        R.drawable.ic_tab_review,
-                        stringResource(R.string.review_nothing_due),
-                        stringResource(R.string.review_nothing_due_body),
-                    )
-                }
+                    state.empty -> {
+                        PlaceholderContent(
+                            R.drawable.ic_tab_review,
+                            stringResource(R.string.review_nothing_due),
+                            stringResource(R.string.review_nothing_due_body),
+                        )
+                    }
 
-                finished != null -> {
-                    FinishedContent(finished, onClose)
-                }
+                    finished != null -> {
+                        FinishedContent(finished, onClose)
+                    }
 
-                card != null -> {
-                    CardContent(state, card, speaking, onSpeak, onReveal, onRate, haptics)
+                    card != null -> {
+                        CardContent(state, card, speaking, onSpeak, onReveal, onRate, haptics)
+                    }
                 }
             }
+        }
+    }
+}
+
+@Composable
+private fun ReviewSessionTopBar(
+    progress: Float,
+    remaining: Int?,
+    onClose: () -> Unit,
+) {
+    val scheme = MaterialTheme.colorScheme
+    Row(
+        modifier =
+            Modifier
+                .fillMaxWidth()
+                .statusBarsPadding()
+                .padding(start = 6.dp, end = 14.dp, top = 6.dp, bottom = 6.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        SessionRoundIconButton(
+            iconRes = R.drawable.ic_close,
+            contentDescription = stringResource(R.string.action_close),
+            onClick = onClose,
+        )
+        BalticCapsuleProgressBar(
+            progress = progress,
+            modifier = Modifier.weight(1f),
+        )
+        if (remaining != null) {
+            TintedPill(
+                text = stringResource(R.string.review_remaining, remaining),
+                containerColor = scheme.primaryContainer,
+                contentColor = scheme.onPrimaryContainer,
+            )
         }
     }
 }
@@ -201,29 +212,7 @@ private fun CardContent(
     onRate: (Rating) -> Unit,
     haptics: KalbukasHaptics,
 ) {
-    val done = (state.total - state.remaining).coerceAtLeast(0)
-    val targetProgress = if (state.total == 0) 0f else done.toFloat() / state.total
-    val progress by animateFloatAsState(
-        targetValue = targetProgress,
-        animationSpec = KalbukasMotion.gentleSpring(),
-        label = "review-progress",
-    )
-
     Column(Modifier.fillMaxSize()) {
-        LinearProgressIndicator(
-            progress = { progress },
-            modifier =
-                Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = 20.dp, vertical = 6.dp)
-                    .height(8.dp)
-                    .clip(CircleShape),
-            color = MaterialTheme.colorScheme.primary,
-            trackColor = MaterialTheme.colorScheme.surfaceContainerHighest,
-            strokeCap = StrokeCap.Round,
-            gapSize = 0.dp,
-            drawStopIndicator = {},
-        )
         Box(Modifier.weight(1f)) {
             AnimatedContent(
                 targetState = card,
@@ -336,7 +325,7 @@ private fun FlashcardBody(
             shape = MaterialTheme.shapes.large,
             color = scheme.surface,
             border = BorderStroke(1.dp, if (revealed) scheme.primary.copy(alpha = 0.45f) else scheme.outlineVariant),
-            shadowElevation = 2.dp,
+            shadowElevation = 0.dp,
             modifier =
                 Modifier
                     .fillMaxWidth()
@@ -434,56 +423,46 @@ private fun BottomReviewBar(
     onReveal: () -> Unit,
     onRate: (Rating) -> Unit,
 ) {
-    Surface(
-        color = MaterialTheme.colorScheme.surfaceContainerLow,
-        tonalElevation = 1.dp,
-        modifier = Modifier.fillMaxWidth(),
-    ) {
-        Column(Modifier.fillMaxWidth().navigationBarsPadding()) {
-            HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.65f))
-            Box(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 14.dp)) {
-                AnimatedContent(
-                    targetState = revealed,
-                    transitionSpec = {
-                        fadeIn(tween(KalbukasMotion.SHORT_MS)) togetherWith fadeOut(tween(KalbukasMotion.FAST_MS))
-                    },
-                    label = "review-bottom-actions",
-                ) { isRevealed ->
-                    if (!isRevealed) {
-                        Button(
-                            onClick = onReveal,
-                            shape = MaterialTheme.shapes.medium,
-                            modifier = Modifier.fillMaxWidth().heightIn(min = 54.dp),
-                        ) {
-                            Text(
-                                stringResource(R.string.review_show_answer),
-                                style = MaterialTheme.typography.titleMedium,
-                            )
-                        }
-                    } else {
-                        Column(
-                            modifier = Modifier.fillMaxWidth(),
-                            verticalArrangement = Arrangement.spacedBy(10.dp),
-                            horizontalAlignment = Alignment.CenterHorizontally,
-                        ) {
-                            Text(
-                                stringResource(R.string.review_rate_prompt),
-                                style = MaterialTheme.typography.labelMedium,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            )
-                            RatingButtons(
-                                intervals = intervals,
-                                onRate = { rating ->
-                                    when (rating) {
-                                        Rating.AGAIN -> haptics.reject()
-                                        Rating.HARD -> haptics.tap()
-                                        Rating.GOOD, Rating.EASY -> haptics.confirm()
-                                    }
-                                    onRate(rating)
-                                },
-                            )
-                        }
-                    }
+    KalbukasBottomActionBar {
+        AnimatedContent(
+            targetState = revealed,
+            transitionSpec = {
+                fadeIn(tween(KalbukasMotion.SHORT_MS)) togetherWith fadeOut(tween(KalbukasMotion.FAST_MS))
+            },
+            label = "review-bottom-actions",
+        ) { isRevealed ->
+            if (!isRevealed) {
+                PrimaryPillButton(
+                    onClick = onReveal,
+                    modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp),
+                ) {
+                    Text(
+                        stringResource(R.string.review_show_answer),
+                        style = MaterialTheme.typography.titleMedium,
+                    )
+                }
+            } else {
+                Column(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalArrangement = Arrangement.spacedBy(10.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                ) {
+                    Text(
+                        stringResource(R.string.review_rate_prompt),
+                        style = MaterialTheme.typography.labelLarge,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                    RatingButtons(
+                        intervals = intervals,
+                        onRate = { rating ->
+                            when (rating) {
+                                Rating.AGAIN -> haptics.reject()
+                                Rating.HARD -> haptics.tap()
+                                Rating.GOOD, Rating.EASY -> haptics.confirm()
+                            }
+                            onRate(rating)
+                        },
+                    )
                 }
             }
         }
@@ -527,9 +506,9 @@ private fun ratingPalette(rating: Rating): RatingPalette {
         Rating.EASY -> {
             RatingPalette(
                 R.string.review_rating_easy,
-                scheme.secondaryContainer,
-                scheme.onSecondaryContainer,
-                scheme.secondary,
+                scheme.primaryContainer,
+                scheme.onPrimaryContainer,
+                scheme.primary,
             )
         }
     }
@@ -578,7 +557,7 @@ private fun RatingTile(
     val interactionSource = remember { MutableInteractionSource() }
     val pressed by interactionSource.collectIsPressedAsState()
     val scale by animateFloatAsState(
-        targetValue = if (pressed) 0.94f else 1f,
+        targetValue = if (pressed) 0.95f else 1f,
         animationSpec = KalbukasMotion.snappySpring(),
         label = "rating-scale-${rating.name}",
     )
@@ -586,42 +565,49 @@ private fun RatingTile(
     Surface(
         onClick = { onRate(rating) },
         interactionSource = interactionSource,
-        shape = MaterialTheme.shapes.medium,
-        color = palette.container,
+        shape = RoundedCornerShape(18.dp),
+        color = palette.container.copy(alpha = 0.42f),
         contentColor = palette.content,
-        border = BorderStroke(1.5.dp, palette.accent.copy(alpha = 0.55f)),
-        shadowElevation = if (pressed) 0.dp else 1.dp,
+        border = BorderStroke(1.25.dp, palette.accent.copy(alpha = 0.42f)),
+        shadowElevation = 0.dp,
         modifier =
             modifier
                 .scale(scale)
-                .heightIn(min = 68.dp)
+                .heightIn(min = 66.dp)
                 .semantics { contentDescription = description },
     ) {
-        Column(modifier = Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
-            Box(Modifier.fillMaxWidth().height(3.dp).background(palette.accent))
-            Column(
-                modifier = Modifier.fillMaxWidth().padding(horizontal = 4.dp, vertical = 10.dp),
-                horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.spacedBy(3.dp),
+        Column(
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 6.dp, vertical = 10.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(5.dp, Alignment.CenterVertically),
+        ) {
+            Text(
+                text = name,
+                style =
+                    MaterialTheme.typography.labelLarge.copy(
+                        fontSize = 13.sp,
+                        fontWeight = FontWeight.Bold,
+                    ),
+                color = palette.accent,
+                maxLines = 1,
+                softWrap = false,
+                overflow = TextOverflow.Ellipsis,
+            )
+            Surface(
+                shape = CircleShape,
+                color = palette.container,
             ) {
                 Text(
-                    text = name,
+                    text = interval,
                     style =
-                        MaterialTheme.typography.labelMedium.copy(
-                            fontSize = 13.sp,
+                        MaterialTheme.typography.labelSmall.copy(
+                            fontSize = 11.sp,
                             fontWeight = FontWeight.SemiBold,
                         ),
                     color = palette.content,
                     maxLines = 1,
                     softWrap = false,
-                    overflow = TextOverflow.Ellipsis,
-                )
-                Text(
-                    text = interval,
-                    style = MaterialTheme.typography.labelMedium.copy(fontSize = 12.sp, fontWeight = FontWeight.Bold),
-                    color = palette.accent,
-                    maxLines = 1,
-                    softWrap = false,
+                    modifier = Modifier.padding(horizontal = 7.dp, vertical = 2.dp),
                 )
             }
         }
@@ -709,13 +695,12 @@ private fun FinishedContent(
             )
         }
         Spacer(Modifier.height(8.dp))
-        Button(
+        PrimaryPillButton(
             onClick = {
                 haptics.tap()
                 onDone()
             },
-            shape = MaterialTheme.shapes.medium,
-            modifier = Modifier.fillMaxWidth().heightIn(min = 54.dp),
+            modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp),
         ) {
             Text(stringResource(R.string.review_done), style = MaterialTheme.typography.titleMedium)
         }

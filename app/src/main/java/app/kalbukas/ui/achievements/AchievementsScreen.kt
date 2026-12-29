@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -15,18 +16,19 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -47,10 +49,14 @@ import app.kalbukas.domain.model.AchievementMetric
 import app.kalbukas.domain.model.AchievementStatus
 import app.kalbukas.domain.model.ThemeMode
 import app.kalbukas.domain.repository.GamificationRepository
+import app.kalbukas.ui.components.GlassPill
 import app.kalbukas.ui.components.KalbukasCard
-import app.kalbukas.ui.components.KalbukasHeroBanner
+import app.kalbukas.ui.components.KalbukasStageHeader
+import app.kalbukas.ui.components.StageCompactPill
+import app.kalbukas.ui.components.StageIconButton
 import app.kalbukas.ui.components.TintedPill
 import app.kalbukas.ui.components.rememberKalbukasHaptics
+import app.kalbukas.ui.components.rememberStageCollapseFraction
 import app.kalbukas.ui.theme.KalbukasMotion
 import app.kalbukas.ui.theme.KalbukasTheme
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -94,7 +100,6 @@ fun AchievementsRoute(
     )
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun AchievementsScreen(
     items: List<AchievementStatus>,
@@ -109,72 +114,92 @@ fun AchievementsScreen(
         animationSpec = KalbukasMotion.gentleSpring(),
         label = "ach-summary-ratio",
     )
+    val listState = rememberLazyListState()
+    val collapseFraction by rememberStageCollapseFraction(listState)
+    var headerHeight by remember { mutableStateOf(168.dp) }
 
-    Scaffold(
-        modifier = modifier,
-        containerColor = MaterialTheme.colorScheme.background,
-        topBar = {
-            TopAppBar(
-                title = { Text(stringResource(R.string.achievements_title)) },
+    Surface(
+        modifier = modifier.fillMaxSize(),
+        color = MaterialTheme.colorScheme.background,
+    ) {
+        Box(Modifier.fillMaxSize()) {
+            LazyColumn(
+                state = listState,
+                modifier = Modifier.fillMaxSize(),
+                contentPadding = PaddingValues(start = 16.dp, end = 16.dp, bottom = 32.dp),
+                verticalArrangement = Arrangement.spacedBy(10.dp),
+            ) {
+                item(key = "header-spacer") {
+                    Spacer(Modifier.height(headerHeight))
+                }
+                items(items, key = { it.definition.id }) { status ->
+                    AchievementCard(status)
+                }
+            }
+            KalbukasStageHeader(
+                title = stringResource(R.string.achievements_title),
+                subtitle = stringResource(R.string.achievements_stage_subtitle),
+                collapseFraction = collapseFraction,
+                progressRail = if (items.isNotEmpty()) ratio else null,
+                onExpandedHeightMeasured = { if (it > headerHeight || collapseFraction == 0f) headerHeight = it },
                 navigationIcon = {
-                    IconButton(onClick = onBack) {
-                        Icon(
-                            painterResource(R.drawable.ic_back),
-                            contentDescription = stringResource(R.string.action_back),
-                        )
-                    }
+                    StageIconButton(
+                        iconRes = R.drawable.ic_back,
+                        contentDescription = stringResource(R.string.action_back),
+                        onClick = onBack,
+                    )
                 },
-            )
-        },
-    ) { padding ->
-        LazyColumn(
-            modifier = Modifier.fillMaxSize().padding(padding),
-            contentPadding = PaddingValues(16.dp),
-            verticalArrangement = Arrangement.spacedBy(10.dp),
-        ) {
-            if (items.isNotEmpty()) {
-                item(key = "summary") {
-                    KalbukasHeroBanner(
-                        modifier = Modifier.fillMaxWidth().padding(bottom = 4.dp),
-                    ) { contentColor ->
-                        Row(
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(16.dp),
-                        ) {
-                            Box(contentAlignment = Alignment.Center, modifier = Modifier.size(62.dp)) {
+                topTrailingExpanded =
+                    if (items.isNotEmpty()) {
+                        {
+                            GlassPill(contentColor = Color.White) {
+                                Text(
+                                    stringResource(R.string.achievements_summary, unlocked, items.size),
+                                    style = MaterialTheme.typography.labelLarge,
+                                    color = Color.White,
+                                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp),
+                                )
+                            }
+                        }
+                    } else {
+                        null
+                    },
+                topTrailingCompact =
+                    if (items.isNotEmpty()) {
+                        {
+                            StageCompactPill(
+                                text = "$totalMedals/$maxMedals",
+                                amber = true,
+                            )
+                        }
+                    } else {
+                        null
+                    },
+                titleTrailing =
+                    if (items.isNotEmpty()) {
+                        {
+                            Box(contentAlignment = Alignment.Center, modifier = Modifier.size(58.dp)) {
                                 CircularProgressIndicator(
                                     progress = { ratio },
-                                    modifier = Modifier.size(62.dp),
+                                    modifier = Modifier.size(58.dp),
                                     color = KalbukasTheme.colors.bannerAccent,
-                                    trackColor = contentColor.copy(alpha = 0.22f),
-                                    strokeWidth = 6.dp,
+                                    trackColor = Color.White.copy(alpha = 0.22f),
+                                    strokeWidth = 5.5.dp,
                                     strokeCap = StrokeCap.Round,
                                 )
                                 Text(
                                     "$totalMedals/$maxMedals",
                                     style = MaterialTheme.typography.labelLarge,
                                     fontWeight = FontWeight.Bold,
-                                    color = contentColor,
-                                )
-                            }
-                            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                                Text(
-                                    stringResource(R.string.achievements_title),
-                                    style = MaterialTheme.typography.titleLarge,
-                                )
-                                Text(
-                                    stringResource(R.string.achievements_summary, unlocked, items.size),
-                                    style = MaterialTheme.typography.bodyMedium,
-                                    color = contentColor.copy(alpha = 0.85f),
+                                    color = Color.White,
                                 )
                             }
                         }
-                    }
-                }
-            }
-            items(items, key = { it.definition.id }) { status ->
-                AchievementCard(status)
-            }
+                    } else {
+                        null
+                    },
+                modifier = Modifier.align(Alignment.TopCenter),
+            )
         }
     }
 }

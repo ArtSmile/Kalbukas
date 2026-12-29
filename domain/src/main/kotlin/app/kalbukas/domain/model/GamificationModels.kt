@@ -118,16 +118,17 @@ fun selectClosestAchievements(
     if (limit <= 0 || items.isEmpty()) return emptyList()
     val incomplete =
         items
-            .filter { !it.isMaxed && it.nextTarget != null }
-            .sortedWith(
-                compareByDescending<AchievementStatus> {
-                    it.value.toDouble() / it.nextTarget!!.coerceAtLeast(1)
-                }.thenBy {
-                    (it.nextTarget!! - it.value).coerceAtLeast(0L)
-                }.thenBy {
-                    it.definition.order
+            .mapNotNull { status ->
+                if (status.isMaxed) null else status.nextTarget?.let { target -> status to target }
+            }.sortedWith(
+                compareByDescending<Pair<AchievementStatus, Int>> { (status, target) ->
+                    status.value.toDouble() / target.coerceAtLeast(1)
+                }.thenBy { (status, target) ->
+                    (target - status.value).coerceAtLeast(0L)
+                }.thenBy { (status, _) ->
+                    status.definition.order
                 },
-            )
+            ).map { (status, _) -> status }
     val maxed = items.filter { it.isMaxed }.sortedBy { it.definition.order }
     return (incomplete + maxed).take(limit)
 }
@@ -223,6 +224,7 @@ data class ProfileStats(
     val duelsWon: Int,
     val storiesCompleted: Int,
     val lessonsCompleted: Int,
+    val totalLessons: Int = 0,
     val currentTier: LeagueTier?,
     val achievementsUnlocked: Int,
     val achievementsTotal: Int,

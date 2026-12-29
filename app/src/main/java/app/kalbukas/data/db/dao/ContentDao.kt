@@ -107,6 +107,9 @@ interface ContentDao {
     )
     fun observeLessons(): Flow<List<LessonWithCount>>
 
+    @Query("SELECT COUNT(*) FROM lesson")
+    fun observeTotalLessonCount(): Flow<Int>
+
     @Query("SELECT * FROM exercise WHERE lessonId = :lessonId ORDER BY sort_order")
     suspend fun getExercises(lessonId: String): List<ExerciseEntity>
 

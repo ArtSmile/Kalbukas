@@ -38,6 +38,9 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -78,10 +81,12 @@ import app.kalbukas.domain.model.selectClosestAchievements
 import app.kalbukas.domain.repository.GamificationRepository
 import app.kalbukas.ui.components.BannerProgressBar
 import app.kalbukas.ui.components.KalbukasCard
-import app.kalbukas.ui.components.KalbukasHeroBanner
-import app.kalbukas.ui.components.ScreenHeader
+import app.kalbukas.ui.components.KalbukasStageHeader
+import app.kalbukas.ui.components.StageCompactPill
+import app.kalbukas.ui.components.StageIconButton
 import app.kalbukas.ui.components.TintedPill
 import app.kalbukas.ui.components.rememberKalbukasHaptics
+import app.kalbukas.ui.components.rememberStageCollapseFraction
 import app.kalbukas.ui.theme.KalbukasMotion
 import app.kalbukas.ui.theme.KalbukasTextStyles
 import app.kalbukas.ui.theme.KalbukasTheme
@@ -203,143 +208,150 @@ fun ProfileScreen(
     onOpenCards: () -> Unit = {},
     onOpenDuels: () -> Unit = {},
 ) {
-    Column(modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(bottom = 32.dp)) {
-        ScreenHeader(stringResource(R.string.tab_profile), subtitle = stringResource(R.string.profile_subtitle))
-        if (stats != null) {
-            ProfileHeroCard(stats, onOpenLeague = onOpenLeague)
-            ProfileStatsCard(
-                stats = stats,
-                onOpenCards = onOpenCards,
-                onOpenDuels = onOpenDuels,
-                onOpenAchievements = onOpenAchievements,
-                modifier = Modifier.padding(top = 12.dp),
-            )
-            if (stats.challengeMode) {
-                HeartsStatusCard(stats, Modifier.padding(top = 10.dp))
-            }
-            StreakCalendarCard(
-                days = stats.activityDays,
-                todayDate = stats.todayDate,
-                streak = stats.streak,
-                freezes = stats.freezes,
-                modifier = Modifier.padding(top = 12.dp),
-            )
-        }
-        if (questBoard != null && questBoard.quests.isNotEmpty()) {
-            DailyQuestsSection(questBoard, onClaimQuest, Modifier.padding(top = 14.dp))
-        }
-        if (achievements.isNotEmpty()) {
-            AchievementsPreviewSection(
-                achievements = achievements,
-                onShowAll = onOpenAchievements,
-                modifier = Modifier.padding(top = 14.dp),
-            )
-        }
-        KalbukasCard(
-            modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 18.dp),
+    val scrollState = rememberScrollState()
+    val collapseFraction by rememberStageCollapseFraction(scrollState)
+    var headerHeight by remember { mutableStateOf(196.dp) }
+    val baltic = KalbukasTheme.colors
+    val goalTarget =
+        stats?.let { (it.todayXp.toFloat() / it.dailyGoalXp.coerceAtLeast(1)).coerceIn(0f, 1f) } ?: 0f
+    val goalProgress by animateFloatAsState(goalTarget, KalbukasMotion.gentleSpring(), label = "daily-goal")
+
+    Box(modifier.fillMaxSize()) {
+        Column(
+            Modifier
+                .fillMaxSize()
+                .verticalScroll(scrollState)
+                .padding(bottom = 32.dp),
         ) {
-            Column {
-                ProfileEntry(
-                    icon = R.drawable.ic_star,
-                    title = stringResource(R.string.profile_shop),
-                    trailing = stats?.let { "${it.gintarai}" },
-                    onClick = onOpenShop,
+            Spacer(Modifier.height(headerHeight))
+            if (stats != null) {
+                ProfileStatsCard(
+                    stats = stats,
+                    onOpenCards = onOpenCards,
+                    onOpenDuels = onOpenDuels,
+                    onOpenAchievements = onOpenAchievements,
+                    modifier = Modifier.padding(top = 14.dp),
                 )
-                HorizontalDivider(
-                    modifier = Modifier.padding(horizontal = 16.dp),
-                    color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.7f),
+                if (stats.challengeMode) {
+                    HeartsStatusCard(stats, Modifier.padding(top = 10.dp))
+                }
+                StreakChallengeCard(
+                    streakDays = stats.streak.current,
+                    modifier = Modifier.padding(top = 12.dp),
                 )
-                ProfileEntry(
-                    R.drawable.ic_construction,
-                    stringResource(R.string.profile_settings),
-                    onClick = onOpenSettings,
+            }
+            if (questBoard != null && questBoard.quests.isNotEmpty()) {
+                DailyQuestsSection(questBoard, onClaimQuest, Modifier.padding(top = 12.dp))
+            }
+            if (stats != null) {
+                StreakCalendarCard(
+                    days = stats.activityDays,
+                    todayDate = stats.todayDate,
+                    streak = stats.streak,
+                    freezes = stats.freezes,
+                    modifier = Modifier.padding(top = 12.dp),
                 )
-                HorizontalDivider(
-                    modifier = Modifier.padding(horizontal = 16.dp),
-                    color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.7f),
+            }
+            if (achievements.isNotEmpty()) {
+                AchievementsPreviewSection(
+                    achievements = achievements,
+                    onShowAll = onOpenAchievements,
+                    modifier = Modifier.padding(top = 14.dp),
                 )
+            }
+            KalbukasCard(
+                modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 16.dp),
+            ) {
                 ProfileEntry(R.drawable.ic_notes, stringResource(R.string.profile_about), onClick = onOpenAbout)
             }
         }
-    }
-}
-
-@Composable
-private fun ProfileHeroCard(
-    stats: ProfileStats,
-    onOpenLeague: () -> Unit,
-) {
-    val baltic = KalbukasTheme.colors
-    val goalTarget = (stats.todayXp.toFloat() / stats.dailyGoalXp.coerceAtLeast(1)).coerceIn(0f, 1f)
-    val goalProgress by animateFloatAsState(goalTarget, KalbukasMotion.gentleSpring(), label = "daily-goal")
-    val hasLeague = stats.currentTier != null
-
-    KalbukasHeroBanner(
-        modifier =
-            Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 16.dp)
-                .clip(MaterialTheme.shapes.extraLarge)
-                .then(if (hasLeague) Modifier.clickable(onClick = onOpenLeague) else Modifier),
-        verticalArrangement = Arrangement.spacedBy(14.dp),
-    ) { contentColor ->
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
-            Box(
-                contentAlignment = Alignment.Center,
-                modifier =
-                    Modifier
-                        .size(56.dp)
-                        .background(contentColor.copy(alpha = 0.14f), CircleShape)
-                        .border(1.dp, contentColor.copy(alpha = 0.28f), CircleShape),
-            ) {
-                Icon(
-                    painter = painterResource(R.drawable.ic_tab_profile),
-                    contentDescription = null,
-                    tint = contentColor,
-                    modifier = Modifier.size(30.dp),
-                )
-            }
-            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                Text(
-                    text = stringResource(R.string.app_name),
-                    style = MaterialTheme.typography.titleLarge,
-                    fontWeight = FontWeight.Bold,
-                    color = contentColor,
-                )
-                stats.currentTier?.let { tier ->
-                    Surface(
-                        shape = CircleShape,
-                        color = baltic.bannerActionBg,
-                        contentColor = baltic.bannerActionFg,
-                    ) {
-                        Row(
-                            modifier = Modifier.padding(start = 10.dp, end = 6.dp, top = 4.dp, bottom = 4.dp),
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(2.dp),
-                        ) {
-                            Text(
-                                text = "${tier.name} · ${tier.nameRu}",
-                                style = MaterialTheme.typography.labelMedium,
-                                fontWeight = FontWeight.SemiBold,
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis,
-                            )
-                            Icon(
-                                painter = painterResource(R.drawable.ic_chevron_right),
-                                contentDescription = null,
-                                modifier = Modifier.size(16.dp),
-                            )
+        KalbukasStageHeader(
+            title = stringResource(R.string.tab_profile),
+            collapseFraction = collapseFraction,
+            progressRail = if (stats != null) goalProgress else null,
+            onExpandedHeightMeasured = { if (it > headerHeight || collapseFraction == 0f) headerHeight = it },
+            topTrailingPersistent = {
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(4.dp),
+                ) {
+                    StageCompactPill(
+                        text = "${stats?.gintarai ?: 0}",
+                        iconRes = R.drawable.ic_star,
+                        amber = true,
+                        onClick = onOpenShop,
+                    )
+                    StageIconButton(
+                        iconRes = R.drawable.ic_settings,
+                        contentDescription = stringResource(R.string.profile_settings),
+                        onClick = onOpenSettings,
+                    )
+                }
+            },
+            expandedBody =
+                if (stats != null) {
+                    {
+                        Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.SpaceBetween,
+                            ) {
+                                Text(
+                                    text =
+                                        if (stats.totalLessons > 0) {
+                                            stringResource(
+                                                R.string.profile_lessons_progress,
+                                                stats.lessonsCompleted,
+                                                stats.totalLessons,
+                                            )
+                                        } else {
+                                            stringResource(R.string.profile_lessons_done_short, stats.lessonsCompleted)
+                                        },
+                                    style = MaterialTheme.typography.bodyMedium,
+                                    color = baltic.onUnitBanner.copy(alpha = 0.88f),
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis,
+                                    modifier = Modifier.weight(1f),
+                                )
+                                stats.currentTier?.let { tier ->
+                                    StageCompactPill(
+                                        text = "${tier.nameRu} ›",
+                                        onClick = onOpenLeague,
+                                    )
+                                }
+                            }
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(10.dp),
+                            ) {
+                                BannerProgressBar(
+                                    progress = goalProgress,
+                                    contentColor = baltic.onUnitBanner,
+                                    modifier = Modifier.weight(1f),
+                                )
+                                Text(
+                                    text =
+                                        stringResource(
+                                            R.string.profile_goal_short,
+                                            stats.todayXp,
+                                            stats.dailyGoalXp,
+                                        ),
+                                    style = MaterialTheme.typography.labelLarge,
+                                    fontWeight = FontWeight.Bold,
+                                    color = baltic.bannerAccent,
+                                    maxLines = 1,
+                                    softWrap = false,
+                                )
+                            }
                         }
                     }
-                }
-                Text(
-                    text = stringResource(R.string.profile_today_goal, stats.todayXp, stats.dailyGoalXp),
-                    style = MaterialTheme.typography.labelMedium,
-                    color = contentColor.copy(alpha = 0.88f),
-                )
-            }
-        }
-        BannerProgressBar(progress = goalProgress, contentColor = contentColor)
+                } else {
+                    null
+                },
+            modifier = Modifier.align(Alignment.TopCenter),
+        )
     }
 }
 
@@ -353,54 +365,40 @@ private fun ProfileStatsCard(
 ) {
     val scheme = MaterialTheme.colorScheme
     val baltic = KalbukasTheme.colors
-    KalbukasCard(
-        containerColor = baltic.grayCardBg,
+    Column(
         modifier = modifier.fillMaxWidth().padding(horizontal = 16.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
-        Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                MiniStat(
-                    stringResource(R.string.profile_stat_xp),
-                    "${stats.totalXp}",
-                    scheme.primary,
-                    Modifier.weight(1f),
-                )
-                MiniStat(
-                    stringResource(R.string.profile_stat_streak),
-                    "${stats.streak.current}",
-                    baltic.streak,
-                    Modifier.weight(1f),
-                )
-                MiniStat(
-                    stringResource(R.string.profile_stat_gintarai),
-                    "${stats.gintarai}",
-                    baltic.gintarai,
-                    Modifier.weight(1f),
-                )
-            }
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                MiniStat(
-                    stringResource(R.string.profile_stat_cards),
-                    "${stats.cardsLearned}",
-                    scheme.secondary,
-                    Modifier.weight(1f),
-                    onClick = onOpenCards,
-                )
-                MiniStat(
-                    stringResource(R.string.profile_stat_duels),
-                    "${stats.duelsWon}",
-                    scheme.tertiary,
-                    Modifier.weight(1f),
-                    onClick = onOpenDuels,
-                )
-                MiniStat(
-                    stringResource(R.string.achievements_title),
-                    "${stats.achievementsUnlocked}/${stats.achievementsTotal}",
-                    baltic.gold,
-                    Modifier.weight(1f),
-                    onClick = onOpenAchievements,
-                )
-            }
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            MiniStat(
+                label = stringResource(R.string.profile_stat_xp),
+                value = "${stats.totalXp}",
+                color = scheme.primary,
+                modifier = Modifier.weight(1f),
+            )
+            MiniStat(
+                label = stringResource(R.string.profile_stat_cards),
+                value = "${stats.cardsLearned}",
+                color = scheme.secondary,
+                modifier = Modifier.weight(1f),
+                onClick = onOpenCards,
+            )
+        }
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            MiniStat(
+                label = stringResource(R.string.profile_stat_duels),
+                value = "${stats.duelsWon}",
+                color = scheme.tertiary,
+                modifier = Modifier.weight(1f),
+                onClick = onOpenDuels,
+            )
+            MiniStat(
+                label = stringResource(R.string.achievements_title),
+                value = "${stats.achievementsUnlocked}/${stats.achievementsTotal}",
+                color = baltic.gold,
+                modifier = Modifier.weight(1f),
+                onClick = onOpenAchievements,
+            )
         }
     }
 }
@@ -415,23 +413,35 @@ private fun MiniStat(
 ) {
     val content: @Composable () -> Unit = {
         Column(
-            modifier = Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 8.dp),
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(2.dp, Alignment.CenterVertically),
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 12.dp),
+            verticalArrangement = Arrangement.spacedBy(2.dp),
         ) {
-            Text(
-                value,
-                style = KalbukasTextStyles.statNumber(compact = value.length >= 5),
-                color = color,
-                maxLines = 1,
-                softWrap = false,
-                overflow = TextOverflow.Ellipsis,
-            )
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.SpaceBetween,
+            ) {
+                Text(
+                    value,
+                    style = KalbukasTextStyles.statNumber(compact = value.length >= 6),
+                    color = color,
+                    maxLines = 1,
+                    softWrap = false,
+                    overflow = TextOverflow.Ellipsis,
+                )
+                if (onClick != null) {
+                    Icon(
+                        painterResource(R.drawable.ic_chevron_right),
+                        contentDescription = null,
+                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.size(18.dp),
+                    )
+                }
+            }
             Text(
                 label,
-                style = MaterialTheme.typography.labelSmall,
+                style = MaterialTheme.typography.labelMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
-                textAlign = TextAlign.Center,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
@@ -441,17 +451,17 @@ private fun MiniStat(
         Surface(
             onClick = onClick,
             modifier = modifier,
-            shape = MaterialTheme.shapes.medium,
+            shape = MaterialTheme.shapes.large,
             color = MaterialTheme.colorScheme.surface,
-            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.65f)),
+            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
             content = content,
         )
     } else {
         Surface(
             modifier = modifier,
-            shape = MaterialTheme.shapes.medium,
+            shape = MaterialTheme.shapes.large,
             color = MaterialTheme.colorScheme.surface,
-            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.65f)),
+            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
             content = content,
         )
     }
@@ -640,8 +650,20 @@ private fun StreakCalendarCard(
                     )
                 }
             }
-            HorizontalDivider(color = scheme.outlineVariant.copy(alpha = 0.65f))
-            StreakChallengeBlock(streakDays = streak.current)
+        }
+    }
+}
+
+@Composable
+private fun StreakChallengeCard(
+    streakDays: Int,
+    modifier: Modifier = Modifier,
+) {
+    KalbukasCard(
+        modifier = modifier.fillMaxWidth().padding(horizontal = 16.dp),
+    ) {
+        Box(Modifier.padding(16.dp)) {
+            StreakChallengeBlock(streakDays = streakDays)
         }
     }
 }
@@ -1157,6 +1179,7 @@ private val previewProfileStats =
         duelsWon = 2,
         storiesCompleted = 1,
         lessonsCompleted = 5,
+        totalLessons = 48,
         currentTier = LeagueTier(1, "GINTARO", "Gintaro lyga", "Янтарная"),
         achievementsUnlocked = 3,
         achievementsTotal = 14,

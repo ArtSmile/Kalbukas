@@ -39,12 +39,14 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableLongStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.scale
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
@@ -73,10 +75,11 @@ import app.kalbukas.ui.components.BannerActionButton
 import app.kalbukas.ui.components.BotAvatarBadge
 import app.kalbukas.ui.components.GlassPill
 import app.kalbukas.ui.components.KalbukasCard
-import app.kalbukas.ui.components.KalbukasHeroBanner
-import app.kalbukas.ui.components.ScreenHeader
+import app.kalbukas.ui.components.KalbukasStageHeader
+import app.kalbukas.ui.components.StageCompactPill
 import app.kalbukas.ui.components.TintedPill
 import app.kalbukas.ui.components.rememberKalbukasHaptics
+import app.kalbukas.ui.components.rememberStageCollapseFraction
 import app.kalbukas.ui.theme.KalbukasMotion
 import app.kalbukas.ui.theme.KalbukasTheme
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -152,14 +155,20 @@ fun LeagueScreen(
     if (snapshot == null) return
 
     val listState = rememberLazyListState()
+    val collapseFraction by rememberStageCollapseFraction(listState)
+    var headerHeight by remember { mutableStateOf(208.dp) }
+    val density = LocalDensity.current
     var handledSignal by remember { mutableIntStateOf(0) }
     LaunchedEffect(scrollToUserSignal, snapshot.weekId, snapshot.standings.size) {
         if (scrollToUserSignal > handledSignal) {
             val userIndex = snapshot.standings.indexOfFirst { it.isPlayer }
             if (userIndex >= 0) {
-                val headerCount = 3 + if (snapshot.lastFinalized != null) 1 else 0
+                val headerCount = 2 + if (snapshot.lastFinalized != null) 1 else 0
                 handledSignal = scrollToUserSignal
-                listState.animateScrollToItem((headerCount + userIndex - 1).coerceAtLeast(0))
+                listState.animateScrollToItem(
+                    index = (headerCount + userIndex).coerceAtLeast(0),
+                    scrollOffset = -with(density) { 120.dp.roundToPx() },
+                )
             }
         }
     }
@@ -182,69 +191,139 @@ fun LeagueScreen(
         } else {
             stringResource(R.string.league_time_left_short, hours, minutes)
         }
+    val baltic = KalbukasTheme.colors
+    val pulseTransition = rememberInfiniteTransition(label = "league-timer")
+    val dotScale by pulseTransition.animateFloat(
+        initialValue = 0.78f,
+        targetValue = 1.18f,
+        animationSpec = infiniteRepeatable(tween(KalbukasMotion.PULSE_MS), RepeatMode.Reverse),
+        label = "league-dot-scale",
+    )
 
-    LazyColumn(
-        modifier.fillMaxSize(),
-        state = listState,
-        contentPadding = PaddingValues(bottom = 32.dp),
-        verticalArrangement = Arrangement.spacedBy(8.dp),
-    ) {
-        item(key = "header") {
-            ScreenHeader(stringResource(R.string.tab_league), subtitle = stringResource(R.string.league_subtitle))
-        }
-        snapshot.lastFinalized?.let { finalized ->
-            item(key = "finalized") {
-                FinalizedBanner(finalized, snapshot.lastRewardGintarai)
+    Box(modifier.fillMaxSize()) {
+        LazyColumn(
+            modifier = Modifier.fillMaxSize(),
+            state = listState,
+            contentPadding = PaddingValues(bottom = 32.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            item(key = "header-spacer") {
+                Spacer(Modifier.height(headerHeight))
             }
-        }
-        item(key = "banner") {
-            LeagueBanner(snapshot, timerText, onOpenDuel)
-        }
-        item(key = "legend") {
-            ZoneLegend(snapshot.promoteTop, snapshot.demoteBottom)
-        }
-        itemsIndexed(snapshot.standings, key = { _, item -> item.memberId }) { index, standing ->
-            val prevZone = snapshot.standings.getOrNull(index - 1)?.zone
-            Column(
-                modifier = Modifier.animateItem(placementSpec = KalbukasMotion.gentleSpring()),
-                verticalArrangement = Arrangement.spacedBy(8.dp),
-            ) {
-                if (prevZone == LeagueZone.PROMOTE && standing.zone != LeagueZone.PROMOTE) {
-                    ZoneDivider(
-                        label = stringResource(R.string.league_zone_divider_promote),
-                        color = KalbukasTheme.colors.success,
-                    )
-                } else if (prevZone != null && prevZone != LeagueZone.DEMOTE && standing.zone == LeagueZone.DEMOTE) {
-                    ZoneDivider(
-                        label = stringResource(R.string.league_zone_divider_demote),
-                        color = MaterialTheme.colorScheme.error,
+            snapshot.lastFinalized?.let { finalized ->
+                item(key = "finalized") {
+                    FinalizedBanner(finalized, snapshot.lastRewardGintarai)
+                }
+            }
+            item(key = "legend") {
+                ZoneLegend(snapshot.promoteTop, snapshot.demoteBottom)
+            }
+            itemsIndexed(snapshot.standings, key = { _, item -> item.memberId }) { index, standing ->
+                val prevZone = snapshot.standings.getOrNull(index - 1)?.zone
+                Column(
+                    modifier = Modifier.animateItem(placementSpec = KalbukasMotion.gentleSpring()),
+                    verticalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    if (prevZone == LeagueZone.PROMOTE && standing.zone != LeagueZone.PROMOTE) {
+                        ZoneDivider(
+                            label = stringResource(R.string.league_zone_divider_promote),
+                            color = KalbukasTheme.colors.success,
+                        )
+                    } else if (prevZone != null && prevZone != LeagueZone.DEMOTE &&
+                        standing.zone == LeagueZone.DEMOTE
+                    ) {
+                        ZoneDivider(
+                            label = stringResource(R.string.league_zone_divider_demote),
+                            color = MaterialTheme.colorScheme.error,
+                        )
+                    }
+                    StandingRow(standing)
+                }
+            }
+            if (snapshot.history.isNotEmpty()) {
+                item(key = "history-header") {
+                    Text(
+                        stringResource(R.string.league_history_title),
+                        style = MaterialTheme.typography.titleLarge,
+                        modifier = Modifier.padding(start = 20.dp, top = 16.dp, bottom = 4.dp).semantics { heading() },
                     )
                 }
-                StandingRow(standing)
+                items(snapshot.history, key = { "hist-${it.weekId}" }) { entry ->
+                    HistoryRow(entry)
+                }
             }
-        }
-        if (snapshot.history.isNotEmpty()) {
-            item(key = "history-header") {
+            item(key = "tiers-header") {
                 Text(
-                    stringResource(R.string.league_history_title),
+                    stringResource(R.string.league_tiers_title),
                     style = MaterialTheme.typography.titleLarge,
                     modifier = Modifier.padding(start = 20.dp, top = 16.dp, bottom = 4.dp).semantics { heading() },
                 )
             }
-            items(snapshot.history, key = { "hist-${it.weekId}" }) { entry ->
-                HistoryRow(entry)
+            items(snapshot.allTiers.sortedByDescending { it.tier }, key = { "tier-${it.id}" }) { tier ->
+                TierChipRow(tier, isCurrent = tier.tier == snapshot.currentTier.tier)
             }
         }
-        item(key = "tiers-header") {
-            Text(
-                stringResource(R.string.league_tiers_title),
-                style = MaterialTheme.typography.titleLarge,
-                modifier = Modifier.padding(start = 20.dp, top = 16.dp, bottom = 4.dp).semantics { heading() },
-            )
-        }
-        items(snapshot.allTiers.sortedByDescending { it.tier }, key = { "tier-${it.id}" }) { tier ->
-            TierChipRow(tier, isCurrent = tier.tier == snapshot.currentTier.tier)
-        }
+        KalbukasStageHeader(
+            title = snapshot.currentTier.nameRu,
+            subtitle = "${snapshot.currentTier.name} · #${snapshot.playerRank} · ${snapshot.playerXp} XP",
+            collapseFraction = collapseFraction,
+            onExpandedHeightMeasured = { if (it > headerHeight || collapseFraction == 0f) headerHeight = it },
+            topTrailingExpanded = {
+                GlassPill(contentColor = baltic.onUnitBanner) {
+                    Row(
+                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(6.dp),
+                    ) {
+                        Box(
+                            contentAlignment = Alignment.Center,
+                            modifier = Modifier.size(10.dp),
+                        ) {
+                            Box(
+                                Modifier
+                                    .scale(dotScale)
+                                    .size(7.dp)
+                                    .background(baltic.bannerAccent, CircleShape),
+                            )
+                        }
+                        Text(
+                            text = if (days > 0) "${days}д ${hours}ч" else "${hours}ч ${minutes}м",
+                            style = MaterialTheme.typography.labelMedium,
+                            fontWeight = FontWeight.Bold,
+                            color = baltic.onUnitBanner,
+                            maxLines = 1,
+                            softWrap = false,
+                        )
+                    }
+                }
+            },
+            topTrailingCompact = {
+                StageCompactPill(
+                    text = stringResource(R.string.league_duel_short),
+                    iconRes = R.drawable.ic_star,
+                    amber = true,
+                    onClick = onOpenDuel,
+                )
+            },
+            expandedBody = {
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Text(
+                        timerText,
+                        style = MaterialTheme.typography.labelMedium,
+                        color = baltic.onUnitBanner.copy(alpha = 0.85f),
+                    )
+                    BannerActionButton(
+                        onClick = onOpenDuel,
+                        modifier = Modifier.fillMaxWidth(),
+                    ) {
+                        Icon(painterResource(R.drawable.ic_star), contentDescription = null, Modifier.size(18.dp))
+                        Spacer(Modifier.width(8.dp))
+                        Text(stringResource(R.string.league_duel), style = MaterialTheme.typography.titleSmall)
+                    }
+                }
+            },
+            modifier = Modifier.align(Alignment.TopCenter),
+        )
     }
 }
 
@@ -291,81 +370,6 @@ private fun FinalizedBanner(
                     color = MaterialTheme.colorScheme.primary,
                 )
             }
-        }
-    }
-}
-
-@Composable
-private fun LeagueBanner(
-    snapshot: LeagueSnapshot,
-    timerText: String,
-    onOpenDuel: () -> Unit,
-) {
-    val baltic = KalbukasTheme.colors
-    val pulseTransition = rememberInfiniteTransition(label = "league-timer")
-    val dotScale by pulseTransition.animateFloat(
-        initialValue = 0.78f,
-        targetValue = 1.18f,
-        animationSpec = infiniteRepeatable(tween(KalbukasMotion.PULSE_MS), RepeatMode.Reverse),
-        label = "league-dot-scale",
-    )
-
-    KalbukasHeroBanner(
-        modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp),
-        verticalArrangement = Arrangement.spacedBy(12.dp),
-    ) { contentColor ->
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            Box(
-                contentAlignment = Alignment.Center,
-                modifier = Modifier.size(50.dp).background(baltic.bannerAccent, CircleShape),
-            ) {
-                Icon(
-                    painterResource(R.drawable.ic_tab_league),
-                    contentDescription = null,
-                    tint = baltic.pillYellowFg,
-                    modifier = Modifier.size(26.dp),
-                )
-            }
-            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                Text(snapshot.currentTier.name, style = MaterialTheme.typography.titleLarge)
-                Text(
-                    "${snapshot.currentTier.nameRu} · #${snapshot.playerRank} · ${snapshot.playerXp} XP",
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = contentColor.copy(alpha = 0.88f),
-                )
-            }
-        }
-        GlassPill(contentColor = contentColor) {
-            Row(
-                modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-            ) {
-                Box(
-                    contentAlignment = Alignment.Center,
-                    modifier = Modifier.size(12.dp),
-                ) {
-                    Box(
-                        Modifier
-                            .scale(dotScale)
-                            .size(8.dp)
-                            .background(baltic.bannerAccent, CircleShape),
-                    )
-                }
-                Text(
-                    timerText,
-                    style = MaterialTheme.typography.labelMedium,
-                    color = contentColor,
-                )
-            }
-        }
-        BannerActionButton(
-            onClick = onOpenDuel,
-            modifier = Modifier.fillMaxWidth(),
-        ) {
-            Icon(painterResource(R.drawable.ic_star), contentDescription = null, Modifier.size(18.dp))
-            Spacer(Modifier.width(8.dp))
-            Text(stringResource(R.string.league_duel), style = MaterialTheme.typography.titleSmall)
         }
     }
 }

@@ -111,4 +111,17 @@ class LearnStickyHeaderTest {
         assertThat(resolveStickyUnitHeader(intArrayOf(), 0, emptyList()) { compactHeight }).isNull()
         assertThat(resolveStickyUnitHeader(headerIndices, 2, emptyList()) { 0 }).isNull()
     }
+
+    @Test
+    fun `first unit at index zero engages immediately at full expanded stage`() {
+        val indices = intArrayOf(0, 6, 12)
+        val placement =
+            resolveStickyUnitHeader(
+                unitHeaderIndices = indices,
+                firstVisibleItemIndex = 0,
+                visibleItems = listOf(VisibleItemSnapshot(index = 0, offset = 0, size = 210)),
+                compactHeightForUnit = { compactHeight },
+            )
+        assertThat(placement).isEqualTo(StickyUnitPlacement(unitIndex = 0, collapseFraction = 0f, translationYPx = 0f))
+    }
 }

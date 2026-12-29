@@ -23,6 +23,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -34,8 +35,6 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedButton
@@ -76,7 +75,11 @@ import app.kalbukas.domain.model.LessonVocab
 import app.kalbukas.ui.components.AudioButton
 import app.kalbukas.ui.components.CheatSheetPageBody
 import app.kalbukas.ui.components.CheatSheetPageSelector
+import app.kalbukas.ui.components.KalbukasBottomActionBar
+import app.kalbukas.ui.components.KalbukasCapsuleSwitch
 import app.kalbukas.ui.components.KalbukasCard
+import app.kalbukas.ui.components.PrimaryPillButton
+import app.kalbukas.ui.components.SessionRoundIconButton
 import app.kalbukas.ui.components.TintedPill
 import app.kalbukas.ui.components.rememberKalbukasHaptics
 import app.kalbukas.ui.theme.KalbukasMotion
@@ -164,21 +167,22 @@ private fun PrepTopBar(
         }
     val scheme = MaterialTheme.colorScheme
     Row(
-        modifier = Modifier.fillMaxWidth().padding(start = 8.dp, end = 8.dp, top = 8.dp, bottom = 6.dp),
+        modifier =
+            Modifier
+                .fillMaxWidth()
+                .statusBarsPadding()
+                .padding(start = 6.dp, end = 8.dp, top = 6.dp, bottom = 6.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
-        IconButton(
+        SessionRoundIconButton(
+            iconRes = if (showBack) R.drawable.ic_back else R.drawable.ic_close,
+            contentDescription = stringResource(if (showBack) R.string.action_back else R.string.lesson_close),
             onClick = {
                 haptics.tap()
                 onBackOrClose()
             },
-        ) {
-            Icon(
-                painterResource(if (showBack) R.drawable.ic_back else R.drawable.ic_close),
-                contentDescription = stringResource(if (showBack) R.string.action_back else R.string.lesson_close),
-            )
-        }
+        )
         Column(
             modifier = Modifier.weight(1f),
             verticalArrangement = Arrangement.spacedBy(6.dp),
@@ -251,20 +255,16 @@ private fun TheoryPrepStep(
                         .padding(horizontal = 20.dp, vertical = 10.dp),
                 verticalArrangement = Arrangement.spacedBy(14.dp),
             ) {
-                Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                    Text(
-                        text = stringResource(R.string.lesson_prep_theory_eyebrow),
-                        style = MaterialTheme.typography.labelLarge,
-                        color = scheme.primary,
-                    )
-                    if (lessonTitle.isNotBlank()) {
-                        Text(
-                            text = lessonTitle,
-                            style = MaterialTheme.typography.headlineMedium,
-                            modifier = Modifier.semantics { heading() },
-                        )
-                    }
-                }
+                Text(
+                    text =
+                        if (lessonTitle.isNotBlank()) {
+                            stringResource(R.string.lesson_prep_lesson_eyebrow, lessonTitle)
+                        } else {
+                            stringResource(R.string.lesson_prep_theory_eyebrow)
+                        },
+                    style = MaterialTheme.typography.labelLarge,
+                    color = scheme.primary,
+                )
                 CheatSheetPageBody(
                     page = sheet.pages[pageIndex],
                     speakingText = speakingText,
@@ -273,69 +273,57 @@ private fun TheoryPrepStep(
                 Spacer(Modifier.height(12.dp))
             }
         }
-        Surface(
-            color = scheme.surface,
-            tonalElevation = 0.dp,
-            shadowElevation = 0.dp,
-            modifier = Modifier.fillMaxWidth(),
-        ) {
-            Column(Modifier.fillMaxWidth().navigationBarsPadding()) {
-                HorizontalDivider(color = scheme.outlineVariant.copy(alpha = 0.6f))
-                Row(
-                    modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 14.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(12.dp),
-                ) {
-                    if (sheet.pages.size > 1) {
-                        val pageLabel =
-                            stringResource(R.string.cheat_sheet_page, pager.currentPage + 1, sheet.pages.size)
-                        Row(
-                            modifier = Modifier.semantics { contentDescription = pageLabel },
-                            horizontalArrangement = Arrangement.spacedBy(8.dp),
-                            verticalAlignment = Alignment.CenterVertically,
-                        ) {
-                            repeat(sheet.pages.size) { i ->
-                                val active = i == pager.currentPage
-                                val width by animateDpAsState(
-                                    targetValue = if (active) 22.dp else 8.dp,
-                                    animationSpec = KalbukasMotion.snappySpring(),
-                                    label = "theory-dot-$i",
-                                )
-                                Box(
-                                    Modifier
-                                        .width(width)
-                                        .height(8.dp)
-                                        .background(
-                                            if (active) scheme.primary else scheme.outlineVariant,
-                                            CircleShape,
-                                        ),
-                                )
-                            }
+        KalbukasBottomActionBar {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(12.dp),
+            ) {
+                if (sheet.pages.size > 1) {
+                    val pageLabel =
+                        stringResource(R.string.cheat_sheet_page, pager.currentPage + 1, sheet.pages.size)
+                    Row(
+                        modifier = Modifier.semantics { contentDescription = pageLabel },
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        repeat(sheet.pages.size) { i ->
+                            val active = i == pager.currentPage
+                            val width by animateDpAsState(
+                                targetValue = if (active) 22.dp else 8.dp,
+                                animationSpec = KalbukasMotion.snappySpring(),
+                                label = "theory-dot-$i",
+                            )
+                            Box(
+                                Modifier
+                                    .width(width)
+                                    .height(8.dp)
+                                    .background(
+                                        if (active) scheme.primary else scheme.outlineVariant,
+                                        CircleShape,
+                                    ),
+                            )
                         }
                     }
-                    Button(
-                        onClick = {
-                            haptics.tap()
-                            if (isLastPage) {
-                                onContinue()
-                            } else {
-                                scope.launch { pager.animateScrollToPage(pager.currentPage + 1) }
-                            }
-                        },
-                        shape = MaterialTheme.shapes.medium,
-                        modifier =
-                            Modifier
-                                .weight(1f)
-                                .heightIn(min = 52.dp),
-                    ) {
-                        val cta =
-                            when {
-                                !isLastPage -> stringResource(R.string.cheat_sheet_next)
-                                vocabCount > 0 -> stringResource(R.string.lesson_prep_next_vocab, vocabCount)
-                                else -> stringResource(R.string.lesson_prep_start_practice, exerciseCount)
-                            }
-                        Text(cta, style = MaterialTheme.typography.titleMedium, maxLines = 1)
-                    }
+                }
+                PrimaryPillButton(
+                    onClick = {
+                        haptics.tap()
+                        if (isLastPage) {
+                            onContinue()
+                        } else {
+                            scope.launch { pager.animateScrollToPage(pager.currentPage + 1) }
+                        }
+                    },
+                    modifier = Modifier.weight(1f).heightIn(min = 52.dp),
+                ) {
+                    val cta =
+                        when {
+                            !isLastPage -> stringResource(R.string.cheat_sheet_next)
+                            vocabCount > 0 -> stringResource(R.string.lesson_prep_next_vocab, vocabCount)
+                            else -> stringResource(R.string.lesson_prep_start_practice, exerciseCount)
+                        }
+                    Text(cta, style = MaterialTheme.typography.titleMedium, maxLines = 1)
                 }
             }
         }
@@ -377,26 +365,21 @@ private fun VocabPrepStep(
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
-            SingleChoiceSegmentedButtonRow {
-                SegmentedButton(
-                    selected = !listMode,
-                    onClick = {
+            KalbukasCapsuleSwitch(
+                options =
+                    listOf(
+                        stringResource(R.string.lesson_prep_vocab_mode_cards),
+                        stringResource(R.string.lesson_prep_vocab_mode_list),
+                    ),
+                selectedIndex = if (listMode) 1 else 0,
+                onSelect = { idx ->
+                    val nextList = idx == 1
+                    if (nextList != listMode) {
                         haptics.tap()
-                        listMode = false
-                    },
-                    shape = SegmentedButtonDefaults.itemShape(index = 0, count = 2),
-                    label = { Text(stringResource(R.string.lesson_prep_vocab_mode_cards), maxLines = 1) },
-                )
-                SegmentedButton(
-                    selected = listMode,
-                    onClick = {
-                        haptics.tap()
-                        listMode = true
-                    },
-                    shape = SegmentedButtonDefaults.itemShape(index = 1, count = 2),
-                    label = { Text(stringResource(R.string.lesson_prep_vocab_mode_list), maxLines = 1) },
-                )
-            }
+                        listMode = nextList
+                    }
+                },
+            )
         }
 
         if (listMode) {
@@ -453,70 +436,65 @@ private fun VocabPrepStep(
             }
         }
 
-        Surface(color = scheme.surface, modifier = Modifier.fillMaxWidth()) {
-            Column(Modifier.fillMaxWidth().navigationBarsPadding()) {
-                HorizontalDivider(color = scheme.outlineVariant.copy(alpha = 0.6f))
-                if (listMode || safeIndex >= vocab.lastIndex) {
-                    Row(
-                        modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 14.dp),
-                        horizontalArrangement = Arrangement.spacedBy(10.dp),
-                    ) {
-                        if (!listMode && safeIndex > 0) {
-                            OutlinedButton(
-                                onClick = {
-                                    haptics.tap()
-                                    cardIndex = safeIndex - 1
-                                },
-                                shape = MaterialTheme.shapes.medium,
-                                modifier = Modifier.heightIn(min = 54.dp),
-                            ) {
-                                Text(stringResource(R.string.lesson_prep_vocab_prev))
-                            }
-                        }
-                        Button(
+        KalbukasBottomActionBar {
+            if (listMode || safeIndex >= vocab.lastIndex) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(10.dp),
+                ) {
+                    if (!listMode && safeIndex > 0) {
+                        OutlinedButton(
                             onClick = {
                                 haptics.tap()
-                                onStartPractice()
+                                cardIndex = safeIndex - 1
                             },
-                            shape = MaterialTheme.shapes.medium,
-                            modifier = Modifier.weight(1f).heightIn(min = 54.dp),
+                            shape = CircleShape,
+                            modifier = Modifier.heightIn(min = 52.dp),
                         ) {
-                            Text(
-                                stringResource(R.string.lesson_prep_start_practice, exerciseCount),
-                                style = MaterialTheme.typography.titleMedium,
-                            )
+                            Text(stringResource(R.string.lesson_prep_vocab_prev))
                         }
                     }
-                } else {
-                    Row(
-                        modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 14.dp),
-                        horizontalArrangement = Arrangement.spacedBy(10.dp),
+                    PrimaryPillButton(
+                        onClick = {
+                            haptics.tap()
+                            onStartPractice()
+                        },
+                        modifier = Modifier.weight(1f).heightIn(min = 52.dp),
                     ) {
-                        if (safeIndex > 0) {
-                            OutlinedButton(
-                                onClick = {
-                                    haptics.tap()
-                                    cardIndex = safeIndex - 1
-                                },
-                                shape = MaterialTheme.shapes.medium,
-                                modifier = Modifier.heightIn(min = 54.dp),
-                            ) {
-                                Text(stringResource(R.string.lesson_prep_vocab_prev))
-                            }
-                        }
-                        Button(
+                        Text(
+                            stringResource(R.string.lesson_prep_start_practice, exerciseCount),
+                            style = MaterialTheme.typography.titleMedium,
+                        )
+                    }
+                }
+            } else {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(10.dp),
+                ) {
+                    if (safeIndex > 0) {
+                        OutlinedButton(
                             onClick = {
                                 haptics.tap()
-                                cardIndex = safeIndex + 1
+                                cardIndex = safeIndex - 1
                             },
-                            shape = MaterialTheme.shapes.medium,
-                            modifier = Modifier.weight(1f).heightIn(min = 54.dp),
+                            shape = CircleShape,
+                            modifier = Modifier.heightIn(min = 52.dp),
                         ) {
-                            Text(
-                                stringResource(R.string.lesson_prep_vocab_next, safeIndex + 2, vocab.size),
-                                style = MaterialTheme.typography.titleMedium,
-                            )
+                            Text(stringResource(R.string.lesson_prep_vocab_prev))
                         }
+                    }
+                    PrimaryPillButton(
+                        onClick = {
+                            haptics.tap()
+                            cardIndex = safeIndex + 1
+                        },
+                        modifier = Modifier.weight(1f).heightIn(min = 52.dp),
+                    ) {
+                        Text(
+                            stringResource(R.string.lesson_prep_vocab_next, safeIndex + 2, vocab.size),
+                            style = MaterialTheme.typography.titleMedium,
+                        )
                     }
                 }
             }

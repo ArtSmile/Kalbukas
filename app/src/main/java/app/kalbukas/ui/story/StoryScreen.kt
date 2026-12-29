@@ -25,6 +25,7 @@ import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -52,14 +53,14 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.scale
@@ -97,12 +98,14 @@ import app.kalbukas.ui.components.AudioButton
 import app.kalbukas.ui.components.CaseTagPill
 import app.kalbukas.ui.components.GlassPill
 import app.kalbukas.ui.components.KalbukasCard
-import app.kalbukas.ui.components.KalbukasHeroBanner
+import app.kalbukas.ui.components.KalbukasStageHeader
 import app.kalbukas.ui.components.LevelChip
 import app.kalbukas.ui.components.PlaceholderContent
 import app.kalbukas.ui.components.PrimaryPillButton
+import app.kalbukas.ui.components.StageIconButton
 import app.kalbukas.ui.components.TintedPill
 import app.kalbukas.ui.components.rememberKalbukasHaptics
+import app.kalbukas.ui.components.rememberStageCollapseFraction
 import app.kalbukas.ui.theme.KalbukasMotion
 import app.kalbukas.ui.theme.KalbukasTextStyles
 import app.kalbukas.ui.theme.KalbukasTheme
@@ -165,122 +168,38 @@ fun StoryScreen(
     val story = state.story
     val haptics = rememberKalbukasHaptics()
     val scheme = MaterialTheme.colorScheme
-    Scaffold(
-        modifier = modifier,
-        containerColor = scheme.background,
-        topBar = {
-            TopAppBar(
-                title = {
-                    Text(
-                        story?.titleRu.orEmpty(),
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                    )
-                },
-                navigationIcon = {
-                    IconButton(
-                        onClick = {
-                            haptics.tap()
-                            actions.onBack()
-                        },
-                    ) {
-                        Icon(
-                            painterResource(R.drawable.ic_back),
-                            contentDescription = stringResource(R.string.action_back),
-                        )
-                    }
-                },
-                actions = {
-                    if (story != null) {
-                        IconButton(
-                            onClick = {
-                                haptics.tap()
-                                actions.onToggleAllTranslations()
-                            },
-                        ) {
-                            Box(
-                                contentAlignment = Alignment.Center,
-                                modifier =
-                                    Modifier
-                                        .size(36.dp)
-                                        .background(
-                                            if (state.showAllTranslations) {
-                                                scheme.primaryContainer
-                                            } else {
-                                                scheme.surface.copy(alpha = 0f)
-                                            },
-                                            CircleShape,
-                                        ),
-                            ) {
-                                Icon(
-                                    painterResource(R.drawable.ic_translate),
-                                    contentDescription =
-                                        stringResource(
-                                            if (state.showAllTranslations) {
-                                                R.string.story_hide_translation
-                                            } else {
-                                                R.string.story_show_translation
-                                            },
-                                        ),
-                                    tint =
-                                        if (state.showAllTranslations) {
-                                            scheme.onPrimaryContainer
-                                        } else {
-                                            scheme.onSurface
-                                        },
-                                )
-                            }
-                        }
-                        IconButton(
-                            onClick = {
-                                haptics.tap()
-                                if (state.playingAll) actions.onStop() else actions.onPlayAll()
-                            },
-                        ) {
-                            Box(
-                                contentAlignment = Alignment.Center,
-                                modifier =
-                                    Modifier
-                                        .size(36.dp)
-                                        .background(
-                                            if (state.playingAll) {
-                                                scheme.primaryContainer
-                                            } else {
-                                                scheme.surface.copy(
-                                                    alpha = 0f,
-                                                )
-                                            },
-                                            CircleShape,
-                                        ),
-                            ) {
-                                Icon(
-                                    painterResource(if (state.playingAll) R.drawable.ic_stop else R.drawable.ic_play),
-                                    contentDescription =
-                                        stringResource(
-                                            if (state.playingAll) R.string.story_stop else R.string.story_play_all,
-                                        ),
-                                    tint = if (state.playingAll) scheme.primary else scheme.onSurface,
-                                )
-                            }
-                        }
-                    }
-                },
-            )
-        },
-    ) { padding ->
+    Surface(
+        modifier = modifier.fillMaxSize(),
+        color = scheme.background,
+    ) {
         when {
             state.loading -> {
-                Box(Modifier.fillMaxSize().padding(padding), Alignment.Center) { CircularProgressIndicator() }
+                Box(Modifier.fillMaxSize(), Alignment.Center) { CircularProgressIndicator() }
             }
 
             story == null -> {
-                Box(Modifier.fillMaxSize().padding(padding)) {
+                Column(Modifier.fillMaxSize()) {
+                    KalbukasStageHeader(
+                        title = stringResource(R.string.tab_stories),
+                        collapseFraction = 1f,
+                        compactOnly = true,
+                        navigationIcon = {
+                            StageIconButton(
+                                iconRes = R.drawable.ic_back,
+                                contentDescription = stringResource(R.string.action_back),
+                                onClick = {
+                                    haptics.tap()
+                                    actions.onBack()
+                                },
+                            )
+                        },
+                    )
                     PlaceholderContent(R.drawable.ic_tab_stories, stringResource(R.string.story_missing), "")
                 }
             }
 
             else -> {
-                StoryContent(state, story, speaking, actions, Modifier.padding(padding))
+                StoryContent(state, story, speaking, actions, Modifier.fillMaxSize())
             }
         }
     }
@@ -309,6 +228,9 @@ private fun StoryContent(
     modifier: Modifier,
 ) {
     val listState = rememberLazyListState()
+    val collapseFraction by rememberStageCollapseFraction(listState)
+    var headerHeight by remember { mutableStateOf(228.dp) }
+    val haptics = rememberKalbukasHaptics()
     val displayItems = remember(story.lines) { groupStoryLines(story.lines) }
     val playingIndex =
         state.activeLineId
@@ -325,78 +247,121 @@ private fun StoryContent(
         // Keep the block being read in view while the whole story plays.
         if (state.playingAll && playingItemIndex >= 0) listState.animateScrollToItem(playingItemIndex + 1)
     }
-    LazyColumn(
-        modifier = modifier.fillMaxSize(),
-        state = listState,
-        contentPadding = PaddingValues(horizontal = 16.dp, vertical = 14.dp),
-        verticalArrangement = Arrangement.spacedBy(10.dp),
-    ) {
-        item(key = "story-header") {
-            StoryHeaderCard(story = story, state = state, actions = actions)
-        }
-        items(displayItems, key = { it.key }) { block ->
-            StorySpeakerBlockCard(
-                block = block,
-                playingIndex = playingIndex,
-                state = state,
-                actions = actions,
-            )
-        }
-        if (story.questions.isNotEmpty()) {
-            item(key = "questions-header") {
-                Column(Modifier.fillMaxWidth().padding(start = 4.dp, end = 4.dp, top = 16.dp, bottom = 2.dp)) {
-                    Text(
-                        stringResource(R.string.story_questions),
-                        style = MaterialTheme.typography.headlineSmall,
-                        modifier = Modifier.semantics { heading() },
-                    )
-                    Spacer(Modifier.height(6.dp))
-                    HorizontalDivider(thickness = 2.dp, color = MaterialTheme.colorScheme.onBackground)
+    Box(modifier.fillMaxSize()) {
+        LazyColumn(
+            modifier = Modifier.fillMaxSize(),
+            state = listState,
+            contentPadding = PaddingValues(start = 16.dp, end = 16.dp, bottom = 28.dp),
+            verticalArrangement = Arrangement.spacedBy(10.dp),
+        ) {
+            item(key = "story-header-spacer") {
+                Spacer(Modifier.height(headerHeight + 6.dp))
+            }
+            items(displayItems, key = { it.key }) { block ->
+                StorySpeakerBlockCard(
+                    block = block,
+                    playingIndex = playingIndex,
+                    state = state,
+                    actions = actions,
+                )
+            }
+            if (story.questions.isNotEmpty()) {
+                item(key = "questions-header") {
+                    Column(Modifier.fillMaxWidth().padding(start = 4.dp, end = 4.dp, top = 16.dp, bottom = 2.dp)) {
+                        Text(
+                            stringResource(R.string.story_questions),
+                            style = MaterialTheme.typography.headlineSmall,
+                            modifier = Modifier.semantics { heading() },
+                        )
+                        Spacer(Modifier.height(6.dp))
+                        HorizontalDivider(thickness = 2.dp, color = MaterialTheme.colorScheme.onBackground)
+                    }
                 }
+                itemsIndexed(story.questions, key = { _, q -> q.id }) { _, question ->
+                    QuestionCard(question, state.answers[question.id], state.checked, actions.onAnswer)
+                }
+                item(key = "questions-footer") { QuestionsFooter(state, story.questions.size, actions) }
             }
-            itemsIndexed(story.questions, key = { _, q -> q.id }) { _, question ->
-                QuestionCard(question, state.answers[question.id], state.checked, actions.onAnswer)
-            }
-            item(key = "questions-footer") { QuestionsFooter(state, story.questions.size, actions) }
         }
+        KalbukasStageHeader(
+            title = story.title,
+            subtitle = story.titleRu,
+            collapseFraction = collapseFraction,
+            onExpandedHeightMeasured = { if (it > headerHeight || collapseFraction == 0f) headerHeight = it },
+            navigationIcon = {
+                StageIconButton(
+                    iconRes = R.drawable.ic_back,
+                    contentDescription = stringResource(R.string.action_back),
+                    onClick = {
+                        haptics.tap()
+                        actions.onBack()
+                    },
+                )
+            },
+            topTrailingExpanded = {
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    LevelChip(story.level)
+                    GlassPill(contentColor = Color.White) {
+                        Text(
+                            pluralStringResource(R.plurals.stories_line_count, story.lines.size, story.lines.size),
+                            style = MaterialTheme.typography.labelLarge,
+                            color = Color.White,
+                            modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp),
+                        )
+                    }
+                }
+            },
+            topTrailingCompact = {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    StageIconButton(
+                        iconRes = if (state.playingAll) R.drawable.ic_stop else R.drawable.ic_play,
+                        contentDescription =
+                            stringResource(if (state.playingAll) R.string.story_stop else R.string.story_play_all),
+                        darkFill = !state.playingAll,
+                        activeFill = state.playingAll,
+                        onClick = {
+                            haptics.tap()
+                            if (state.playingAll) actions.onStop() else actions.onPlayAll()
+                        },
+                    )
+                    StageIconButton(
+                        iconRes = R.drawable.ic_translate,
+                        contentDescription =
+                            stringResource(
+                                if (state.showAllTranslations) {
+                                    R.string.story_hide_translation
+                                } else {
+                                    R.string.story_show_translation
+                                },
+                            ),
+                        activeFill = state.showAllTranslations,
+                        onClick = {
+                            haptics.tap()
+                            actions.onToggleAllTranslations()
+                        },
+                    )
+                }
+            },
+            expandedBody = {
+                StoryStageActions(state = state, actions = actions)
+            },
+            modifier = Modifier.align(Alignment.TopCenter),
+        )
     }
 }
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun StoryHeaderCard(
-    story: Story,
+private fun StoryStageActions(
     state: StoryUiState,
     actions: StoryActions,
 ) {
     val tokens = KalbukasTheme.colors
     val haptics = rememberKalbukasHaptics()
-    KalbukasHeroBanner(
-        modifier = Modifier.fillMaxWidth().padding(bottom = 4.dp),
-        verticalArrangement = Arrangement.spacedBy(10.dp),
-    ) { contentColor ->
-        Row(
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
-        ) {
-            LevelChip(story.level)
-            Text(
-                pluralStringResource(R.plurals.stories_line_count, story.lines.size, story.lines.size),
-                style = MaterialTheme.typography.labelLarge,
-                color = contentColor.copy(alpha = 0.9f),
-            )
-        }
-        Text(
-            story.title,
-            style = MaterialTheme.typography.headlineMedium,
-            color = contentColor,
-            modifier = Modifier.semantics { heading() },
-        )
-        Text(
-            stringResource(R.string.story_tap_hint),
-            style = MaterialTheme.typography.bodyMedium,
-            color = contentColor.copy(alpha = 0.85f),
-        )
+    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
         FlowRow(
             horizontalArrangement = Arrangement.spacedBy(8.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp),
@@ -438,22 +403,22 @@ private fun StoryHeaderCard(
                 colors =
                     if (state.showAllTranslations) {
                         ButtonDefaults.outlinedButtonColors(
-                            containerColor = contentColor,
+                            containerColor = Color.White,
                             contentColor = tokens.unitBanner,
                         )
                     } else {
                         ButtonDefaults.outlinedButtonColors(
-                            containerColor = contentColor.copy(alpha = 0.14f),
-                            contentColor = contentColor,
+                            containerColor = Color.White.copy(alpha = 0.14f),
+                            contentColor = Color.White,
                         )
                     },
                 border =
                     BorderStroke(
                         1.dp,
                         if (state.showAllTranslations) {
-                            contentColor
+                            Color.White
                         } else {
-                            contentColor.copy(alpha = 0.45f)
+                            Color.White.copy(alpha = 0.45f)
                         },
                     ),
                 modifier = Modifier.heightIn(min = 48.dp),
@@ -461,13 +426,13 @@ private fun StoryHeaderCard(
                 Icon(
                     painterResource(R.drawable.ic_translate),
                     contentDescription = null,
-                    tint = if (state.showAllTranslations) tokens.unitBanner else contentColor,
+                    tint = if (state.showAllTranslations) tokens.unitBanner else Color.White,
                     modifier = Modifier.size(18.dp),
                 )
                 Spacer(Modifier.width(6.dp))
                 Text(
                     stringResource(R.string.story_translations_short),
-                    color = if (state.showAllTranslations) tokens.unitBanner else contentColor,
+                    color = if (state.showAllTranslations) tokens.unitBanner else Color.White,
                 )
             }
         }
@@ -476,7 +441,7 @@ private fun StoryHeaderCard(
             enter = expandVertically() + fadeIn(),
             exit = shrinkVertically() + fadeOut(),
         ) {
-            PlayingBanner(contentColor)
+            PlayingBanner(Color.White)
         }
     }
 }

@@ -29,6 +29,9 @@ data class KalbukasColors(
     val darkCardFg: Color,
     val darkCardMuted: Color,
     val darkCardBorder: Color,
+    val obsidianStage: Color,
+    val mistakesContainer: Color,
+    val onMistakesContainer: Color,
     val grayCardBg: Color,
     val pillYellowBg: Color,
     val pillYellowFg: Color,
@@ -46,8 +49,11 @@ data class KalbukasColors(
     val gold: Color,
     val speakerColors: List<Color>,
     private val cases: Map<GrammaticalCase, Color>,
+    private val caseStages: Map<GrammaticalCase, Color>,
 ) {
     fun case(case: GrammaticalCase): Color = cases.getValue(case)
+
+    fun caseStage(case: GrammaticalCase): Color = caseStages.getValue(case)
 }
 
 internal val LightKalbukasColors =
@@ -73,6 +79,9 @@ internal val LightKalbukasColors =
         darkCardFg = Color.White,
         darkCardMuted = Color(0xBFFFFFFF),
         darkCardBorder = Color(0xFF262A32),
+        obsidianStage = Color(0xFF16181C),
+        mistakesContainer = Color(0xFFFFF0E6),
+        onMistakesContainer = Color(0xFF7B2908),
         grayCardBg = Palette.LightSurface,
         pillYellowBg = Palette.Yellow,
         pillYellowFg = Color.Black,
@@ -106,6 +115,16 @@ internal val LightKalbukasColors =
                 GrammaticalCase.LOCATIVE to Color(0xFF129E3B),
                 GrammaticalCase.VOCATIVE to Color(0xFFD92B4B),
             ),
+        caseStages =
+            mapOf(
+                GrammaticalCase.NOMINATIVE to Color(0xFF0072E3),
+                GrammaticalCase.GENITIVE to Color(0xFF7A3BD1),
+                GrammaticalCase.DATIVE to Color(0xFF0D7C7E),
+                GrammaticalCase.ACCUSATIVE to Color(0xFFD64020),
+                GrammaticalCase.INSTRUMENTAL to Color(0xFFA86D00),
+                GrammaticalCase.LOCATIVE to Color(0xFF118A34),
+                GrammaticalCase.VOCATIVE to Color(0xFFC82645),
+            ),
     )
 
 internal val DarkKalbukasColors =
@@ -131,6 +150,9 @@ internal val DarkKalbukasColors =
         darkCardFg = Color.White,
         darkCardMuted = Color(0xBFFFFFFF),
         darkCardBorder = Color(0xFF262A32),
+        obsidianStage = Color(0xFF12151E),
+        mistakesContainer = Color(0xFF361D12),
+        onMistakesContainer = Color(0xFFFFD3BD),
         grayCardBg = Color(0xFF1D2027),
         pillYellowBg = Palette.Yellow,
         pillYellowFg = Color.Black,
@@ -163,6 +185,16 @@ internal val DarkKalbukasColors =
                 GrammaticalCase.INSTRUMENTAL to Color(0xFFFFC53D),
                 GrammaticalCase.LOCATIVE to Color(0xFF4CE87A),
                 GrammaticalCase.VOCATIVE to Color(0xFFFF7892),
+            ),
+        caseStages =
+            mapOf(
+                GrammaticalCase.NOMINATIVE to Color(0xFF004E9B),
+                GrammaticalCase.GENITIVE to Color(0xFF5B28A6),
+                GrammaticalCase.DATIVE to Color(0xFF0A5C5E),
+                GrammaticalCase.ACCUSATIVE to Color(0xFF9C2D14),
+                GrammaticalCase.INSTRUMENTAL to Color(0xFF7D5000),
+                GrammaticalCase.LOCATIVE to Color(0xFF0E6827),
+                GrammaticalCase.VOCATIVE to Color(0xFF931B33),
             ),
     )
 

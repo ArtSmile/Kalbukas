@@ -18,7 +18,6 @@
     <string name="action_close">Закрыть</string>
 
     <!-- Learn -->
-    <string name="learn_subtitle">Литовский язык, шаг за шагом</string>
     <plurals name="learn_mistakes_banner_title">
         <item quantity="one">Осталась %1$d ошибка</item>
         <item quantity="few">Осталось %1$d ошибки</item>
@@ -45,7 +44,6 @@
     <string name="learn_empty">Уроков пока нет</string>
 
     <!-- Review -->
-    <string name="review_subtitle">Карточки FSRS и Лаборатория падежей</string>
     <string name="review_fsrs_title">Умное повторение</string>
     <string name="review_case_lab">Лаборатория падежей</string>
     <plurals name="review_drill_count">
@@ -57,6 +55,10 @@
 
     <!-- Stories -->
     <string name="stories_subtitle">Короткие истории и диалоги с переводом по нажатию</string>
+    <string name="stories_progress_short">%1$d из %2$d</string>
+    <string name="stories_filter_all">Все</string>
+    <string name="stories_filter_unread">Новые</string>
+    <string name="stories_filter_empty">По этому фильтру историй пока нет</string>
     <plurals name="stories_line_count">
         <item quantity="one">%d реплика</item>
         <item quantity="few">%d реплики</item>
@@ -65,17 +67,15 @@
     </plurals>
 
     <!-- League -->
-    <string name="league_subtitle">Шесть лиг, 15 соперников, неделя с понедельника</string>
     <string name="league_current">Твоя лига</string>
     <string name="league_duel">Блиц-дуэль 1 на 1</string>
+    <string name="league_duel_short">Дуэль</string>
 
     <!-- Profile -->
-    <string name="profile_subtitle">Статистика, достижения и настройки</string>
     <string name="profile_theme">Тема оформления</string>
     <string name="theme_system">Системная</string>
     <string name="theme_light">Светлая</string>
     <string name="theme_dark">Тёмная</string>
-    <string name="profile_shop">Магазин Gintarai</string>
     <string name="profile_settings">Настройки</string>
     <string name="profile_about">О приложении</string>
 
@@ -201,8 +201,9 @@
     <string name="out_of_hearts_next">Следующее сердце через %1$d мин</string>
 
     <!-- Cheat sheet -->
-    <string name="cheat_sheet_title">Шпаргалка: %1$s</string>
+    <string name="cheat_sheet_stage_subtitle">Шпаргалка · %1$s</string>
     <string name="cheat_sheet_page">Страница %1$d из %2$d</string>
+    <string name="cheat_sheet_page_short">%1$d из %2$d</string>
     <string name="cheat_sheet_next">Дальше</string>
     <string name="cheat_sheet_done">Понятно</string>
     <string name="cheat_sheet_tip">Совет</string>
@@ -260,7 +261,6 @@
     <string name="review_all_done">На сегодня всё! Следующие карточки появятся позже.</string>
     <string name="review_mixed_title">Смешанная тренировка</string>
     <string name="review_mixed_body">10 предложений на все падежи сразу</string>
-    <string name="review_session_title">Повторение</string>
     <string name="review_remaining">Осталось: %1$d</string>
     <string name="review_show_answer">Показать ответ</string>
     <string name="review_tap_to_reveal">Нажми на карточку или кнопку ниже, чтобы проверить себя</string>
@@ -318,7 +318,6 @@
     <string name="story_show_translation">Показать перевод</string>
     <string name="story_hide_translation">Скрыть перевод</string>
     <string name="story_line_translation">Перевод строки</string>
-    <string name="story_tap_hint">Нажми на любое слово, чтобы увидеть перевод и форму.</string>
     <string name="story_questions">Проверь себя</string>
     <string name="story_check">Проверить ответы</string>
     <string name="story_score">Верно: %1$d из %2$d</string>
@@ -408,10 +407,12 @@
     <string name="achievements_progress">%1$d / %2$d</string>
     <string name="achievements_reward" xmlns:tools="http://schemas.android.com/tools" tools:ignore="PluralsCandidate">+%1$d Gintarai</string>
     <string name="achievements_summary">Открыто: %1$d из %2$d</string>
+    <string name="achievements_stage_subtitle">Медали за серию, уроки и падежи</string>
     <string name="profile_achievements_show_all">Показать все</string>
 
     <string name="shop_title">Магазин Gintarai</string>
     <string name="shop_balance" xmlns:tools="http://schemas.android.com/tools" tools:ignore="PluralsCandidate">Баланс: %1$d Gintarai</string>
+    <string name="shop_balance_caption">доступно Gintarai</string>
     <string name="shop_buy">Купить · %1$d</string>
     <string name="shop_owned_count">Есть: %1$d / %2$d</string>
     <string name="shop_section_perks">Усилители и защита</string>
@@ -423,11 +424,11 @@
     <string name="shop_purchased">Покупка выполнена!</string>
 
     <string name="profile_stat_xp">Всего XP</string>
-    <string name="profile_stat_streak">Серия</string>
-    <string name="profile_stat_gintarai">Gintarai</string>
     <string name="profile_stat_cards">Карточки</string>
     <string name="profile_stat_duels">Дуэли</string>
-    <string name="profile_today_goal">Цель дня: %1$d / %2$d XP</string>
+    <string name="profile_goal_short">%1$d / %2$d XP</string>
+    <string name="profile_lessons_progress">%1$d из %2$d уроков пройдено</string>
+    <string name="profile_lessons_done_short">%1$d уроков пройдено</string>
     <string name="profile_calendar_title">Активность</string>
     <string name="profile_calendar_legend">Занятие · Заморозка</string>
     <string name="profile_calendar_footer_meta">Рекорд: %1$d дн · Заморозки: %2$d</string>
@@ -573,6 +574,7 @@
     <string name="lesson_prep_step_theory">Шаг %1$d из %2$d · Теория</string>
     <string name="lesson_prep_step_vocab">Шаг %1$d из %2$d · Новые слова</string>
     <string name="lesson_prep_theory_eyebrow">Разберём правило перед практикой</string>
+    <string name="lesson_prep_lesson_eyebrow">Урок · %1$s</string>
     <string name="lesson_prep_next_vocab">Далее: новые слова (%1$d)</string>
     <string name="lesson_prep_start_practice">Начать упражнения (%1$d)</string>
     <string name="lesson_prep_vocab_title">Новые слова</string>

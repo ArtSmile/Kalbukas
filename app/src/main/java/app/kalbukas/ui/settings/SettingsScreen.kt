@@ -12,6 +12,7 @@ import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
@@ -20,10 +21,7 @@ import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilledTonalButton
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
@@ -37,7 +35,6 @@ import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
-import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -66,6 +63,8 @@ import app.kalbukas.domain.update.ReleaseInfo
 import app.kalbukas.domain.update.UpdateState
 import app.kalbukas.platform.audio.SystemTtsStatus
 import app.kalbukas.ui.components.KalbukasCard
+import app.kalbukas.ui.components.KalbukasStageHeader
+import app.kalbukas.ui.components.StageIconButton
 import app.kalbukas.ui.components.rememberKalbukasHaptics
 import app.kalbukas.ui.theme.KalbukasTheme
 import app.kalbukas.ui.update.formatMegabytes
@@ -158,7 +157,6 @@ fun SettingsRoute(
 }
 
 /** Answer checking, stress marks, voice, reminders and OTA updates (SPEC.md §4, §7, §9). */
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun SettingsScreen(
     state: SettingsUiState,
@@ -179,16 +177,18 @@ fun SettingsScreen(
     Scaffold(
         modifier = modifier,
         snackbarHost = { SnackbarHost(snackbarHostState) },
+        contentWindowInsets = WindowInsets(0, 0, 0, 0),
         topBar = {
-            TopAppBar(
-                title = { Text(stringResource(R.string.profile_settings)) },
+            KalbukasStageHeader(
+                title = stringResource(R.string.profile_settings),
+                collapseFraction = 1f,
+                compactOnly = true,
                 navigationIcon = {
-                    IconButton(onClick = onBack) {
-                        Icon(
-                            painterResource(R.drawable.ic_back),
-                            contentDescription = stringResource(R.string.action_back),
-                        )
-                    }
+                    StageIconButton(
+                        iconRes = R.drawable.ic_back,
+                        contentDescription = stringResource(R.string.action_back),
+                        onClick = onBack,
+                    )
                 },
             )
         },

@@ -12,26 +12,25 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -58,12 +57,18 @@ import app.kalbukas.domain.model.CaseInfo
 import app.kalbukas.domain.model.GrammaticalCase
 import app.kalbukas.domain.model.ThemeMode
 import app.kalbukas.domain.repository.CaseLabRepository
+import app.kalbukas.ui.components.BannerActionButton
+import app.kalbukas.ui.components.GlassPill
 import app.kalbukas.ui.components.KalbukasCard
+import app.kalbukas.ui.components.KalbukasStageHeader
 import app.kalbukas.ui.components.KalbukasTable
 import app.kalbukas.ui.components.PlaceholderContent
 import app.kalbukas.ui.components.SectionHeading
-import app.kalbukas.ui.components.TintedPill
+import app.kalbukas.ui.components.StageCompactPill
+import app.kalbukas.ui.components.StageIconButton
+import app.kalbukas.ui.components.StageTone
 import app.kalbukas.ui.components.rememberKalbukasHaptics
+import app.kalbukas.ui.components.rememberStageCollapseFraction
 import app.kalbukas.ui.theme.KalbukasTheme
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -108,7 +113,6 @@ fun CaseRoute(
 }
 
 /** Reference card of one case: questions, when to use it, endings by word type, and the way to its drills. */
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun CaseScreen(
     state: CaseUiState,
@@ -118,43 +122,168 @@ fun CaseScreen(
 ) {
     val info = state.info
     val haptics = rememberKalbukasHaptics()
-    Scaffold(
-        modifier = modifier,
-        containerColor = MaterialTheme.colorScheme.background,
-        topBar = {
-            TopAppBar(
-                title = { Text(info?.name.orEmpty()) },
-                navigationIcon = {
-                    IconButton(
-                        onClick = {
-                            haptics.tap()
-                            onBack()
+    Surface(
+        modifier = modifier.fillMaxSize(),
+        color = MaterialTheme.colorScheme.background,
+    ) {
+        when {
+            state.loading -> {
+                Box(Modifier.fillMaxSize(), Alignment.Center) { CircularProgressIndicator() }
+            }
+
+            info == null -> {
+                Column(Modifier.fillMaxSize()) {
+                    KalbukasStageHeader(
+                        title = stringResource(R.string.review_case_lab),
+                        collapseFraction = 1f,
+                        compactOnly = true,
+                        navigationIcon = {
+                            StageIconButton(
+                                iconRes = R.drawable.ic_back,
+                                contentDescription = stringResource(R.string.action_back),
+                                onClick = {
+                                    haptics.tap()
+                                    onBack()
+                                },
+                            )
                         },
-                    ) {
-                        Icon(
-                            painterResource(R.drawable.ic_back),
-                            contentDescription = stringResource(R.string.action_back),
+                    )
+                    PlaceholderContent(R.drawable.ic_notes, stringResource(R.string.case_missing), "")
+                }
+            }
+
+            else -> {
+                CaseContent(
+                    info = info,
+                    onBack = {
+                        haptics.tap()
+                        onBack()
+                    },
+                    onTrain = {
+                        haptics.tap()
+                        onTrain(info.case.code)
+                    },
+                    modifier = Modifier.fillMaxSize(),
+                )
+            }
+        }
+    }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun CaseContent(
+    info: CaseInfo,
+    onBack: () -> Unit,
+    onTrain: () -> Unit,
+    modifier: Modifier,
+) {
+    val color = KalbukasTheme.colors.case(info.case)
+    val stageColor = KalbukasTheme.colors.caseStage(info.case)
+    val listState = rememberLazyListState()
+    val collapseFraction by rememberStageCollapseFraction(listState)
+    var headerHeight by remember { mutableStateOf(212.dp) }
+    val questionsLabel =
+        if (info.questions.isNotEmpty()) {
+            stringResource(R.string.case_questions, info.questions.joinToString(" "))
+        } else {
+            stringResource(R.string.case_vocative_hint)
+        }
+
+    Box(modifier.fillMaxSize()) {
+        LazyColumn(
+            state = listState,
+            modifier = Modifier.fillMaxSize(),
+            contentPadding = PaddingValues(start = 16.dp, end = 16.dp, bottom = 32.dp),
+            verticalArrangement = Arrangement.spacedBy(18.dp),
+        ) {
+            item(key = "header-spacer") {
+                Spacer(Modifier.height(headerHeight))
+            }
+            if (info.usageRu.isNotEmpty()) {
+                item(key = "usage-title") {
+                    SectionHeading(
+                        stringResource(R.string.case_usage),
+                        style = MaterialTheme.typography.titleLarge,
+                        modifier = Modifier.padding(horizontal = 4.dp),
+                    )
+                }
+                item(key = "usage-card") { UsageCard(info.usageRu, color) }
+            }
+            if (info.endings.isNotEmpty()) {
+                item(key = "endings-title") {
+                    SectionHeading(
+                        stringResource(R.string.case_endings),
+                        style = MaterialTheme.typography.titleLarge,
+                        modifier = Modifier.padding(horizontal = 4.dp),
+                    )
+                }
+                item(key = "endings-table") { EndingsTable(info.endings, color) }
+            }
+        }
+        KalbukasStageHeader(
+            title = info.name,
+            subtitle = info.nameRu,
+            tone = StageTone.Custom(stageColor),
+            collapseFraction = collapseFraction,
+            onExpandedHeightMeasured = { if (it > headerHeight || collapseFraction == 0f) headerHeight = it },
+            navigationIcon = {
+                StageIconButton(
+                    iconRes = R.drawable.ic_back,
+                    contentDescription = stringResource(R.string.action_back),
+                    onClick = onBack,
+                )
+            },
+            topTrailingExpanded = {
+                FlowRow(
+                    horizontalArrangement = Arrangement.spacedBy(6.dp),
+                    verticalArrangement = Arrangement.spacedBy(6.dp),
+                    modifier = Modifier.semantics(mergeDescendants = true) { contentDescription = questionsLabel },
+                ) {
+                    if (info.questions.isNotEmpty()) {
+                        info.questions.forEach { q ->
+                            GlassPill(contentColor = Color.White) {
+                                Text(
+                                    text = q,
+                                    style = MaterialTheme.typography.labelLarge,
+                                    fontWeight = FontWeight.Bold,
+                                    color = Color.White,
+                                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp),
+                                )
+                            }
+                        }
+                    } else {
+                        GlassPill(contentColor = Color.White) {
+                            Text(
+                                text = stringResource(R.string.case_vocative_hint),
+                                style = MaterialTheme.typography.labelMedium,
+                                fontWeight = FontWeight.Bold,
+                                color = Color.White,
+                                modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp),
+                            )
+                        }
+                    }
+                }
+            },
+            topTrailingCompact =
+                if (info.drillCount > 0) {
+                    {
+                        StageCompactPill(
+                            text = "${info.drillCount}",
+                            iconRes = R.drawable.ic_play,
+                            darkFill = true,
+                            onClick = onTrain,
                         )
                     }
+                } else {
+                    null
                 },
-            )
-        },
-        bottomBar = {
-            if (info != null && info.drillCount > 0) {
-                Surface(
-                    color = MaterialTheme.colorScheme.surfaceContainerLow,
-                    tonalElevation = 1.dp,
-                    modifier = Modifier.fillMaxWidth(),
-                ) {
-                    Column(Modifier.fillMaxWidth().navigationBarsPadding()) {
-                        HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.65f))
-                        Button(
-                            onClick = {
-                                haptics.tap()
-                                onTrain(info.case.code)
-                            },
-                            shape = MaterialTheme.shapes.medium,
-                            modifier = Modifier.fillMaxWidth().padding(16.dp).heightIn(min = 54.dp),
+            expandedBody =
+                if (info.drillCount > 0) {
+                    {
+                        BannerActionButton(
+                            onClick = onTrain,
+                            modifier = Modifier.fillMaxWidth(),
                         ) {
                             Icon(painterResource(R.drawable.ic_play), contentDescription = null, Modifier.size(18.dp))
                             Spacer(Modifier.width(8.dp))
@@ -164,114 +293,11 @@ fun CaseScreen(
                             )
                         }
                     }
-                }
-            }
-        },
-    ) { padding ->
-        when {
-            state.loading -> {
-                Box(Modifier.fillMaxSize().padding(padding), Alignment.Center) { CircularProgressIndicator() }
-            }
-
-            info == null -> {
-                Box(Modifier.fillMaxSize().padding(padding)) {
-                    PlaceholderContent(R.drawable.ic_notes, stringResource(R.string.case_missing), "")
-                }
-            }
-
-            else -> {
-                CaseContent(info, Modifier.padding(padding))
-            }
-        }
-    }
-}
-
-@Composable
-private fun CaseContent(
-    info: CaseInfo,
-    modifier: Modifier,
-) {
-    val color = KalbukasTheme.colors.case(info.case)
-    LazyColumn(
-        modifier.fillMaxSize(),
-        contentPadding = PaddingValues(horizontal = 16.dp, vertical = 14.dp),
-        verticalArrangement = Arrangement.spacedBy(18.dp),
-    ) {
-        item(key = "hero") {
-            CaseHeroCard(info, color)
-        }
-        if (info.usageRu.isNotEmpty()) {
-            item(key = "usage-title") {
-                SectionHeading(
-                    stringResource(R.string.case_usage),
-                    style = MaterialTheme.typography.titleLarge,
-                    modifier = Modifier.padding(horizontal = 4.dp),
-                )
-            }
-            item(key = "usage-card") { UsageCard(info.usageRu, color) }
-        }
-        if (info.endings.isNotEmpty()) {
-            item(key = "endings-title") {
-                SectionHeading(
-                    stringResource(R.string.case_endings),
-                    style = MaterialTheme.typography.titleLarge,
-                    modifier = Modifier.padding(horizontal = 4.dp),
-                )
-            }
-            item(key = "endings-table") { EndingsTable(info.endings, color) }
-        }
-    }
-}
-
-@OptIn(ExperimentalLayoutApi::class)
-@Composable
-private fun CaseHeroCard(
-    info: CaseInfo,
-    color: Color,
-) {
-    KalbukasCard(
-        containerColor = color.copy(alpha = 0.10f),
-        borderColor = color.copy(alpha = 0.35f),
-        modifier = Modifier.fillMaxWidth(),
-    ) {
-        Column(Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                Text(info.name, style = MaterialTheme.typography.headlineSmall, color = color)
-                Text(
-                    info.nameRu,
-                    style = MaterialTheme.typography.titleMedium,
-                    color = MaterialTheme.colorScheme.onSurface,
-                )
-            }
-            val questionsLabel =
-                if (info.questions.isNotEmpty()) {
-                    stringResource(R.string.case_questions, info.questions.joinToString(" "))
                 } else {
-                    stringResource(R.string.case_vocative_hint)
-                }
-            FlowRow(
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-                verticalArrangement = Arrangement.spacedBy(6.dp),
-                modifier = Modifier.semantics(mergeDescendants = true) { contentDescription = questionsLabel },
-            ) {
-                if (info.questions.isNotEmpty()) {
-                    info.questions.forEach { q ->
-                        TintedPill(
-                            text = q,
-                            containerColor = color.copy(alpha = 0.16f),
-                            contentColor = color,
-                            borderColor = color.copy(alpha = 0.4f),
-                        )
-                    }
-                } else {
-                    TintedPill(
-                        text = stringResource(R.string.case_vocative_hint),
-                        containerColor = color.copy(alpha = 0.14f),
-                        contentColor = color,
-                    )
-                }
-            }
-        }
+                    null
+                },
+            modifier = Modifier.align(Alignment.TopCenter),
+        )
     }
 }
 

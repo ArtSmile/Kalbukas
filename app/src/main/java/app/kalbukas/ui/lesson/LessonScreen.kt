@@ -31,6 +31,8 @@ import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.layout.systemBarsPadding
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.AlertDialog
@@ -88,7 +90,9 @@ import app.kalbukas.domain.model.TranslateExercise
 import app.kalbukas.domain.model.WordBankExercise
 import app.kalbukas.platform.audio.LocalSoundEffects
 import app.kalbukas.ui.components.AudioButton
+import app.kalbukas.ui.components.BalticCapsuleProgressBar
 import app.kalbukas.ui.components.PlaceholderContent
+import app.kalbukas.ui.components.SessionRoundIconButton
 import app.kalbukas.ui.components.rememberKalbukasHaptics
 import app.kalbukas.ui.lesson.exercises.ClozeChoiceContent
 import app.kalbukas.ui.lesson.exercises.ClozeTypeContent
@@ -466,19 +470,22 @@ private fun LessonTopBar(
 ) {
     val haptics = rememberKalbukasHaptics()
     Row(
-        Modifier.fillMaxWidth().padding(start = 8.dp, end = 12.dp, top = 8.dp, bottom = 6.dp),
+        Modifier
+            .fillMaxWidth()
+            .statusBarsPadding()
+            .padding(start = 6.dp, end = 8.dp, top = 6.dp, bottom = 6.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
-        IconButton(
+        SessionRoundIconButton(
+            iconRes = R.drawable.ic_close,
+            contentDescription = stringResource(R.string.lesson_close),
             onClick = {
                 haptics.tap()
                 onClose()
             },
-        ) {
-            Icon(painterResource(R.drawable.ic_close), contentDescription = stringResource(R.string.lesson_close))
-        }
-        BalticProgressBar(
+        )
+        BalticCapsuleProgressBar(
             progress = state.progress,
             modifier = Modifier.weight(1f),
         )
@@ -487,65 +494,10 @@ private fun LessonTopBar(
             HeartsBadge(hearts = hearts)
         }
         if (showReferenceButton) {
-            IconButton(onClick = onOpenReference) {
-                Icon(
-                    painterResource(R.drawable.ic_tab_learn),
-                    contentDescription = stringResource(R.string.lesson_ref_open),
-                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-            }
-        }
-    }
-}
-
-@Composable
-private fun BalticProgressBar(
-    progress: Float,
-    modifier: Modifier = Modifier,
-) {
-    val clamped = progress.coerceIn(0f, 1f)
-    val animatedProgress by animateFloatAsState(
-        targetValue = clamped,
-        animationSpec = KalbukasMotion.gentleSpring(),
-        label = "lesson-progress",
-    )
-
-    val percent = (clamped * PERCENT).toInt()
-    val progressLabel = stringResource(R.string.lesson_progress, percent)
-    val scheme = MaterialTheme.colorScheme
-    val tokens = KalbukasTheme.colors
-    val trackColor = scheme.surface
-    val trackBorder = scheme.onBackground.copy(alpha = 0.22f)
-    val fill = if (clamped >= 1f) tokens.success else scheme.primary
-
-    Canvas(
-        modifier =
-            modifier
-                .height(12.dp)
-                .clip(CircleShape)
-                .semantics { contentDescription = progressLabel },
-    ) {
-        val radius = CornerRadius(size.height / 2f, size.height / 2f)
-        drawRoundRect(color = trackColor, cornerRadius = radius)
-        val stroke = 1.dp.toPx()
-        drawRoundRect(
-            color = trackBorder,
-            topLeft = Offset(stroke / 2f, stroke / 2f),
-            size = Size(size.width - stroke, size.height - stroke),
-            cornerRadius = radius,
-            style = Stroke(width = stroke),
-        )
-        val inset = 2.dp.toPx()
-        val innerWidth = (size.width - inset * 2f).coerceAtLeast(0f)
-        val innerHeight = (size.height - inset * 2f).coerceAtLeast(0f)
-        val fillWidth = (innerWidth * animatedProgress).coerceAtLeast(0f)
-        if (fillWidth > 0f && innerHeight > 0f) {
-            val fillRadius = CornerRadius(innerHeight / 2f, innerHeight / 2f)
-            drawRoundRect(
-                color = fill,
-                topLeft = Offset(inset, inset),
-                size = Size(fillWidth.coerceAtLeast(innerHeight).coerceAtMost(innerWidth), innerHeight),
-                cornerRadius = fillRadius,
+            SessionRoundIconButton(
+                iconRes = R.drawable.ic_notes,
+                contentDescription = stringResource(R.string.lesson_ref_open),
+                onClick = onOpenReference,
             )
         }
     }
@@ -887,7 +839,7 @@ private fun OutOfHeartsScreen(
     onClose: () -> Unit,
 ) {
     Column(
-        Modifier.fillMaxSize().padding(24.dp),
+        Modifier.fillMaxSize().systemBarsPadding().padding(24.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp, Alignment.CenterVertically),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {

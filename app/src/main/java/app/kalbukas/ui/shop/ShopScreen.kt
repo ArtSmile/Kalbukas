@@ -14,19 +14,21 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
@@ -34,11 +36,12 @@ import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.scale
@@ -62,12 +65,17 @@ import app.kalbukas.domain.model.ShopItemKind
 import app.kalbukas.domain.model.ThemeMode
 import app.kalbukas.domain.repository.GamificationRepository
 import app.kalbukas.domain.repository.ShopRepository
+import app.kalbukas.ui.components.GlassPill
 import app.kalbukas.ui.components.KalbukasCard
-import app.kalbukas.ui.components.KalbukasHeroBanner
+import app.kalbukas.ui.components.KalbukasStageHeader
 import app.kalbukas.ui.components.PrimaryPillButton
 import app.kalbukas.ui.components.SectionHeading
+import app.kalbukas.ui.components.StageCompactPill
+import app.kalbukas.ui.components.StageIconButton
+import app.kalbukas.ui.components.StageTone
 import app.kalbukas.ui.components.TintedPill
 import app.kalbukas.ui.components.rememberKalbukasHaptics
+import app.kalbukas.ui.components.rememberStageCollapseFraction
 import app.kalbukas.ui.theme.KalbukasMotion
 import app.kalbukas.ui.theme.KalbukasTheme
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -180,7 +188,6 @@ fun ShopRoute(
     )
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ShopScreen(
     state: ShopUiState,
@@ -196,146 +203,150 @@ fun ShopScreen(
                 it.item.kind == ShopItemKind.XP_BOOST ||
                 it.item.kind == ShopItemKind.HEART_REFILL
         }
+    val listState = rememberLazyListState()
+    val collapseFraction by rememberStageCollapseFraction(listState)
+    var headerHeight by remember { mutableStateOf(196.dp) }
+    val baltic = KalbukasTheme.colors
+    val balanceLabel = stringResource(R.string.shop_balance, state.balance)
 
     Scaffold(
         modifier = modifier,
         snackbarHost = { SnackbarHost(snackbarHostState) },
         containerColor = MaterialTheme.colorScheme.background,
-        topBar = {
-            TopAppBar(
-                title = { Text(stringResource(R.string.shop_title)) },
-                navigationIcon = {
-                    IconButton(onClick = onBack) {
-                        Icon(
-                            painterResource(R.drawable.ic_back),
-                            contentDescription = stringResource(R.string.action_back),
-                        )
-                    }
-                },
-                actions = {
-                    val balanceLabel = stringResource(R.string.shop_balance, state.balance)
-                    Surface(
-                        shape = CircleShape,
-                        color = MaterialTheme.colorScheme.primaryContainer,
-                        modifier =
-                            Modifier
-                                .padding(end = 16.dp)
-                                .semantics(mergeDescendants = true) { contentDescription = balanceLabel },
-                    ) {
-                        Row(
-                            modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(4.dp),
-                        ) {
-                            Icon(
-                                painterResource(R.drawable.ic_star),
-                                contentDescription = null,
-                                tint = MaterialTheme.colorScheme.primary,
-                                modifier = Modifier.size(16.dp),
-                            )
-                            Text(
-                                "${state.balance}",
-                                style = MaterialTheme.typography.labelLarge,
-                                fontWeight = FontWeight.Bold,
-                                color = MaterialTheme.colorScheme.onPrimaryContainer,
-                            )
-                        }
-                    }
-                },
-            )
-        },
+        contentWindowInsets = WindowInsets(0, 0, 0, 0),
     ) { padding ->
-        LazyColumn(
-            modifier = Modifier.fillMaxSize().padding(padding),
-            contentPadding = PaddingValues(16.dp),
-            verticalArrangement = Arrangement.spacedBy(10.dp),
-        ) {
-            item(key = "hero") {
-                ShopHeroCard(state.balance)
-            }
-            item(key = "booster-banner") {
-                AnimatedVisibility(
-                    visible = boosterMinutes != null,
-                    enter = expandVertically() + fadeIn(),
-                ) {
-                    boosterMinutes?.let { mins ->
-                        Surface(
-                            shape = MaterialTheme.shapes.large,
-                            color = KalbukasTheme.colors.warningContainer,
-                            border = BorderStroke(1.dp, KalbukasTheme.colors.warning.copy(alpha = 0.45f)),
-                            modifier = Modifier.fillMaxWidth(),
-                        ) {
-                            Row(
-                                Modifier.padding(14.dp),
-                                verticalAlignment = Alignment.CenterVertically,
-                                horizontalArrangement = Arrangement.spacedBy(10.dp),
+        Box(Modifier.fillMaxSize().padding(padding)) {
+            LazyColumn(
+                state = listState,
+                modifier = Modifier.fillMaxSize(),
+                contentPadding = PaddingValues(start = 16.dp, end = 16.dp, bottom = 32.dp),
+                verticalArrangement = Arrangement.spacedBy(10.dp),
+            ) {
+                item(key = "header-spacer") {
+                    Spacer(Modifier.height(headerHeight))
+                }
+                item(key = "booster-banner") {
+                    AnimatedVisibility(
+                        visible = boosterMinutes != null,
+                        enter = expandVertically() + fadeIn(),
+                    ) {
+                        boosterMinutes?.let { mins ->
+                            Surface(
+                                shape = MaterialTheme.shapes.large,
+                                color = KalbukasTheme.colors.warningContainer,
+                                border = BorderStroke(1.dp, KalbukasTheme.colors.warning.copy(alpha = 0.45f)),
+                                modifier = Modifier.fillMaxWidth(),
                             ) {
-                                Icon(
-                                    painterResource(R.drawable.ic_flame),
-                                    contentDescription = null,
-                                    tint = KalbukasTheme.colors.warning,
-                                    modifier = Modifier.size(20.dp),
-                                )
-                                Text(
-                                    stringResource(R.string.shop_booster_active, mins.toInt()),
-                                    style = MaterialTheme.typography.titleSmall,
-                                    color = KalbukasTheme.colors.onWarningContainer,
-                                )
+                                Row(
+                                    Modifier.padding(14.dp),
+                                    verticalAlignment = Alignment.CenterVertically,
+                                    horizontalArrangement = Arrangement.spacedBy(10.dp),
+                                ) {
+                                    Icon(
+                                        painterResource(R.drawable.ic_flame),
+                                        contentDescription = null,
+                                        tint = KalbukasTheme.colors.warning,
+                                        modifier = Modifier.size(20.dp),
+                                    )
+                                    Text(
+                                        stringResource(R.string.shop_booster_active, mins.toInt()),
+                                        style = MaterialTheme.typography.titleSmall,
+                                        color = KalbukasTheme.colors.onWarningContainer,
+                                    )
+                                }
                             }
                         }
                     }
                 }
-            }
-            if (perks.isNotEmpty()) {
-                item(key = "sec-perks") {
-                    SectionHeading(
-                        stringResource(R.string.shop_section_perks),
-                        modifier = Modifier.padding(start = 4.dp, top = 8.dp, bottom = 2.dp),
-                    )
+                if (perks.isNotEmpty()) {
+                    item(key = "sec-perks") {
+                        SectionHeading(
+                            stringResource(R.string.shop_section_perks),
+                            modifier = Modifier.padding(start = 4.dp, top = 8.dp, bottom = 2.dp),
+                        )
+                    }
+                    items(perks, key = { it.item.id }) { catalog ->
+                        ShopItemCard(
+                            catalog = catalog,
+                            canAfford = state.balance >= catalog.item.price,
+                            onBuy = { onBuy(catalog.item.id) },
+                        )
+                    }
                 }
-                items(perks, key = { it.item.id }) { catalog ->
-                    ShopItemCard(
-                        catalog = catalog,
-                        canAfford = state.balance >= catalog.item.price,
-                        onBuy = { onBuy(catalog.item.id) },
+            }
+            KalbukasStageHeader(
+                title = stringResource(R.string.shop_title),
+                tone = StageTone.Obsidian,
+                collapseFraction = collapseFraction,
+                onExpandedHeightMeasured = { if (it > headerHeight || collapseFraction == 0f) headerHeight = it },
+                navigationIcon = {
+                    StageIconButton(
+                        iconRes = R.drawable.ic_back,
+                        contentDescription = stringResource(R.string.action_back),
+                        onClick = onBack,
                     )
-                }
-            }
-        }
-    }
-}
-
-@Composable
-private fun ShopHeroCard(balance: Int) {
-    val baltic = KalbukasTheme.colors
-    KalbukasHeroBanner(dark = true, modifier = Modifier.fillMaxWidth()) {
-        Row(
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(16.dp),
-        ) {
-            Box(
-                contentAlignment = Alignment.Center,
-                modifier =
-                    Modifier
-                        .size(64.dp)
-                        .background(baltic.unitBanner, RoundedCornerShape(20.dp))
-                        .border(1.5.dp, baltic.bannerAccent.copy(alpha = 0.45f), RoundedCornerShape(20.dp)),
-            ) {
-                Icon(
-                    painter = painterResource(R.drawable.ic_star),
-                    contentDescription = null,
-                    tint = baltic.bannerAccent,
-                    modifier = Modifier.size(34.dp),
-                )
-            }
-            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                Text(stringResource(R.string.shop_title), style = MaterialTheme.typography.titleLarge)
-                Text(
-                    stringResource(R.string.shop_balance, balance),
-                    style = MaterialTheme.typography.titleSmall,
-                    color = baltic.bannerAccent,
-                )
-            }
+                },
+                topTrailingExpanded =
+                    if (boosterMinutes != null) {
+                        {
+                            GlassPill(contentColor = Color.White) {
+                                Row(
+                                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp),
+                                    verticalAlignment = Alignment.CenterVertically,
+                                    horizontalArrangement = Arrangement.spacedBy(4.dp),
+                                ) {
+                                    Icon(
+                                        painterResource(R.drawable.ic_flame),
+                                        contentDescription = null,
+                                        tint = baltic.bannerAccent,
+                                        modifier = Modifier.size(14.dp),
+                                    )
+                                    Text(
+                                        text = "${boosterMinutes}м",
+                                        style = MaterialTheme.typography.labelMedium,
+                                        fontWeight = FontWeight.Bold,
+                                        color = Color.White,
+                                    )
+                                }
+                            }
+                        }
+                    } else {
+                        null
+                    },
+                topTrailingCompact = {
+                    StageCompactPill(
+                        text = "${state.balance}",
+                        iconRes = R.drawable.ic_star,
+                        amber = true,
+                        modifier = Modifier.semantics(mergeDescendants = true) { contentDescription = balanceLabel },
+                    )
+                },
+                expandedBody = {
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        modifier = Modifier.semantics(mergeDescendants = true) { contentDescription = balanceLabel },
+                    ) {
+                        Icon(
+                            painterResource(R.drawable.ic_star),
+                            contentDescription = null,
+                            tint = baltic.bannerAccent,
+                            modifier = Modifier.size(26.dp),
+                        )
+                        Text(
+                            text = "${state.balance}",
+                            style = MaterialTheme.typography.headlineLarge,
+                            color = baltic.bannerAccent,
+                        )
+                        Text(
+                            text = stringResource(R.string.shop_balance_caption),
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = Color.White.copy(alpha = 0.8f),
+                        )
+                    }
+                },
+                modifier = Modifier.align(Alignment.TopCenter),
+            )
         }
     }
 }

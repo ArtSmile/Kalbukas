@@ -189,7 +189,7 @@
       .catch(function () {
         resolvedDownloadUrl = fallbackUrl;
         if (releaseStatus) {
-          releaseStatus.textContent = "Прямая ссылка на последний проверенный релиз v1.4.1.";
+          releaseStatus.textContent = "Прямая ссылка на последний проверенный релиз v1.5.0.";
         }
         finishDownloadRequest(fallbackUrl);
         return fallbackUrl;

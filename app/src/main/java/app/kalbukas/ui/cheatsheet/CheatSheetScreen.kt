@@ -2,11 +2,13 @@ package app.kalbukas.ui.cheatsheet
 
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -15,22 +17,19 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateMapOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
@@ -48,8 +47,14 @@ import app.kalbukas.domain.model.CheatSheetPage
 import app.kalbukas.domain.model.GrammaticalCase
 import app.kalbukas.domain.model.ThemeMode
 import app.kalbukas.ui.components.CheatSheetPageBody
+import app.kalbukas.ui.components.KalbukasBottomActionBar
+import app.kalbukas.ui.components.KalbukasStageHeader
 import app.kalbukas.ui.components.PlaceholderContent
+import app.kalbukas.ui.components.PrimaryPillButton
+import app.kalbukas.ui.components.StageCompactPill
+import app.kalbukas.ui.components.StageIconButton
 import app.kalbukas.ui.components.rememberKalbukasHaptics
+import app.kalbukas.ui.components.rememberStageCollapseFraction
 import app.kalbukas.ui.theme.KalbukasMotion
 import app.kalbukas.ui.theme.KalbukasTheme
 import kotlinx.coroutines.launch
@@ -64,8 +69,7 @@ fun CheatSheetRoute(
     CheatSheetScreen(state, speaking, onSpeak = viewModel::speak, onBack = onBack)
 }
 
-/** Grammar cheat sheet before a unit (SPEC.md §1, "микро-подсказки"): 2–3 short pages. */
-@OptIn(ExperimentalMaterial3Api::class)
+/** Grammar cheat sheet before a unit (SPEC.md §1, "микро-подсказки"): 2-4 short pages. */
 @Composable
 fun CheatSheetScreen(
     state: CheatSheetUiState,
@@ -74,38 +78,40 @@ fun CheatSheetScreen(
     onBack: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    Scaffold(
-        modifier = modifier,
-        topBar = {
-            TopAppBar(
-                title = {
-                    Text(state.sheet?.let { stringResource(R.string.cheat_sheet_title, it.unitTitle) }.orEmpty())
-                },
-                navigationIcon = {
-                    IconButton(onClick = onBack) {
-                        Icon(
-                            painterResource(R.drawable.ic_back),
-                            contentDescription = stringResource(R.string.action_back),
-                        )
-                    }
-                },
-            )
-        },
-    ) { padding ->
-        val sheet = state.sheet
+    val sheet = state.sheet
+    val haptics = rememberKalbukasHaptics()
+    Surface(
+        modifier = modifier.fillMaxSize(),
+        color = MaterialTheme.colorScheme.background,
+    ) {
         when {
             state.loading -> {
-                Box(Modifier.fillMaxSize().padding(padding), Alignment.Center) { CircularProgressIndicator() }
+                Box(Modifier.fillMaxSize(), Alignment.Center) { CircularProgressIndicator() }
             }
 
             sheet == null || sheet.pages.isEmpty() -> {
-                Box(Modifier.fillMaxSize().padding(padding)) {
+                Column(Modifier.fillMaxSize()) {
+                    KalbukasStageHeader(
+                        title = stringResource(R.string.learn_cheat_sheet),
+                        collapseFraction = 1f,
+                        compactOnly = true,
+                        navigationIcon = {
+                            StageIconButton(
+                                iconRes = R.drawable.ic_back,
+                                contentDescription = stringResource(R.string.action_back),
+                                onClick = {
+                                    haptics.tap()
+                                    onBack()
+                                },
+                            )
+                        },
+                    )
                     PlaceholderContent(R.drawable.ic_notes, stringResource(R.string.cheat_sheet_missing), "")
                 }
             }
 
             else -> {
-                Pages(sheet, speakingText, onSpeak, onBack, Modifier.padding(padding))
+                Pages(sheet, speakingText, onSpeak, onBack, Modifier.fillMaxSize())
             }
         }
     }
@@ -122,73 +128,104 @@ private fun Pages(
     val pager = rememberPagerState { sheet.pages.size }
     val scope = rememberCoroutineScope()
     val haptics = rememberKalbukasHaptics()
+    val scrollStates = remember { mutableStateMapOf<Int, ScrollState>() }
+    val activeScroll = scrollStates.getOrPut(pager.currentPage) { ScrollState(0) }
+    val collapseFraction by rememberStageCollapseFraction(activeScroll)
+    var headerHeight by remember { mutableStateOf(164.dp) }
+    val currentPage = sheet.pages[pager.currentPage]
+    val progressRail = (pager.currentPage + 1).toFloat() / sheet.pages.size.coerceAtLeast(1)
+
     Column(modifier.fillMaxSize()) {
-        HorizontalPager(pager, Modifier.weight(1f)) { index ->
-            PageContent(sheet.pages[index], speakingText, onSpeak)
-        }
-        Row(
-            Modifier.fillMaxWidth().padding(16.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            val label = stringResource(R.string.cheat_sheet_page, pager.currentPage + 1, sheet.pages.size)
-            Row(
-                Modifier.weight(1f).semantics { contentDescription = label },
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                repeat(sheet.pages.size) { i ->
-                    val active = i == pager.currentPage
-                    val width by animateDpAsState(
-                        targetValue = if (active) 22.dp else 8.dp,
-                        animationSpec = KalbukasMotion.snappySpring(),
-                        label = "dot-$i",
-                    )
-                    Box(
+        Box(Modifier.weight(1f).fillMaxWidth()) {
+            HorizontalPager(pager, Modifier.fillMaxSize()) { index ->
+                val pageScroll = scrollStates.getOrPut(index) { ScrollState(0) }
+                CheatSheetPageBody(
+                    page = sheet.pages[index],
+                    speakingText = speakingText,
+                    onSpeak = onSpeak,
+                    showTitle = false,
+                    modifier =
                         Modifier
-                            .width(width)
-                            .height(8.dp)
-                            .background(
-                                if (active) {
-                                    MaterialTheme.colorScheme.primary
-                                } else {
-                                    MaterialTheme.colorScheme.outlineVariant
-                                },
-                                CircleShape,
-                            ),
+                            .fillMaxSize()
+                            .verticalScroll(pageScroll)
+                            .padding(start = 20.dp, end = 20.dp, top = headerHeight + 12.dp, bottom = 20.dp),
+                )
+            }
+            KalbukasStageHeader(
+                title = currentPage.title,
+                subtitle = stringResource(R.string.cheat_sheet_stage_subtitle, sheet.unitTitle),
+                collapseFraction = collapseFraction,
+                progressRail = progressRail,
+                onExpandedHeightMeasured = { if (it > headerHeight || collapseFraction == 0f) headerHeight = it },
+                navigationIcon = {
+                    StageIconButton(
+                        iconRes = R.drawable.ic_back,
+                        contentDescription = stringResource(R.string.action_back),
+                        onClick = {
+                            haptics.tap()
+                            onDone()
+                        },
+                    )
+                },
+                topTrailingPersistent = {
+                    StageCompactPill(
+                        text = stringResource(R.string.cheat_sheet_page_short, pager.currentPage + 1, sheet.pages.size),
+                    )
+                },
+                modifier = Modifier.align(Alignment.TopCenter),
+            )
+        }
+        KalbukasBottomActionBar {
+            Row(
+                Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(12.dp),
+            ) {
+                val label = stringResource(R.string.cheat_sheet_page, pager.currentPage + 1, sheet.pages.size)
+                Row(
+                    Modifier.semantics { contentDescription = label },
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    repeat(sheet.pages.size) { i ->
+                        val active = i == pager.currentPage
+                        val width by animateDpAsState(
+                            targetValue = if (active) 22.dp else 8.dp,
+                            animationSpec = KalbukasMotion.snappySpring(),
+                            label = "dot-$i",
+                        )
+                        Box(
+                            Modifier
+                                .width(width)
+                                .height(8.dp)
+                                .background(
+                                    if (active) {
+                                        MaterialTheme.colorScheme.primary
+                                    } else {
+                                        MaterialTheme.colorScheme.outlineVariant
+                                    },
+                                    CircleShape,
+                                ),
+                        )
+                    }
+                }
+                val last = pager.currentPage == sheet.pages.lastIndex
+                PrimaryPillButton(
+                    onClick = {
+                        haptics.tap()
+                        if (last) onDone() else scope.launch { pager.animateScrollToPage(pager.currentPage + 1) }
+                    },
+                    modifier = Modifier.weight(1f).heightIn(min = 50.dp),
+                ) {
+                    Text(
+                        stringResource(if (last) R.string.cheat_sheet_done else R.string.cheat_sheet_next),
+                        style = MaterialTheme.typography.titleMedium,
+                        maxLines = 1,
                     )
                 }
             }
-            val last = pager.currentPage == sheet.pages.lastIndex
-            Button(
-                onClick = {
-                    haptics.tap()
-                    if (last) onDone() else scope.launch { pager.animateScrollToPage(pager.currentPage + 1) }
-                },
-                shape = MaterialTheme.shapes.medium,
-                modifier = Modifier.heightIn(min = 48.dp),
-            ) {
-                Text(stringResource(if (last) R.string.cheat_sheet_done else R.string.cheat_sheet_next))
-            }
         }
     }
-}
-
-@Composable
-private fun PageContent(
-    page: CheatSheetPage,
-    speakingText: String?,
-    onSpeak: (String) -> Unit,
-) {
-    CheatSheetPageBody(
-        page = page,
-        speakingText = speakingText,
-        onSpeak = onSpeak,
-        modifier =
-            Modifier
-                .fillMaxSize()
-                .verticalScroll(rememberScrollState())
-                .padding(horizontal = 20.dp, vertical = 8.dp),
-    )
 }
 
 private val previewState =

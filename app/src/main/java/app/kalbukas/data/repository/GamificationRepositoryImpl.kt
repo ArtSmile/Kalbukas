@@ -347,8 +347,9 @@ class GamificationRepositoryImpl
                     fsrsDao.observeLearnedCount(),
                     gamificationDao.observeDuelsWon(),
                     storyDao.observeCompletedCount(),
-                ) { inventory, learned, duelsWon, stories ->
-                    ProgressBundle(inventory, learned, duelsWon, stories)
+                    contentDao.observeTotalLessonCount(),
+                ) { inventory, learned, duelsWon, stories, totalLessons ->
+                    ProgressBundle(inventory, learned, duelsWon, stories, totalLessons)
                 }
 
             val metaFlow =
@@ -414,6 +415,7 @@ class GamificationRepositoryImpl
                     duelsWon = prog.duelsWon,
                     storiesCompleted = prog.stories,
                     lessonsCompleted = meta.lessons,
+                    totalLessons = prog.totalLessons,
                     currentTier = currentTier,
                     achievementsUnlocked = meta.achievements.count { it.tierReached > 0 },
                     achievementsTotal = meta.achievements.size,
@@ -637,6 +639,7 @@ class GamificationRepositoryImpl
             val learned: Int,
             val duelsWon: Int,
             val stories: Int,
+            val totalLessons: Int,
         )
 
         private data class MetaBundle(

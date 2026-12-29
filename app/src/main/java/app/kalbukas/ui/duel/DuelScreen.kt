@@ -32,18 +32,16 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.layout.systemBarsPadding
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -82,6 +80,7 @@ import app.kalbukas.domain.repository.DuelRepository
 import app.kalbukas.platform.audio.LocalSoundEffects
 import app.kalbukas.ui.components.BotAvatarBadge
 import app.kalbukas.ui.components.PlaceholderContent
+import app.kalbukas.ui.components.SessionRoundIconButton
 import app.kalbukas.ui.components.TintedPill
 import app.kalbukas.ui.components.rememberKalbukasHaptics
 import app.kalbukas.ui.theme.KalbukasMotion
@@ -242,7 +241,6 @@ fun DuelRoute(
     DuelScreen(state, onAnswer = viewModel::answer, onPlayAgain = viewModel::startNewDuel, onBack = onBack)
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun DuelScreen(
     state: DuelUiState,
@@ -252,70 +250,123 @@ fun DuelScreen(
     modifier: Modifier = Modifier,
 ) {
     val haptics = rememberKalbukasHaptics()
-    Scaffold(
-        modifier = modifier,
-        containerColor = MaterialTheme.colorScheme.background,
-        topBar = {
-            TopAppBar(
-                title = { Text(stringResource(R.string.duel_title)) },
-                navigationIcon = {
-                    IconButton(onClick = onBack) {
-                        Icon(
-                            painterResource(R.drawable.ic_close),
-                            contentDescription = stringResource(R.string.action_close),
-                        )
-                    }
-                },
-                actions = {
-                    if (state.outcome == null && !state.loading && !state.empty) {
-                        DuelTimerBadge(state.remainingSec, Modifier.padding(end = 16.dp))
-                    }
+    val scheme = MaterialTheme.colorScheme
+    val inMatch = state.outcome == null && !state.loading && !state.empty
+    Surface(
+        modifier = modifier.fillMaxSize(),
+        color = scheme.background,
+    ) {
+        Column(Modifier.fillMaxSize()) {
+            DuelTopBar(
+                state = state,
+                inMatch = inMatch,
+                onBack = {
+                    haptics.tap()
+                    onBack()
                 },
             )
-        },
-    ) { padding ->
-        Box(Modifier.fillMaxSize().padding(padding)) {
-            when {
-                state.loading -> {
-                    CircularProgressIndicator(Modifier.align(Alignment.Center))
-                }
+            Box(Modifier.weight(1f).fillMaxWidth()) {
+                when {
+                    state.loading -> {
+                        CircularProgressIndicator(Modifier.align(Alignment.Center))
+                    }
 
-                state.empty -> {
-                    PlaceholderContent(R.drawable.ic_star, stringResource(R.string.duel_empty), "")
-                }
+                    state.empty -> {
+                        PlaceholderContent(R.drawable.ic_star, stringResource(R.string.duel_empty), "")
+                    }
 
-                state.outcome != null -> {
-                    DuelOutcomeView(state.outcome, onPlayAgain, onBack)
-                }
+                    state.outcome != null -> {
+                        DuelOutcomeView(state.outcome, onPlayAgain, onBack)
+                    }
 
-                else -> {
-                    Column(
-                        Modifier.fillMaxSize().padding(16.dp),
-                        verticalArrangement = Arrangement.spacedBy(16.dp),
-                    ) {
-                        LiveRaceCard(state)
-                        val q = state.currentQuestion
-                        if (q != null) {
-                            AnimatedContent(
-                                targetState = q,
-                                contentKey = { it.id },
-                                transitionSpec = {
-                                    (
-                                        slideInHorizontally(tween(KalbukasMotion.SHORT_MS)) { it / 4 } +
-                                            fadeIn(tween(KalbukasMotion.SHORT_MS))
-                                    ) togetherWith (
-                                        slideOutHorizontally(tween(KalbukasMotion.FAST_MS)) { -it / 5 } +
-                                            fadeOut(tween(KalbukasMotion.FAST_MS))
-                                    )
-                                },
-                                label = "duel-question",
-                            ) { question ->
-                                DuelQuestionPanel(state, question, haptics, onAnswer)
+                    else -> {
+                        Column(
+                            Modifier.fillMaxSize().padding(horizontal = 16.dp, vertical = 10.dp),
+                            verticalArrangement = Arrangement.spacedBy(16.dp),
+                        ) {
+                            LiveRaceCard(state)
+                            val q = state.currentQuestion
+                            if (q != null) {
+                                AnimatedContent(
+                                    targetState = q,
+                                    contentKey = { it.id },
+                                    transitionSpec = {
+                                        (
+                                            slideInHorizontally(tween(KalbukasMotion.SHORT_MS)) { it / 4 } +
+                                                fadeIn(tween(KalbukasMotion.SHORT_MS))
+                                        ) togetherWith (
+                                            slideOutHorizontally(tween(KalbukasMotion.FAST_MS)) { -it / 5 } +
+                                                fadeOut(tween(KalbukasMotion.FAST_MS))
+                                        )
+                                    },
+                                    label = "duel-question",
+                                ) { question ->
+                                    DuelQuestionPanel(state, question, haptics, onAnswer)
+                                }
                             }
                         }
                     }
                 }
             }
+        }
+    }
+}
+
+@Composable
+private fun DuelTopBar(
+    state: DuelUiState,
+    inMatch: Boolean,
+    onBack: () -> Unit,
+) {
+    val scheme = MaterialTheme.colorScheme
+    val baltic = KalbukasTheme.colors
+    Row(
+        modifier =
+            Modifier
+                .fillMaxWidth()
+                .statusBarsPadding()
+                .padding(start = 6.dp, end = 14.dp, top = 6.dp, bottom = 6.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        SessionRoundIconButton(
+            iconRes = R.drawable.ic_close,
+            contentDescription = stringResource(R.string.action_close),
+            onClick = onBack,
+        )
+        if (inMatch) {
+            Text(
+                text = stringResource(R.string.duel_progress_label, state.questionIndex + 1),
+                style = MaterialTheme.typography.titleSmall,
+                color = scheme.onSurface,
+                modifier = Modifier.weight(1f),
+            )
+            val statusText =
+                when {
+                    state.playerScore > state.botScore -> R.string.duel_live_lead
+                    state.playerScore == state.botScore -> R.string.duel_live_tie
+                    else -> R.string.duel_live_behind
+                }
+            val statusBg =
+                when {
+                    state.playerScore > state.botScore -> baltic.successContainer
+                    state.playerScore == state.botScore -> scheme.surfaceContainerHigh
+                    else -> scheme.errorContainer
+                }
+            val statusFg =
+                when {
+                    state.playerScore > state.botScore -> baltic.onSuccessContainer
+                    state.playerScore == state.botScore -> scheme.onSurfaceVariant
+                    else -> scheme.onErrorContainer
+                }
+            TintedPill(text = stringResource(statusText), containerColor = statusBg, contentColor = statusFg)
+            DuelTimerBadge(state.remainingSec)
+        } else {
+            Text(
+                text = stringResource(R.string.duel_title),
+                style = MaterialTheme.typography.titleLarge,
+                modifier = Modifier.weight(1f),
+            )
         }
     }
 }
@@ -364,7 +415,6 @@ private fun DuelTimerBadge(
 @Composable
 private fun LiveRaceCard(state: DuelUiState) {
     val scheme = MaterialTheme.colorScheme
-    val baltic = KalbukasTheme.colors
     val maxScore = maxOf(12, state.playerScore + 2, state.botScore + 2).toFloat()
     val playerFrac by animateFloatAsState(
         (state.playerScore / maxScore).coerceIn(0f, 1f),
@@ -376,42 +426,15 @@ private fun LiveRaceCard(state: DuelUiState) {
         KalbukasMotion.gentleSpring(),
         label = "race-bot",
     )
-    val statusText =
-        when {
-            state.playerScore > state.botScore -> R.string.duel_live_lead
-            state.playerScore == state.botScore -> R.string.duel_live_tie
-            else -> R.string.duel_live_behind
-        }
-    val statusBg =
-        when {
-            state.playerScore > state.botScore -> baltic.successContainer
-            state.playerScore == state.botScore -> scheme.surfaceContainerHigh
-            else -> scheme.errorContainer
-        }
-    val statusFg =
-        when {
-            state.playerScore > state.botScore -> baltic.onSuccessContainer
-            state.playerScore == state.botScore -> scheme.onSurfaceVariant
-            else -> scheme.onErrorContainer
-        }
 
     Surface(
         shape = MaterialTheme.shapes.large,
         color = scheme.surface,
         border = BorderStroke(1.dp, scheme.outlineVariant),
-        shadowElevation = 1.dp,
+        shadowElevation = 0.dp,
         modifier = Modifier.fillMaxWidth(),
     ) {
         Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                Text(
-                    stringResource(R.string.duel_progress_label, state.questionIndex + 1),
-                    style = MaterialTheme.typography.labelLarge,
-                    color = scheme.onSurfaceVariant,
-                    modifier = Modifier.weight(1f),
-                )
-                TintedPill(text = stringResource(statusText), containerColor = statusBg, contentColor = statusFg)
-            }
             RaceTrackRow(
                 label = stringResource(R.string.duel_you),
                 score = state.playerScore,
@@ -638,7 +661,7 @@ private fun DuelOutcomeView(
         if (outcome.won) launch { confetti.animateTo(1f, tween(KalbukasMotion.CONFETTI_MS, easing = LinearEasing)) }
     }
 
-    Box(Modifier.fillMaxSize()) {
+    Box(Modifier.fillMaxSize().systemBarsPadding()) {
         if (outcome.won) DuelConfetti(confetti.value, Modifier.fillMaxSize())
         Column(
             Modifier.fillMaxSize().padding(24.dp),

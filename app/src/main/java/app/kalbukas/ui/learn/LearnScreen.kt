@@ -26,6 +26,8 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -33,6 +35,8 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBars
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
@@ -100,7 +104,7 @@ import app.kalbukas.domain.model.PathUnit
 import app.kalbukas.domain.model.ThemeMode
 import app.kalbukas.ui.components.KalbukasCard
 import app.kalbukas.ui.components.LevelChip
-import app.kalbukas.ui.components.ScreenHeader
+import app.kalbukas.ui.components.StatusBarAppearanceEffect
 import app.kalbukas.ui.components.rememberKalbukasHaptics
 import app.kalbukas.ui.theme.KalbukasMotion
 import app.kalbukas.ui.theme.KalbukasTheme
@@ -157,6 +161,7 @@ fun LearnScreen(
         Box(modifier.fillMaxSize(), contentAlignment = Alignment.Center) { CircularProgressIndicator() }
         return
     }
+    StatusBarAppearanceEffect(lightIcons = true)
     val nextAvailableId =
         remember(state.units) {
             state.units
@@ -168,14 +173,26 @@ fun LearnScreen(
         }
     val listState = rememberLazyListState()
     val density = LocalDensity.current
-    val defaultCompactHeightPx = remember(density) { with(density) { STICKY_DEFAULT_HEIGHT.roundToPx() } }
+    val statusBarTopPx =
+        with(density) {
+            WindowInsets.statusBars
+                .asPaddingValues()
+                .calculateTopPadding()
+                .roundToPx()
+        }
+    val defaultCompactHeightPx =
+        remember(density, statusBarTopPx) {
+            statusBarTopPx +
+                with(density) { STICKY_DEFAULT_HEIGHT.roundToPx() }
+        }
     val compactHeightsPx = remember { mutableStateMapOf<String, Int>() }
     val unitHeaderIndices =
         remember(state.units) {
-            var nextIndex = 1
+            var nextIndex = 0
             IntArray(state.units.size) { i ->
                 val current = nextIndex
-                nextIndex += 1 + state.units[i].lessons.size
+                // Index 1 is the permanent mistakes banner slot right under Unit 1.
+                nextIndex += 1 + (if (i == 0) 1 else 0) + state.units[i].lessons.size
                 current
             }
         }
@@ -196,6 +213,11 @@ fun LearnScreen(
             )
         }
     }
+    val showCompactMistakes by remember(state.openMistakes) {
+        derivedStateOf {
+            state.openMistakes > 0 && listState.firstVisibleItemIndex > 1
+        }
+    }
     val pinnedUnitIndex = stickyPlacement?.unitIndex
 
     Box(modifier.fillMaxSize()) {
@@ -204,10 +226,21 @@ fun LearnScreen(
             modifier = Modifier.fillMaxSize(),
             contentPadding = PaddingValues(bottom = 36.dp),
         ) {
-            item(key = "header") {
-                LearnTopSection(openMistakes = state.openMistakes, onOpenMistakes = onOpenMistakes)
-            }
             if (state.units.isEmpty()) {
+                item(key = "empty-header") {
+                    Surface(
+                        color = KalbukasTheme.colors.unitBanner,
+                        shape = RoundedCornerShape(bottomStart = 28.dp, bottomEnd = 28.dp),
+                        modifier = Modifier.fillMaxWidth(),
+                    ) {
+                        Text(
+                            text = stringResource(R.string.tab_learn),
+                            style = MaterialTheme.typography.headlineMedium,
+                            color = KalbukasTheme.colors.onUnitBanner,
+                            modifier = Modifier.statusBarsPadding().padding(horizontal = 20.dp, vertical = 18.dp),
+                        )
+                    }
+                }
                 item(key = "empty") {
                     Text(
                         stringResource(R.string.learn_empty),
@@ -220,9 +253,11 @@ fun LearnScreen(
             state.units.forEachIndexed { unitIndex, pathUnit ->
                 item(key = pathUnit.unit.id) {
                     val hiddenBehindOverlay = pinnedUnitIndex == unitIndex
+                    val isTop = unitIndex == 0
                     MorphingUnitHeader(
                         pathUnit = pathUnit,
                         collapseFraction = 0f,
+                        isTopStage = isTop,
                         onOpenCheatSheet = { onOpenCheatSheet(pathUnit.unit.id) },
                         actionsEnabled = !hiddenBehindOverlay,
                         onCompactHeightMeasured = { h ->
@@ -237,6 +272,11 @@ fun LearnScreen(
                                 Modifier
                             },
                     )
+                }
+                if (unitIndex == 0) {
+                    item(key = "mistakes-banner") {
+                        MistakesBannerSlot(openMistakes = state.openMistakes, onOpenMistakes = onOpenMistakes)
+                    }
                 }
                 itemsIndexed(pathUnit.lessons, key = { _, item -> item.lesson.id }) { index, lesson ->
                     val prev = pathUnit.lessons.getOrNull(index - 1)
@@ -255,6 +295,9 @@ fun LearnScreen(
             MorphingUnitHeader(
                 pathUnit = activeUnit,
                 collapseFraction = placement.collapseFraction,
+                isTopStage = placement.unitIndex == 0,
+                compactMistakesCount = if (showCompactMistakes) state.openMistakes else 0,
+                onOpenMistakes = onOpenMistakes,
                 onOpenCheatSheet = { onOpenCheatSheet(activeUnit.unit.id) },
                 onCompactHeightMeasured = { h ->
                     if (h > 0 && compactHeightsPx[activeUnit.unit.id] != h) {
@@ -271,7 +314,7 @@ fun LearnScreen(
 }
 
 @Composable
-private fun LearnTopSection(
+private fun MistakesBannerSlot(
     openMistakes: Int,
     onOpenMistakes: () -> Unit,
 ) {
@@ -279,22 +322,16 @@ private fun LearnTopSection(
     if (openMistakes > 0) {
         displayedCount = openMistakes
     }
-    Column(Modifier.fillMaxWidth()) {
-        ScreenHeader(
-            title = stringResource(R.string.tab_learn),
-            subtitle = stringResource(R.string.learn_subtitle),
-        )
-        AnimatedVisibility(
-            visible = openMistakes > 0,
-            enter =
-                expandVertically(KalbukasMotion.gentleSpring()) +
-                    fadeIn(tween(KalbukasMotion.SHORT_MS)),
-            exit =
-                shrinkVertically(KalbukasMotion.gentleSpring()) +
-                    fadeOut(tween(KalbukasMotion.FAST_MS)),
-        ) {
-            MistakesBanner(count = displayedCount, onClick = onOpenMistakes)
-        }
+    AnimatedVisibility(
+        visible = openMistakes > 0,
+        enter =
+            expandVertically(KalbukasMotion.gentleSpring()) +
+                fadeIn(tween(KalbukasMotion.SHORT_MS)),
+        exit =
+            shrinkVertically(KalbukasMotion.gentleSpring()) +
+                fadeOut(tween(KalbukasMotion.FAST_MS)),
+    ) {
+        MistakesBanner(count = displayedCount, onClick = onOpenMistakes)
     }
 }
 
@@ -306,13 +343,13 @@ private fun MistakesBanner(
     val tokens = KalbukasTheme.colors
     KalbukasCard(
         onClick = onClick,
-        containerColor = tokens.warningContainer,
-        borderColor = tokens.pillOrangeBg.copy(alpha = 0.45f),
+        containerColor = tokens.mistakesContainer,
+        borderColor = tokens.pillOrangeBg.copy(alpha = 0.55f),
         borderWidth = 1.5.dp,
         modifier =
             Modifier
                 .fillMaxWidth()
-                .padding(start = 16.dp, end = 16.dp, top = 2.dp, bottom = 6.dp),
+                .padding(start = 16.dp, end = 16.dp, top = 12.dp, bottom = 6.dp),
     ) {
         Row(
             modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 14.dp),
@@ -338,12 +375,12 @@ private fun MistakesBanner(
                     text = pluralStringResource(R.plurals.learn_mistakes_banner_title, count, count),
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.Bold,
-                    color = tokens.onWarningContainer,
+                    color = tokens.onMistakesContainer,
                 )
                 Text(
                     text = stringResource(R.string.learn_mistakes_banner_body),
                     style = MaterialTheme.typography.bodySmall,
-                    color = tokens.onWarningContainer.copy(alpha = 0.86f),
+                    color = tokens.onMistakesContainer.copy(alpha = 0.86f),
                 )
             }
             Surface(
@@ -427,14 +464,18 @@ internal fun resolveStickyUnitHeader(
 private fun MorphingUnitHeader(
     pathUnit: PathUnit,
     collapseFraction: Float,
+    isTopStage: Boolean,
     onOpenCheatSheet: () -> Unit,
     modifier: Modifier = Modifier,
+    compactMistakesCount: Int = 0,
+    onOpenMistakes: () -> Unit = {},
     actionsEnabled: Boolean = true,
     onCompactHeightMeasured: (Int) -> Unit = {},
 ) {
     val unit = pathUnit.unit
     val total = pathUnit.lessons.size
     val t = collapseFraction.coerceIn(0f, 1f)
+    val dock = if (isTopStage) 1f else t
     val targetProgress = if (total == 0) 0f else pathUnit.completedCount.toFloat() / total
     val animatedProgress by animateFloatAsState(
         targetValue = targetProgress,
@@ -445,7 +486,7 @@ private fun MorphingUnitHeader(
     val dark = unit.order % 2 == 0
     val containerColor = if (dark) tokens.darkCardBg else tokens.unitBanner
     val contentColor = if (dark) tokens.darkCardFg else tokens.onUnitBanner
-    val border = if (dark) BorderStroke(1.dp, tokens.darkCardBorder) else null
+    val border = if (dark && dock < 0.99f) BorderStroke(1.dp, tokens.darkCardBorder) else null
     val progressDesc = pluralStringResource(R.plurals.learn_unit_progress, total, pathUnit.completedCount, total)
     val fullProgressText = stringResource(R.string.learn_unit_progress_short, pathUnit.completedCount, total)
     val shortProgressText = "${pathUnit.completedCount}/$total"
@@ -454,301 +495,362 @@ private fun MorphingUnitHeader(
 
     val secondaryAlpha = (1f - t / 0.52f).coerceIn(0f, 1f)
     val suffixAlpha = (1f - t * 2.2f).coerceIn(0f, 1f)
-    val chromeAlpha = (1f - t * 1.6f).coerceIn(0f, 1f)
-    val countScale = lerpFloat(1f, 0.82f, t)
-    val outerVerticalPad = lerp(UNIT_HEADER_VERTICAL_PAD, COMPACT_OUTER_VERTICAL_PAD, t)
-    val cardCorner = lerp(24.dp, 18.dp, t)
-    val maskAlpha = (t * 1.25f).coerceIn(0f, 1f)
+    val showMistakeChip = compactMistakesCount > 0
+    val mistakeAlpha by animateFloatAsState(
+        targetValue = if (showMistakeChip) 1f else 0f,
+        animationSpec = tween(KalbukasMotion.SHORT_MS),
+        label = "compact-mistake-alpha",
+    )
+    val btnCompact = t > 0.65f || showMistakeChip
+    val btnMorph by animateFloatAsState(
+        targetValue = if (btnCompact) 1f else t,
+        animationSpec = tween(KalbukasMotion.SHORT_MS),
+        label = "cheat-btn-morph",
+    )
+    val countScale = lerpFloat(1f, 0.84f, t)
+    val outerHorizontalPad = lerp(16.dp, 0.dp, dock)
+    val outerTopPad = lerp(UNIT_HEADER_VERTICAL_PAD, 0.dp, dock)
+    val outerBottomPad = lerp(UNIT_HEADER_VERTICAL_PAD, 0.dp, dock)
+    val topCorner = lerp(24.dp, 0.dp, dock)
+    val bottomCorner = lerp(if (isTopStage) 28.dp else 24.dp, 18.dp, t)
+    val waveAlpha = 1f - 0.82f * t
+    val density = LocalDensity.current
+    val statusBarTopPx =
+        with(density) {
+            WindowInsets.statusBars
+                .asPaddingValues()
+                .calculateTopPadding()
+                .roundToPx()
+        }
     val pendingCompactH = remember { IntArray(1) { -1 } }
 
     Box(
         modifier =
             modifier
                 .fillMaxWidth()
-                .background(MaterialTheme.colorScheme.background.copy(alpha = maskAlpha))
-                .padding(horizontal = 16.dp, vertical = outerVerticalPad)
-                .onPlaced {
+                .padding(
+                    start = outerHorizontalPad,
+                    end = outerHorizontalPad,
+                    top = outerTopPad,
+                    bottom = outerBottomPad,
+                ).onPlaced {
                     val h = pendingCompactH[0]
                     if (h > 0) onCompactHeightMeasured(h)
                 },
     ) {
         Surface(
             modifier = Modifier.fillMaxWidth(),
-            shape = RoundedCornerShape(cardCorner),
+            shape =
+                RoundedCornerShape(
+                    topStart = topCorner,
+                    topEnd = topCorner,
+                    bottomStart = bottomCorner,
+                    bottomEnd = bottomCorner,
+                ),
             color = containerColor,
             contentColor = contentColor,
             border = border,
             shadowElevation = 0.dp,
         ) {
-            Layout(
+            Box(
                 modifier =
                     Modifier
                         .fillMaxWidth()
                         .bannerWaveAccents(
-                            color1 = contentColor.copy(alpha = 0.06f),
-                            color2 = tokens.bannerAccent.copy(alpha = 0.14f),
-                            color3 = tokens.cvPurple.copy(alpha = 0.12f),
+                            color1 = contentColor.copy(alpha = 0.06f * waveAlpha),
+                            color2 = tokens.bannerAccent.copy(alpha = 0.14f * waveAlpha),
+                            color3 = tokens.cvPurple.copy(alpha = 0.12f * waveAlpha),
                         ),
-                content = {
-                    LevelChip(
-                        level = unit.level,
-                        modifier = Modifier.layoutId(ID_CHIP),
-                    )
-                    Text(
-                        text = stringResource(R.string.learn_unit_number, unit.order),
-                        style = MaterialTheme.typography.labelLarge,
-                        color = contentColor.copy(alpha = 0.9f),
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                        modifier = Modifier.layoutId(ID_UNIT_NUM),
-                    )
-                    Text(
-                        text = unit.titleRu,
-                        style = MaterialTheme.typography.titleLarge,
-                        color = contentColor,
-                        maxLines = 2,
-                        overflow = TextOverflow.Ellipsis,
-                        modifier = Modifier.layoutId(ID_TITLE_RU).semantics { heading() },
-                    )
-                    Text(
-                        text = unit.title,
-                        style = MaterialTheme.typography.bodyMedium,
-                        fontStyle = FontStyle.Italic,
-                        color = contentColor.copy(alpha = 0.82f),
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                        modifier = Modifier.layoutId(ID_TITLE_LT),
-                    )
-                    Canvas(
-                        modifier =
-                            Modifier
-                                .layoutId(ID_PROGRESS_BAR)
-                                .semantics { contentDescription = progressDesc },
-                    ) {
-                        val radius = CornerRadius(size.height / 2f, size.height / 2f)
-                        drawRoundRect(
-                            color = contentColor.copy(alpha = 0.22f),
-                            cornerRadius = radius,
+            ) {
+                Layout(
+                    modifier = Modifier.fillMaxWidth(),
+                    content = {
+                        LevelChip(
+                            level = unit.level,
+                            modifier = Modifier.layoutId(ID_CHIP),
                         )
-                        val fillWidth = (size.width * animatedProgress.coerceIn(0f, 1f))
-                        if (fillWidth > 0f) {
+                        Text(
+                            text = stringResource(R.string.learn_unit_number, unit.order),
+                            style = MaterialTheme.typography.labelLarge,
+                            color = contentColor.copy(alpha = 0.9f),
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                            modifier = Modifier.layoutId(ID_UNIT_NUM),
+                        )
+                        Text(
+                            text = unit.titleRu,
+                            style = MaterialTheme.typography.titleLarge,
+                            color = contentColor,
+                            maxLines = 2,
+                            overflow = TextOverflow.Ellipsis,
+                            modifier = Modifier.layoutId(ID_TITLE_RU).semantics { heading() },
+                        )
+                        Text(
+                            text = unit.title,
+                            style = MaterialTheme.typography.bodyMedium,
+                            fontStyle = FontStyle.Italic,
+                            color = contentColor.copy(alpha = 0.84f),
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                            modifier = Modifier.layoutId(ID_TITLE_LT),
+                        )
+                        Canvas(
+                            modifier =
+                                Modifier
+                                    .layoutId(ID_PROGRESS_BAR)
+                                    .semantics { contentDescription = progressDesc },
+                        ) {
+                            val radius = CornerRadius(size.height / 2f, size.height / 2f)
                             drawRoundRect(
-                                color = tokens.bannerAccent,
-                                size = Size(fillWidth, size.height),
+                                color = contentColor.copy(alpha = 0.22f),
                                 cornerRadius = radius,
                             )
+                            val fillWidth = (size.width * animatedProgress.coerceIn(0f, 1f))
+                            if (fillWidth > 0f) {
+                                drawRoundRect(
+                                    color = tokens.bannerAccent,
+                                    size = Size(fillWidth, size.height),
+                                    cornerRadius = radius,
+                                )
+                            }
                         }
-                    }
-                    Surface(
-                        shape = CircleShape,
-                        color = contentColor.copy(alpha = 0.14f * chromeAlpha),
-                        border = BorderStroke(1.dp, contentColor.copy(alpha = 0.28f * chromeAlpha)),
-                        modifier = Modifier.layoutId(ID_COUNT_CHROME),
-                    ) {}
-                    Text(
-                        text = shortProgressText,
-                        style = MaterialTheme.typography.titleSmall,
-                        fontWeight = FontWeight.Bold,
-                        color = tokens.bannerAccent,
-                        maxLines = 1,
-                        softWrap = false,
-                        modifier = Modifier.layoutId(ID_COUNT_SHORT),
-                    )
-                    Text(
-                        text = suffixProgressText,
-                        style = MaterialTheme.typography.titleSmall,
-                        fontWeight = FontWeight.Bold,
-                        color = tokens.bannerAccent,
-                        maxLines = 1,
-                        softWrap = false,
-                        modifier = Modifier.layoutId(ID_COUNT_SUFFIX),
-                    )
-                    Surface(
-                        onClick = onOpenCheatSheet,
-                        enabled = actionsEnabled,
-                        shape = CircleShape,
-                        color = contentColor.copy(alpha = lerpFloat(0f, 0.14f, t)),
-                        border = BorderStroke(1.dp, contentColor.copy(alpha = lerpFloat(0.55f, 0.28f, t))),
-                        modifier =
-                            Modifier
-                                .layoutId(ID_CHEAT_BTN)
-                                .semantics { contentDescription = cheatSheetLabel },
-                    ) {}
-                    Icon(
-                        painterResource(R.drawable.ic_notes),
-                        contentDescription = null,
-                        tint = contentColor,
-                        modifier = Modifier.layoutId(ID_CHEAT_ICON).size(18.dp),
-                    )
-                    Text(
-                        text = cheatSheetLabel,
-                        style = MaterialTheme.typography.labelLarge,
-                        color = contentColor,
-                        maxLines = 1,
-                        softWrap = false,
-                        modifier = Modifier.layoutId(ID_CHEAT_LABEL),
-                    )
-                },
-            ) { measurables, constraints ->
-                val cardW = constraints.maxWidth
-                val pad0 = 18.dp.roundToPx()
-                val padStart1 = 12.dp.roundToPx()
-                val padEnd1 = 8.dp.roundToPx()
-                val padTop1 = 8.dp.roundToPx()
-                val fullInnerW = (cardW - pad0 * 2).coerceAtLeast(1)
-
-                val byId = measurables.associateBy { it.layoutId }
-                val relaxed = Constraints()
-
-                val chip = byId.getValue(ID_CHIP).measure(relaxed)
-                val unitNum =
-                    byId.getValue(ID_UNIT_NUM).measure(
-                        Constraints(maxWidth = (fullInnerW - chip.width - 8.dp.roundToPx()).coerceAtLeast(0)),
-                    )
-                val titleRu = byId.getValue(ID_TITLE_RU).measure(Constraints.fixedWidth(fullInnerW))
-                val titleLt = byId.getValue(ID_TITLE_LT).measure(Constraints(maxWidth = fullInnerW))
-                val countShort = byId.getValue(ID_COUNT_SHORT).measure(relaxed)
-                val countSuffix = byId.getValue(ID_COUNT_SUFFIX).measure(relaxed)
-                val cheatIcon = byId.getValue(ID_CHEAT_ICON).measure(relaxed)
-                val cheatLabel = byId.getValue(ID_CHEAT_LABEL).measure(relaxed)
-
-                val gap8 = 8.dp.roundToPx()
-                val gap10 = 10.dp.roundToPx()
-                val gap6 = 6.dp.roundToPx()
-                val pillPadH = 14.dp.roundToPx()
-                val pillPadV = 6.dp.roundToPx()
-                val btnPadH0 = 14.dp.roundToPx()
-                val btnH0 = 44.dp.roundToPx()
-                val btnSize1 = 40.dp.roundToPx()
-                val barH0 = 8.dp.roundToPx()
-                val barH1 = 5.dp.roundToPx()
-
-                // Expanded geometry (t = 0)
-                val row1H0 = maxOf(chip.height, unitNum.height)
-                val row1Y0 = pad0
-                val titleY0 = row1Y0 + row1H0 + gap8
-                val titleLtY0 = titleY0 + titleRu.height + gap8
-                val barY0 = titleLtY0 + titleLt.height + gap10
-                val pillW0 = countShort.width + countSuffix.width + pillPadH * 2
-                val pillH0 = maxOf(countShort.height, countSuffix.height) + pillPadV * 2
-                val btnW0 = cheatIcon.width + gap6 + cheatLabel.width + btnPadH0 * 2
-                val row5H0 = maxOf(pillH0, btnH0)
-                val row5Y0 = barY0 + barH0 + gap8
-                val expandedCardH = row5Y0 + row5H0 + pad0
-                val btnX0 = cardW - pad0 - btnW0
-                val btnY0 = row5Y0 + (row5H0 - btnH0) / 2
-                val countY0 = row5Y0 + (row5H0 - pillH0) / 2
-
-                // Compact geometry (t = 1)
-                val btnX1 = cardW - padEnd1 - btnSize1
-                val centerX1 = padStart1 + chip.width + gap10
-                val centerW1 = (btnX1 - gap10 - centerX1).coerceAtLeast(80)
-                val targetTitleScale =
-                    minOf(0.74f, (centerW1.toFloat() / fullInnerW.toFloat()).coerceIn(0.50f, 0.74f))
-                val titleVisualH1 = (titleRu.height * targetTitleScale).roundToInt()
-                val countVisualH1 = (countShort.height * 0.82f).roundToInt()
-                val countVisualW1 = (countShort.width * 0.82f).roundToInt()
-                val rowGap1 = 4.dp.roundToPx()
-                val compactBlockH = titleVisualH1 + rowGap1 + maxOf(barH1, countVisualH1)
-                val compactCardH = maxOf(chip.height, btnSize1, compactBlockH) + padTop1 * 2
-                val barW1 = (centerW1 - countVisualW1 - gap8).coerceAtLeast(24)
-                val titleY1 = (compactCardH - compactBlockH) / 2
-                val countY1 = titleY1 + titleVisualH1 + rowGap1
-                val barY1 = countY1 + (maxOf(barH1, countVisualH1) - barH1) / 2
-                val btnY1 = (compactCardH - btnSize1) / 2
-                val chipY1 = (compactCardH - chip.height) / 2
-
-                pendingCompactH[0] = compactCardH + 2 * COMPACT_OUTER_VERTICAL_PAD.roundToPx()
-
-                // Interpolated dynamic container measurements (single measure pass each)
-                val barW = lerpInt(fullInnerW, barW1, t)
-                val barH = lerpInt(barH0, barH1, t)
-                val btnW = lerpInt(btnW0, btnSize1, t)
-                val btnH = lerpInt(btnH0, btnSize1, t)
-                val btnX = lerpInt(btnX0, btnX1, t)
-                val btnY = lerpInt(btnY0, btnY1, t)
-                val cardH = lerpInt(expandedCardH, compactCardH, t)
-
-                val progressBar = byId.getValue(ID_PROGRESS_BAR).measure(Constraints.fixed(barW, barH))
-                val countChrome = byId.getValue(ID_COUNT_CHROME).measure(Constraints.fixed(pillW0, pillH0))
-                val cheatBtn = byId.getValue(ID_CHEAT_BTN).measure(Constraints.fixed(btnW, btnH))
-
-                layout(cardW, cardH) {
-                    val chipX = lerpInt(pad0, padStart1, t)
-                    val chipY = lerpInt(row1Y0 + (row1H0 - chip.height) / 2, chipY1, t)
-                    chip.placeRelative(chipX, chipY)
-
-                    unitNum.placeRelativeWithLayer(
-                        x = chipX + chip.width + gap8,
-                        y = lerpInt(row1Y0 + (row1H0 - unitNum.height) / 2, chipY1, t),
-                    ) {
-                        alpha = secondaryAlpha
-                    }
-
-                    val titleScale = lerpFloat(1f, targetTitleScale, t)
-                    titleRu.placeRelativeWithLayer(
-                        x = lerpInt(pad0, centerX1, t),
-                        y = lerpInt(titleY0, titleY1, t),
-                    ) {
-                        transformOrigin = TransformOrigin(0f, 0f)
-                        scaleX = titleScale
-                        scaleY = titleScale
-                    }
-
-                    val ltScale = lerpFloat(1f, 0.92f, t)
-                    titleLt.placeRelativeWithLayer(
-                        x = lerpInt(pad0, centerX1, t),
-                        y = lerpInt(titleLtY0, titleY1 + titleVisualH1, t),
-                    ) {
-                        transformOrigin = TransformOrigin(0f, 0f)
-                        scaleX = ltScale
-                        scaleY = ltScale
-                        alpha = secondaryAlpha
-                    }
-
-                    progressBar.placeRelative(
-                        x = lerpInt(pad0, centerX1, t),
-                        y = lerpInt(barY0, barY1, t),
-                    )
-
-                    countChrome.placeRelativeWithLayer(x = pad0, y = countY0) {
-                        alpha = chromeAlpha
-                    }
-
-                    val countShortX = lerpInt(pad0 + pillPadH, centerX1 + barW1 + gap8, t)
-                    val countShortY =
-                        lerpInt(
-                            countY0 + (pillH0 - countShort.height) / 2,
-                            countY1 + (maxOf(barH1, countVisualH1) - countVisualH1) / 2,
-                            t,
+                        Text(
+                            text = shortProgressText,
+                            style = MaterialTheme.typography.labelLarge,
+                            fontWeight = FontWeight.Bold,
+                            color = tokens.bannerAccent,
+                            maxLines = 1,
+                            softWrap = false,
+                            modifier = Modifier.layoutId(ID_COUNT_SHORT),
                         )
-                    countShort.placeRelativeWithLayer(x = countShortX, y = countShortY) {
-                        transformOrigin = TransformOrigin(0f, 0f)
-                        scaleX = countScale
-                        scaleY = countScale
-                    }
-                    countSuffix.placeRelativeWithLayer(
-                        x = countShortX + (countShort.width * countScale).roundToInt(),
-                        y = countShortY,
-                    ) {
-                        transformOrigin = TransformOrigin(0f, 0f)
-                        scaleX = countScale
-                        scaleY = countScale
-                        alpha = suffixAlpha
-                    }
+                        Text(
+                            text = suffixProgressText,
+                            style = MaterialTheme.typography.labelLarge,
+                            fontWeight = FontWeight.Bold,
+                            color = tokens.bannerAccent,
+                            maxLines = 1,
+                            softWrap = false,
+                            modifier = Modifier.layoutId(ID_COUNT_SUFFIX),
+                        )
+                        Surface(
+                            onClick = onOpenMistakes,
+                            enabled = actionsEnabled && showMistakeChip,
+                            shape = CircleShape,
+                            color = tokens.pillOrangeBg,
+                            contentColor = tokens.pillOrangeFg,
+                            modifier =
+                                Modifier
+                                    .layoutId(ID_MISTAKE_CHIP)
+                                    .semantics {
+                                        if (compactMistakesCount > 0) {
+                                            contentDescription = "$compactMistakesCount"
+                                        }
+                                    },
+                        ) {
+                            Row(
+                                modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp),
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(4.dp),
+                            ) {
+                                Icon(
+                                    painterResource(R.drawable.ic_mistakes),
+                                    contentDescription = null,
+                                    tint = tokens.pillOrangeFg,
+                                    modifier = Modifier.size(14.dp),
+                                )
+                                Text(
+                                    text = "$compactMistakesCount",
+                                    style = MaterialTheme.typography.labelMedium,
+                                    fontWeight = FontWeight.Bold,
+                                    color = tokens.pillOrangeFg,
+                                    maxLines = 1,
+                                    softWrap = false,
+                                )
+                            }
+                        }
+                        Surface(
+                            onClick = onOpenCheatSheet,
+                            enabled = actionsEnabled,
+                            shape = CircleShape,
+                            color = contentColor.copy(alpha = 0.14f),
+                            border = BorderStroke(1.dp, contentColor.copy(alpha = 0.30f)),
+                            modifier =
+                                Modifier
+                                    .layoutId(ID_CHEAT_BTN)
+                                    .semantics { contentDescription = cheatSheetLabel },
+                        ) {}
+                        Icon(
+                            painterResource(R.drawable.ic_notes),
+                            contentDescription = null,
+                            tint = contentColor,
+                            modifier = Modifier.layoutId(ID_CHEAT_ICON).size(18.dp),
+                        )
+                        Text(
+                            text = cheatSheetLabel,
+                            style = MaterialTheme.typography.labelLarge,
+                            color = contentColor,
+                            maxLines = 1,
+                            softWrap = false,
+                            modifier = Modifier.layoutId(ID_CHEAT_LABEL),
+                        )
+                    },
+                ) { measurables, constraints ->
+                    val cardW = constraints.maxWidth
+                    val padH = 16.dp.roundToPx()
+                    val padTop0 = 12.dp.roundToPx()
+                    val padBottom0 = 16.dp.roundToPx()
+                    val topInset = lerpInt(0, statusBarTopPx, dock)
+                    val fullInnerW = (cardW - padH * 2).coerceAtLeast(1)
 
-                    cheatBtn.placeRelative(x = btnX, y = btnY)
-                    val iconOffsetX = lerpInt(btnPadH0, (btnSize1 - cheatIcon.width) / 2, t)
-                    cheatIcon.placeRelative(
-                        x = btnX + iconOffsetX,
-                        y = btnY + (btnH - cheatIcon.height) / 2,
-                    )
-                    cheatLabel.placeRelativeWithLayer(
-                        x = btnX + btnPadH0 + cheatIcon.width + gap6,
-                        y = btnY + (btnH - cheatLabel.height) / 2,
-                    ) {
-                        alpha = suffixAlpha
-                        translationX = -8.dp.toPx() * t
+                    val byId = measurables.associateBy { it.layoutId }
+                    val relaxed = Constraints()
+
+                    val chip = byId.getValue(ID_CHIP).measure(relaxed)
+                    val mistakeChip = byId.getValue(ID_MISTAKE_CHIP).measure(relaxed)
+                    val cheatIcon = byId.getValue(ID_CHEAT_ICON).measure(relaxed)
+                    val cheatLabel = byId.getValue(ID_CHEAT_LABEL).measure(relaxed)
+                    val countShort = byId.getValue(ID_COUNT_SHORT).measure(relaxed)
+                    val countSuffix = byId.getValue(ID_COUNT_SUFFIX).measure(relaxed)
+
+                    val gap6 = 6.dp.roundToPx()
+                    val gap8 = 8.dp.roundToPx()
+                    val gap10 = 10.dp.roundToPx()
+                    val btnPadH0 = 12.dp.roundToPx()
+                    val btnH0 = 36.dp.roundToPx()
+                    val btnSize1 = 36.dp.roundToPx()
+                    val btnW0 = cheatIcon.width + gap6 + cheatLabel.width + btnPadH0 * 2
+                    val btnW = lerpInt(btnW0, btnSize1, btnMorph)
+                    val btnH = lerpInt(btnH0, btnSize1, btnMorph)
+
+                    val unitNum =
+                        byId.getValue(ID_UNIT_NUM).measure(
+                            Constraints(
+                                maxWidth = (fullInnerW - chip.width - btnW0 - gap8 * 2).coerceAtLeast(0),
+                            ),
+                        )
+                    val titleRu = byId.getValue(ID_TITLE_RU).measure(Constraints.fixedWidth(fullInnerW))
+                    val titleLt = byId.getValue(ID_TITLE_LT).measure(Constraints(maxWidth = fullInnerW))
+
+                    val barH0 = 8.dp.roundToPx()
+                    val barH1 = 4.dp.roundToPx()
+                    val countRowH0 = maxOf(barH0, countShort.height, countSuffix.height)
+
+                    // Expanded geometry (t = 0):
+                    // Row 1: [A1] Модуль N  |  [Шпаргалка]
+                    // Row 2: Title + Subtitle (tightly paired)
+                    // Row 3: Progress bar + 2/4 уроков
+                    val row1H0 = maxOf(chip.height, unitNum.height, btnH0)
+                    val row1Y0 = topInset + padTop0
+                    val titleY0 = row1Y0 + row1H0 + 10.dp.roundToPx()
+                    val titleLtY0 = titleY0 + titleRu.height + 3.dp.roundToPx()
+                    val row3Y0 = titleLtY0 + titleLt.height + 12.dp.roundToPx()
+                    val expandedCardH = row3Y0 + countRowH0 + padBottom0
+
+                    val barW0 = (fullInnerW - countShort.width - countSuffix.width - gap10).coerceAtLeast(40)
+                    val btnX0 = cardW - padH - btnW0
+                    val btnY0 = row1Y0 + (row1H0 - btnH0) / 2
+
+                    // Compact geometry (t = 1)
+                    val compactInnerH = 56.dp.roundToPx()
+                    val compactCardH = topInset + compactInnerH
+                    val btnX1 = cardW - padH - btnSize1
+                    val mistakeReserve = if (showMistakeChip) mistakeChip.width + gap6 else 0
+                    val chipX1 = padH
+                    val chipY1 = topInset + (compactInnerH - chip.height) / 2
+                    val centerX1 = chipX1 + chip.width + gap8
+                    val rightLimit1 = btnX1 - mistakeReserve - gap8
+                    val centerW1 = (rightLimit1 - centerX1).coerceAtLeast(60)
+                    val targetTitleScale =
+                        minOf(0.74f, (centerW1.toFloat() / fullInnerW.toFloat()).coerceIn(0.50f, 0.74f))
+                    val titleVisualH1 = (titleRu.height * targetTitleScale).roundToInt()
+                    val titleY1 = topInset + (compactInnerH - titleVisualH1) / 2
+                    val btnY1 = topInset + (compactInnerH - btnSize1) / 2
+
+                    pendingCompactH[0] = statusBarTopPx + compactInnerH
+
+                    val barW = lerpInt(barW0, cardW, t)
+                    val barH = lerpInt(barH0, barH1, t)
+                    val cardH = lerpInt(expandedCardH, compactCardH, t)
+
+                    val progressBar = byId.getValue(ID_PROGRESS_BAR).measure(Constraints.fixed(barW, barH))
+                    val cheatBtn = byId.getValue(ID_CHEAT_BTN).measure(Constraints.fixed(btnW, btnH))
+
+                    layout(cardW, cardH) {
+                        val chipX = lerpInt(padH, chipX1, t)
+                        val chipY = lerpInt(row1Y0 + (row1H0 - chip.height) / 2, chipY1, t)
+                        chip.placeRelative(chipX, chipY)
+
+                        unitNum.placeRelativeWithLayer(
+                            x = chipX + chip.width + gap8,
+                            y = lerpInt(row1Y0 + (row1H0 - unitNum.height) / 2, chipY1, t),
+                        ) {
+                            alpha = secondaryAlpha
+                        }
+
+                        val titleScale = lerpFloat(1f, targetTitleScale, t)
+                        titleRu.placeRelativeWithLayer(
+                            x = lerpInt(padH, centerX1, t),
+                            y = lerpInt(titleY0, titleY1, t),
+                        ) {
+                            transformOrigin = TransformOrigin(0f, 0f)
+                            scaleX = titleScale
+                            scaleY = titleScale
+                        }
+
+                        titleLt.placeRelativeWithLayer(
+                            x = padH,
+                            y = titleLtY0,
+                        ) {
+                            alpha = secondaryAlpha
+                            translationY = -6.dp.toPx() * t
+                        }
+
+                        progressBar.placeRelative(
+                            x = lerpInt(padH, 0, t),
+                            y = lerpInt(row3Y0 + (countRowH0 - barH0) / 2, cardH - barH1, t),
+                        )
+
+                        val countShortX0 = padH + barW0 + gap10
+                        val countShortY0 = row3Y0 + (countRowH0 - countShort.height) / 2
+                        countShort.placeRelativeWithLayer(x = countShortX0, y = countShortY0) {
+                            alpha = secondaryAlpha
+                            transformOrigin = TransformOrigin(0f, 0.5f)
+                            scaleX = countScale
+                            scaleY = countScale
+                        }
+                        countSuffix.placeRelativeWithLayer(
+                            x = countShortX0 + countShort.width,
+                            y = row3Y0 + (countRowH0 - countSuffix.height) / 2,
+                        ) {
+                            alpha = suffixAlpha
+                        }
+
+                        val actualBtnX = lerpInt(btnX0, btnX1, btnMorph)
+                        val actualBtnY = lerpInt(btnY0, btnY1, t)
+                        cheatBtn.placeRelative(x = actualBtnX, y = actualBtnY)
+                        val iconOffsetX = lerpInt(btnPadH0, (btnSize1 - cheatIcon.width) / 2, btnMorph)
+                        cheatIcon.placeRelative(
+                            x = actualBtnX + iconOffsetX,
+                            y = actualBtnY + (btnH - cheatIcon.height) / 2,
+                        )
+                        cheatLabel.placeRelativeWithLayer(
+                            x = actualBtnX + btnPadH0 + cheatIcon.width + gap6,
+                            y = actualBtnY + (btnH - cheatLabel.height) / 2,
+                        ) {
+                            alpha = (1f - btnMorph * 2.1f).coerceIn(0f, 1f)
+                        }
+
+                        if (mistakeAlpha > 0.01f) {
+                            mistakeChip.placeRelativeWithLayer(
+                                x = actualBtnX - gap6 - mistakeChip.width,
+                                y = topInset + (compactInnerH - mistakeChip.height) / 2,
+                            ) {
+                                alpha = mistakeAlpha
+                                val mScale = lerpFloat(0.88f, 1f, mistakeAlpha)
+                                scaleX = mScale
+                                scaleY = mScale
+                            }
+                        }
                     }
                 }
             }
@@ -773,9 +875,9 @@ private const val ID_UNIT_NUM = "unitNum"
 private const val ID_TITLE_RU = "titleRu"
 private const val ID_TITLE_LT = "titleLt"
 private const val ID_PROGRESS_BAR = "progressBar"
-private const val ID_COUNT_CHROME = "countChrome"
 private const val ID_COUNT_SHORT = "countShort"
 private const val ID_COUNT_SUFFIX = "countSuffix"
+private const val ID_MISTAKE_CHIP = "mistakeChip"
 private const val ID_CHEAT_BTN = "cheatBtn"
 private const val ID_CHEAT_ICON = "cheatIcon"
 private const val ID_CHEAT_LABEL = "cheatLabel"

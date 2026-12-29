@@ -19,6 +19,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -26,6 +27,9 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -51,9 +55,10 @@ import app.kalbukas.domain.model.ThemeMode
 import app.kalbukas.ui.components.BannerActionButton
 import app.kalbukas.ui.components.CaseSpectrumDots
 import app.kalbukas.ui.components.KalbukasCard
-import app.kalbukas.ui.components.KalbukasHeroBanner
-import app.kalbukas.ui.components.ScreenHeader
+import app.kalbukas.ui.components.KalbukasStageHeader
+import app.kalbukas.ui.components.StageCompactPill
 import app.kalbukas.ui.components.rememberKalbukasHaptics
+import app.kalbukas.ui.components.rememberStageCollapseFraction
 import app.kalbukas.ui.theme.KalbukasTheme
 
 @Composable
@@ -97,76 +102,81 @@ fun ReviewScreen(
     onMixedDrill: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    LazyColumn(
-        modifier = modifier.fillMaxSize(),
-        contentPadding = PaddingValues(bottom = 32.dp),
-        verticalArrangement = Arrangement.spacedBy(10.dp),
-    ) {
-        item(key = "header") {
-            ScreenHeader(stringResource(R.string.tab_review), subtitle = stringResource(R.string.review_subtitle))
+    val listState = rememberLazyListState()
+    val collapseFraction by rememberStageCollapseFraction(listState)
+    var headerHeight by remember { mutableStateOf(256.dp) }
+    val baltic = KalbukasTheme.colors
+
+    Box(modifier.fillMaxSize()) {
+        LazyColumn(
+            state = listState,
+            modifier = Modifier.fillMaxSize(),
+            contentPadding = PaddingValues(bottom = 32.dp),
+            verticalArrangement = Arrangement.spacedBy(10.dp),
+        ) {
+            item(key = "header-spacer") {
+                Spacer(Modifier.height(headerHeight))
+            }
+            item(key = "caselab-header") {
+                Text(
+                    stringResource(R.string.review_case_lab),
+                    style = MaterialTheme.typography.titleLarge,
+                    modifier =
+                        Modifier
+                            .padding(
+                                start = 20.dp,
+                                end = 20.dp,
+                                top = 8.dp,
+                                bottom = 2.dp,
+                            ).semantics { heading() },
+                )
+            }
+            item(key = "mixed-drill") {
+                MixedDrillCard(onMixedDrill)
+            }
+            itemsIndexed(cases, key = { _, info -> info.case.code }) { _, info ->
+                CaseRow(info, onClick = { onOpenCase(info.case.code) })
+            }
         }
-        item(key = "deck") {
-            DeckCard(stats, onStartReview)
-        }
-        item(key = "caselab-header") {
-            Text(
-                stringResource(R.string.review_case_lab),
-                style = MaterialTheme.typography.titleLarge,
-                modifier =
-                    Modifier
-                        .padding(
-                            start = 20.dp,
-                            end = 20.dp,
-                            top = 14.dp,
-                            bottom = 2.dp,
-                        ).semantics { heading() },
-            )
-        }
-        item(key = "mixed-drill") {
-            MixedDrillCard(onMixedDrill)
-        }
-        itemsIndexed(cases, key = { _, info -> info.case.code }) { _, info ->
-            CaseRow(info, onClick = { onOpenCase(info.case.code) })
-        }
+        KalbukasStageHeader(
+            title = stringResource(R.string.review_fsrs_title),
+            collapseFraction = collapseFraction,
+            onExpandedHeightMeasured = { if (it > headerHeight || collapseFraction == 0f) headerHeight = it },
+            topTrailingCompact =
+                if (stats != null && stats.sessionSize > 0) {
+                    {
+                        StageCompactPill(
+                            text = "${minOf(stats.sessionSize, SESSION_LIMIT)}",
+                            iconRes = R.drawable.ic_play,
+                            darkFill = true,
+                            onClick = onStartReview,
+                        )
+                    }
+                } else {
+                    null
+                },
+            expandedBody = {
+                ReviewStageBody(stats = stats, baltic = baltic, onStartReview = onStartReview)
+            },
+            modifier = Modifier.align(Alignment.TopCenter),
+        )
     }
 }
 
 @Composable
-private fun DeckCard(
+private fun ReviewStageBody(
     stats: DeckStats?,
+    baltic: app.kalbukas.ui.theme.KalbukasColors,
     onStartReview: () -> Unit,
 ) {
-    val baltic = KalbukasTheme.colors
-    KalbukasHeroBanner(
-        modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp),
-        verticalArrangement = Arrangement.spacedBy(14.dp),
-    ) { contentColor ->
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            Box(
-                contentAlignment = Alignment.Center,
-                modifier = Modifier.size(50.dp).background(baltic.bannerAccent, CircleShape),
-            ) {
-                Icon(
-                    painterResource(R.drawable.ic_tab_review),
-                    contentDescription = null,
-                    tint = baltic.pillYellowFg,
-                    modifier = Modifier.size(26.dp),
-                )
-            }
-            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                Text(
-                    stringResource(R.string.review_fsrs_title),
-                    style = MaterialTheme.typography.titleLarge,
-                    color = contentColor,
-                )
-                if (stats != null && stats.total == 0) {
-                    Text(
-                        stringResource(R.string.review_deck_empty),
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = contentColor.copy(alpha = 0.85f),
-                    )
-                }
-            }
+    val contentColor = baltic.onUnitBanner
+    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        if (stats != null && stats.total == 0) {
+            Text(
+                stringResource(R.string.review_deck_empty),
+                style = MaterialTheme.typography.bodyMedium,
+                color = contentColor.copy(alpha = 0.88f),
+            )
         }
         if (stats != null && stats.total > 0) {
             val statsDescription =
@@ -181,7 +191,7 @@ private fun DeckCard(
                 DeckMetricTile(
                     value = "${stats.due}",
                     label = stringResource(R.string.review_stat_due),
-                    accent = baltic.bannerAccent,
+                    accent = if (stats.due > 0) baltic.bannerAccent else contentColor,
                     modifier = Modifier.weight(1f),
                 )
                 DeckMetricTile(
