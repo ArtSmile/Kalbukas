@@ -1,5 +1,6 @@
 package app.kalbukas.ui.components
 
+import androidx.annotation.DrawableRes
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -8,6 +9,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -15,6 +17,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -93,23 +96,58 @@ fun TintedPill(
     containerColor: Color = MaterialTheme.colorScheme.surfaceContainerHigh,
     contentColor: Color = MaterialTheme.colorScheme.onSurfaceVariant,
     borderColor: Color? = null,
+    @DrawableRes iconRes: Int? = null,
+    iconTint: Color = contentColor,
+    uppercase: Boolean = true,
 ) {
     val resolvedBorder = borderColor ?: contentColor.copy(alpha = 0.25f)
+    val label = if (uppercase) text.uppercase() else text
+    val style =
+        if (uppercase) {
+            MaterialTheme.typography.labelSmall.copy(
+                fontWeight = FontWeight.SemiBold,
+                letterSpacing = 0.5.sp,
+            )
+        } else {
+            MaterialTheme.typography.labelMedium.copy(
+                fontWeight = FontWeight.SemiBold,
+            )
+        }
     Surface(
         modifier = modifier,
         shape = CircleShape,
         color = containerColor,
         border = BorderStroke(1.dp, resolvedBorder),
     ) {
-        Text(
-            text = text.uppercase(),
-            style =
-                MaterialTheme.typography.labelSmall.copy(
-                    fontWeight = FontWeight.SemiBold,
-                    letterSpacing = 0.5.sp,
-                ),
-            color = contentColor,
-            modifier = Modifier.padding(horizontal = 12.dp, vertical = 5.dp),
-        )
+        if (iconRes != null) {
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(5.dp),
+                modifier = Modifier.padding(horizontal = 11.dp, vertical = 5.dp),
+            ) {
+                Icon(
+                    painter = painterResource(iconRes),
+                    contentDescription = null,
+                    tint = iconTint,
+                    modifier = Modifier.size(13.dp),
+                )
+                Text(
+                    text = label,
+                    style = style,
+                    color = contentColor,
+                    maxLines = 1,
+                    softWrap = false,
+                )
+            }
+        } else {
+            Text(
+                text = label,
+                style = style,
+                color = contentColor,
+                maxLines = 1,
+                softWrap = false,
+                modifier = Modifier.padding(horizontal = 12.dp, vertical = 5.dp),
+            )
+        }
     }
 }

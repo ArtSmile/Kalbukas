@@ -74,7 +74,7 @@ sealed interface StageTone {
 }
 
 val STAGE_COLLAPSE_RANGE: Dp = 112.dp
-val STAGE_COMPACT_BAR_HEIGHT: Dp = 56.dp
+val STAGE_COMPACT_BAR_HEIGHT: Dp = 60.dp
 
 private const val ID_NAV = "nav"
 private const val ID_TOP_EXPANDED = "topExpanded"
@@ -381,7 +381,7 @@ fun KalbukasStageHeader(
                         text = title,
                         style =
                             if (compactOnly) {
-                                MaterialTheme.typography.titleLarge
+                                MaterialTheme.typography.headlineSmall.copy(fontWeight = FontWeight.ExtraBold)
                             } else {
                                 MaterialTheme.typography.headlineMedium
                             },
@@ -486,11 +486,12 @@ fun KalbukasStageHeader(
 
                 // Compact height (t = 1)
                 val compactInnerH = STAGE_COMPACT_BAR_HEIGHT.roundToPx()
+                val compactRightPad = 10.dp.roundToPx()
                 val compactRightW = topPers?.width ?: topComp?.width ?: 0
                 val navX = navPadStart
                 val navEndX = if (nav != null) navX + nav.width + 2.dp.roundToPx() else padH
                 val compactTitleX = navEndX
-                val rightEndEdge = w - if (topPers != null || topComp != null) navPadStart else padH
+                val rightEndEdge = w - if (topPers != null || topComp != null) compactRightPad else padH
                 val compactTitleAvailW =
                     (rightEndEdge - compactRightW - (if (compactRightW > 0) gap8 else 0) - compactTitleX)
                         .coerceAtLeast(60)
@@ -499,9 +500,9 @@ fun KalbukasStageHeader(
                         1f
                     } else {
                         minOf(
-                            0.76f,
+                            0.84f,
                             (compactTitleAvailW.toFloat() / titlePlaceable.width.coerceAtLeast(1).toFloat())
-                                .coerceIn(0.55f, 0.76f),
+                                .coerceIn(0.68f, 0.84f),
                         )
                     }
                 val titleY1 = ((compactInnerH - titlePlaceable.height * compactScale) / 2f).roundToInt()
@@ -535,7 +536,7 @@ fun KalbukasStageHeader(
                             }
                         val persY1 = (compactInnerH - topPers.height) / 2
                         val persX0 = w - padH - topPers.width
-                        val persX1 = w - navPadStart - topPers.width
+                        val persX1 = w - compactRightPad - topPers.width
                         topPers.placeRelative(
                             x = lerpInt(persX0, persX1, t),
                             y = lerpInt(persY0, persY1, t),
@@ -545,7 +546,7 @@ fun KalbukasStageHeader(
                         val compY = (compactInnerH - topComp.height) / 2
                         val compScale = lerpFloat(0.9f, 1f, compactInAlpha)
                         topComp.placeRelativeWithLayer(
-                            x = w - navPadStart - topComp.width,
+                            x = w - compactRightPad - topComp.width,
                             y = compY,
                         ) {
                             alpha = compactInAlpha

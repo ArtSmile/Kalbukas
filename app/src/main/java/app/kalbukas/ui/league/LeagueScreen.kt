@@ -388,11 +388,17 @@ private fun ZoneLegend(
             text = stringResource(R.string.league_zone_promote, promoteTop),
             containerColor = baltic.successContainer,
             contentColor = baltic.onSuccessContainer,
+            iconRes = R.drawable.ic_arrow_up,
+            iconTint = baltic.success,
+            uppercase = false,
         )
         TintedPill(
             text = stringResource(R.string.league_zone_demote, demoteBottom),
             containerColor = MaterialTheme.colorScheme.errorContainer,
             contentColor = MaterialTheme.colorScheme.onErrorContainer,
+            iconRes = R.drawable.ic_arrow_down,
+            iconTint = MaterialTheme.colorScheme.error,
+            uppercase = false,
         )
     }
 }

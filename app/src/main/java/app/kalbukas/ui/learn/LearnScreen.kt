@@ -37,6 +37,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
@@ -74,6 +75,7 @@ import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.layout.layoutId
 import androidx.compose.ui.layout.onPlaced
@@ -106,8 +108,13 @@ import app.kalbukas.domain.model.LessonSummary
 import app.kalbukas.domain.model.PathLesson
 import app.kalbukas.domain.model.PathUnit
 import app.kalbukas.domain.model.ThemeMode
+import app.kalbukas.ui.components.BannerActionButton
+import app.kalbukas.ui.components.BannerProgressBar
+import app.kalbukas.ui.components.GlassPill
 import app.kalbukas.ui.components.KalbukasCard
 import app.kalbukas.ui.components.LevelChip
+import app.kalbukas.ui.components.STAGE_COLLAPSE_RANGE
+import app.kalbukas.ui.components.STAGE_COMPACT_BAR_HEIGHT
 import app.kalbukas.ui.components.StatusBarAppearanceEffect
 import app.kalbukas.ui.components.rememberKalbukasHaptics
 import app.kalbukas.ui.theme.KalbukasMotion
@@ -169,6 +176,10 @@ fun LearnRoute(
             haptics.tap()
             onOpenMistakes()
         },
+        onStartLesson = { lessonId ->
+            haptics.tap()
+            onOpenLesson(lessonId)
+        },
         onCancelUnlockAll = {
             haptics.tap()
             viewModel.cancelUnlockAll()
@@ -205,13 +216,14 @@ fun LearnScreen(
     onOpenCheatSheet: (String) -> Unit,
     onOpenMistakes: () -> Unit,
     modifier: Modifier = Modifier,
+    onStartLesson: (String) -> Unit = {},
     onCancelUnlockAll: () -> Unit = {},
 ) {
     if (state.loading) {
         Box(modifier.fillMaxSize(), contentAlignment = Alignment.Center) { CircularProgressIndicator() }
         return
     }
-    StatusBarAppearanceEffect(lightIcons = true)
+    val heroModel = remember(state.units) { resolveLearnHeroModel(state.units) }
     val nextAvailableId =
         remember(state.units) {
             state.units
@@ -237,6 +249,10 @@ fun LearnScreen(
                 .calculateTopPadding()
                 .roundToPx()
         }
+    val maxCollapseRangePx =
+        remember(density) {
+            with(density) { STAGE_COLLAPSE_RANGE.roundToPx() }
+        }
     val defaultCompactHeightPx =
         remember(density, statusBarTopPx) {
             statusBarTopPx +
@@ -245,15 +261,21 @@ fun LearnScreen(
     val compactHeightsPx = remember { mutableStateMapOf<String, Int>() }
     val unitHeaderIndices =
         remember(state.units) {
-            var nextIndex = 0
+            // Indices 0 and 1 are the top hero stage and permanent banners slot.
+            var nextIndex = LEARN_PREAMBLE_ITEM_COUNT
             IntArray(state.units.size) { i ->
                 val current = nextIndex
-                // Index 1 is the permanent mistakes banner slot right under Unit 1.
-                nextIndex += 1 + (if (i == 0) 1 else 0) + state.units[i].lessons.size
+                nextIndex += 1 + state.units[i].lessons.size
                 current
             }
         }
-    val stickyPlacement by remember(state.units, unitHeaderIndices, defaultCompactHeightPx) {
+    val stickyPlacement by remember(
+        state.units,
+        unitHeaderIndices,
+        defaultCompactHeightPx,
+        statusBarTopPx,
+        maxCollapseRangePx,
+    ) {
         derivedStateOf {
             val info = listState.layoutInfo
             resolveStickyUnitHeader(
@@ -267,12 +289,26 @@ fun LearnScreen(
                         ?.id
                         ?.let { compactHeightsPx[it] } ?: defaultCompactHeightPx
                 },
+                anchorTopPx = statusBarTopPx,
+                maxCollapseRangePx = maxCollapseRangePx,
             )
         }
     }
+    val isDarkTheme = MaterialTheme.colorScheme.background.luminance() < 0.5f
+    val isHeroUnderStatusBar by remember {
+        derivedStateOf {
+            state.units.isEmpty() || listState.firstVisibleItemIndex == 0
+        }
+    }
+    StatusBarAppearanceEffect(
+        lightIcons =
+            isDarkTheme ||
+                isHeroUnderStatusBar ||
+                (stickyPlacement != null && (stickyPlacement?.collapseFraction ?: 0f) > 0.35f),
+    )
     val showCompactMistakes by remember(state.openMistakes) {
         derivedStateOf {
-            state.openMistakes > 0 && listState.firstVisibleItemIndex > 1
+            state.openMistakes > 0 && stickyPlacement != null
         }
     }
     val pinnedUnitIndex = stickyPlacement?.unitIndex
@@ -281,7 +317,7 @@ fun LearnScreen(
         LazyColumn(
             state = listState,
             modifier = Modifier.fillMaxSize(),
-            contentPadding = PaddingValues(bottom = 36.dp),
+            contentPadding = PaddingValues(bottom = 120.dp),
         ) {
             if (state.units.isEmpty()) {
                 item(key = "empty-header") {
@@ -306,15 +342,39 @@ fun LearnScreen(
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                 }
+            } else {
+                item(key = "learn-hero") {
+                    if (heroModel != null) {
+                        LearnHeroStage(
+                            model = heroModel,
+                            onLaunch = { onStartLesson(heroModel.targetLesson.lesson.id) },
+                        )
+                    }
+                }
+                item(key = "learn-banners") {
+                    Column(Modifier.fillMaxWidth()) {
+                        AnimatedVisibility(
+                            visible = state.unlockAllPending,
+                            enter =
+                                expandVertically(KalbukasMotion.gentleSpring()) +
+                                    fadeIn(tween(KalbukasMotion.SHORT_MS)),
+                            exit =
+                                shrinkVertically(KalbukasMotion.gentleSpring()) +
+                                    fadeOut(tween(KalbukasMotion.FAST_MS)),
+                        ) {
+                            UnlockSelectionBanner(onCancel = onCancelUnlockAll)
+                        }
+                        MistakesBannerSlot(openMistakes = state.openMistakes, onOpenMistakes = onOpenMistakes)
+                    }
+                }
             }
             state.units.forEachIndexed { unitIndex, pathUnit ->
                 item(key = pathUnit.unit.id) {
                     val hiddenBehindOverlay = pinnedUnitIndex == unitIndex
-                    val isTop = unitIndex == 0
                     MorphingUnitHeader(
                         pathUnit = pathUnit,
                         collapseFraction = 0f,
-                        isTopStage = isTop,
+                        isTopStage = false,
                         onOpenCheatSheet = { onOpenCheatSheet(pathUnit.unit.id) },
                         actionsEnabled = !hiddenBehindOverlay,
                         onCompactHeightMeasured = { h ->
@@ -329,24 +389,6 @@ fun LearnScreen(
                                 Modifier
                             },
                     )
-                }
-                if (unitIndex == 0) {
-                    item(key = "mistakes-banner") {
-                        Column(Modifier.fillMaxWidth()) {
-                            AnimatedVisibility(
-                                visible = state.unlockAllPending,
-                                enter =
-                                    expandVertically(KalbukasMotion.gentleSpring()) +
-                                        fadeIn(tween(KalbukasMotion.SHORT_MS)),
-                                exit =
-                                    shrinkVertically(KalbukasMotion.gentleSpring()) +
-                                        fadeOut(tween(KalbukasMotion.FAST_MS)),
-                            ) {
-                                UnlockSelectionBanner(onCancel = onCancelUnlockAll)
-                            }
-                            MistakesBannerSlot(openMistakes = state.openMistakes, onOpenMistakes = onOpenMistakes)
-                        }
-                    }
                 }
                 itemsIndexed(pathUnit.lessons, key = { _, item -> item.lesson.id }) { index, lesson ->
                     val prev = pathUnit.lessons.getOrNull(index - 1)
@@ -365,7 +407,7 @@ fun LearnScreen(
             MorphingUnitHeader(
                 pathUnit = activeUnit,
                 collapseFraction = placement.collapseFraction,
-                isTopStage = placement.unitIndex == 0,
+                isTopStage = false,
                 compactMistakesCount = if (showCompactMistakes) state.openMistakes else 0,
                 onOpenMistakes = onOpenMistakes,
                 onOpenCheatSheet = { onOpenCheatSheet(activeUnit.unit.id) },
@@ -379,6 +421,227 @@ fun LearnScreen(
                         .align(Alignment.TopCenter)
                         .graphicsLayer { translationY = placement.translationYPx },
             )
+        }
+    }
+}
+
+private data class LearnHeroModel(
+    val targetUnit: PathUnit,
+    val targetLesson: PathLesson,
+    val completedRegular: Int,
+    val totalRegular: Int,
+    val hasAnyCompleted: Boolean,
+)
+
+private fun resolveLearnHeroModel(units: List<PathUnit>): LearnHeroModel? {
+    if (units.isEmpty()) return null
+    val regularUnits = units.filter { !it.unit.standalone }.ifEmpty { units }
+    val completedRegular = regularUnits.sumOf { it.completedCount }
+    val totalRegular = regularUnits.sumOf { it.lessons.size }
+    val hasAnyCompleted = units.any { it.completedCount > 0 }
+
+    val targetPair =
+        regularUnits
+            .asSequence()
+            .flatMap { u -> u.lessons.asSequence().map { u to it } }
+            .firstOrNull { (_, l) -> l.status == LessonStatus.AVAILABLE && !l.isFutureJump }
+            ?: regularUnits
+                .asSequence()
+                .flatMap { u -> u.lessons.asSequence().map { u to it } }
+                .firstOrNull { (_, l) -> l.status != LessonStatus.COMPLETED }
+            ?: units
+                .asSequence()
+                .flatMap { u -> u.lessons.asSequence().map { u to it } }
+                .firstOrNull { (_, l) -> l.status != LessonStatus.COMPLETED }
+            ?: regularUnits
+                .asSequence()
+                .flatMap { u -> u.lessons.asSequence().map { u to it } }
+                .lastOrNull()
+            ?: return null
+
+    return LearnHeroModel(
+        targetUnit = targetPair.first,
+        targetLesson = targetPair.second,
+        completedRegular = completedRegular,
+        totalRegular = totalRegular,
+        hasAnyCompleted = hasAnyCompleted,
+    )
+}
+
+@Composable
+private fun LearnHeroStage(
+    model: LearnHeroModel,
+    onLaunch: () -> Unit,
+) {
+    val tokens = KalbukasTheme.colors
+    val contentColor = tokens.onUnitBanner
+    val progress =
+        if (model.totalRegular > 0) {
+            (model.completedRegular.toFloat() / model.totalRegular).coerceIn(0f, 1f)
+        } else {
+            0f
+        }
+    Surface(
+        modifier = Modifier.fillMaxWidth(),
+        shape = RoundedCornerShape(bottomStart = 28.dp, bottomEnd = 28.dp),
+        color = tokens.unitBanner,
+        contentColor = contentColor,
+        shadowElevation = 0.dp,
+    ) {
+        Column(
+            modifier =
+                Modifier
+                    .fillMaxWidth()
+                    .bannerWaveAccents(
+                        color1 = Color.White.copy(alpha = 0.07f),
+                        color2 = tokens.bannerAccent.copy(alpha = 0.16f),
+                        color3 = tokens.cvPurple.copy(alpha = 0.14f),
+                    ).statusBarsPadding()
+                    .padding(start = 20.dp, end = 20.dp, top = 14.dp, bottom = 20.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Surface(
+                    shape = CircleShape,
+                    color = tokens.pillYellowBg,
+                    contentColor = tokens.pillYellowFg,
+                ) {
+                    Text(
+                        text =
+                            if (model.hasAnyCompleted) {
+                                stringResource(
+                                    R.string.learn_hero_eyebrow_continue,
+                                    model.targetUnit.unit.order,
+                                    model.targetLesson.lesson.order,
+                                ).uppercase()
+                            } else {
+                                stringResource(R.string.learn_hero_eyebrow_start).uppercase()
+                            },
+                        style =
+                            MaterialTheme.typography.labelSmall.copy(
+                                fontWeight = FontWeight.Bold,
+                                letterSpacing = 0.6.sp,
+                            ),
+                        maxLines = 1,
+                        softWrap = false,
+                        modifier = Modifier.padding(horizontal = 11.dp, vertical = 5.dp),
+                    )
+                }
+                GlassPill(contentColor = contentColor) {
+                    Text(
+                        text =
+                            if (model.hasAnyCompleted) {
+                                stringResource(
+                                    R.string.learn_hero_progress_pill,
+                                    model.completedRegular,
+                                    model.totalRegular,
+                                )
+                            } else {
+                                stringResource(R.string.learn_hero_lessons_pill, model.totalRegular)
+                            },
+                        style = MaterialTheme.typography.labelMedium,
+                        fontWeight = FontWeight.Bold,
+                        color = contentColor,
+                        maxLines = 1,
+                        softWrap = false,
+                        modifier = Modifier.padding(horizontal = 11.dp, vertical = 5.dp),
+                    )
+                }
+            }
+
+            Column(verticalArrangement = Arrangement.spacedBy(5.dp)) {
+                Text(
+                    text =
+                        if (model.hasAnyCompleted) {
+                            model.targetLesson.lesson.titleRu
+                        } else {
+                            stringResource(R.string.learn_hero_start_title)
+                        },
+                    style = MaterialTheme.typography.headlineMedium,
+                    color = contentColor,
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.semantics { heading() },
+                )
+                Text(
+                    text =
+                        if (model.hasAnyCompleted) {
+                            stringResource(
+                                R.string.learn_hero_continue_subtitle,
+                                model.targetUnit.unit.titleRu,
+                                model.targetLesson.lesson.title,
+                            )
+                        } else {
+                            stringResource(R.string.learn_hero_start_body)
+                        },
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = contentColor.copy(alpha = 0.88f),
+                    maxLines = 3,
+                    overflow = TextOverflow.Ellipsis,
+                )
+            }
+
+            if (model.hasAnyCompleted) {
+                BannerProgressBar(
+                    progress = progress,
+                    contentColor = contentColor,
+                    barHeight = 7.dp,
+                )
+            } else {
+                GlassPill(
+                    contentColor = contentColor,
+                    shape = RoundedCornerShape(16.dp),
+                    modifier = Modifier.fillMaxWidth(),
+                ) {
+                    Row(
+                        modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 10.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(10.dp),
+                    ) {
+                        LevelChip(level = model.targetUnit.unit.level)
+                        Text(
+                            text =
+                                stringResource(
+                                    R.string.learn_hero_first_lesson,
+                                    model.targetLesson.lesson.titleRu,
+                                    model.targetLesson.lesson.title,
+                                ),
+                            style = MaterialTheme.typography.labelLarge,
+                            color = contentColor,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                            modifier = Modifier.weight(1f),
+                        )
+                    }
+                }
+            }
+
+            BannerActionButton(
+                onClick = onLaunch,
+                modifier = Modifier.fillMaxWidth(),
+            ) {
+                Icon(
+                    painterResource(R.drawable.ic_play),
+                    contentDescription = null,
+                    modifier = Modifier.size(18.dp),
+                )
+                Spacer(Modifier.width(8.dp))
+                Text(
+                    text =
+                        stringResource(
+                            if (model.hasAnyCompleted) {
+                                R.string.learn_hero_cta_continue
+                            } else {
+                                R.string.learn_hero_cta_start
+                            },
+                        ),
+                    style = MaterialTheme.typography.titleSmall,
+                )
+            }
         }
     }
 }
@@ -529,9 +792,15 @@ internal fun resolveStickyUnitHeader(
     firstVisibleItemIndex: Int,
     visibleItems: List<VisibleItemSnapshot>,
     compactHeightForUnit: (unitIndex: Int) -> Int,
+    anchorTopPx: Int = 0,
+    maxCollapseRangePx: Int = Int.MAX_VALUE,
 ): StickyUnitPlacement? {
     if (unitHeaderIndices.isEmpty()) return null
-    val k = unitHeaderIndices.indexOfLast { it <= firstVisibleItemIndex }
+    val k =
+        unitHeaderIndices.indexOfLast { headerIdx ->
+            headerIdx < firstVisibleItemIndex ||
+                visibleItems.firstOrNull { it.index == headerIdx }?.let { it.offset <= anchorTopPx } == true
+        }
     if (k < 0) return null
 
     val compactHeightPx = compactHeightForUnit(k)
@@ -542,9 +811,10 @@ internal fun resolveStickyUnitHeader(
         if (currentHeader == null) {
             1f
         } else {
-            val scrolledPastTopPx = (-currentHeader.offset).coerceAtLeast(0)
-            val collapseRangePx = (currentHeader.size - compactHeightPx).coerceAtLeast(1)
-            (scrolledPastTopPx.toFloat() / collapseRangePx.toFloat()).coerceIn(0f, 1f)
+            val scrolledPastAnchorPx = (anchorTopPx - currentHeader.offset).coerceAtLeast(0)
+            val rawRangePx = (currentHeader.size - compactHeightPx + anchorTopPx).coerceAtLeast(1)
+            val collapseRangePx = minOf(rawRangePx, maxCollapseRangePx.coerceAtLeast(1))
+            (scrolledPastAnchorPx.toFloat() / collapseRangePx.toFloat()).coerceIn(0f, 1f)
         }
 
     val nextHeader =
@@ -553,12 +823,14 @@ internal fun resolveStickyUnitHeader(
         } else {
             null
         }
-    val translationY =
+    val dockOffset = anchorTopPx * (1f - collapseFraction)
+    val pushOffset =
         if (nextHeader != null && nextHeader.offset < compactHeightPx) {
             (nextHeader.offset - compactHeightPx).toFloat()
         } else {
             0f
         }
+    val translationY = dockOffset + minOf(0f, pushOffset)
 
     return StickyUnitPlacement(
         unitIndex = k,
@@ -833,7 +1105,7 @@ private fun MorphingUnitHeader(
                     val gap10 = 10.dp.roundToPx()
                     val btnPadH0 = 12.dp.roundToPx()
                     val btnH0 = 36.dp.roundToPx()
-                    val btnSize1 = 36.dp.roundToPx()
+                    val btnSize1 = 38.dp.roundToPx()
                     val btnW0 = cheatIcon.width + gap6 + cheatLabel.width + btnPadH0 * 2
                     val btnW = lerpInt(btnW0, btnSize1, btnMorph)
                     val btnH = lerpInt(btnH0, btnSize1, btnMorph)
@@ -848,7 +1120,7 @@ private fun MorphingUnitHeader(
                     val titleLt = byId.getValue(ID_TITLE_LT).measure(Constraints(maxWidth = fullInnerW))
 
                     val barH0 = 8.dp.roundToPx()
-                    val barH1 = 4.dp.roundToPx()
+                    val barH1 = 3.5.dp.roundToPx()
                     val countRowH0 = maxOf(barH0, countShort.height, countSuffix.height)
 
                     // Expanded geometry (t = 0):
@@ -867,7 +1139,7 @@ private fun MorphingUnitHeader(
                     val btnY0 = row1Y0 + (row1H0 - btnH0) / 2
 
                     // Compact geometry (t = 1)
-                    val compactInnerH = 56.dp.roundToPx()
+                    val compactInnerH = STAGE_COMPACT_BAR_HEIGHT.roundToPx()
                     val compactCardH = topInset + compactInnerH
                     val btnX1 = cardW - padH - btnSize1
                     val mistakeReserve = if (showMistakeChip) mistakeChip.width + gap6 else 0
@@ -876,8 +1148,13 @@ private fun MorphingUnitHeader(
                     val centerX1 = chipX1 + chip.width + gap8
                     val rightLimit1 = btnX1 - mistakeReserve - gap8
                     val centerW1 = (rightLimit1 - centerX1).coerceAtLeast(60)
+                    val isSingleLineTitle = titleRu.height <= 34.dp.roundToPx()
+                    val maxTitleScale = if (isSingleLineTitle) 0.88f else 0.76f
                     val targetTitleScale =
-                        minOf(0.74f, (centerW1.toFloat() / fullInnerW.toFloat()).coerceIn(0.50f, 0.74f))
+                        minOf(
+                            maxTitleScale,
+                            (centerW1.toFloat() / fullInnerW.toFloat()).coerceIn(0.56f, maxTitleScale),
+                        )
                     val titleVisualH1 = (titleRu.height * targetTitleScale).roundToInt()
                     val titleY1 = topInset + (compactInnerH - titleVisualH1) / 2
                     val btnY1 = topInset + (compactInnerH - btnSize1) / 2
@@ -1308,9 +1585,9 @@ private fun FocusRippleRing(color: Color) {
     )
 }
 
+private const val LEARN_PREAMBLE_ITEM_COUNT = 2
 private val UNIT_HEADER_VERTICAL_PAD = 14.dp
-private val COMPACT_OUTER_VERTICAL_PAD = 6.dp
-private val STICKY_DEFAULT_HEIGHT = 72.dp
+private val STICKY_DEFAULT_HEIGHT = STAGE_COMPACT_BAR_HEIGHT
 private val LABEL_RESERVED_WIDTH = 196.dp
 private val LABEL_MAX_WIDTH = 176.dp
 private val MAX_ZIGZAG_OFFSET = 64.dp
