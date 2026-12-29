@@ -73,6 +73,16 @@ interface ProgressRepository {
         at: Instant,
         reviews: Int = 0,
     )
+
+    /**
+     * Marks every uncompleted regular (non-standalone) lesson strictly preceding [targetLessonId]
+     * as completed with non-perfect accuracy, without awarding XP or Gintarai.
+     * Returns the IDs of newly auto-completed lessons.
+     */
+    suspend fun fastForwardToLesson(
+        targetLessonId: String,
+        at: Instant,
+    ): List<String>
 }
 
 /** The personal FSRS deck (SPEC.md §5.1). */

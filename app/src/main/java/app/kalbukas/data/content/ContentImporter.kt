@@ -126,7 +126,9 @@ class ContentImporter
             dao.deleteCheatSheetOfUnit(unit.id)
             dao.deleteUnit(unit.id)
 
-            dao.insertUnit(UnitEntity(unit.id, unit.order, unit.level, unit.title, unit.titleRu, unit.icon))
+            dao.insertUnit(
+                UnitEntity(unit.id, unit.order, unit.level, unit.title, unit.titleRu, unit.icon, unit.standalone),
+            )
             val pagesJson = json.encodeToString(unit.cheatSheet.pages)
             dao.insertCheatSheet(CheatSheetEntity(unit.cheatSheet.id, unit.id, pagesJson))
             dao.insertVocab(

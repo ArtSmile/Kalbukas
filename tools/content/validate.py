@@ -220,8 +220,8 @@ def check_exercise(e, where):
         if e.get("lt") and e.get("lt") not in acc:
             err(where, "listen: 'lt' must be one of 'accepted'")
     elif t == "match_pairs":
-        if e.get("kind") not in ("LT_RU", "WORD_CASE"):
-            err(where, "match_pairs kind must be LT_RU or WORD_CASE")
+        if e.get("kind") != "LT_RU":
+            err(where, "match_pairs kind must be LT_RU")
         pairs = req(e, "pairs", where, list) or []
         if not 3 <= len(pairs) <= 5:
             err(where, "match_pairs needs 3..5 pairs")
@@ -260,6 +260,8 @@ def check_unit(path, expected_id):
     register_id(u.get("id"), rel)
     if u.get("level") not in LEVELS:
         err(rel, "level must be A1/A2/B1")
+    if "standalone" in u and not isinstance(u["standalone"], bool):
+        err(rel, "field 'standalone' must be bool")
     for k in ("title", "titleRu", "icon"):
         req(u, k, rel, str)
     cs = req(u, "cheatSheet", rel, dict) or {}

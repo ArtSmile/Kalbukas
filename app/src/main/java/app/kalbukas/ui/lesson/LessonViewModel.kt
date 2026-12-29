@@ -104,6 +104,7 @@ class LessonViewModel
         private var exercises: List<Exercise> = emptyList()
         private var settings = UserSettings()
         private var heartsBefore: HeartsState? = null
+        private var isStandaloneLesson = false
         private var saved = false
 
         init {
@@ -130,6 +131,7 @@ class LessonViewModel
                 stress = lesson.stressMarks
                 cheatSheet = lesson.cheatSheet
                 newVocab = lesson.newVocab
+                isStandaloneLesson = lesson.standalone
                 initialTheoryPage =
                     cheatSheet?.let { selectRelevantCheatSheetPage(lesson.order, lesson.exercises, it, lesson.id) } ?: 0
                 prepTheoryPages =
@@ -440,7 +442,7 @@ class LessonViewModel
             mutableState.update {
                 it.copy(feedback = feedback, hearts = next.hearts, combo = next.combo, progress = next.progress)
             }
-            if (grade == Grade.WRONG) {
+            if (grade == Grade.WRONG && !isStandaloneLesson) {
                 val e = current.exercise
                 viewModelScope.launch {
                     val now = clock.instant()

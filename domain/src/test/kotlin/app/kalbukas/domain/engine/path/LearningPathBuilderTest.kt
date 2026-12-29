@@ -68,7 +68,43 @@ class LearningPathBuilderTest {
         assertThat(path[1].lessons.first().status).isEqualTo(LessonStatus.AVAILABLE)
     }
 
-    private fun unit(id: String, order: Int) = LearningUnit(id, order, CefrLevel.A1, "t$id", "ru$id", "icon")
+    @Test
+    fun `standalone unit lessons are always available and do not consume the regular frontier`() {
+        val allUnits = units + unit("u13", 3, standalone = true)
+        val allLessons = lessons + lesson("u13.l01", "u13", 1) + lesson("u13.l02", "u13", 2)
+        val progress = mapOf("u13.l01" to LessonProgress("u13.l01", completions = 1, bestAccuracy = 1f))
+
+        val path = LearningPathBuilder.build(allUnits, allLessons, progress)
+
+        assertThat(path.first().lessons.map { it.status })
+            .containsExactly(LessonStatus.AVAILABLE, LessonStatus.LOCKED)
+            .inOrder()
+        assertThat(path.last().lessons.map { it.lesson.id to it.status })
+            .containsExactly(
+                "u13.l01" to LessonStatus.COMPLETED,
+                "u13.l02" to LessonStatus.AVAILABLE,
+            ).inOrder()
+        assertThat(path.last().lessons.all { !it.isFutureJump }).isTrue()
+    }
+
+    @Test
+    fun `unlockAllPending opens future regular lessons as jump targets while keeping frontier normal`() {
+        val path = LearningPathBuilder.build(units, lessons, emptyMap(), unlockAllPending = true)
+
+        assertThat(path.flatMap { it.lessons }.map { Triple(it.lesson.id, it.status, it.isFutureJump) })
+            .containsExactly(
+                Triple("u01.l01", LessonStatus.AVAILABLE, false),
+                Triple("u01.l02", LessonStatus.AVAILABLE, true),
+                Triple("u02.l01", LessonStatus.AVAILABLE, true),
+                Triple("u02.l02", LessonStatus.AVAILABLE, true),
+            ).inOrder()
+    }
+
+    private fun unit(
+        id: String,
+        order: Int,
+        standalone: Boolean = false,
+    ) = LearningUnit(id, order, CefrLevel.A1, "t$id", "ru$id", "icon", standalone)
 
     private fun lesson(id: String, unitId: String, order: Int) =
         LessonSummary(id, unitId, order, "t$id", "ru$id", exerciseCount = 10)

@@ -5,7 +5,7 @@ enum class Direction { LT_RU, RU_LT }
 
 enum class ListenMode { ASSEMBLE, TYPE }
 
-enum class MatchKind { LT_RU, WORD_CASE }
+enum class MatchKind { LT_RU }
 
 /** One lesson exercise (SPEC.md §3.4). The data layer maps the JSON payloads onto these types. */
 sealed interface Exercise {
@@ -157,4 +157,5 @@ data class LessonContent(
     val order: Int = 1,
     val newVocab: List<LessonVocab> = emptyList(),
     val cheatSheet: CheatSheet? = null,
+    val standalone: Boolean = false,
 )

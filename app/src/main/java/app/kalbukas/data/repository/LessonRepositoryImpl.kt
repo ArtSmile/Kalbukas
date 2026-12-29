@@ -47,6 +47,7 @@ class LessonRepositoryImpl
                         )
                     }
                 }
+            val unit = dao.getUnit(lesson.unitId)
             return LessonContent(
                 id = lesson.id,
                 unitId = lesson.unitId,
@@ -57,6 +58,7 @@ class LessonRepositoryImpl
                 order = lesson.order,
                 newVocab = orderedVocab,
                 cheatSheet = getCheatSheet(lesson.unitId),
+                standalone = unit?.standalone == true,
             )
         }
 

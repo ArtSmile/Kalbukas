@@ -1,6 +1,6 @@
 {
   "id": "u03",
-  "version": 4,
+  "version": 5,
   "order": 3,
   "level": "A1",
   "title": "Mieste",
@@ -1352,33 +1352,33 @@
           ]
         },
         {
-          "id": "u03.l01.e12",
-          "type": "match_pairs",
-          "kind": "WORD_CASE",
-          "pairs": [
+          "id": "u03.l01.e13",
+          "type": "word_bank",
+          "direction": "RU_LT",
+          "prompt": "Музей находится в центре города.",
+          "answer": [
+            "Muziejus",
+            "yra",
+            "miesto",
+            "centre"
+          ],
+          "acceptedAlternatives": [
             [
-              "miestas",
-              "Vardininkas"
-            ],
-            [
+              "Muziejus",
               "miesto",
-              "Kilmininkas"
-            ],
-            [
-              "miestą",
-              "Galininkas"
-            ],
-            [
-              "mieste",
-              "Vietininkas"
-            ],
-            [
-              "miestu",
-              "Įnagininkas"
+              "centre"
             ]
           ],
+          "distractors": [
+            "miestas",
+            "mieste",
+            "centras"
+          ],
+          "grammarTag": "GEN.SG",
           "vocabRefs": [
-            "v.miestas"
+            "v.muziejus",
+            "v.miestas",
+            "v.centras"
           ]
         }
       ]
@@ -2218,32 +2218,18 @@
           ]
         },
         {
-          "id": "u03.l04.e12",
-          "type": "match_pairs",
-          "kind": "WORD_CASE",
-          "pairs": [
-            [
-              "Kaunas",
-              "Vardininkas"
-            ],
-            [
-              "Kauno",
-              "Kilmininkas"
-            ],
-            [
-              "Kauną",
-              "Galininkas"
-            ],
-            [
-              "Kaune",
-              "Vietininkas"
-            ],
-            [
-              "Kaunu",
-              "Įnagininkas"
-            ]
+          "id": "u03.l04.e13",
+          "type": "cloze",
+          "lt": "Oro uostas yra netoli Kaun___.",
+          "ru": "Аэропорт находится недалеко от Каунаса.",
+          "accepted": [
+            "o"
           ],
+          "hint": "Kaunas · после netoli нужен Kilmininkas (-o)",
+          "grammarTag": "GEN.SG",
           "vocabRefs": [
+            "v.oro_uostas",
+            "v.netoli",
             "v.kaunas"
           ]
         }

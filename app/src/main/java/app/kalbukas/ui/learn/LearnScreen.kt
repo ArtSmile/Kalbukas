@@ -43,17 +43,21 @@ import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateMapOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
@@ -124,18 +128,37 @@ fun LearnRoute(
     val scope = rememberCoroutineScope()
     val haptics = rememberKalbukasHaptics()
     val lockedHint = stringResource(R.string.learn_locked_hint)
+    var pendingJumpLesson by remember { mutableStateOf<PathLesson?>(null) }
+
+    LaunchedEffect(viewModel) {
+        viewModel.effects.collect { effect ->
+            when (effect) {
+                is LearnEffect.OpenLesson -> onOpenLesson(effect.lessonId)
+            }
+        }
+    }
+
     LearnScreen(
         state = state,
         onLessonClick = { lesson ->
-            if (lesson.status == LessonStatus.LOCKED) {
-                haptics.reject()
-                scope.launch {
-                    snackbarHostState.currentSnackbarData?.dismiss()
-                    snackbarHostState.showSnackbar(lockedHint)
+            when {
+                lesson.status == LessonStatus.LOCKED -> {
+                    haptics.reject()
+                    scope.launch {
+                        snackbarHostState.currentSnackbarData?.dismiss()
+                        snackbarHostState.showSnackbar(lockedHint)
+                    }
                 }
-            } else {
-                haptics.tap()
-                onOpenLesson(lesson.lesson.id)
+
+                lesson.isFutureJump -> {
+                    haptics.tap()
+                    pendingJumpLesson = lesson
+                }
+
+                else -> {
+                    haptics.tap()
+                    onOpenLesson(lesson.lesson.id)
+                }
             }
         },
         onOpenCheatSheet = {
@@ -146,7 +169,33 @@ fun LearnRoute(
             haptics.tap()
             onOpenMistakes()
         },
+        onCancelUnlockAll = {
+            haptics.tap()
+            viewModel.cancelUnlockAll()
+        },
     )
+
+    pendingJumpLesson?.let { target ->
+        AlertDialog(
+            onDismissRequest = { pendingJumpLesson = null },
+            title = { Text(stringResource(R.string.learn_jump_dialog_title)) },
+            text = { Text(stringResource(R.string.learn_jump_dialog_body, target.lesson.titleRu)) },
+            confirmButton = {
+                TextButton(
+                    onClick = {
+                        pendingJumpLesson = null
+                        haptics.confirm()
+                        viewModel.confirmJumpToLesson(target.lesson.id)
+                    },
+                ) { Text(stringResource(R.string.learn_jump_dialog_confirm)) }
+            },
+            dismissButton = {
+                TextButton(onClick = { pendingJumpLesson = null }) {
+                    Text(stringResource(R.string.learn_jump_dialog_cancel))
+                }
+            },
+        )
+    }
 }
 
 @Composable
@@ -156,6 +205,7 @@ fun LearnScreen(
     onOpenCheatSheet: (String) -> Unit,
     onOpenMistakes: () -> Unit,
     modifier: Modifier = Modifier,
+    onCancelUnlockAll: () -> Unit = {},
 ) {
     if (state.loading) {
         Box(modifier.fillMaxSize(), contentAlignment = Alignment.Center) { CircularProgressIndicator() }
@@ -166,10 +216,17 @@ fun LearnScreen(
         remember(state.units) {
             state.units
                 .asSequence()
+                .filter { !it.unit.standalone }
                 .flatMap { it.lessons.asSequence() }
-                .firstOrNull { it.status == LessonStatus.AVAILABLE }
+                .firstOrNull { it.status == LessonStatus.AVAILABLE && !it.isFutureJump }
                 ?.lesson
                 ?.id
+                ?: state.units
+                    .asSequence()
+                    .flatMap { it.lessons.asSequence() }
+                    .firstOrNull { it.status == LessonStatus.AVAILABLE && !it.isFutureJump }
+                    ?.lesson
+                    ?.id
         }
     val listState = rememberLazyListState()
     val density = LocalDensity.current
@@ -275,7 +332,20 @@ fun LearnScreen(
                 }
                 if (unitIndex == 0) {
                     item(key = "mistakes-banner") {
-                        MistakesBannerSlot(openMistakes = state.openMistakes, onOpenMistakes = onOpenMistakes)
+                        Column(Modifier.fillMaxWidth()) {
+                            AnimatedVisibility(
+                                visible = state.unlockAllPending,
+                                enter =
+                                    expandVertically(KalbukasMotion.gentleSpring()) +
+                                        fadeIn(tween(KalbukasMotion.SHORT_MS)),
+                                exit =
+                                    shrinkVertically(KalbukasMotion.gentleSpring()) +
+                                        fadeOut(tween(KalbukasMotion.FAST_MS)),
+                            ) {
+                                UnlockSelectionBanner(onCancel = onCancelUnlockAll)
+                            }
+                            MistakesBannerSlot(openMistakes = state.openMistakes, onOpenMistakes = onOpenMistakes)
+                        }
                     }
                 }
                 itemsIndexed(pathUnit.lessons, key = { _, item -> item.lesson.id }) { index, lesson ->
@@ -332,6 +402,47 @@ private fun MistakesBannerSlot(
                 fadeOut(tween(KalbukasMotion.FAST_MS)),
     ) {
         MistakesBanner(count = displayedCount, onClick = onOpenMistakes)
+    }
+}
+
+@Composable
+private fun UnlockSelectionBanner(onCancel: () -> Unit) {
+    val scheme = MaterialTheme.colorScheme
+    KalbukasCard(
+        containerColor = scheme.primaryContainer,
+        borderColor = scheme.primary.copy(alpha = 0.45f),
+        borderWidth = 1.5.dp,
+        modifier =
+            Modifier
+                .fillMaxWidth()
+                .padding(start = 16.dp, end = 16.dp, top = 12.dp, bottom = 6.dp),
+    ) {
+        Row(
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 14.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                Text(
+                    text = stringResource(R.string.learn_unlock_banner_title),
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.Bold,
+                    color = scheme.onPrimaryContainer,
+                )
+                Text(
+                    text = stringResource(R.string.learn_unlock_banner_body),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = scheme.onPrimaryContainer.copy(alpha = 0.86f),
+                )
+            }
+            TextButton(onClick = onCancel) {
+                Text(
+                    text = stringResource(R.string.learn_unlock_banner_cancel),
+                    fontWeight = FontWeight.Bold,
+                    color = scheme.primary,
+                )
+            }
+        }
     }
 }
 
@@ -570,7 +681,12 @@ private fun MorphingUnitHeader(
                             modifier = Modifier.layoutId(ID_CHIP),
                         )
                         Text(
-                            text = stringResource(R.string.learn_unit_number, unit.order),
+                            text =
+                                if (unit.standalone) {
+                                    stringResource(R.string.learn_unit_exam_badge)
+                                } else {
+                                    stringResource(R.string.learn_unit_number, unit.order)
+                                },
                             style = MaterialTheme.typography.labelLarge,
                             color = contentColor.copy(alpha = 0.9f),
                             maxLines = 1,

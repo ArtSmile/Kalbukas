@@ -86,6 +86,7 @@ fun SettingsRoute(
     val sample = stringResource(R.string.voice_sample_text)
     val msgInstallErrFmt = stringResource(R.string.update_err_install)
     val msgResetDone = stringResource(R.string.settings_reset_done)
+    val msgModulesUnlocked = stringResource(R.string.settings_unlock_all_done)
 
     var autoInstallAfterDownload by remember { mutableStateOf(false) }
 
@@ -111,6 +112,11 @@ fun SettingsRoute(
                 SettingsEffect.ProgressReset -> {
                     haptics.confirm()
                     snackbar.showSnackbar(msgResetDone)
+                }
+
+                SettingsEffect.ModulesUnlocked -> {
+                    haptics.confirm()
+                    snackbar.showSnackbar(msgModulesUnlocked)
                 }
             }
         }
@@ -151,6 +157,7 @@ fun SettingsRoute(
                 // No TTS engine offers an installer; the card already explains the situation.
             }
         },
+        onUnlockAllModules = viewModel::unlockAllModules,
         onResetProgress = viewModel::resetProgress,
         onBack = onBack,
     )
@@ -168,6 +175,7 @@ fun SettingsScreen(
     onInstallUpdate: (File) -> Unit,
     onPlaySample: (slow: Boolean) -> Unit,
     onInstallVoice: () -> Unit,
+    onUnlockAllModules: () -> Unit,
     onResetProgress: () -> Unit,
     onBack: () -> Unit,
     modifier: Modifier = Modifier,
@@ -326,6 +334,26 @@ fun SettingsScreen(
             )
 
             Section(stringResource(R.string.settings_section_progress))
+            Text(
+                stringResource(R.string.settings_unlock_all_body),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.outline,
+            )
+            FilledTonalButton(
+                onClick = onUnlockAllModules,
+                enabled = !s.unlockAllPending,
+                modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
+            ) {
+                Text(
+                    stringResource(
+                        if (s.unlockAllPending) {
+                            R.string.settings_unlock_all_active
+                        } else {
+                            R.string.settings_unlock_all
+                        },
+                    ),
+                )
+            }
             Text(
                 stringResource(R.string.settings_reset_progress_body),
                 style = MaterialTheme.typography.bodySmall,
@@ -611,6 +639,7 @@ private fun SettingsLightPreview() {
             {},
             {},
             {},
+            {},
         )
     }
 }
@@ -626,6 +655,7 @@ private fun SettingsDarkPreview() {
                 currentVersion = "0.2.0",
             ),
             SnackbarHostState(),
+            {},
             {},
             {},
             {},

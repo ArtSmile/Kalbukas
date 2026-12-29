@@ -26,6 +26,7 @@ data class UnitEntity(
     val title: String,
     val titleRu: String,
     val icon: String,
+    @ColumnInfo(defaultValue = "0") val standalone: Boolean = false,
 )
 
 @Entity(tableName = "lesson", indices = [Index("unitId")])

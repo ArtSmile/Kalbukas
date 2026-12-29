@@ -44,6 +44,8 @@ class SettingsStore
                 themeMode = enumOr(this[Keys.THEME_MODE], d.themeMode),
                 speakingEnabled = this[Keys.SPEAKING] ?: d.speakingEnabled,
                 onboardingDone = this[Keys.ONBOARDING] ?: d.onboardingDone,
+                onboardingVersion = this[Keys.ONBOARDING_VERSION] ?: d.onboardingVersion,
+                unlockAllPending = this[Keys.UNLOCK_ALL_PENDING] ?: d.unlockAllPending,
                 autoCheckUpdates = this[Keys.AUTO_CHECK_UPDATES] ?: d.autoCheckUpdates,
             )
         }
@@ -61,6 +63,8 @@ class SettingsStore
             this[Keys.THEME_MODE] = s.themeMode.name
             this[Keys.SPEAKING] = s.speakingEnabled
             this[Keys.ONBOARDING] = s.onboardingDone
+            this[Keys.ONBOARDING_VERSION] = s.onboardingVersion
+            this[Keys.UNLOCK_ALL_PENDING] = s.unlockAllPending
             this[Keys.AUTO_CHECK_UPDATES] = s.autoCheckUpdates
         }
 
@@ -80,6 +84,8 @@ class SettingsStore
             val THEME_MODE = stringPreferencesKey("theme_mode")
             val SPEAKING = booleanPreferencesKey("speaking_enabled")
             val ONBOARDING = booleanPreferencesKey("onboarding_done")
+            val ONBOARDING_VERSION = intPreferencesKey("onboarding_version")
+            val UNLOCK_ALL_PENDING = booleanPreferencesKey("unlock_all_pending")
             val AUTO_CHECK_UPDATES = booleanPreferencesKey("auto_check_updates")
         }
     }

@@ -36,6 +36,8 @@ sealed interface SettingsEffect {
     data class UpdateInstallError(val message: String) : SettingsEffect
 
     data object ProgressReset : SettingsEffect
+
+    data object ModulesUnlocked : SettingsEffect
 }
 
 @HiltViewModel
@@ -102,11 +104,25 @@ class SettingsViewModel
             viewModelScope.launch { _effects.send(SettingsEffect.UpdateInstallError(message)) }
         }
 
+        fun unlockAllModules() {
+            viewModelScope.launch {
+                repository.update { it.copy(unlockAllPending = true) }
+                _effects.send(SettingsEffect.ModulesUnlocked)
+            }
+        }
+
         fun resetProgress() {
             viewModelScope.launch {
                 val now = clock.instant()
                 gamification.resetProgress(now)
                 league.sync(now)
+                repository.update {
+                    it.copy(
+                        onboardingDone = false,
+                        onboardingVersion = 0,
+                        unlockAllPending = false,
+                    )
+                }
                 _effects.send(SettingsEffect.ProgressReset)
             }
         }

@@ -12,6 +12,7 @@ data class UnitDto(
     val title: String,
     val titleRu: String,
     val icon: String,
+    val standalone: Boolean = false,
     val cheatSheet: CheatSheetDto,
     val vocabulary: List<VocabDto> = emptyList(),
     val lessons: List<LessonDto> = emptyList(),

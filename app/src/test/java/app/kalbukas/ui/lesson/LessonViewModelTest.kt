@@ -343,6 +343,69 @@ class LessonViewModelTest {
         }
 
     @Test
+    fun `standalone constitution module is excluded from mistakes, FSRS review, and duels`() =
+        runBlocking<Unit> {
+            val reviewRepo = ReviewRepositoryImpl(db, clock)
+            assertThat(reviewRepo.addLessonVocab("u13.l01", clock.instant())).isEqualTo(0)
+
+            val duelRepo =
+                app.kalbukas.data.repository
+                    .DuelRepositoryImpl(db, clock, DomainEventBus())
+            val duelQuestions = duelRepo.generateQuestions(seed = 42L, count = 200)
+            val konstVocabIds =
+                db
+                    .contentDao()
+                    .getAllVocab()
+                    .filter { it.unitId == "u13" }
+                    .map { it.id }
+                    .toSet()
+            assertThat(konstVocabIds).isNotEmpty()
+            val duelVocabIds =
+                duelQuestions
+                    .map { q ->
+                        q.id
+                            .split('.')
+                            .drop(2)
+                            .joinToString(".")
+                    }.toSet()
+            assertThat(duelVocabIds.none { it in konstVocabIds }).isTrue()
+
+            val vm = viewModel("u13.l01")
+            awaitState(vm) { !it.loading }
+            vm.startPractice()
+            val first = vm.state.value.current!!
+            answerWrong(vm, first.exercise)
+            assertThat(
+                vm.state.value.feedback!!
+                    .grade,
+            ).isEqualTo(Grade.WRONG)
+            delay(100)
+            assertThat(db.mistakeDao().getOpen()).isEmpty()
+            assertThat(db.fsrsDao().countCards()).isEqualTo(0)
+        }
+
+    @Test
+    fun `fastForwardToLesson marks preceding regular lessons non-perfect and preserves perfect or standalone`() =
+        runBlocking<Unit> {
+            val progressRepo = ProgressRepositoryImpl(db, clock)
+            db.lessonProgressDao().upsert(
+                app.kalbukas.data.db.entity.LessonProgressEntity(
+                    lessonId = "u01.l01",
+                    status = "COMPLETED",
+                    bestAccuracy = 1.0f,
+                    completions = 1,
+                    lastCompletedAt = clock.millis(),
+                ),
+            )
+            val newly = progressRepo.fastForwardToLesson("u02.l01", clock.instant())
+            assertThat(newly).containsExactly("u01.l02", "u01.l03", "u01.l04")
+            assertThat(db.lessonProgressDao().get("u01.l01")!!.bestAccuracy).isEqualTo(1.0f)
+            assertThat(db.lessonProgressDao().get("u01.l02")!!.bestAccuracy).isLessThan(0.99f)
+            assertThat(db.lessonProgressDao().get("u02.l01")).isNull()
+            assertThat(db.lessonProgressDao().get("u13.l01")).isNull()
+        }
+
+    @Test
     fun `diacritics are forgiven softly and the model answer is played`() =
         runBlocking<Unit> {
             val vm = viewModel("u01.l01", UserSettings(autoplayAudio = true))

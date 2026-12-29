@@ -35,12 +35,13 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         splash.setKeepOnScreenCondition {
             viewModel.startup.value == StartupState.Loading ||
-                (viewModel.startup.value == StartupState.Ready && viewModel.onboardingDone.value == null)
+                (viewModel.startup.value == StartupState.Ready && viewModel.userSettings.value == null)
         }
         enableEdgeToEdge()
         setContent {
             val themeMode by viewModel.themeMode.collectAsStateWithLifecycle()
-            val onboardingDone by viewModel.onboardingDone.collectAsStateWithLifecycle()
+            val userSettings by viewModel.userSettings.collectAsStateWithLifecycle()
+            val speakingText by viewModel.speakingText.collectAsStateWithLifecycle()
             val startup by viewModel.startup.collectAsStateWithLifecycle()
             val updateState by viewModel.updateState.collectAsStateWithLifecycle()
             val dismissedUpdateTag by viewModel.dismissedUpdateTag.collectAsStateWithLifecycle()
@@ -54,16 +55,23 @@ class MainActivity : ComponentActivity() {
                             }
 
                             StartupState.Ready -> {
-                                when (onboardingDone) {
-                                    null -> {
+                                val currentSettings = userSettings
+                                when {
+                                    currentSettings == null -> {
                                         StartupLoading()
                                     }
 
-                                    false -> {
-                                        OnboardingScreen(onFinish = viewModel::completeOnboarding)
+                                    currentSettings.needsOnboarding -> {
+                                        OnboardingScreen(
+                                            initialSettings = currentSettings,
+                                            speakingText = speakingText,
+                                            onPlaySample = viewModel::playOnboardingSample,
+                                            onStopAudio = viewModel::stopOnboardingAudio,
+                                            onFinish = viewModel::completeOnboarding,
+                                        )
                                     }
 
-                                    true -> {
+                                    else -> {
                                         KalbukasApp(
                                             updateState = updateState,
                                             dismissedUpdateTag = dismissedUpdateTag,

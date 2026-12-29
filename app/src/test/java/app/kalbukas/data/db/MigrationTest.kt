@@ -43,7 +43,7 @@ class MigrationTest {
     }
 
     @Test
-    fun `v1 to v2 keeps cards and progress and adds story progress`() =
+    fun `v1 to v3 keeps cards and progress, adds story progress and unit standalone`() =
         runTest {
             createVersion1 { db ->
                 db.execSQL(
@@ -53,6 +53,7 @@ class MigrationTest {
                         "'[\"Kava\"]', 'REVIEW', 1000, 4.5, 5.2, 4, 4, 2, 0, 0, 900, 100)",
                 )
                 db.execSQL("INSERT INTO lesson_progress VALUES ('u01.l01', 'COMPLETED', 0.9, 1, 500)")
+                db.execSQL("INSERT INTO unit VALUES ('u01', 1, 'A1', 'Sveiki!', 'Приветствия', 'wave')")
             }
 
             val db =
@@ -66,6 +67,7 @@ class MigrationTest {
             assertThat(card.userRu).isNull()
             assertThat(db.lessonProgressDao().get("u01.l01")!!.completions).isEqualTo(1)
             assertThat(db.storyProgressDao().get("s01")).isNull()
+            assertThat(db.contentDao().getUnit("u01")!!.standalone).isFalse()
             db.close()
         }
 

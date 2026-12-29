@@ -13,6 +13,7 @@ import app.kalbukas.domain.model.LessonStatus
 import app.kalbukas.domain.model.XpSource
 import app.kalbukas.domain.repository.ProgressRepository
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import java.time.Clock
 import java.time.Instant
@@ -117,7 +118,51 @@ class ProgressRepositoryImpl
             if (reviews > 0) eventBus.publish(DomainEvent.CardReviewed(reviews, at))
         }
 
+        override suspend fun fastForwardToLesson(
+            targetLessonId: String,
+            at: Instant,
+        ): List<String> {
+            val units =
+                db
+                    .contentDao()
+                    .observeUnits()
+                    .first()
+                    .filter { !it.standalone }
+                    .sortedBy { it.order }
+            val lessonsByUnit =
+                db
+                    .contentDao()
+                    .observeLessons()
+                    .first()
+                    .groupBy { it.unitId }
+            val orderedLessons = units.flatMap { u -> lessonsByUnit[u.id].orEmpty().sortedBy { it.sortOrder } }
+            val targetIdx = orderedLessons.indexOfFirst { it.id == targetLessonId }
+            if (targetIdx <= 0) return emptyList()
+            val preceding = orderedLessons.subList(0, targetIdx)
+            val millis = at.toEpochMilli()
+            val newlyCompleted = mutableListOf<String>()
+            db.withTransaction {
+                preceding.forEach { item ->
+                    val existing = lessonDao.get(item.id)
+                    if (existing == null || existing.completions == 0) {
+                        lessonDao.upsert(
+                            LessonProgressEntity(
+                                lessonId = item.id,
+                                status = LessonStatus.COMPLETED.name,
+                                bestAccuracy = JUMP_NON_PERFECT_ACCURACY,
+                                completions = 1,
+                                lastCompletedAt = millis,
+                            ),
+                        )
+                        newlyCompleted += item.id
+                    }
+                }
+            }
+            return newlyCompleted
+        }
+
         private companion object {
             const val SOURCE_LESSON = "LESSON"
+            const val JUMP_NON_PERFECT_ACCURACY = 0.8f
         }
     }

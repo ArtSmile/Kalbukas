@@ -13,6 +13,7 @@ data class PathLesson(
     val lesson: LessonSummary,
     val status: LessonStatus,
     val bestAccuracy: Float?,
+    val isFutureJump: Boolean = false,
 )
 
 data class PathUnit(

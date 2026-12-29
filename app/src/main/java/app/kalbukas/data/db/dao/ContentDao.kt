@@ -137,6 +137,12 @@ interface ContentDao {
     @Query("SELECT * FROM vocab_item ORDER BY id")
     suspend fun getAllVocab(): List<VocabItemEntity>
 
+    @Query(
+        "SELECT v.* FROM vocab_item v INNER JOIN unit u ON u.id = v.unitId " +
+            "WHERE u.standalone = 0 ORDER BY v.id",
+    )
+    suspend fun getCourseVocab(): List<VocabItemEntity>
+
     @Query("SELECT * FROM cheat_sheet WHERE unitId = :unitId")
     suspend fun getCheatSheet(unitId: String): CheatSheetEntity?
 

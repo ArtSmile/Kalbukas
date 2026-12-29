@@ -131,6 +131,7 @@ class ReviewRepositoryImpl
             at: Instant,
         ): Int {
             val lesson = contentDao.getLesson(lessonId) ?: return 0
+            if (contentDao.getUnit(lesson.unitId)?.standalone == true) return 0
             val ids: List<String> = ContentJson.decodeFromString(lesson.newVocabJson)
             val byId = contentDao.getVocabByIds(ids).associateBy { it.id }
             return addCards(ids.mapNotNull { byId[it]?.toNewCard() }, at)

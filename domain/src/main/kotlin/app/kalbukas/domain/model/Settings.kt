@@ -18,10 +18,16 @@ data class UserSettings(
     val themeMode: ThemeMode = ThemeMode.SYSTEM,
     val speakingEnabled: Boolean = true,
     val onboardingDone: Boolean = false,
+    val onboardingVersion: Int = 0,
+    val unlockAllPending: Boolean = false,
     val autoCheckUpdates: Boolean = true,
 ) {
+    val needsOnboarding: Boolean
+        get() = onboardingVersion < CURRENT_ONBOARDING_VERSION
+
     companion object {
         val DAILY_GOAL_OPTIONS = listOf(10, 20, 30, 50)
+        const val CURRENT_ONBOARDING_VERSION = 2
     }
 }
 

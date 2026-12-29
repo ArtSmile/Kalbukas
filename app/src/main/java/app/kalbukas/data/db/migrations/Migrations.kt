@@ -16,4 +16,12 @@ val MIGRATION_1_2 =
         }
     }
 
-val ALL_MIGRATIONS = arrayOf(MIGRATION_1_2)
+/** v2 → v3: marks independent standalone modules (e.g. Constitution exam prep). */
+val MIGRATION_2_3 =
+    object : Migration(2, 3) {
+        override fun migrate(db: SupportSQLiteDatabase) {
+            db.execSQL("ALTER TABLE `unit` ADD COLUMN `standalone` INTEGER NOT NULL DEFAULT 0")
+        }
+    }
+
+val ALL_MIGRATIONS = arrayOf(MIGRATION_1_2, MIGRATION_2_3)

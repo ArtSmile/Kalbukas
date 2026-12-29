@@ -28,6 +28,8 @@ class SettingsStoreTest {
                     answerStrictness = AnswerStrictness.STRICT,
                     themeMode = ThemeMode.DARK,
                     dailyGoalXp = 50,
+                    onboardingVersion = UserSettings.CURRENT_ONBOARDING_VERSION,
+                    unlockAllPending = true,
                     autoCheckUpdates = false,
                 )
             }
@@ -36,6 +38,9 @@ class SettingsStoreTest {
             assertThat(saved.answerStrictness).isEqualTo(AnswerStrictness.STRICT)
             assertThat(saved.themeMode).isEqualTo(ThemeMode.DARK)
             assertThat(saved.dailyGoalXp).isEqualTo(50)
+            assertThat(saved.onboardingVersion).isEqualTo(UserSettings.CURRENT_ONBOARDING_VERSION)
+            assertThat(saved.needsOnboarding).isFalse()
+            assertThat(saved.unlockAllPending).isTrue()
             assertThat(saved.autoCheckUpdates).isFalse()
             assertThat(saved.showStress).isFalse()
         }

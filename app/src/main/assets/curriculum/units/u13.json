@@ -1,0 +1,2141 @@
+{
+  "id": "u13",
+  "version": 1,
+  "order": 13,
+  "standalone": true,
+  "level": "A2",
+  "title": "Lietuvos Respublikos Konstitucija",
+  "titleRu": "Конституция Литвы: подготовка к экзамену",
+  "icon": "law",
+  "cheatSheet": {
+    "id": "u13.cs",
+    "pages": [
+      {
+        "title": "Формат экзамена и основы государства (Главы I, XIV)",
+        "lessonIds": [
+          "u13.l01"
+        ],
+        "blocks": [
+          {
+            "type": "text",
+            "ru": "Экзамен по основам Конституции ЛР — это тест из 20 вопросов на литовском языке (в каждом по 3 варианта ответа, 1 верный). Чтобы сдать, нужно ответить правильно минимум на 14 вопросов (70%). Конституция была принята гражданами на референдуме 25 октября 1992 года."
+          },
+          {
+            "type": "table",
+            "header": [
+              "Положение",
+              "Статья",
+              "Ключевой факт"
+            ],
+            "rows": [
+              [
+                "Форма государства",
+                "Ст. 1",
+                "Независимая демократическая республика (меняется только референдумом, >= 3/4 избирателей)"
+              ],
+              [
+                "Суверенитет",
+                "Ст. 2, 4",
+                "Принадлежит Народу (Tautai), власть — Seimas, Prezidentas ir Vyriausybė, Teismas"
+              ],
+              [
+                "Верховенство права",
+                "Ст. 6–7",
+                "Конституция — акт прямого действия; незнание закона не освобождает от ответственности"
+              ],
+              [
+                "Референдум",
+                "Ст. 9",
+                "Объявляется Сеймом или по требованию >= 300 000 избирателей"
+              ],
+              [
+                "Гражданство",
+                "Ст. 12",
+                "Приобретается по рождению (gimimu); двойное — лишь в исключениях по закону"
+              ],
+              [
+                "Язык и столица",
+                "Ст. 14, 17",
+                "Государственный язык — литовский; столица — Вильнюс"
+              ],
+              [
+                "Символы",
+                "Ст. 15–16",
+                "Флаг: жёлтый, зелёный, красный; герб: белый Витис на красном поле; гимн: V. Kudirka «Tautiška giesmė»"
+              ]
+            ]
+          },
+          {
+            "type": "example",
+            "lt": "Lietuvos valstybė yra nepriklausoma demokratinė respublika, o suverenitetas priklauso Tautai.",
+            "ru": "Литовское государство — независимая демократическая республика, а суверенитет принадлежит Народу.",
+            "highlight": [
+              "nepriklausoma demokratinė respublika",
+              "suverenitetas",
+              "Tautai"
+            ]
+          },
+          {
+            "type": "example",
+            "lt": "Konstitucija buvo priimta referendume tūkstantis devyni šimtai devyniasdešimt antraisiais metais spalio dvidešimt penktąją.",
+            "ru": "Конституция была принята на референдуме 25 октября 1992 года.",
+            "highlight": [
+              "Konstitucija",
+              "referendume"
+            ]
+          },
+          {
+            "type": "tip",
+            "ru": "Частая ловушка на экзамене: суверенитет принадлежит именно Народу (Tautai), а не Сейму или Президенту. А порядок цветов флага сверху вниз: geltona (жёлтый) → žalia (зелёный) → raudona (красный)."
+          }
+        ]
+      },
+      {
+        "title": "Права человека, семья, образование и труд (Главы II–IV)",
+        "lessonIds": [
+          "u13.l02"
+        ],
+        "blocks": [
+          {
+            "type": "text",
+            "ru": "Вторая глава закрепляет прирождённые права и свободы человека (prigimtinės teisės). Никто не может быть произвольно задержан, все равны перед законом, а правосудие в Литве осуществляют только суды. Семья, школа и труд также защищены Конституцией."
+          },
+          {
+            "type": "table",
+            "header": [
+              "Сфера",
+              "Статья",
+              "Что нужно запомнить для теста"
+            ],
+            "rows": [
+              [
+                "Задержание",
+                "Ст. 20",
+                "Доставить задержанного в суд не позднее чем через 48 часов"
+              ],
+              [
+                "Частная жизнь и жилище",
+                "Ст. 22, 24",
+                "Тайна переписки, частной жизни и неприкосновенность жилища"
+              ],
+              [
+                "Свобода слова и веры",
+                "Ст. 25–26, 43",
+                "Цензура запрещена; государственной религии в Литве нет"
+              ],
+              [
+                "Равенство и суд",
+                "Ст. 29, 31",
+                "Все равны перед законом; презумпция невиновности; виновность устанавливает только суд"
+              ],
+              [
+                "Выборы и критика",
+                "Ст. 33–34",
+                "Избирательное право с 18 лет; критиковать госорганы нельзя запрещать и наказывать"
+              ],
+              [
+                "Семья и школа",
+                "Ст. 38, 41",
+                "Семья — основа общества и государства; обучение обязательно до 16 лет"
+              ],
+              [
+                "Высшее образование",
+                "Ст. 41",
+                "Бесплатно в гос. вузах для граждан, которые хорошо учатся"
+              ],
+              [
+                "Собственность и труд",
+                "Ст. 23, 46, 48",
+                "Собственность неприкосновенна; свобода выбора работы; принудительный труд запрещён"
+              ]
+            ]
+          },
+          {
+            "type": "example",
+            "lt": "Sulaikytas asmuo ne vėliau kaip per keturiasdešimt aštuonias valandas turi būti pristatytas į teismą.",
+            "ru": "Задержанное лицо должно быть доставлено в суд не позднее чем через 48 часов.",
+            "highlight": [
+              "keturiasdešimt aštuonias valandas",
+              "teismą"
+            ]
+          },
+          {
+            "type": "example",
+            "lt": "Asmenims iki šešiolikos metų mokslas yra privalomas, o valstybinės religijos Lietuvoje nėra.",
+            "ru": "Для лиц до 16 лет обучение обязательно, а государственной религии в Литве нет.",
+            "highlight": [
+              "šešiolikos metų",
+              "privalomas",
+              "religijos"
+            ]
+          },
+          {
+            "type": "tip",
+            "ru": "Запомните разницу в возрастах: обязательное обучение в школе — до 16 лет (iki šešiolikos metų), активное избирательное право (голосовать) — с 18 лет (nuo aštuoniolikos metų)."
+          }
+        ]
+      },
+      {
+        "title": "Сейм, Президент и Правительство (Главы V–VII)",
+        "lessonIds": [
+          "u13.l03"
+        ],
+        "blocks": [
+          {
+            "type": "text",
+            "ru": "Вопросы о числах, сроках полномочий и возрастных цензах — самые частые на экзамене. Сравните три главные ветви власти в одной таблице и запомните отличия: 50 000 подписей — законопроект, 300 000 — референдум или поправка к Конституции."
+          },
+          {
+            "type": "table",
+            "header": [
+              "Институт",
+              "Числа и сроки",
+              "Ключевые полномочия"
+            ],
+            "rows": [
+              [
+                "Seimas (Сейм)",
+                "141 депутат · 4 года · с 21 года · 2 сессии в год",
+                "Принимает законы, утверждает госбюджет, назначает выборы и референдум"
+              ],
+              [
+                "Законодательная инициатива",
+                "Ст. 68: 50 000 избирателей",
+                "Депутаты Сейма, Президент, Правительство и 50 000 граждан с правом голоса"
+              ],
+              [
+                "Prezidentas (Президент)",
+                "5 лет · макс. 2 срока подряд · с 40 лет · >= 3 лет в Литве · гражданин по происхождению · 20 000 подписей",
+                "Глава государства, верховный главнокомандующий, решает вопросы внешней политики вместе с Правительством, подписывает законы"
+              ],
+              [
+                "Vyriausybė (Правительство)",
+                "Премьер-министр и министры",
+                "Исполняет законы, готовит проект бюджета, охраняет территорию и общественный порядок; слагает полномочия после выборов Сейма или Президента"
+              ]
+            ]
+          },
+          {
+            "type": "example",
+            "lt": "Seimą sudaro šimtas keturiasdešimt vienas Seimo narys, renkamas ketveriems metams.",
+            "ru": "Сейм состоит из 141 члена Сейма, избираемого на 4 года.",
+            "highlight": [
+              "šimtas keturiasdešimt vienas",
+              "ketveriems metams"
+            ]
+          },
+          {
+            "type": "example",
+            "lt": "Respublikos Prezidentu gali būti renkamas ne jaunesnis kaip keturiasdešimties metų pilietis pagal kilmę.",
+            "ru": "Президентом Республики может быть избран гражданин по происхождению не моложе 40 лет.",
+            "highlight": [
+              "keturiasdešimties metų",
+              "pilietis pagal kilmę"
+            ]
+          },
+          {
+            "type": "tip",
+            "ru": "Сейм — 21 год (кандидат), 4 года (срок), 141 депутат. Президент — 40 лет, 5 лет, не более 2 раз подряд, гражданин по происхождению (pagal kilmę). Правительство слагает полномочия (grąžina įgaliojimus) и после выборов Сейма, и после избрания нового Президента."
+          }
+        ]
+      },
+      {
+        "title": "Суды, самоуправление, бюджет, оборона и поправки (Главы VIII–XIV)",
+        "lessonIds": [
+          "u13.l04"
+        ],
+        "blocks": [
+          {
+            "type": "text",
+            "ru": "Заключительные главы описывают судебный контроль, местную власть, финансы, безопасность и порядок изменения самой Конституции. Эти нормы постоянно встречаются в последних вопросах экзаменационного билета."
+          },
+          {
+            "type": "table",
+            "header": [
+              "Тема",
+              "Статья",
+              "Ключевые цифры и правила"
+            ],
+            "rows": [
+              [
+                "Konstitucinis Teismas",
+                "Ст. 102–103",
+                "9 судей на 9 лет (1 срок без переизбрания); ротация на 1/3 каждые 3 года; проверяет соответствие законов Конституции"
+              ],
+              [
+                "Teismai (Суды)",
+                "Ст. 109–111",
+                "Верховный, Апелляционный, окружные, участковые (+ административные); судьи независимы и подчиняются только закону"
+              ],
+              [
+                "Vietos savivalda",
+                "Ст. 119",
+                "Советы самоуправлений и мэры избираются на 4 года гражданами ЛР и другими постоянными жителями самоуправления"
+              ],
+              [
+                "Finansai ir bankas",
+                "Ст. 125–129",
+                "Бюджетный год: 1 января – 31 декабря; право эмиссии денег только у Банка Литвы (Lietuvos bankas)"
+              ],
+              [
+                "Valstybės kontrolė",
+                "Ст. 134",
+                "Контролирует законность управления госимуществом и исполнения государственного бюджета"
+              ],
+              [
+                "Gynyba",
+                "Ст. 137, 140",
+                "Запрет иностранных военных баз на территории ЛР; Госсовет обороны возглавляет Президент"
+              ],
+              [
+                "Поправки (Keitimas)",
+                "Ст. 147–148",
+                "Инициатива: >= 1/4 членов Сейма или >= 300 000 избирателей; 2 голосования в Сейме (пауза >= 3 мес., >= 2/3 голосов)"
+              ]
+            ]
+          },
+          {
+            "type": "example",
+            "lt": "Konstitucinį Teismą sudaro devyni teisėjai, skiriami devyneriems metams tik vienai kadencijai.",
+            "ru": "Конституционный Суд состоит из 9 судей, назначаемых на 9 лет только на 1 срок.",
+            "highlight": [
+              "devyni teisėjai",
+              "devyneriems metams",
+              "kadencijai"
+            ]
+          },
+          {
+            "type": "example",
+            "lt": "Savivaldybių tarybos ir merai renkami ketveriems metams, o pinigų emisijos teisę turi tik Lietuvos bankas.",
+            "ru": "Советы самоуправлений и мэры избираются на 4 года, а право эмиссии денег имеет только Банк Литвы.",
+            "highlight": [
+              "Savivaldybių tarybos",
+              "merai",
+              "Lietuvos bankas"
+            ]
+          },
+          {
+            "type": "tip",
+            "ru": "Не путайте два вида судей: обычные судьи рассматривают споры и уголовные дела, а Конституционный Суд (Konstitucinis Teismas, 9 судей на 9 лет) проверяет, не противоречат ли законы, акты Президента и Правительства Конституции."
+          }
+        ]
+      }
+    ]
+  },
+  "vocabulary": [
+    {
+      "id": "v.konst_konstitucija",
+      "lt": "Konstitucija",
+      "ru": "Конституция (основной закон)",
+      "pos": "NOUN",
+      "gender": "F",
+      "example": {
+        "lt": "Lietuvos Respublikos Konstitucija yra aukščiausias įstatymas.",
+        "ru": "Конституция Литовской Республики — высший закон.",
+        "highlight": [
+          "Konstitucija"
+        ]
+      }
+    },
+    {
+      "id": "v.konst_valstybe",
+      "lt": "valstybė",
+      "ru": "государство",
+      "pos": "NOUN",
+      "gender": "F",
+      "example": {
+        "lt": "Lietuvos valstybė yra nepriklausoma demokratinė respublika.",
+        "ru": "Литовское государство — независимая демократическая республика.",
+        "highlight": [
+          "valstybė"
+        ]
+      }
+    },
+    {
+      "id": "v.konst_suverenitetas",
+      "lt": "suverenitetas",
+      "ru": "суверенитет",
+      "pos": "NOUN",
+      "gender": "M",
+      "example": {
+        "lt": "Suverenitetas priklauso Tautai.",
+        "ru": "Суверенитет принадлежит Народу.",
+        "highlight": [
+          "Suverenitetas"
+        ]
+      }
+    },
+    {
+      "id": "v.konst_tauta",
+      "lt": "Tauta",
+      "ru": "Народ",
+      "pos": "NOUN",
+      "gender": "F",
+      "example": {
+        "lt": "Aukščiausią suverenią galią Tauta vykdo tiesiogiai arba per atstovus.",
+        "ru": "Высшую суверенную власть Народ осуществляет напрямую или через представителей.",
+        "highlight": [
+          "Tauta"
+        ]
+      }
+    },
+    {
+      "id": "v.konst_referendumas",
+      "lt": "referendumas",
+      "ru": "референдум",
+      "pos": "NOUN",
+      "gender": "M",
+      "example": {
+        "lt": "Referendumas skelbiamas, kai to reikalauja trys šimtai tūkstančių piliečių.",
+        "ru": "Референдум объявляется, когда этого требуют 300 000 граждан.",
+        "highlight": [
+          "Referendumas"
+        ]
+      }
+    },
+    {
+      "id": "v.konst_pilietybe",
+      "lt": "pilietybė",
+      "ru": "гражданство",
+      "pos": "NOUN",
+      "gender": "F",
+      "example": {
+        "lt": "Lietuvos Respublikos pilietybė įgyjama gimimu ir kitais įstatymo pagrindais.",
+        "ru": "Гражданство Литовской Республики приобретается по рождению и на иных основаниях закона.",
+        "highlight": [
+          "pilietybė"
+        ]
+      }
+    },
+    {
+      "id": "v.konst_sostine",
+      "lt": "sostinė",
+      "ru": "столица",
+      "pos": "NOUN",
+      "gender": "F",
+      "example": {
+        "lt": "Lietuvos valstybės sostinė yra Vilniaus miestas.",
+        "ru": "Столица литовского государства — город Вильнюс.",
+        "highlight": [
+          "sostinė"
+        ]
+      }
+    },
+    {
+      "id": "v.konst_herbas",
+      "lt": "herbas",
+      "ru": "герб",
+      "pos": "NOUN",
+      "gender": "M",
+      "example": {
+        "lt": "Valstybės herbas yra baltas Vytis raudoname lauke.",
+        "ru": "Государственный герб — белый Витис на красном поле.",
+        "highlight": [
+          "herbas"
+        ]
+      }
+    },
+    {
+      "id": "v.konst_teise",
+      "lt": "teisė",
+      "ru": "право",
+      "pos": "NOUN",
+      "gender": "F",
+      "example": {
+        "lt": "Žmogaus teisės ir laisvės yra prigimtinės.",
+        "ru": "Права и свободы человека являются прирождёнными.",
+        "highlight": [
+          "teisės"
+        ]
+      }
+    },
+    {
+      "id": "v.konst_laisve",
+      "lt": "laisvė",
+      "ru": "свобода",
+      "pos": "NOUN",
+      "gender": "F",
+      "example": {
+        "lt": "Žmogaus laisvė yra neliečiama.",
+        "ru": "Свобода человека неприкосновенна.",
+        "highlight": [
+          "laisvė"
+        ]
+      }
+    },
+    {
+      "id": "v.konst_lygybe",
+      "lt": "lygybė",
+      "ru": "равенство",
+      "pos": "NOUN",
+      "gender": "F",
+      "example": {
+        "lt": "Įstatymui, teismui ir kitoms institucijoms galioja visų asmenų lygybė.",
+        "ru": "Перед законом, судом и другими учреждениями действует равенство всех лиц.",
+        "highlight": [
+          "lygybė"
+        ]
+      }
+    },
+    {
+      "id": "v.konst_nuosavybe",
+      "lt": "nuosavybė",
+      "ru": "собственность",
+      "pos": "NOUN",
+      "gender": "F",
+      "example": {
+        "lt": "Nuosavybė yra neliečiama ir ją saugo įstatymai.",
+        "ru": "Собственность неприкосновенна и охраняется законами.",
+        "highlight": [
+          "Nuosavybė"
+        ]
+      }
+    },
+    {
+      "id": "v.konst_seima_family",
+      "lt": "šeima",
+      "ru": "семья",
+      "pos": "NOUN",
+      "gender": "F",
+      "example": {
+        "lt": "Šeima yra visuomenės ir valstybės pagrindas.",
+        "ru": "Семья — основа общества и государства.",
+        "highlight": [
+          "Šeima"
+        ]
+      }
+    },
+    {
+      "id": "v.konst_privalomas",
+      "lt": "privalomas",
+      "ru": "обязательный",
+      "pos": "ADJ",
+      "example": {
+        "lt": "Asmenims iki šešiolikos metų mokslas yra privalomas.",
+        "ru": "Для лиц до 16 лет обучение обязательно.",
+        "highlight": [
+          "privalomas"
+        ]
+      }
+    },
+    {
+      "id": "v.konst_religija",
+      "lt": "religija",
+      "ru": "религия",
+      "pos": "NOUN",
+      "gender": "F",
+      "example": {
+        "lt": "Valstybinės religijos Lietuvoje nėra.",
+        "ru": "Государственной религии в Литве нет.",
+        "highlight": [
+          "religijos"
+        ]
+      }
+    },
+    {
+      "id": "v.konst_cenzura",
+      "lt": "cenzūra",
+      "ru": "цензура",
+      "pos": "NOUN",
+      "gender": "F",
+      "example": {
+        "lt": "Masinės informacijos cenzūra yra draudžiama.",
+        "ru": "Цензура массовой информации запрещена.",
+        "highlight": [
+          "cenzūra"
+        ]
+      }
+    },
+    {
+      "id": "v.konst_seimas",
+      "lt": "Seimas",
+      "ru": "Сейм (парламент)",
+      "pos": "NOUN",
+      "gender": "M",
+      "example": {
+        "lt": "Seimas priima įstatymus ir tvirtina valstybės biudžetą.",
+        "ru": "Сейм принимает законы и утверждает государственный бюджет.",
+        "highlight": [
+          "Seimas"
+        ]
+      }
+    },
+    {
+      "id": "v.konst_prezidentas",
+      "lt": "Prezidentas",
+      "ru": "Президент",
+      "pos": "NOUN",
+      "gender": "M",
+      "example": {
+        "lt": "Respublikos Prezidentas yra valstybės vadovas.",
+        "ru": "Президент Республики — глава государства.",
+        "highlight": [
+          "Prezidentas"
+        ]
+      }
+    },
+    {
+      "id": "v.konst_vyriausybe",
+      "lt": "Vyriausybė",
+      "ru": "Правительство",
+      "pos": "NOUN",
+      "gender": "F",
+      "example": {
+        "lt": "Vyriausybė vykdo įstatymus ir Seimo nutarimus.",
+        "ru": "Правительство исполняет законы и постановления Сейма.",
+        "highlight": [
+          "Vyriausybė"
+        ]
+      }
+    },
+    {
+      "id": "v.konst_istatymas",
+      "lt": "įstatymas",
+      "ru": "закон",
+      "pos": "NOUN",
+      "gender": "M",
+      "example": {
+        "lt": "Įstatymo nežinojimas neatleidžia nuo atsakomybės.",
+        "ru": "Незнание закона не освобождает от ответственности.",
+        "highlight": [
+          "Įstatymo"
+        ]
+      }
+    },
+    {
+      "id": "v.konst_kadencija",
+      "lt": "kadencija",
+      "ru": "срок полномочий",
+      "pos": "NOUN",
+      "gender": "F",
+      "example": {
+        "lt": "Prezidento kadencija trunka penkerius metus.",
+        "ru": "Срок полномочий Президента длится 5 лет.",
+        "highlight": [
+          "kadencija"
+        ]
+      }
+    },
+    {
+      "id": "v.konst_rinkimai",
+      "lt": "rinkimai",
+      "ru": "выборы",
+      "pos": "NOUN",
+      "gender": "M",
+      "example": {
+        "lt": "Seimo narių rinkimai vyksta kas ketveri metai.",
+        "ru": "Выборы членов Сейма проходят каждые 4 года.",
+        "highlight": [
+          "rinkimai"
+        ]
+      }
+    },
+    {
+      "id": "v.konst_pilietis",
+      "lt": "pilietis",
+      "ru": "гражданин",
+      "pos": "NOUN",
+      "gender": "M",
+      "example": {
+        "lt": "Penkiasdešimt tūkstančių piliečių turi įstatymų leidybos iniciatyvos teisę.",
+        "ru": "50 000 граждан имеют право законодательной инициативы.",
+        "highlight": [
+          "piliečių"
+        ]
+      }
+    },
+    {
+      "id": "v.konst_iniciatyva",
+      "lt": "iniciatyva",
+      "ru": "инициатива",
+      "pos": "NOUN",
+      "gender": "F",
+      "example": {
+        "lt": "Įstatymų leidybos iniciatyva priklauso ir piliečiams.",
+        "ru": "Законодательная инициатива принадлежит и гражданам.",
+        "highlight": [
+          "iniciatyva"
+        ]
+      }
+    },
+    {
+      "id": "v.konst_teismas",
+      "lt": "teismas",
+      "ru": "суд",
+      "pos": "NOUN",
+      "gender": "M",
+      "example": {
+        "lt": "Teisingumą Lietuvos Respublikoje vykdo tik teismai.",
+        "ru": "Правосудие в Литовской Республике осуществляют только суды.",
+        "highlight": [
+          "teismai"
+        ]
+      }
+    },
+    {
+      "id": "v.konst_teisejas",
+      "lt": "teisėjas",
+      "ru": "судья",
+      "pos": "NOUN",
+      "gender": "M",
+      "example": {
+        "lt": "Teisėjai yra nepriklausomi ir klauso tik įstatymo.",
+        "ru": "Судьи независимы и подчиняются только закону.",
+        "highlight": [
+          "Teisėjai"
+        ]
+      }
+    },
+    {
+      "id": "v.konst_savivalda",
+      "lt": "savivalda",
+      "ru": "самоуправление",
+      "pos": "NOUN",
+      "gender": "F",
+      "example": {
+        "lt": "Vietos savivalda garantuojama įstatymo nustatytiems administraciniams vienetams.",
+        "ru": "Местное самоуправление гарантируется административным единицам по закону.",
+        "highlight": [
+          "savivalda"
+        ]
+      }
+    },
+    {
+      "id": "v.konst_meras",
+      "lt": "meras",
+      "ru": "мэр",
+      "pos": "NOUN",
+      "gender": "M",
+      "example": {
+        "lt": "Savivaldybės meras renkamas ketveriems metams.",
+        "ru": "Мэр самоуправления избирается на 4 года.",
+        "highlight": [
+          "meras"
+        ]
+      }
+    },
+    {
+      "id": "v.konst_biudzetas",
+      "lt": "biudžetas",
+      "ru": "бюджет",
+      "pos": "NOUN",
+      "gender": "M",
+      "example": {
+        "lt": "Seimas kasmet tvirtina valstybės biudžetą.",
+        "ru": "Сейм ежегодно утверждает государственный бюджет.",
+        "highlight": [
+          "biudžetą"
+        ]
+      }
+    },
+    {
+      "id": "v.konst_kontrole",
+      "lt": "Valstybės kontrolė",
+      "ru": "Государственный контроль",
+      "pos": "NOUN",
+      "gender": "F",
+      "example": {
+        "lt": "Valstybės kontrolė prižiūri, kaip vykdomas valstybės biudžetas.",
+        "ru": "Государственный контроль следит за исполнением государственного бюджета.",
+        "highlight": [
+          "Valstybės kontrolė"
+        ]
+      }
+    },
+    {
+      "id": "v.konst_gynyba",
+      "lt": "gynyba",
+      "ru": "оборона",
+      "pos": "NOUN",
+      "gender": "F",
+      "example": {
+        "lt": "Valstybės gynybos tarybai vadovauja Respublikos Prezidentas.",
+        "ru": "Государственным советом обороны руководит Президент Республики.",
+        "highlight": [
+          "gynybos"
+        ]
+      }
+    },
+    {
+      "id": "v.konst_pataisa",
+      "lt": "pataisa",
+      "ru": "поправка",
+      "pos": "NOUN",
+      "gender": "F",
+      "example": {
+        "lt": "Konstitucijos pataisa gali būti priimta Seime arba referendume.",
+        "ru": "Поправка к Конституции может быть принята в Сейме или на референдуме.",
+        "highlight": [
+          "pataisa"
+        ]
+      }
+    }
+  ],
+  "lessons": [
+    {
+      "id": "u13.l01",
+      "order": 1,
+      "title": "Valstybė, suverenitetas ir simboliai",
+      "titleRu": "Государство, суверенитет и символы",
+      "newVocab": [
+        "v.konst_konstitucija",
+        "v.konst_valstybe",
+        "v.konst_suverenitetas",
+        "v.konst_tauta",
+        "v.konst_referendumas",
+        "v.konst_pilietybe",
+        "v.konst_sostine",
+        "v.konst_herbas"
+      ],
+      "exercises": [
+        {
+          "id": "u13.l01.e01",
+          "type": "match_pairs",
+          "kind": "LT_RU",
+          "pairs": [
+            [
+              "Konstitucija",
+              "Конституция"
+            ],
+            [
+              "valstybė",
+              "государство"
+            ],
+            [
+              "suverenitetas",
+              "суверенитет"
+            ],
+            [
+              "Tauta",
+              "Народ"
+            ],
+            [
+              "referendumas",
+              "референдум"
+            ]
+          ],
+          "vocabRefs": [
+            "v.konst_konstitucija",
+            "v.konst_valstybe",
+            "v.konst_suverenitetas",
+            "v.konst_tauta",
+            "v.konst_referendumas"
+          ]
+        },
+        {
+          "id": "u13.l01.e02",
+          "type": "match_pairs",
+          "kind": "LT_RU",
+          "pairs": [
+            [
+              "pilietybė",
+              "гражданство"
+            ],
+            [
+              "sostinė",
+              "столица"
+            ],
+            [
+              "herbas",
+              "герб"
+            ],
+            [
+              "respublika",
+              "республика"
+            ]
+          ],
+          "vocabRefs": [
+            "v.konst_pilietybe",
+            "v.konst_sostine",
+            "v.konst_herbas",
+            "v.konst_valstybe"
+          ]
+        },
+        {
+          "id": "u13.l01.e03",
+          "type": "dialogue_choice",
+          "situation": "MEETING",
+          "context": [
+            {
+              "speaker": "Egzaminuotojas",
+              "lt": "Kam priklauso suverenitetas Lietuvos Respublikoje?",
+              "ru": "Кому принадлежит суверенитет в Литовской Республике?"
+            }
+          ],
+          "options": [
+            {
+              "lt": "Tautai.",
+              "ru": "Народу.",
+              "correct": true
+            },
+            {
+              "lt": "Seimui ir Vyriausybei.",
+              "ru": "Сейму и Правительству.",
+              "correct": false,
+              "why": "Сейм, Президент, Правительство и суд лишь осуществляют власть от имени Народа (ст. 2 и 5)."
+            },
+            {
+              "lt": "Respublikos Prezidentui.",
+              "ru": "Президенту Республики.",
+              "correct": false,
+              "why": "По ст. 2 Конституции суверенитет принадлежит исключительно Народу (Tautai)."
+            }
+          ],
+          "vocabRefs": [
+            "v.konst_suverenitetas",
+            "v.konst_tauta"
+          ]
+        },
+        {
+          "id": "u13.l01.e04",
+          "type": "cloze",
+          "lt": "Lietuvos ___ yra nepriklausoma demokratinė respublika.",
+          "ru": "Литовское государство — независимая демократическая республика.",
+          "accepted": [
+            "valstybė"
+          ],
+          "options": [
+            "valstybė",
+            "sostinė",
+            "pilietybė"
+          ],
+          "hint": "Статья 1 Конституции ЛР",
+          "vocabRefs": [
+            "v.konst_valstybe"
+          ]
+        },
+        {
+          "id": "u13.l01.e05",
+          "type": "dialogue_choice",
+          "situation": "MEETING",
+          "context": [
+            {
+              "speaker": "Egzaminuotojas",
+              "lt": "Kiek piliečių, turinčių rinkimų teisę, gali reikalauti paskelbti referendumą?",
+              "ru": "Сколько граждан с правом голоса могут требовать объявления референдума?"
+            }
+          ],
+          "options": [
+            {
+              "lt": "Ne mažiau kaip trys šimtai tūkstančių.",
+              "ru": "Не менее 300 000.",
+              "correct": true
+            },
+            {
+              "lt": "Ne mažiau kaip penkiasdešimt tūkstančių.",
+              "ru": "Не менее 50 000.",
+              "correct": false,
+              "why": "50 000 подписей нужно для внесения законопроекта в Сейм (ст. 68), а для референдума — 300 000 (ст. 9)."
+            },
+            {
+              "lt": "Ne mažiau kaip dvidešimt tūkstančių.",
+              "ru": "Не менее 20 000.",
+              "correct": false,
+              "why": "20 000 подписей нужно для выдвижения кандидата в Президенты (ст. 79)."
+            }
+          ],
+          "vocabRefs": [
+            "v.konst_referendumas"
+          ]
+        },
+        {
+          "id": "u13.l01.e06",
+          "type": "cloze",
+          "lt": "Lietuvos Respublikos ___ įgyjama gimimu.",
+          "ru": "Гражданство Литовской Республики приобретается по рождению.",
+          "accepted": [
+            "pilietybė"
+          ],
+          "options": [
+            "pilietybė",
+            "sostinė",
+            "Konstitucija"
+          ],
+          "hint": "Статья 12 Конституции ЛР",
+          "vocabRefs": [
+            "v.konst_pilietybe"
+          ]
+        },
+        {
+          "id": "u13.l01.e07",
+          "type": "dialogue_choice",
+          "situation": "MEETING",
+          "context": [
+            {
+              "speaker": "Egzaminuotojas",
+              "lt": "Koks yra Lietuvos valstybės herbas ir vėliavos spalvų tvarka?",
+              "ru": "Какой государственный герб Литвы и порядок цветов флага?"
+            }
+          ],
+          "options": [
+            {
+              "lt": "Baltas Vytis raudoname lauke, o vėliava geltona, žalia, raudona.",
+              "ru": "Белый Витис на красном поле, а флаг: жёлтый, зелёный, красный.",
+              "correct": true
+            },
+            {
+              "lt": "Raudonas Vytis baltame lauke, o vėliava žalia, geltona, raudona.",
+              "ru": "Красный Витис на белом поле, флаг: зелёный, жёлтый, красный.",
+              "correct": false,
+              "why": "По ст. 15–16 герб — белый Витис на красном поле, цвета флага сверху вниз: жёлтый, зелёный, красный."
+            },
+            {
+              "lt": "Baltas Vytis mėlyname lauke, o vėliava geltona, raudona, žalia.",
+              "ru": "Белый Витис на синем поле, флаг: жёлтый, красный, зелёный.",
+              "correct": false,
+              "why": "Неверны цвет поля герба (нужен красный) и порядок полос флага (geltona, žalia, raudona)."
+            }
+          ],
+          "vocabRefs": [
+            "v.konst_herbas"
+          ]
+        },
+        {
+          "id": "u13.l01.e08",
+          "type": "word_bank",
+          "direction": "RU_LT",
+          "prompt": "Столица государства — город Вильнюс.",
+          "answer": [
+            "Valstybės",
+            "sostinė",
+            "yra",
+            "Vilniaus",
+            "miestas"
+          ],
+          "distractors": [
+            "Kauno",
+            "herbas",
+            "pilietybė"
+          ],
+          "vocabRefs": [
+            "v.konst_valstybe",
+            "v.konst_sostine"
+          ]
+        },
+        {
+          "id": "u13.l01.e09",
+          "type": "dialogue_choice",
+          "situation": "MEETING",
+          "context": [
+            {
+              "speaker": "Egzaminuotojas",
+              "lt": "Kaip gali būti pakeistas pirmasis Konstitucijos straipsnis apie nepriklausomą demokratinę respubliką?",
+              "ru": "Как может быть изменён первый параграф Конституции о независимой демократической республике?"
+            }
+          ],
+          "options": [
+            {
+              "lt": "Tik referendumu, jeigu pritaria ne mažiau kaip trys ketvirtadaliai rinkėjų.",
+              "ru": "Только референдумом при согласии не менее 3/4 избирателей.",
+              "correct": true
+            },
+            {
+              "lt": "Paprastu Seimo balsavimu.",
+              "ru": "Обычным голосованием Сейма.",
+              "correct": false,
+              "why": "Ст. 148 запрещает менять ст. 1 обычным голосованием: нужен референдум с >= 3/4 всех граждан с правом голоса."
+            },
+            {
+              "lt": "Respublikos Prezidento dekretu.",
+              "ru": "Декретом Президента Республики.",
+              "correct": false,
+              "why": "Президент не вправе менять Конституцию."
+            }
+          ],
+          "vocabRefs": [
+            "v.konst_konstitucija",
+            "v.konst_referendumas"
+          ]
+        },
+        {
+          "id": "u13.l01.e10",
+          "type": "cloze",
+          "lt": "___ yra aukščiausias Lietuvos teisės aktas.",
+          "ru": "Конституция — высший правовой акт Литвы.",
+          "accepted": [
+            "Konstitucija"
+          ],
+          "options": [
+            "Konstitucija",
+            "Sostinė",
+            "Pilietybė"
+          ],
+          "hint": "Основной закон государства (ст. 6–7)",
+          "vocabRefs": [
+            "v.konst_konstitucija"
+          ]
+        },
+        {
+          "id": "u13.l01.e11",
+          "type": "listen",
+          "mode": "assemble",
+          "lt": "Suverenitetas priklauso Tautai.",
+          "ru": "Суверенитет принадлежит Народу.",
+          "accepted": [
+            "Suverenitetas priklauso Tautai."
+          ],
+          "vocabRefs": [
+            "v.konst_suverenitetas",
+            "v.konst_tauta"
+          ]
+        },
+        {
+          "id": "u13.l01.e12",
+          "type": "dialogue_choice",
+          "situation": "MEETING",
+          "context": [
+            {
+              "speaker": "Egzaminuotojas",
+              "lt": "Kas yra Lietuvos valstybės himnas ir kas jį parašė?",
+              "ru": "Что является государственным гимном Литвы и кто его написал?"
+            }
+          ],
+          "options": [
+            {
+              "lt": "Vinco Kudirkos Tautiška giesmė.",
+              "ru": "«Национальная песнь» Винцаса Кудирки.",
+              "correct": true
+            },
+            {
+              "lt": "Maironio Lietuva brangi.",
+              "ru": "«Дорогая Литва» Майрониса.",
+              "correct": false,
+              "why": "«Lietuva brangi» — известная песня, но государственным гимном по ст. 16 является «Tautiška giesmė» В. Кудирки."
+            },
+            {
+              "lt": "Kristijono Donelaičio Metai.",
+              "ru": "«Времена года» Кристийонаса Донелайтиса.",
+              "correct": false,
+              "why": "«Metai» — классическая поэма, а гимн Литвы — «Tautiška giesmė» Винцаса Кудирки."
+            }
+          ],
+          "vocabRefs": [
+            "v.konst_valstybe"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u13.l02",
+      "order": 2,
+      "title": "Žmogaus teisės, šeima ir švietimas",
+      "titleRu": "Права человека, семья, образование и труд",
+      "newVocab": [
+        "v.konst_teise",
+        "v.konst_laisve",
+        "v.konst_lygybe",
+        "v.konst_nuosavybe",
+        "v.konst_seima_family",
+        "v.konst_privalomas",
+        "v.konst_religija",
+        "v.konst_cenzura"
+      ],
+      "exercises": [
+        {
+          "id": "u13.l02.e01",
+          "type": "match_pairs",
+          "kind": "LT_RU",
+          "pairs": [
+            [
+              "teisė",
+              "право"
+            ],
+            [
+              "laisvė",
+              "свобода"
+            ],
+            [
+              "lygybė",
+              "равенство"
+            ],
+            [
+              "nuosavybė",
+              "собственность"
+            ]
+          ],
+          "vocabRefs": [
+            "v.konst_teise",
+            "v.konst_laisve",
+            "v.konst_lygybe",
+            "v.konst_nuosavybe"
+          ]
+        },
+        {
+          "id": "u13.l02.e02",
+          "type": "match_pairs",
+          "kind": "LT_RU",
+          "pairs": [
+            [
+              "šeima",
+              "семья"
+            ],
+            [
+              "privalomas",
+              "обязательный"
+            ],
+            [
+              "religija",
+              "религия"
+            ],
+            [
+              "cenzūra",
+              "цензура"
+            ]
+          ],
+          "vocabRefs": [
+            "v.konst_seima_family",
+            "v.konst_privalomas",
+            "v.konst_religija",
+            "v.konst_cenzura"
+          ]
+        },
+        {
+          "id": "u13.l02.e03",
+          "type": "dialogue_choice",
+          "situation": "MEETING",
+          "context": [
+            {
+              "speaker": "Egzaminuotojas",
+              "lt": "Per kiek valandų sulaikytas asmuo turi būti pristatytas į teismą?",
+              "ru": "В течение скольких часов задержанное лицо должно быть доставлено в суд?"
+            }
+          ],
+          "options": [
+            {
+              "lt": "Ne vėliau kaip per keturiasdešimt aštuonias valandas.",
+              "ru": "Не позднее чем через 48 часов.",
+              "correct": true
+            },
+            {
+              "lt": "Ne vėliau kaip per dvidešimt keturias valandas.",
+              "ru": "Не позднее чем через 24 часа.",
+              "correct": false,
+              "why": "Статья 20 Конституции устанавливает срок 48 часов."
+            },
+            {
+              "lt": "Ne vėliau kaip per septyniasdešimt dvi valandas.",
+              "ru": "Не позднее чем через 72 часа.",
+              "correct": false,
+              "why": "72 часа — неверно: по ст. 20 максимальный срок без решения суда составляет 48 часов."
+            }
+          ],
+          "vocabRefs": [
+            "v.konst_laisve"
+          ]
+        },
+        {
+          "id": "u13.l02.e04",
+          "type": "cloze",
+          "lt": "Asmenims iki šešiolikos metų mokslas yra ___.",
+          "ru": "Для лиц до 16 лет обучение обязательно.",
+          "accepted": [
+            "privalomas"
+          ],
+          "options": [
+            "privalomas",
+            "draudžiamas",
+            "neprivalomas"
+          ],
+          "hint": "Статья 41 Конституции ЛР",
+          "vocabRefs": [
+            "v.konst_privalomas"
+          ]
+        },
+        {
+          "id": "u13.l02.e05",
+          "type": "dialogue_choice",
+          "situation": "MEETING",
+          "context": [
+            {
+              "speaker": "Egzaminuotojas",
+              "lt": "Ar Lietuvoje yra valstybinė religija?",
+              "ru": "Есть ли в Литве государственная религия?"
+            }
+          ],
+          "options": [
+            {
+              "lt": "Ne, valstybinės religijos Lietuvoje nėra.",
+              "ru": "Нет, государственной религии в Литве нет.",
+              "correct": true
+            },
+            {
+              "lt": "Taip, katalikų religija yra valstybinė.",
+              "ru": "Да, католическая религия государственная.",
+              "correct": false,
+              "why": "Ст. 43 прямо устанавливает: государственной религии в Литве нет."
+            },
+            {
+              "lt": "Taip, religiją nustato Seimas.",
+              "ru": "Да, религию определяет Сейм.",
+              "correct": false,
+              "why": "Церковь отделена от государства, и государственной религии в Литве нет (ст. 43)."
+            }
+          ],
+          "vocabRefs": [
+            "v.konst_religija"
+          ]
+        },
+        {
+          "id": "u13.l02.e06",
+          "type": "cloze",
+          "lt": "Masinės informacijos ___ Lietuvoje yra draudžiama.",
+          "ru": "Цензура массовой информации в Литве запрещена.",
+          "accepted": [
+            "cenzūra"
+          ],
+          "options": [
+            "cenzūra",
+            "lygybė",
+            "šeima"
+          ],
+          "hint": "Статья 44 Конституции ЛР",
+          "vocabRefs": [
+            "v.konst_cenzura"
+          ]
+        },
+        {
+          "id": "u13.l02.e07",
+          "type": "word_bank",
+          "direction": "RU_LT",
+          "prompt": "Семья — основа общества и государства.",
+          "answer": [
+            "Šeima",
+            "yra",
+            "visuomenės",
+            "ir",
+            "valstybės",
+            "pagrindas"
+          ],
+          "distractors": [
+            "religija",
+            "cenzūra",
+            "nuosavybė"
+          ],
+          "vocabRefs": [
+            "v.konst_seima_family"
+          ]
+        },
+        {
+          "id": "u13.l02.e08",
+          "type": "dialogue_choice",
+          "situation": "MEETING",
+          "context": [
+            {
+              "speaker": "Egzaminuotojas",
+              "lt": "Nuo kelių metų Lietuvos piliečiai turi rinkimų teisę?",
+              "ru": "С какого возраста граждане Литвы имеют избирательное право?"
+            }
+          ],
+          "options": [
+            {
+              "lt": "Nuo aštuoniolikos metų.",
+              "ru": "С 18 лет.",
+              "correct": true
+            },
+            {
+              "lt": "Nuo šešiolikos metų.",
+              "ru": "С 16 лет.",
+              "correct": false,
+              "why": "До 16 лет обязательно обучение (ст. 41), а право голосовать наступает с 18 лет (ст. 34)."
+            },
+            {
+              "lt": "Nuo dvidešimt vienų metų.",
+              "ru": "С 21 года.",
+              "correct": false,
+              "why": "С 21 года можно баллотироваться в Сейм (ст. 56), а голосовать можно уже с 18 лет."
+            }
+          ],
+          "vocabRefs": [
+            "v.konst_teise"
+          ]
+        },
+        {
+          "id": "u13.l02.e09",
+          "type": "cloze",
+          "lt": "___ yra neliečiama ir ją saugo įstatymai.",
+          "ru": "Собственность неприкосновенна и охраняется законами.",
+          "accepted": [
+            "Nuosavybė"
+          ],
+          "options": [
+            "Nuosavybė",
+            "Cenzūra",
+            "Religija"
+          ],
+          "hint": "Статья 23 Конституции ЛР",
+          "vocabRefs": [
+            "v.konst_nuosavybe"
+          ]
+        },
+        {
+          "id": "u13.l02.e10",
+          "type": "listen",
+          "mode": "assemble",
+          "lt": "Žmogaus teisės ir laisvės yra prigimtinės.",
+          "ru": "Права и свободы человека являются прирождёнными.",
+          "accepted": [
+            "Žmogaus teisės ir laisvės yra prigimtinės."
+          ],
+          "vocabRefs": [
+            "v.konst_teise",
+            "v.konst_laisve"
+          ]
+        },
+        {
+          "id": "u13.l02.e11",
+          "type": "dialogue_choice",
+          "situation": "MEETING",
+          "context": [
+            {
+              "speaker": "Egzaminuotojas",
+              "lt": "Kas gali asmenį pripažinti kaltu dėl nusikaltimo?",
+              "ru": "Кто может признать лицо виновным в преступлении?"
+            }
+          ],
+          "options": [
+            {
+              "lt": "Tik teismas ir įsiteisėjęs nuosprendis.",
+              "ru": "Только суд и вступивший в силу приговор.",
+              "correct": true
+            },
+            {
+              "lt": "Policija arba prokuroras.",
+              "ru": "Полиция или прокурор.",
+              "correct": false,
+              "why": "По ст. 31 действует презумпция невиновности: вину устанавливает исключительно суд."
+            },
+            {
+              "lt": "Valstybės Prezidentas.",
+              "ru": "Президент государства.",
+              "correct": false,
+              "why": "Президент не осуществляет правосудие; виновность устанавливает только суд (ст. 31)."
+            }
+          ],
+          "vocabRefs": [
+            "v.konst_lygybe"
+          ]
+        },
+        {
+          "id": "u13.l02.e12",
+          "type": "cloze",
+          "lt": "Įstatymui ir teismui galioja visų asmenų ___.",
+          "ru": "Перед законом и судом действует равенство всех лиц.",
+          "accepted": [
+            "lygybė"
+          ],
+          "options": [
+            "lygybė",
+            "cenzūra",
+            "religija"
+          ],
+          "hint": "Статья 29 Конституции ЛР",
+          "vocabRefs": [
+            "v.konst_lygybe"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u13.l03",
+      "order": 3,
+      "title": "Seimas, Prezidentas ir Vyriausybė",
+      "titleRu": "Сейм, Президент и Правительство",
+      "newVocab": [
+        "v.konst_seimas",
+        "v.konst_prezidentas",
+        "v.konst_vyriausybe",
+        "v.konst_istatymas",
+        "v.konst_kadencija",
+        "v.konst_rinkimai",
+        "v.konst_pilietis",
+        "v.konst_iniciatyva"
+      ],
+      "exercises": [
+        {
+          "id": "u13.l03.e01",
+          "type": "match_pairs",
+          "kind": "LT_RU",
+          "pairs": [
+            [
+              "Seimas",
+              "Сейм (парламент)"
+            ],
+            [
+              "Prezidentas",
+              "Президент"
+            ],
+            [
+              "Vyriausybė",
+              "Правительство"
+            ],
+            [
+              "įstatymas",
+              "закон"
+            ]
+          ],
+          "vocabRefs": [
+            "v.konst_seimas",
+            "v.konst_prezidentas",
+            "v.konst_vyriausybe",
+            "v.konst_istatymas"
+          ]
+        },
+        {
+          "id": "u13.l03.e02",
+          "type": "match_pairs",
+          "kind": "LT_RU",
+          "pairs": [
+            [
+              "kadencija",
+              "срок полномочий"
+            ],
+            [
+              "rinkimai",
+              "выборы"
+            ],
+            [
+              "pilietis",
+              "гражданин"
+            ],
+            [
+              "iniciatyva",
+              "инициатива"
+            ]
+          ],
+          "vocabRefs": [
+            "v.konst_kadencija",
+            "v.konst_rinkimai",
+            "v.konst_pilietis",
+            "v.konst_iniciatyva"
+          ]
+        },
+        {
+          "id": "u13.l03.e03",
+          "type": "dialogue_choice",
+          "situation": "MEETING",
+          "context": [
+            {
+              "speaker": "Egzaminuotojas",
+              "lt": "Kiek narių sudaro Lietuvos Respublikos Seimą ir kiek metų trunka jų kadencija?",
+              "ru": "Сколько членов входит в Сейм ЛР и сколько лет длится их срок?"
+            }
+          ],
+          "options": [
+            {
+              "lt": "Šimtas keturiasdešimt vienas narys, renkami ketveriems metams.",
+              "ru": "141 член, избираются на 4 года.",
+              "correct": true
+            },
+            {
+              "lt": "Šimtas narių, renkami penkeriems metams.",
+              "ru": "100 членов, избираются на 5 лет.",
+              "correct": false,
+              "why": "В Сейме 141 член (ст. 55), и срок полномочий составляет 4 года, а не 5."
+            },
+            {
+              "lt": "Šimtas penkiasdešimt narių, renkami ketveriems metams.",
+              "ru": "150 членов, избираются на 4 года.",
+              "correct": false,
+              "why": "По ст. 55 Конституции в Сейме ровно 141 депутат."
+            }
+          ],
+          "vocabRefs": [
+            "v.konst_seimas",
+            "v.konst_kadencija"
+          ]
+        },
+        {
+          "id": "u13.l03.e04",
+          "type": "dialogue_choice",
+          "situation": "MEETING",
+          "context": [
+            {
+              "speaker": "Egzaminuotojas",
+              "lt": "Nuo kelių metų pilietis gali būti renkamas į Seimą?",
+              "ru": "С какого возраста гражданин может быть избран в Сейм?"
+            }
+          ],
+          "options": [
+            {
+              "lt": "Nuo dvidešimt vienų metų.",
+              "ru": "С 21 года.",
+              "correct": true
+            },
+            {
+              "lt": "Nuo dvidešimt penkerių metų.",
+              "ru": "С 25 лет.",
+              "correct": false,
+              "why": "После поправки к ст. 56 возрастной ценз снижен с 25 лет до 21 года."
+            },
+            {
+              "lt": "Nuo keturiasdešimties metų.",
+              "ru": "С 40 лет.",
+              "correct": false,
+              "why": "40 лет — возрастной ценз для кандидата в Президенты (ст. 78), а в Сейм — с 21 года."
+            }
+          ],
+          "vocabRefs": [
+            "v.konst_seimas",
+            "v.konst_pilietis",
+            "v.konst_rinkimai"
+          ]
+        },
+        {
+          "id": "u13.l03.e05",
+          "type": "dialogue_choice",
+          "situation": "MEETING",
+          "context": [
+            {
+              "speaker": "Egzaminuotojas",
+              "lt": "Kiek metų trunka Respublikos Prezidento kadencija ir kelioms kadencijoms iš eilės galima būti išrinktam?",
+              "ru": "Сколько длится срок Президента и сколько раз подряд его можно избрать?"
+            }
+          ],
+          "options": [
+            {
+              "lt": "Penkerius metus, ne daugiau kaip dvi kadencijas iš eilės.",
+              "ru": "5 лет, не более 2 сроков подряд.",
+              "correct": true
+            },
+            {
+              "lt": "Ketverius metus, be apribojimų.",
+              "ru": "4 года, без ограничений.",
+              "correct": false,
+              "why": "4 года — срок Сейма. По ст. 78 Президент избирается на 5 лет и не более чем на 2 срока подряд."
+            },
+            {
+              "lt": "Devynerius metus, tik vieną kadenciją.",
+              "ru": "9 лет, только 1 срок.",
+              "correct": false,
+              "why": "9 лет и 1 срок — это полномочия судей Конституционного Суда (ст. 103)."
+            }
+          ],
+          "vocabRefs": [
+            "v.konst_prezidentas",
+            "v.konst_kadencija"
+          ]
+        },
+        {
+          "id": "u13.l03.e06",
+          "type": "cloze",
+          "lt": "___ yra valstybės vadovas ir vyriausiasis ginkluotųjų pajėgų vadas.",
+          "ru": "Президент — глава государства и верховный главнокомандующий вооружёнными силами.",
+          "accepted": [
+            "Prezidentas"
+          ],
+          "options": [
+            "Prezidentas",
+            "Seimas",
+            "Meras"
+          ],
+          "hint": "Статьи 77 и 140 Конституции ЛР",
+          "vocabRefs": [
+            "v.konst_prezidentas"
+          ]
+        },
+        {
+          "id": "u13.l03.e07",
+          "type": "dialogue_choice",
+          "situation": "MEETING",
+          "context": [
+            {
+              "speaker": "Egzaminuotojas",
+              "lt": "Kiek piliečių, turinčių rinkimų teisę, gali pateikti Seimui įstatymo projektą?",
+              "ru": "Сколько граждан с правом голоса могут внести законопроект в Сейм?"
+            }
+          ],
+          "options": [
+            {
+              "lt": "Penkiasdešimt tūkstančių piliečių.",
+              "ru": "50 000 граждан.",
+              "correct": true
+            },
+            {
+              "lt": "Trys šimtai tūkstančių piliečių.",
+              "ru": "300 000 граждан.",
+              "correct": false,
+              "why": "300 000 требуется для референдума и поправок к Конституции, а для законопроекта — 50 000 (ст. 68)."
+            },
+            {
+              "lt": "Dešimt tūkstančių piliečių.",
+              "ru": "10 000 граждан.",
+              "correct": false,
+              "why": "По ст. 68 Конституции необходимо 50 000 подписей граждан."
+            }
+          ],
+          "vocabRefs": [
+            "v.konst_pilietis",
+            "v.konst_iniciatyva",
+            "v.konst_istatymas"
+          ]
+        },
+        {
+          "id": "u13.l03.e08",
+          "type": "cloze",
+          "lt": "Įstatymų leidybos ___ priklauso Seimo nariams, Prezidentui, Vyriausybei ir penkiasdešimt tūkstančių piliečių.",
+          "ru": "Законодательная инициатива принадлежит членам Сейма, Президенту, Правительству и 50 000 граждан.",
+          "accepted": [
+            "iniciatyva"
+          ],
+          "options": [
+            "iniciatyva",
+            "kadencija",
+            "pataisa"
+          ],
+          "hint": "Статья 68 Конституции ЛР",
+          "vocabRefs": [
+            "v.konst_iniciatyva",
+            "v.konst_vyriausybe"
+          ]
+        },
+        {
+          "id": "u13.l03.e09",
+          "type": "dialogue_choice",
+          "situation": "MEETING",
+          "context": [
+            {
+              "speaker": "Egzaminuotojas",
+              "lt": "Kas sudaro Lietuvos Respublikos Vyriausybę?",
+              "ru": "Кто составляет Правительство Литовской Республики?"
+            }
+          ],
+          "options": [
+            {
+              "lt": "Ministras Pirmininkas ir ministrai.",
+              "ru": "Премьер-министр и министры.",
+              "correct": true
+            },
+            {
+              "lt": "Prezidentas ir Seimo Pirmininkas.",
+              "ru": "Президент и Председатель Сейма.",
+              "correct": false,
+              "why": "Президент и Председатель Сейма не входят в Правительство (ст. 91)."
+            },
+            {
+              "lt": "Aukščiausiojo Teismo teisėjai.",
+              "ru": "Судьи Верховного Суда.",
+              "correct": false,
+              "why": "Судьи относятся к судебной власти, а Правительство — это Премьер-министр и министры."
+            }
+          ],
+          "vocabRefs": [
+            "v.konst_vyriausybe"
+          ]
+        },
+        {
+          "id": "u13.l03.e10",
+          "type": "word_bank",
+          "direction": "RU_LT",
+          "prompt": "Сейм принимает законы и объявляет выборы.",
+          "answer": [
+            "Seimas",
+            "priima",
+            "įstatymus",
+            "ir",
+            "skelbia",
+            "rinkimus"
+          ],
+          "distractors": [
+            "Prezidentas",
+            "kadencija",
+            "iniciatyva"
+          ],
+          "vocabRefs": [
+            "v.konst_seimas",
+            "v.konst_istatymas",
+            "v.konst_rinkimai"
+          ]
+        },
+        {
+          "id": "u13.l03.e11",
+          "type": "listen",
+          "mode": "assemble",
+          "lt": "Įstatymo nežinojimas neatleidžia nuo atsakomybės.",
+          "ru": "Незнание закона не освобождает от ответственности.",
+          "accepted": [
+            "Įstatymo nežinojimas neatleidžia nuo atsakomybės."
+          ],
+          "vocabRefs": [
+            "v.konst_istatymas"
+          ]
+        },
+        {
+          "id": "u13.l03.e12",
+          "type": "dialogue_choice",
+          "situation": "MEETING",
+          "context": [
+            {
+              "speaker": "Egzaminuotojas",
+              "lt": "Kada Vyriausybė grąžina savo įgaliojimus Prezidentui?",
+              "ru": "Когда Правительство возвращает свои полномочия Президенту?"
+            }
+          ],
+          "options": [
+            {
+              "lt": "Po Seimo rinkimų arba išrinkus Respublikos Prezidentą.",
+              "ru": "После выборов Сейма или после избрания Президента Республики.",
+              "correct": true
+            },
+            {
+              "lt": "Tik kartą per dešimt metų.",
+              "ru": "Только раз в 10 лет.",
+              "correct": false,
+              "why": "По ст. 92 Правительство слагает полномочия после каждых выборов Сейма или избрания Президента."
+            },
+            {
+              "lt": "Tik kai pakeičiamas savivaldybės meras.",
+              "ru": "Только при смене мэра самоуправления.",
+              "correct": false,
+              "why": "Местные выборы не прекращают полномочий Правительства (ст. 92)."
+            }
+          ],
+          "vocabRefs": [
+            "v.konst_vyriausybe",
+            "v.konst_rinkimai"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u13.l04",
+      "order": 4,
+      "title": "Teismai, savivalda ir egzamino testas",
+      "titleRu": "Суды, самоуправление, бюджет и пробный тест",
+      "newVocab": [
+        "v.konst_teismas",
+        "v.konst_teisejas",
+        "v.konst_savivalda",
+        "v.konst_meras",
+        "v.konst_biudzetas",
+        "v.konst_kontrole",
+        "v.konst_gynyba",
+        "v.konst_pataisa"
+      ],
+      "exercises": [
+        {
+          "id": "u13.l04.e01",
+          "type": "match_pairs",
+          "kind": "LT_RU",
+          "pairs": [
+            [
+              "teismas",
+              "суд"
+            ],
+            [
+              "teisėjas",
+              "судья"
+            ],
+            [
+              "savivalda",
+              "самоуправление"
+            ],
+            [
+              "meras",
+              "мэр"
+            ]
+          ],
+          "vocabRefs": [
+            "v.konst_teismas",
+            "v.konst_teisejas",
+            "v.konst_savivalda",
+            "v.konst_meras"
+          ]
+        },
+        {
+          "id": "u13.l04.e02",
+          "type": "match_pairs",
+          "kind": "LT_RU",
+          "pairs": [
+            [
+              "biudžetas",
+              "бюджет"
+            ],
+            [
+              "Valstybės kontrolė",
+              "Госконтроль"
+            ],
+            [
+              "gynyba",
+              "оборона"
+            ],
+            [
+              "pataisa",
+              "поправка"
+            ]
+          ],
+          "vocabRefs": [
+            "v.konst_biudzetas",
+            "v.konst_kontrole",
+            "v.konst_gynyba",
+            "v.konst_pataisa"
+          ]
+        },
+        {
+          "id": "u13.l04.e03",
+          "type": "dialogue_choice",
+          "situation": "MEETING",
+          "context": [
+            {
+              "speaker": "Egzaminuotojas",
+              "lt": "Kiek teisėjų sudaro Konstitucinį Teismą ir kokiam laikui jie skiriami?",
+              "ru": "Сколько судей в Конституционном Суде и на какой срок они назначаются?"
+            }
+          ],
+          "options": [
+            {
+              "lt": "Devyni teisėjai, skiriami devyneriems metams tik vienai kadencijai.",
+              "ru": "9 судей на 9 лет только на 1 срок.",
+              "correct": true
+            },
+            {
+              "lt": "Septyni teisėjai, skiriami penkeriems metams.",
+              "ru": "7 судей на 5 лет.",
+              "correct": false,
+              "why": "По ст. 103 Конституционный Суд состоит из 9 судей, назначаемых на 9 лет без переизбрания."
+            },
+            {
+              "lt": "Dvylika teisėjų, skiriami iki gyvos galvos.",
+              "ru": "12 судей пожизненно.",
+              "correct": false,
+              "why": "Ротация трети судей проходит каждые 3 года; всего их 9 и срок — 9 лет (ст. 103)."
+            }
+          ],
+          "vocabRefs": [
+            "v.konst_teismas",
+            "v.konst_teisejas"
+          ]
+        },
+        {
+          "id": "u13.l04.e04",
+          "type": "dialogue_choice",
+          "situation": "MEETING",
+          "context": [
+            {
+              "speaker": "Egzaminuotojas",
+              "lt": "Kas Lietuvoje renka savivaldybių tarybas ir merus?",
+              "ru": "Кто в Литве избирает советы самоуправлений и мэров?"
+            }
+          ],
+          "options": [
+            {
+              "lt": "Lietuvos piliečiai ir kiti nuolatiniai administracinio vieneto gyventojai.",
+              "ru": "Граждане Литвы и другие постоянные жители самоуправления.",
+              "correct": true
+            },
+            {
+              "lt": "Tik Respublikos Prezidentas.",
+              "ru": "Только Президент Республики.",
+              "correct": false,
+              "why": "По ст. 119 советы и мэры избираются прямыми выборами на 4 года."
+            },
+            {
+              "lt": "Tik Seimas pagal Vyriausybės siūlymą.",
+              "ru": "Только Сейм по предложению Правительства.",
+              "correct": false,
+              "why": "Местная власть избирается жителями на 4 года (ст. 119)."
+            }
+          ],
+          "vocabRefs": [
+            "v.konst_savivalda",
+            "v.konst_meras"
+          ]
+        },
+        {
+          "id": "u13.l04.e05",
+          "type": "cloze",
+          "lt": "Teisingumą Lietuvos Respublikoje vykdo tik ___.",
+          "ru": "Правосудие в Литовской Республике осуществляют только суды.",
+          "accepted": [
+            "teismai"
+          ],
+          "options": [
+            "teismai",
+            "merai",
+            "biudžetai"
+          ],
+          "hint": "Статья 109 Конституции ЛР",
+          "vocabRefs": [
+            "v.konst_teismas"
+          ]
+        },
+        {
+          "id": "u13.l04.e06",
+          "type": "cloze",
+          "lt": "___ yra nepriklausomi ir klauso tik įstatymo.",
+          "ru": "Судьи независимы и подчиняются только закону.",
+          "accepted": [
+            "Teisėjai"
+          ],
+          "options": [
+            "Teisėjai",
+            "Merai",
+            "Piliečiai"
+          ],
+          "hint": "Статья 109 Конституции ЛР",
+          "vocabRefs": [
+            "v.konst_teisejas"
+          ]
+        },
+        {
+          "id": "u13.l04.e07",
+          "type": "dialogue_choice",
+          "situation": "MEETING",
+          "context": [
+            {
+              "speaker": "Egzaminuotojas",
+              "lt": "Kas turi išimtinę teisę leisti pinigus ir kas prižiūri biudžeto vykdymą?",
+              "ru": "Кто имеет исключительное право эмиссии денег и кто контролирует исполнение бюджета?"
+            }
+          ],
+          "options": [
+            {
+              "lt": "Pinigų emisija priklauso Lietuvos bankui, o biudžetą prižiūri Valstybės kontrolė.",
+              "ru": "Эмиссия денег — Банк Литвы, контроль бюджета — Государственный контроль.",
+              "correct": true
+            },
+            {
+              "lt": "Emisija priklauso komerciniams bankams, o biudžetą tikrina savivaldybės.",
+              "ru": "Эмиссия — коммерческие банки, проверка — самоуправления.",
+              "correct": false,
+              "why": "По ст. 125 и 134 право эмиссии только у Банка Литвы, а аудит бюджета ведёт Госконтроль."
+            },
+            {
+              "lt": "Emisija priklauso Seimui, o biudžetą tvirtina Konstitucinis Teismas.",
+              "ru": "Эмиссия — Сейм, утверждение — Конституционный Суд.",
+              "correct": false,
+              "why": "Сейм утверждает бюджет, Банк Литвы выпускает деньги, а Госконтроль контролирует его исполнение."
+            }
+          ],
+          "vocabRefs": [
+            "v.konst_biudzetas",
+            "v.konst_kontrole"
+          ]
+        },
+        {
+          "id": "u13.l04.e08",
+          "type": "dialogue_choice",
+          "situation": "MEETING",
+          "context": [
+            {
+              "speaker": "Egzaminuotojas",
+              "lt": "Kas vadovauja Valstybės gynimo tarybai ir ar leidžiamos užsienio karinės bazės?",
+              "ru": "Кто возглавляет Госсовет обороны и разрешены ли иностранные военные базы?"
+            }
+          ],
+          "options": [
+            {
+              "lt": "Vadovauja Prezidentas, o užsienio karinės bazės yra draudžiamos.",
+              "ru": "Возглавляет Президент, а иностранные военные базы запрещены.",
+              "correct": true
+            },
+            {
+              "lt": "Vadovauja Seimo Pirmininkas, o bazės leidžiamos be apribojimų.",
+              "ru": "Возглавляет Председатель Сейма, а базы разрешены без ограничений.",
+              "correct": false,
+              "why": "Ст. 137 запрещает иностранные военные базы, а ст. 140 ставит во главе Госсовета обороны Президента."
+            },
+            {
+              "lt": "Vadovauja meras, o bazės tvirtinamos savivaldybėje.",
+              "ru": "Возглавляет мэр, а базы утверждаются в самоуправлении.",
+              "correct": false,
+              "why": "Оборона — компетенция государства; Госсовет обороны возглавляет Президент."
+            }
+          ],
+          "vocabRefs": [
+            "v.konst_gynyba"
+          ]
+        },
+        {
+          "id": "u13.l04.e09",
+          "type": "cloze",
+          "lt": "Konstitucijos ___ gali teikti ne mažiau kaip vienas ketvirtadalis Seimo narių arba trys šimtai tūkstančių rinkėjų.",
+          "ru": "Поправку к Конституции могут предложить не менее 1/4 членов Сейма или 300 000 избирателей.",
+          "accepted": [
+            "pataisą"
+          ],
+          "options": [
+            "pataisą",
+            "savivaldą",
+            "gynybą"
+          ],
+          "hint": "Статья 147 Конституции ЛР",
+          "vocabRefs": [
+            "v.konst_pataisa"
+          ]
+        },
+        {
+          "id": "u13.l04.e10",
+          "type": "word_bank",
+          "direction": "RU_LT",
+          "prompt": "Мэр и совет избираются на четыре года.",
+          "answer": [
+            "Meras",
+            "ir",
+            "taryba",
+            "renkami",
+            "ketveriems",
+            "metams"
+          ],
+          "distractors": [
+            "biudžetas",
+            "gynyba",
+            "pataisa"
+          ],
+          "vocabRefs": [
+            "v.konst_meras",
+            "v.konst_savivalda"
+          ]
+        },
+        {
+          "id": "u13.l04.e11",
+          "type": "listen",
+          "mode": "assemble",
+          "lt": "Valstybės kontrolė prižiūri valstybės biudžetą.",
+          "ru": "Государственный контроль надзирает за государственным бюджетом.",
+          "accepted": [
+            "Valstybės kontrolė prižiūri valstybės biudžetą."
+          ],
+          "vocabRefs": [
+            "v.konst_kontrole",
+            "v.konst_biudzetas"
+          ]
+        },
+        {
+          "id": "u13.l04.e12",
+          "type": "dialogue_choice",
+          "situation": "MEETING",
+          "context": [
+            {
+              "speaker": "Egzaminuotojas",
+              "lt": "Kaip Seime priimama įprasta Konstitucijos pataisa?",
+              "ru": "Как в Сейме принимается обычная поправка к Конституции?"
+            }
+          ],
+          "options": [
+            {
+              "lt": "Balsuojama du kartus su trijų mėnesių pertrauka, reikia dviejų trečdalių balsų.",
+              "ru": "Голосуют дважды с перерывом 3 месяца, нужно не менее 2/3 голосов.",
+              "correct": true
+            },
+            {
+              "lt": "Pakanka vieno balsavimo paprasta dauguma.",
+              "ru": "Достаточно одного голосования простым большинством.",
+              "correct": false,
+              "why": "Ст. 148 требует двух голосований с перерывом не менее 3 месяцев и >= 2/3 всех депутатов."
+            },
+            {
+              "lt": "Pataisą patvirtina tik Valstybės kontrolė.",
+              "ru": "Поправку утверждает только Госконтроль.",
+              "correct": false,
+              "why": "Поправки принимает Сейм (или референдум), а не Госконтроль."
+            }
+          ],
+          "vocabRefs": [
+            "v.konst_pataisa",
+            "v.konst_gynyba"
+          ]
+        }
+      ]
+    }
+  ]
+}

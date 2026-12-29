@@ -232,6 +232,7 @@ assets/
   "id": "u02",
   "version": 1,
   "order": 2,
+  "standalone": false, // опционально: независимый всегда открытый модуль вне FSRS, дуэлей и общих ошибок
   "level": "A1",
   "title": "Kavinėje",
   "titleRu": "В кафе: еда, числа, покупки",
@@ -300,7 +301,7 @@ assets/
   "lt": "Kiek kainuoja arbata?", "ru": "Сколько стоит чай?",
   "accepted": ["Kiek kainuoja arbata?"], "vocabRefs": ["v.arbata", "v.kainuoti"] }
 
-// 5. Сопоставление пар (до 5 пар). kind: "LT_RU" | "WORD_CASE"
+// 5. Сопоставление пар (до 5 пар). kind: "LT_RU"
 { "id": "u02.l01.e05", "type": "match_pairs", "kind": "LT_RU",
   "pairs": [["kava", "кофе"], ["arbata", "чай"], ["pienas", "молоко"], ["vanduo", "вода"], ["duona", "хлеб"]],
   "vocabRefs": ["v.kava", "v.arbata", "v.pienas", "v.vanduo", "v.duona"] }
@@ -514,6 +515,7 @@ DataStore (`streak`): `currentStreak`, `longestStreak`, `lastActiveDate`. Чис
 Миграции: `exportSchema = true`, схемы в `app/schemas/`, ручные `Migration` в `data/db/migrations/` и тест на каждую.
 `MigrationTest` (Robolectric) строит БД ровно по `1.json`, наполняет её и открывает текущей Room — Room сверяет все
 таблицы с текущей схемой. **v1 → v2 (Фаза 3):** `fsrs_card.userRu TEXT NULL`, новая таблица `story_progress`.
+**v2 → v3:** `unit.standalone INTEGER NOT NULL DEFAULT 0` для независимого модуля подготовки к экзамену по Конституции.
 
 ---
 

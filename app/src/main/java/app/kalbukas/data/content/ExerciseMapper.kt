@@ -68,7 +68,7 @@ fun ExerciseDto.toDomain(): Exercise =
         is ExerciseDto.MatchPairs -> {
             MatchPairsExercise(
                 id = id,
-                kind = if (kind == "WORD_CASE") MatchKind.WORD_CASE else MatchKind.LT_RU,
+                kind = MatchKind.LT_RU,
                 pairs = pairs.map { it[0] to it[1] },
                 vocabRefs = vocabRefs,
                 grammarTag = grammarTag,

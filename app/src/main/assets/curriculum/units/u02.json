@@ -1,6 +1,6 @@
 {
   "id": "u02",
-  "version": 5,
+  "version": 6,
   "order": 2,
   "level": "A1",
   "title": "Kavinėje",
@@ -1378,32 +1378,6 @@
           ]
         },
         {
-          "id": "u02.l01.e10",
-          "type": "match_pairs",
-          "kind": "WORD_CASE",
-          "pairs": [
-            [
-              "pienas",
-              "Vardininkas"
-            ],
-            [
-              "pieno",
-              "Kilmininkas"
-            ],
-            [
-              "pieną",
-              "Galininkas"
-            ],
-            [
-              "pienu",
-              "Įnagininkas"
-            ]
-          ],
-          "vocabRefs": [
-            "v.pienas"
-          ]
-        },
-        {
           "id": "u02.l01.e11",
           "type": "translate",
           "direction": "RU_LT",
@@ -1432,6 +1406,23 @@
             "v.noreti",
             "v.kava",
             "v.su",
+            "v.pienas"
+          ]
+        },
+        {
+          "id": "u02.l01.e13",
+          "type": "cloze",
+          "lt": "Ar geri kavą be pien___?",
+          "ru": "Ты пьёшь кофе без молока?",
+          "accepted": [
+            "o"
+          ],
+          "hint": "pienas · после предлога be нужен Kilmininkas (-o)",
+          "grammarTag": "GEN.SG",
+          "vocabRefs": [
+            "v.gerti",
+            "v.kava",
+            "v.be",
             "v.pienas"
           ]
         }
@@ -1700,33 +1691,19 @@
           ]
         },
         {
-          "id": "u02.l02.e12",
-          "type": "match_pairs",
-          "kind": "WORD_CASE",
-          "pairs": [
-            [
-              "sūris",
-              "Vardininkas"
-            ],
-            [
-              "sūrio",
-              "Kilmininkas"
-            ],
-            [
-              "sūrį",
-              "Galininkas"
-            ],
-            [
-              "sūriu",
-              "Įnagininkas"
-            ],
-            [
-              "sūryje",
-              "Vietininkas"
-            ]
+          "id": "u02.l02.e13",
+          "type": "cloze",
+          "lt": "Aš nevalgau sūr___, bet valgau obuolį.",
+          "ru": "Я не ем сыра, но ем яблоко.",
+          "accepted": [
+            "io"
           ],
+          "hint": "sūris · после отрицания нужен Kilmininkas (-io)",
+          "grammarTag": "GEN.SG",
           "vocabRefs": [
-            "v.suris"
+            "v.valgyti",
+            "v.suris",
+            "v.obuolys"
           ]
         }
       ]

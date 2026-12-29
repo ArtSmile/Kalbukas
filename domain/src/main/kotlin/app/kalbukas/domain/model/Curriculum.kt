@@ -10,6 +10,7 @@ data class LearningUnit(
     val title: String,
     val titleRu: String,
     val icon: String,
+    val standalone: Boolean = false,
 )
 
 data class LessonSummary(

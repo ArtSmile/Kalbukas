@@ -2,8 +2,10 @@ package app.kalbukas.ui.main
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import app.kalbukas.domain.model.AnswerStrictness
 import app.kalbukas.domain.model.StreakCelebration
 import app.kalbukas.domain.model.ThemeMode
+import app.kalbukas.domain.model.UserSettings
 import app.kalbukas.domain.repository.GamificationRepository
 import app.kalbukas.domain.repository.LeagueRepository
 import app.kalbukas.domain.repository.SettingsRepository
@@ -11,6 +13,7 @@ import app.kalbukas.domain.update.AppUpdateManager
 import app.kalbukas.domain.update.ReleaseInfo
 import app.kalbukas.domain.update.UpdateState
 import app.kalbukas.domain.usecase.SyncContentUseCase
+import app.kalbukas.platform.audio.SpeechOutput
 import app.kalbukas.platform.notifications.ReminderScheduler
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.CancellationException
@@ -44,21 +47,22 @@ class MainViewModel
         private val reminders: ReminderScheduler,
         private val settings: SettingsRepository,
         private val appUpdateManager: AppUpdateManager,
+        private val speech: SpeechOutput,
         private val clock: Clock,
     ) : ViewModel() {
         private val _startup = MutableStateFlow<StartupState>(StartupState.Loading)
         val startup: StateFlow<StartupState> = _startup.asStateFlow()
+
+        val userSettings: StateFlow<UserSettings?> =
+            settings.settings
+                .stateIn(viewModelScope, SharingStarted.Eagerly, null)
 
         val themeMode: StateFlow<ThemeMode> =
             settings.settings
                 .map { it.themeMode }
                 .stateIn(viewModelScope, SharingStarted.Eagerly, ThemeMode.SYSTEM)
 
-        val onboardingDone: StateFlow<Boolean?> =
-            settings.settings
-                .map { it.onboardingDone }
-                .stateIn(viewModelScope, SharingStarted.Eagerly, null)
-
+        val speakingText: StateFlow<String?> = speech.speaking
         val updateState: StateFlow<UpdateState> = appUpdateManager.state
         val dismissedUpdateTag: StateFlow<String?> = appUpdateManager.dismissedTag
         val streakCelebration: StateFlow<StreakCelebration?> = gamification.streakCelebration
@@ -68,6 +72,13 @@ class MainViewModel
         }
 
         fun dismissStreakCelebration() = gamification.dismissStreakCelebration()
+
+        fun playOnboardingSample(
+            text: String,
+            speed: Float,
+        ) = speech.speak(text, speed)
+
+        fun stopOnboardingAudio() = speech.stop()
 
         fun downloadUpdate(release: ReleaseInfo) {
             viewModelScope.launch { appUpdateManager.downloadUpdate(release) }
@@ -82,15 +93,23 @@ class MainViewModel
         }
 
         fun completeOnboarding(
-            dailyGoalXp: Int,
+            answerStrictness: AnswerStrictness,
+            showStress: Boolean,
             notificationsEnabled: Boolean,
+            reminderMinuteOfDay: Int,
+            ttsSpeed: Float,
         ) {
+            speech.stop()
             viewModelScope.launch {
                 settings.update {
                     it.copy(
-                        dailyGoalXp = dailyGoalXp,
+                        answerStrictness = answerStrictness,
+                        showStress = showStress,
                         notificationsEnabled = notificationsEnabled,
+                        reminderMinuteOfDay = reminderMinuteOfDay,
+                        ttsSpeed = ttsSpeed,
                         onboardingDone = true,
+                        onboardingVersion = UserSettings.CURRENT_ONBOARDING_VERSION,
                     )
                 }
                 val s = settings.settings.first()

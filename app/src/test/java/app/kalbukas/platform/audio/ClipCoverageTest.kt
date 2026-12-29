@@ -15,7 +15,6 @@ import app.kalbukas.domain.model.ClozeExercise
 import app.kalbukas.domain.model.DialogueChoiceExercise
 import app.kalbukas.domain.model.Direction
 import app.kalbukas.domain.model.ListenExercise
-import app.kalbukas.domain.model.MatchKind
 import app.kalbukas.domain.model.MatchPairsExercise
 import app.kalbukas.domain.model.ShadowingExercise
 import app.kalbukas.domain.model.TranslateExercise
@@ -69,7 +68,7 @@ class ClipCoverageTest {
                         }
 
                         is MatchPairsExercise -> {
-                            if (e.kind == MatchKind.LT_RU) phrases += e.pairs.map { it.first }
+                            phrases += e.pairs.map { it.first }
                         }
 
                         is DialogueChoiceExercise -> {

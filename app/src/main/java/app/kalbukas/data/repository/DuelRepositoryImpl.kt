@@ -62,7 +62,7 @@ class DuelRepositoryImpl
             count: Int,
         ): List<DuelQuestion> {
             val rng = SplitMix64(seed)
-            val allVocab = contentDao.getAllVocab()
+            val allVocab = contentDao.getCourseVocab()
             if (allVocab.isEmpty()) return emptyList()
 
             // Prefer learned words from FSRS; top up with general curriculum vocab so the duel always has variety.

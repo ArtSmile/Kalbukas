@@ -21,7 +21,9 @@ class CurriculumRepositoryImpl
     constructor(private val dao: ContentDao) : CurriculumRepository {
         override fun observeUnits(): Flow<List<LearningUnit>> =
             dao.observeUnits().map { rows ->
-                rows.map { LearningUnit(it.id, it.order, it.level.toLevel(), it.title, it.titleRu, it.icon) }
+                rows.map {
+                    LearningUnit(it.id, it.order, it.level.toLevel(), it.title, it.titleRu, it.icon, it.standalone)
+                }
             }
 
         override fun observeLessons(): Flow<List<LessonSummary>> =
