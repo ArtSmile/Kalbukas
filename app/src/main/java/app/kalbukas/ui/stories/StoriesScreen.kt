@@ -51,6 +51,7 @@ import app.kalbukas.domain.repository.StoryRepository
 import app.kalbukas.ui.components.KalbukasCard
 import app.kalbukas.ui.components.KalbukasStageHeader
 import app.kalbukas.ui.components.LevelChip
+import app.kalbukas.ui.components.LocalBottomBarPadding
 import app.kalbukas.ui.components.StageCompactPill
 import app.kalbukas.ui.components.TintedPill
 import app.kalbukas.ui.components.rememberKalbukasHaptics
@@ -130,7 +131,7 @@ fun StoriesScreen(
         LazyColumn(
             state = listState,
             modifier = Modifier.fillMaxSize(),
-            contentPadding = PaddingValues(bottom = 32.dp),
+            contentPadding = PaddingValues(bottom = 24.dp + LocalBottomBarPadding.current),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             item(key = "header-spacer") {

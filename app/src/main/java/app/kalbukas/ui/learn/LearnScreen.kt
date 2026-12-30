@@ -113,6 +113,7 @@ import app.kalbukas.ui.components.BannerProgressBar
 import app.kalbukas.ui.components.GlassPill
 import app.kalbukas.ui.components.KalbukasCard
 import app.kalbukas.ui.components.LevelChip
+import app.kalbukas.ui.components.LocalBottomBarPadding
 import app.kalbukas.ui.components.STAGE_COLLAPSE_RANGE
 import app.kalbukas.ui.components.STAGE_COMPACT_BAR_HEIGHT
 import app.kalbukas.ui.components.StatusBarAppearanceEffect
@@ -318,7 +319,7 @@ fun LearnScreen(
         LazyColumn(
             state = listState,
             modifier = Modifier.fillMaxSize(),
-            contentPadding = PaddingValues(bottom = 120.dp),
+            contentPadding = PaddingValues(bottom = 28.dp + LocalBottomBarPadding.current),
         ) {
             if (state.units.isEmpty()) {
                 item(key = "empty-header") {

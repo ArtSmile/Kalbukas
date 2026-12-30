@@ -22,6 +22,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -39,6 +40,9 @@ import androidx.compose.ui.unit.dp
 import app.kalbukas.ui.navigation.TopLevelDestination
 import app.kalbukas.ui.theme.KalbukasMotion
 import app.kalbukas.ui.theme.KalbukasTheme
+
+/** Bottom inset reserved for the floating navigation bar when tab content renders edge-to-edge behind it. */
+val LocalBottomBarPadding = compositionLocalOf { 0.dp }
 
 /**
  * Floating full-capsule navigation bar. Unselected tabs show a centered icon;
@@ -64,7 +68,7 @@ fun KalbukasFloatingNavBar(
             shape = CircleShape,
             color = scheme.surface,
             border = BorderStroke(1.dp, scheme.outlineVariant),
-            shadowElevation = 0.dp,
+            shadowElevation = 6.dp,
             modifier = Modifier.fillMaxWidth(),
         ) {
             Row(

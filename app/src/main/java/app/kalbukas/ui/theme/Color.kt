@@ -21,6 +21,7 @@ internal object Palette {
     val WhiteMuted = Color(0xFFB8BDC7)
     val Yellow = Color(0xFFFFB200)
     val Orange = Color(0xFFFF5C38)
+    val OrangeDark = Color(0xFFD94423)
     val Red = Color(0xFFEA3737)
     val RedDark = Color(0xFFFF6B6B)
     val Purple = Color(0xFF8E4FE8)

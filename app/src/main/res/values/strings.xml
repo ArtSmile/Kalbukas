@@ -432,9 +432,15 @@
     <string name="shop_err_hearts">Сердца уже полные</string>
     <string name="shop_purchased">Покупка выполнена!</string>
 
-    <string name="profile_stat_xp">Всего XP</string>
+    <string name="profile_stat_course_xp">Опыт курса</string>
+    <string name="profile_stat_xp_lessons">Всего XP · %1$d из %2$d уроков</string>
+    <string name="profile_stat_xp_lessons_short">Всего XP · %1$d уроков</string>
     <string name="profile_stat_cards">Карточки</string>
     <string name="profile_stat_duels">Дуэли</string>
+    <string name="profile_achievements_medals_cta">Медали ›</string>
+    <string name="profile_achievements_value">%1$d из %2$d</string>
+    <string name="profile_achievements_closest">Ближайшая: %1$s</string>
+    <string name="profile_achievements_all_done">Все медали получены</string>
     <string name="profile_goal_short">%1$d / %2$d XP</string>
     <string name="profile_lessons_progress">%1$d из %2$d уроков пройдено</string>
     <string name="profile_lessons_done_short">%1$d уроков пройдено</string>
@@ -444,6 +450,9 @@
     <string name="profile_streak_challenge_title">Челлендж серии</string>
     <string name="profile_streak_challenge_progress">День %1$d из %2$d</string>
     <string name="profile_streak_challenge_done">Пройден · %1$d дн</string>
+    <string name="profile_streak_challenge_start">Начни сегодня: 1 урок до серии</string>
+    <string name="profile_streak_challenge_all_done">Все рубежи пройдены</string>
+    <string name="profile_streak_challenge_reached">Рубеж %1$d дн взят! Далее: %2$d дн</string>
     <string name="settings_section_progress">Прогресс</string>
     <string name="settings_reset_progress">Сбросить прогресс</string>
     <string name="settings_reset_progress_body">Удаляет пройденные уроки, карточки, ошибки, серию, XP и лигу. Настройки не изменятся.</string>
@@ -469,6 +478,12 @@
         <item quantity="few">%1$d дня подряд</item>
         <item quantity="many">%1$d дней подряд</item>
         <item quantity="other">%1$d дней подряд</item>
+    </plurals>
+    <plurals name="profile_streak_challenge_left">
+        <item quantity="one">Остался %1$d день до рубежа %2$d дн</item>
+        <item quantity="few">Осталось %1$d дня до рубежа %2$d дн</item>
+        <item quantity="many">Осталось %1$d дней до рубежа %2$d дн</item>
+        <item quantity="other">Осталось %1$d дней до рубежа %2$d дн</item>
     </plurals>
     <plurals name="streak_splash_days_label">
         <item quantity="one">день подряд</item>

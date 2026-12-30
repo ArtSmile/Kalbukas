@@ -56,6 +56,7 @@ import app.kalbukas.ui.components.BannerActionButton
 import app.kalbukas.ui.components.CaseSpectrumDots
 import app.kalbukas.ui.components.KalbukasCard
 import app.kalbukas.ui.components.KalbukasStageHeader
+import app.kalbukas.ui.components.LocalBottomBarPadding
 import app.kalbukas.ui.components.StageCompactPill
 import app.kalbukas.ui.components.rememberKalbukasHaptics
 import app.kalbukas.ui.components.rememberStageCollapseFraction
@@ -111,7 +112,7 @@ fun ReviewScreen(
         LazyColumn(
             state = listState,
             modifier = Modifier.fillMaxSize(),
-            contentPadding = PaddingValues(bottom = 32.dp),
+            contentPadding = PaddingValues(bottom = 24.dp + LocalBottomBarPadding.current),
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
             item(key = "header-spacer") {
