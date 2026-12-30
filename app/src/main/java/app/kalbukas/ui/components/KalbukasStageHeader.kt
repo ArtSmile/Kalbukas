@@ -48,6 +48,7 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.role
@@ -60,6 +61,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.lerp
 import androidx.core.view.WindowCompat
 import app.kalbukas.ui.theme.KalbukasMotion
+import app.kalbukas.ui.theme.KalbukasTextStyles
 import app.kalbukas.ui.theme.KalbukasTheme
 import app.kalbukas.ui.theme.bannerWaveAccents
 import kotlin.math.roundToInt
@@ -81,6 +83,7 @@ private const val ID_TOP_EXPANDED = "topExpanded"
 private const val ID_TOP_PERSISTENT = "topPersistent"
 private const val ID_TOP_COMPACT = "topCompact"
 private const val ID_TITLE = "title"
+private const val ID_TITLE_COMPACT = "titleCompact"
 private const val ID_SUBTITLE = "subtitle"
 private const val ID_TITLE_TRAILING = "titleTrailing"
 private const val ID_BODY = "body"
@@ -381,15 +384,27 @@ fun KalbukasStageHeader(
                         text = title,
                         style =
                             if (compactOnly) {
-                                MaterialTheme.typography.headlineSmall.copy(fontWeight = FontWeight.ExtraBold)
+                                KalbukasTextStyles.compactStageTitle
                             } else {
                                 MaterialTheme.typography.headlineMedium
                             },
                         color = Color.White,
                         maxLines = if (compactOnly) 1 else 2,
+                        softWrap = !compactOnly,
                         overflow = TextOverflow.Ellipsis,
                         modifier = Modifier.layoutId(ID_TITLE).semantics { heading() },
                     )
+                    if (!compactOnly) {
+                        Text(
+                            text = title,
+                            style = KalbukasTextStyles.compactStageTitle,
+                            color = Color.White,
+                            maxLines = 1,
+                            softWrap = false,
+                            overflow = TextOverflow.Ellipsis,
+                            modifier = Modifier.layoutId(ID_TITLE_COMPACT).clearAndSetSemantics {},
+                        )
+                    }
                     if (!subtitle.isNullOrBlank() && !compactOnly) {
                         Text(
                             text = subtitle,
@@ -429,14 +444,33 @@ fun KalbukasStageHeader(
                 val body = byId[ID_BODY]?.measure(Constraints(maxWidth = innerW))
 
                 val hasNav = nav != null
+                val compactInnerH = STAGE_COMPACT_BAR_HEIGHT.roundToPx()
+                val compactRightPad = 10.dp.roundToPx()
+                val compactRightW = topPers?.width ?: topComp?.width ?: 0
+                val navX = navPadStart
+                val navEndX = if (nav != null) navX + nav.width + 2.dp.roundToPx() else padH
+                val compactTitleX = navEndX
+                val rightEndEdge = w - if (topPers != null || topComp != null) compactRightPad else padH
+                val compactTitleAvailW =
+                    (rightEndEdge - compactRightW - (if (compactRightW > 0) gap8 else 0) - compactTitleX)
+                        .coerceAtLeast(60)
+
                 val topTrailingW0 = topPers?.width ?: topExp?.width ?: 0
                 val titleMaxW0 =
-                    if (hasNav) {
+                    if (compactOnly) {
+                        compactTitleAvailW
+                    } else if (hasNav) {
                         (innerW - (trailing?.width?.plus(gap12) ?: 0)).coerceAtLeast(60)
                     } else {
                         (innerW - topTrailingW0 - if (topTrailingW0 > 0) gap10 else 0).coerceAtLeast(60)
                     }
                 val titlePlaceable = byId.getValue(ID_TITLE).measure(Constraints(maxWidth = titleMaxW0))
+                val compactTitlePlaceable =
+                    if (compactOnly) {
+                        null
+                    } else {
+                        byId.getValue(ID_TITLE_COMPACT).measure(Constraints(maxWidth = compactTitleAvailW))
+                    }
                 val subtitlePlaceable = byId[ID_SUBTITLE]?.measure(Constraints(maxWidth = titleMaxW0))
 
                 // Expanded height (t = 0)
@@ -485,27 +519,14 @@ fun KalbukasStageHeader(
                 }
 
                 // Compact height (t = 1)
-                val compactInnerH = STAGE_COMPACT_BAR_HEIGHT.roundToPx()
-                val compactRightPad = 10.dp.roundToPx()
-                val compactRightW = topPers?.width ?: topComp?.width ?: 0
-                val navX = navPadStart
-                val navEndX = if (nav != null) navX + nav.width + 2.dp.roundToPx() else padH
-                val compactTitleX = navEndX
-                val rightEndEdge = w - if (topPers != null || topComp != null) compactRightPad else padH
-                val compactTitleAvailW =
-                    (rightEndEdge - compactRightW - (if (compactRightW > 0) gap8 else 0) - compactTitleX)
-                        .coerceAtLeast(60)
-                val compactScale =
-                    if (compactOnly) {
-                        1f
-                    } else {
-                        minOf(
-                            0.84f,
-                            (compactTitleAvailW.toFloat() / titlePlaceable.width.coerceAtLeast(1).toFloat())
-                                .coerceIn(0.68f, 0.84f),
-                        )
-                    }
-                val titleY1 = ((compactInnerH - titlePlaceable.height * compactScale) / 2f).roundToInt()
+                val fixedCompactScale =
+                    KalbukasTextStyles.COMPACT_STAGE_TITLE_SP / KalbukasTextStyles.EXPANDED_STAGE_TITLE_SP
+                val isSingleLineExpanded =
+                    compactTitlePlaceable != null &&
+                        titlePlaceable.height <= (compactTitlePlaceable.height / fixedCompactScale * 1.25f).roundToInt()
+                val fitsCompactWithoutEllipsis =
+                    (titlePlaceable.width * fixedCompactScale) <= compactTitleAvailW + 1f
+                val canPureScale = !compactOnly && isSingleLineExpanded && fitsCompactWithoutEllipsis
                 val navY1 = (compactInnerH - (nav?.height ?: 0)) / 2
 
                 val totalExpandedDp = with(density) { (statusBarTopPx + expandedInnerH).toDp() }
@@ -554,14 +575,46 @@ fun KalbukasStageHeader(
                             scaleY = compScale
                         }
                     }
-                    val curScale = lerpFloat(1f, compactScale, t)
-                    titlePlaceable.placeRelativeWithLayer(
-                        x = lerpInt(titleX0, compactTitleX, t),
-                        y = lerpInt(titleY0, titleY1, t),
-                    ) {
-                        transformOrigin = TransformOrigin(0f, 0f)
-                        scaleX = curScale
-                        scaleY = curScale
+                    if (compactOnly) {
+                        titlePlaceable.placeRelative(
+                            x = compactTitleX,
+                            y = (compactInnerH - titlePlaceable.height) / 2,
+                        )
+                    } else if (canPureScale) {
+                        val titleY1 = ((compactInnerH - titlePlaceable.height * fixedCompactScale) / 2f).roundToInt()
+                        val curScale = lerpFloat(1f, fixedCompactScale, t)
+                        titlePlaceable.placeRelativeWithLayer(
+                            x = lerpInt(titleX0, compactTitleX, t),
+                            y = lerpInt(titleY0, titleY1, t),
+                        ) {
+                            transformOrigin = TransformOrigin(0f, 0f)
+                            scaleX = curScale
+                            scaleY = curScale
+                        }
+                    } else if (compactTitlePlaceable != null) {
+                        val titleY1 = (compactInnerH - compactTitlePlaceable.height) / 2
+                        val curX = lerpInt(titleX0, compactTitleX, t)
+                        val curY = lerpInt(titleY0, titleY1, t)
+                        val expAlpha = (1f - ((t - 0.18f) / 0.36f)).coerceIn(0f, 1f)
+                        val compAlpha = ((t - 0.34f) / 0.42f).coerceIn(0f, 1f)
+                        if (expAlpha > 0.005f) {
+                            val expScale = lerpFloat(1f, fixedCompactScale, t)
+                            titlePlaceable.placeRelativeWithLayer(x = curX, y = curY) {
+                                transformOrigin = TransformOrigin(0f, 0f)
+                                scaleX = expScale
+                                scaleY = expScale
+                                alpha = expAlpha
+                            }
+                        }
+                        if (compAlpha > 0.005f) {
+                            val compScale = lerpFloat(1f / fixedCompactScale, 1f, t)
+                            compactTitlePlaceable.placeRelativeWithLayer(x = curX, y = curY) {
+                                transformOrigin = TransformOrigin(0f, 0f)
+                                scaleX = compScale
+                                scaleY = compScale
+                                alpha = compAlpha
+                            }
+                        }
                     }
                     if (subtitlePlaceable != null) {
                         subtitlePlaceable.placeRelativeWithLayer(x = padH, y = subY0) {

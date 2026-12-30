@@ -159,6 +159,26 @@ internal val KalbukasTypography =
 
 /** Reusable domain text styles derived from the unified typography tokens. */
 object KalbukasTextStyles {
+    const val COMPACT_STAGE_TITLE_SP: Float = 22f
+    const val EXPANDED_STAGE_TITLE_SP: Float = 27f
+    const val UNIT_CARD_TITLE_SP: Float = 24f
+
+    val compactStageTitle: TextStyle =
+        Display.copy(
+            fontWeight = FontWeight.ExtraBold,
+            fontSize = 22.sp,
+            lineHeight = 28.sp,
+            letterSpacing = (-0.55).sp,
+        )
+
+    val unitCardTitle: TextStyle =
+        Display.copy(
+            fontWeight = FontWeight.ExtraBold,
+            fontSize = 24.sp,
+            lineHeight = 30.sp,
+            letterSpacing = (-0.6).sp,
+        )
+
     val pillLabel: TextStyle =
         UiFont.copy(
             fontWeight = FontWeight.Bold,

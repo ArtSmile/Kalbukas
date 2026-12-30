@@ -118,6 +118,7 @@ import app.kalbukas.ui.components.STAGE_COMPACT_BAR_HEIGHT
 import app.kalbukas.ui.components.StatusBarAppearanceEffect
 import app.kalbukas.ui.components.rememberKalbukasHaptics
 import app.kalbukas.ui.theme.KalbukasMotion
+import app.kalbukas.ui.theme.KalbukasTextStyles
 import app.kalbukas.ui.theme.KalbukasTheme
 import app.kalbukas.ui.theme.bannerWaveAccents
 import kotlinx.coroutines.launch
@@ -967,11 +968,20 @@ private fun MorphingUnitHeader(
                         )
                         Text(
                             text = unit.titleRu,
-                            style = MaterialTheme.typography.titleLarge,
+                            style = KalbukasTextStyles.unitCardTitle,
                             color = contentColor,
                             maxLines = 2,
                             overflow = TextOverflow.Ellipsis,
                             modifier = Modifier.layoutId(ID_TITLE_RU).semantics { heading() },
+                        )
+                        Text(
+                            text = unit.titleRu,
+                            style = KalbukasTextStyles.compactStageTitle,
+                            color = contentColor,
+                            maxLines = 1,
+                            softWrap = false,
+                            overflow = TextOverflow.Ellipsis,
+                            modifier = Modifier.layoutId(ID_TITLE_RU_COMPACT).clearAndSetSemantics {},
                         )
                         Text(
                             text = unit.title,
@@ -1116,7 +1126,7 @@ private fun MorphingUnitHeader(
                                 maxWidth = (fullInnerW - chip.width - btnW0 - gap8 * 2).coerceAtLeast(0),
                             ),
                         )
-                    val titleRu = byId.getValue(ID_TITLE_RU).measure(Constraints.fixedWidth(fullInnerW))
+                    val titleRu = byId.getValue(ID_TITLE_RU).measure(Constraints(maxWidth = fullInnerW))
                     val titleLt = byId.getValue(ID_TITLE_LT).measure(Constraints(maxWidth = fullInnerW))
 
                     val barH0 = 8.dp.roundToPx()
@@ -1140,24 +1150,24 @@ private fun MorphingUnitHeader(
 
                     // Compact geometry (t = 1)
                     val compactInnerH = STAGE_COMPACT_BAR_HEIGHT.roundToPx()
+                    val usableCompactH = compactInnerH - (barH1 / 2)
                     val compactCardH = topInset + compactInnerH
                     val btnX1 = cardW - padH - btnSize1
                     val mistakeReserve = if (showMistakeChip) mistakeChip.width + gap6 else 0
                     val chipX1 = padH
-                    val chipY1 = topInset + (compactInnerH - chip.height) / 2
+                    val chipY1 = topInset + (usableCompactH - chip.height) / 2
                     val centerX1 = chipX1 + chip.width + gap8
                     val rightLimit1 = btnX1 - mistakeReserve - gap8
                     val centerW1 = (rightLimit1 - centerX1).coerceAtLeast(60)
-                    val isSingleLineTitle = titleRu.height <= 34.dp.roundToPx()
-                    val maxTitleScale = if (isSingleLineTitle) 0.88f else 0.76f
-                    val targetTitleScale =
-                        minOf(
-                            maxTitleScale,
-                            (centerW1.toFloat() / fullInnerW.toFloat()).coerceIn(0.56f, maxTitleScale),
-                        )
-                    val titleVisualH1 = (titleRu.height * targetTitleScale).roundToInt()
-                    val titleY1 = topInset + (compactInnerH - titleVisualH1) / 2
-                    val btnY1 = topInset + (compactInnerH - btnSize1) / 2
+                    val titleRuCompact = byId.getValue(ID_TITLE_RU_COMPACT).measure(Constraints(maxWidth = centerW1))
+                    val fixedCompactScale =
+                        KalbukasTextStyles.COMPACT_STAGE_TITLE_SP / KalbukasTextStyles.UNIT_CARD_TITLE_SP
+                    val isSingleLineExpanded =
+                        titleRu.height <= (titleRuCompact.height / fixedCompactScale * 1.25f).roundToInt()
+                    val fitsCompactWithoutEllipsis =
+                        (titleRu.width * fixedCompactScale) <= centerW1 + 1f
+                    val canPureScale = isSingleLineExpanded && fitsCompactWithoutEllipsis
+                    val btnY1 = topInset + (usableCompactH - btnSize1) / 2
 
                     pendingCompactH[0] = statusBarTopPx + compactInnerH
 
@@ -1180,14 +1190,42 @@ private fun MorphingUnitHeader(
                             alpha = secondaryAlpha
                         }
 
-                        val titleScale = lerpFloat(1f, targetTitleScale, t)
-                        titleRu.placeRelativeWithLayer(
-                            x = lerpInt(padH, centerX1, t),
-                            y = lerpInt(titleY0, titleY1, t),
-                        ) {
-                            transformOrigin = TransformOrigin(0f, 0f)
-                            scaleX = titleScale
-                            scaleY = titleScale
+                        if (canPureScale) {
+                            val titleY1 =
+                                topInset + ((usableCompactH - titleRu.height * fixedCompactScale) / 2f).roundToInt()
+                            val curScale = lerpFloat(1f, fixedCompactScale, t)
+                            titleRu.placeRelativeWithLayer(
+                                x = lerpInt(padH, centerX1, t),
+                                y = lerpInt(titleY0, titleY1, t),
+                            ) {
+                                transformOrigin = TransformOrigin(0f, 0f)
+                                scaleX = curScale
+                                scaleY = curScale
+                            }
+                        } else {
+                            val titleY1 = topInset + (usableCompactH - titleRuCompact.height) / 2
+                            val curX = lerpInt(padH, centerX1, t)
+                            val curY = lerpInt(titleY0, titleY1, t)
+                            val expAlpha = (1f - ((t - 0.16f) / 0.34f)).coerceIn(0f, 1f)
+                            val compAlpha = ((t - 0.32f) / 0.42f).coerceIn(0f, 1f)
+                            if (expAlpha > 0.005f) {
+                                val expScale = lerpFloat(1f, fixedCompactScale, t)
+                                titleRu.placeRelativeWithLayer(x = curX, y = curY) {
+                                    transformOrigin = TransformOrigin(0f, 0f)
+                                    scaleX = expScale
+                                    scaleY = expScale
+                                    alpha = expAlpha
+                                }
+                            }
+                            if (compAlpha > 0.005f) {
+                                val compScale = lerpFloat(1f / fixedCompactScale, 1f, t)
+                                titleRuCompact.placeRelativeWithLayer(x = curX, y = curY) {
+                                    transformOrigin = TransformOrigin(0f, 0f)
+                                    scaleX = compScale
+                                    scaleY = compScale
+                                    alpha = compAlpha
+                                }
+                            }
                         }
 
                         titleLt.placeRelativeWithLayer(
@@ -1236,7 +1274,7 @@ private fun MorphingUnitHeader(
                         if (mistakeAlpha > 0.01f) {
                             mistakeChip.placeRelativeWithLayer(
                                 x = actualBtnX - gap6 - mistakeChip.width,
-                                y = topInset + (compactInnerH - mistakeChip.height) / 2,
+                                y = topInset + (usableCompactH - mistakeChip.height) / 2,
                             ) {
                                 alpha = mistakeAlpha
                                 val mScale = lerpFloat(0.88f, 1f, mistakeAlpha)
@@ -1266,6 +1304,7 @@ private fun lerpFloat(
 private const val ID_CHIP = "chip"
 private const val ID_UNIT_NUM = "unitNum"
 private const val ID_TITLE_RU = "titleRu"
+private const val ID_TITLE_RU_COMPACT = "titleRuCompact"
 private const val ID_TITLE_LT = "titleLt"
 private const val ID_PROGRESS_BAR = "progressBar"
 private const val ID_COUNT_SHORT = "countShort"
