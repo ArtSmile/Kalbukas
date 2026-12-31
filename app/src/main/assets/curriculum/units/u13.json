@@ -1,7 +1,7 @@
 {
   "id": "u13",
-  "version": 1,
-  "order": 13,
+  "version": 4,
+  "order": 15,
   "standalone": true,
   "level": "A2",
   "title": "Lietuvos Respublikos Konstitucija",
@@ -780,8 +780,8 @@
       "newVocab": [
         "v.konst_konstitucija",
         "v.konst_valstybe",
-        "v.konst_suverenitetas",
         "v.konst_tauta",
+        "v.konst_suverenitetas",
         "v.konst_referendumas",
         "v.konst_pilietybe",
         "v.konst_sostine",
@@ -1121,8 +1121,8 @@
       "title": "Žmogaus teisės, šeima ir švietimas",
       "titleRu": "Права человека, семья, образование и труд",
       "newVocab": [
-        "v.konst_teise",
         "v.konst_laisve",
+        "v.konst_teise",
         "v.konst_lygybe",
         "v.konst_nuosavybe",
         "v.konst_seima_family",
@@ -1441,14 +1441,14 @@
       "title": "Seimas, Prezidentas ir Vyriausybė",
       "titleRu": "Сейм, Президент и Правительство",
       "newVocab": [
-        "v.konst_seimas",
         "v.konst_prezidentas",
-        "v.konst_vyriausybe",
         "v.konst_istatymas",
+        "v.konst_seimas",
+        "v.konst_vyriausybe",
         "v.konst_kadencija",
         "v.konst_rinkimai",
-        "v.konst_pilietis",
-        "v.konst_iniciatyva"
+        "v.konst_iniciatyva",
+        "v.konst_pilietis"
       ],
       "exercises": [
         {

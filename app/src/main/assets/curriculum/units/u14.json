@@ -1,0 +1,1581 @@
+{
+  "id": "u14",
+  "version": 1,
+  "order": 13,
+  "level": "A2",
+  "title": "Skaičiai, laikas ir kainos",
+  "titleRu": "Числительные, время и расчёты",
+  "icon": "calendar",
+  "cheatSheet": {
+    "id": "u14.cs",
+    "pages": [
+      {
+        "title": "Числа 11–1000, род и падеж существительного",
+        "lessonIds": [
+          "u14.l01"
+        ],
+        "blocks": [
+          {
+            "type": "text",
+            "ru": "Числительные 11–19 образуются с суффиксом -lika (vienuolika, dvylika, trylika… devyniolika), а десятки 30–90 — с -dešimt (trisdešimt… devyniasdešimt). В составных числах слова просто ставятся рядом: dvidešimt penki (25), šimtas trisdešimt du (132). После числа 1, 2–9 и 10+ существительное меняет падеж: Vardininkas (именительный) или Kilmininkas (родительный)."
+          },
+          {
+            "type": "table",
+            "header": [
+              "Число",
+              "Падеж существительного",
+              "Пример"
+            ],
+            "rows": [
+              [
+                "1 (21, 31…)",
+                "Vardininkas ед. ч.",
+                "vienas euras / viena minutė"
+              ],
+              [
+                "2–9 (22–29…)",
+                "Vardininkas мн. ч.",
+                "du eurai / dvi minutės"
+              ],
+              [
+                "10–20, 30, 40… 100, 1000",
+                "Kilmininkas мн. ч.",
+                "trylika eurų / tūkstantis eurų"
+              ]
+            ]
+          },
+          {
+            "type": "table",
+            "header": [
+              "13–19",
+              "60–90",
+              "1000"
+            ],
+            "rows": [
+              [
+                "trylika (13), keturiolika (14)",
+                "šešiasdešimt (60), septyniasdešimt (70)",
+                "tūkstantis (1000)"
+              ],
+              [
+                "šešiolika (16), septyniolika (17)",
+                "aštuoniasdešimt (80), devyniasdešimt (90)",
+                "du tūkstančiai (2000)"
+              ],
+              [
+                "aštuoniolika (18), devyniolika (19)",
+                "šimtas (100)",
+                "dešimt tūkstančių (10 000)"
+              ]
+            ]
+          },
+          {
+            "type": "example",
+            "lt": "Man reikia šešiolikos eurų ir palaukti dvi minutes.",
+            "ru": "Мне нужно шестнадцать евро и подождать две минуты.",
+            "highlight": [
+              "šešiolikos",
+              "dvi"
+            ]
+          },
+          {
+            "type": "tip",
+            "ru": "Числительные 1–9 согласуются с родом существительного: vienas / du / trys (м. р.: du eurai), но viena / dvi / trys (ж. р.: dvi valandos, dvi knygos, dvi minutės)."
+          }
+        ]
+      },
+      {
+        "title": "Который час? (Часы, половина, «без» и «после»)",
+        "lessonIds": [
+          "u14.l02"
+        ],
+        "blocks": [
+          {
+            "type": "text",
+            "ru": "Чтобы спросить текущее время, говорят Kiek dabar valandų? или Kelinta valanda? Часы в литовском женского рода (viena, dvi, trys… septynios, aštuonios). Для половин и минут используют Kilmininkas (родительный падеж): pusė («половина»), po («после») и be («без») требуют именно этого падежа."
+          },
+          {
+            "type": "table",
+            "case": "GEN",
+            "header": [
+              "Время",
+              "Конструкция",
+              "По-литовски"
+            ],
+            "rows": [
+              [
+                "6:00",
+                "lygiai + Vardininkas",
+                "lygiai šešios"
+              ],
+              [
+                "5:30",
+                "pusė + Kilmininkas (следующего часа)",
+                "pusė šešių"
+              ],
+              [
+                "2:20",
+                "минуты + po + Kilmininkas",
+                "dvidešimt minučių po dviejų"
+              ],
+              [
+                "7:15",
+                "ketvirtis + po + Kilmininkas",
+                "ketvirtis po septynių"
+              ],
+              [
+                "6:45",
+                "be + Kilmininkas минут + Vardininkas часа",
+                "be penkiolikos septynios"
+              ],
+              [
+                "7:50",
+                "be + Kilmininkas минут + Vardininkas часа",
+                "be dešimties aštuonios"
+              ]
+            ]
+          },
+          {
+            "type": "example",
+            "lt": "Kiek dabar valandų? — Dabar pusė šešių.",
+            "ru": "Который сейчас час? — Сейчас половина шестого (5:30).",
+            "highlight": [
+              "Kiek dabar valandų",
+              "pusė šešių"
+            ]
+          },
+          {
+            "type": "tip",
+            "ru": "Слова vidurdienis (полдень, 12:00) и vidurnaktis (полночь, 00:00) часто заменяют «двенадцать часов». Обратите внимание на форму Kilmininkas от dvi: dviejų (po dviejų = после двух)."
+          }
+        ]
+      },
+      {
+        "title": "Во сколько? Расписание и даты",
+        "lessonIds": [
+          "u14.l03"
+        ],
+        "blocks": [
+          {
+            "type": "text",
+            "ru": "Когда мы спрашиваем «который час?», звучит Vardininkas (именительный падеж). Когда мы отвечаем «во сколько?» (Kelintą valandą?), слово переходит в Galininkas (винительный падеж): вместо pusė — pusę, вместо septynios — septintą (порядковое женского рода)."
+          },
+          {
+            "type": "table",
+            "case": "ACC",
+            "header": [
+              "Vardininkas (который час?)",
+              "Galininkas (во сколько?)",
+              "Значение"
+            ],
+            "rows": [
+              [
+                "šešios valandos",
+                "šeštą valandą",
+                "шесть часов / в шесть"
+              ],
+              [
+                "pusė šešių",
+                "pusę šešių",
+                "5:30 / в 5:30"
+              ],
+              [
+                "be penkiolikos septynios",
+                "be penkiolikos septintą",
+                "6:45 / в 6:45"
+              ],
+              [
+                "dvidešimt minučių po dviejų",
+                "dvidešimt minučių po dviejų",
+                "2:20 / в 2:20 (без изменений)"
+              ]
+            ]
+          },
+          {
+            "type": "table",
+            "header": [
+              "6–9",
+              "10–12",
+              "Интервал"
+            ],
+            "rows": [
+              [
+                "šeštas (6-й), septintas (7-й)",
+                "dešimtas (10-й)",
+                "nuo (+ Kilmininkas) — с"
+              ],
+              [
+                "aštuntas (8-й), devintas (9-й)",
+                "vienuoliktas (11-й), dvyliktas (12-й)",
+                "iki (+ Kilmininkas) — до"
+              ]
+            ]
+          },
+          {
+            "type": "example",
+            "lt": "Parduotuvė dirba nuo devintos iki aštuntos, o susitikimas prasideda be penkiolikos septintą.",
+            "ru": "Магазин работает с девяти до восьми, а встреча начинается без пятнадцати семь (в 6:45).",
+            "highlight": [
+              "nuo",
+              "be penkiolikos septintą"
+            ]
+          },
+          {
+            "type": "tip",
+            "ru": "Для расписания (tvarkaraštis) и времени работы всегда ставьте предлоги nuo и iki с Kilmininkas: nuo aštuntos iki penktos (с 8 до 5) или nuo devynių iki šešių."
+          }
+        ]
+      },
+      {
+        "title": "Цены с центами, сдача, скидки и меры",
+        "lessonIds": [
+          "u14.l04"
+        ],
+        "blocks": [
+          {
+            "type": "text",
+            "ru": "В магазине (prie kasos) часто называют цену с центами (3,50 € = trys eurai penkiasdešimt centų). После числительных работают те же правила падежей: 1 centas / 1 litras, 2–9 centai / litrai, 10+ centų / gramų / litrų. Слово pusė («половина») требует Kilmininkas единственного числа: pusė kilogramo, pusė litro."
+          },
+          {
+            "type": "table",
+            "case": "GEN",
+            "header": [
+              "Выражение",
+              "Падеж",
+              "Перевод"
+            ],
+            "rows": [
+              [
+                "trys eurai penkiasdešimt centų",
+                "Vardininkas мн. ч. + Kilmininkas мн. ч.",
+                "3 евро 50 центов"
+              ],
+              [
+                "be grąžos",
+                "be + Kilmininkas ед. ч.",
+                "без сдачи"
+              ],
+              [
+                "su nuolaida",
+                "su + Įnagininkas ед. ч.",
+                "со скидкой"
+              ],
+              [
+                "pusė kilogramo / litro",
+                "Kilmininkas ед. ч.",
+                "полкило / пол-литра"
+              ],
+              [
+                "du šimtai gramų",
+                "Kilmininkas мн. ч.",
+                "200 граммов"
+              ]
+            ]
+          },
+          {
+            "type": "example",
+            "lt": "Štai penki eurai, be grąžos. — Ačiū, štai jūsų čekis.",
+            "ru": "Вот пять евро, без сдачи. — Спасибо, вот ваш чек.",
+            "highlight": [
+              "be grąžos",
+              "čekis"
+            ]
+          },
+          {
+            "type": "tip",
+            "ru": "Обратите внимание: слово grynieji (наличные) и pinigai (деньги) употребляются только во множественном числе: mokėti grynaisiais (платить наличными)."
+          }
+        ]
+      }
+    ]
+  },
+  "vocabulary": [
+    {
+      "id": "v.trylika",
+      "lt": "trylika",
+      "ltStress": "trýlika",
+      "ru": "тринадцать",
+      "pos": "NUM",
+      "forms": {
+        "GEN": "trylikos"
+      },
+      "example": {
+        "lt": "Knyga kainuoja trylika eurų.",
+        "ru": "Книга стоит тринадцать евро.",
+        "highlight": [
+          "trylika"
+        ]
+      }
+    },
+    {
+      "id": "v.keturiolika",
+      "lt": "keturiolika",
+      "ltStress": "keturiólika",
+      "ru": "четырнадцать",
+      "pos": "NUM",
+      "forms": {
+        "GEN": "keturiolikos"
+      },
+      "example": {
+        "lt": "Autobusas atvažiuoja po keturiolikos minučių.",
+        "ru": "Автобус приедет через четырнадцать минут.",
+        "highlight": [
+          "keturiolikos"
+        ]
+      }
+    },
+    {
+      "id": "v.sesiolika",
+      "lt": "šešiolika",
+      "ltStress": "šešiólika",
+      "ru": "шестнадцать",
+      "pos": "NUM",
+      "forms": {
+        "GEN": "šešiolikos"
+      },
+      "example": {
+        "lt": "Mano pusbroliui šešiolika metų.",
+        "ru": "Моему двоюродному брату шестнадцать лет.",
+        "highlight": [
+          "šešiolika"
+        ]
+      }
+    },
+    {
+      "id": "v.septyniolika",
+      "lt": "septyniolika",
+      "ltStress": "septyniólika",
+      "ru": "семнадцать",
+      "pos": "NUM",
+      "forms": {
+        "GEN": "septyniolikos"
+      },
+      "example": {
+        "lt": "Kambaryje yra septyniolika kėdžių.",
+        "ru": "В комнате семнадцать стульев.",
+        "highlight": [
+          "septyniolika"
+        ]
+      }
+    },
+    {
+      "id": "v.astuoniolika",
+      "lt": "aštuoniolika",
+      "ltStress": "aštuoniólika",
+      "ru": "восемнадцать",
+      "pos": "NUM",
+      "forms": {
+        "GEN": "aštuoniolikos"
+      },
+      "example": {
+        "lt": "Bilietas kainuoja aštuoniolika eurų.",
+        "ru": "Билет стоит восемнадцать евро.",
+        "highlight": [
+          "aštuoniolika"
+        ]
+      }
+    },
+    {
+      "id": "v.devyniolika",
+      "lt": "devyniolika",
+      "ltStress": "devyniólika",
+      "ru": "девятнадцать",
+      "pos": "NUM",
+      "forms": {
+        "GEN": "devyniolikos"
+      },
+      "example": {
+        "lt": "Grupėje mokosi devyniolika studentų.",
+        "ru": "В группе учатся девятнадцать студентов.",
+        "highlight": [
+          "devyniolika"
+        ]
+      }
+    },
+    {
+      "id": "v.sesiasdesimt",
+      "lt": "šešiasdešimt",
+      "ru": "шестьдесят",
+      "pos": "NUM",
+      "example": {
+        "lt": "Šioje knygoje yra šešiasdešimt puslapių.",
+        "ru": "В этой книге шестьдесят страниц.",
+        "highlight": [
+          "šešiasdešimt"
+        ]
+      }
+    },
+    {
+      "id": "v.septyniasdesimt",
+      "lt": "septyniasdešimt",
+      "ru": "семьдесят",
+      "pos": "NUM",
+      "example": {
+        "lt": "Seneliui septyniasdešimt metų.",
+        "ru": "Дедушке семьдесят лет.",
+        "highlight": [
+          "septyniasdešimt"
+        ]
+      }
+    },
+    {
+      "id": "v.astuoniasdesimt",
+      "lt": "aštuoniasdešimt",
+      "ru": "восемьдесят",
+      "pos": "NUM",
+      "example": {
+        "lt": "Iki Kauno apie aštuoniasdešimt kilometrų.",
+        "ru": "До Каунаса около восьмидесяти километров.",
+        "highlight": [
+          "aštuoniasdešimt"
+        ]
+      }
+    },
+    {
+      "id": "v.devyniasdesimt",
+      "lt": "devyniasdešimt",
+      "ru": "девяносто",
+      "pos": "NUM",
+      "example": {
+        "lt": "Paltas kainuoja devyniasdešimt eurų.",
+        "ru": "Пальто стоит девяносто евро.",
+        "highlight": [
+          "devyniasdešimt"
+        ]
+      }
+    },
+    {
+      "id": "v.tukstantis",
+      "lt": "tūkstantis",
+      "ltStress": "tū́kstantis",
+      "ru": "тысяча",
+      "pos": "NUM",
+      "gender": "M",
+      "forms": {
+        "NOM.PL": "tūkstančiai",
+        "GEN.PL": "tūkstančių"
+      },
+      "example": {
+        "lt": "Kompiuteris kainuoja tūkstantį eurų.",
+        "ru": "Компьютер стоит тысячу евро.",
+        "highlight": [
+          "tūkstantį"
+        ]
+      }
+    },
+    {
+      "id": "v.dvi",
+      "lt": "dvi",
+      "ru": "две (женский род)",
+      "pos": "NUM",
+      "gender": "F",
+      "forms": {
+        "GEN.F": "dviejų",
+        "ACC.F": "dvi"
+      },
+      "example": {
+        "lt": "Aš turiu dvi knygas ir dvi seseris.",
+        "ru": "У меня есть две книги и две сестры.",
+        "highlight": [
+          "dvi"
+        ]
+      }
+    },
+    {
+      "id": "p.kiek_dabar_valandu",
+      "lt": "Kiek dabar valandų?",
+      "ru": "Который сейчас час?",
+      "example": {
+        "lt": "Atsiprašau, kiek dabar valandų?",
+        "ru": "Извините, который сейчас час?",
+        "highlight": [
+          "kiek dabar valandų"
+        ]
+      }
+    },
+    {
+      "id": "v.lygiai",
+      "lt": "lygiai",
+      "ru": "ровно (о времени)",
+      "pos": "ADV",
+      "example": {
+        "lt": "Dabar lygiai aštuonios.",
+        "ru": "Сейчас ровно восемь.",
+        "highlight": [
+          "lygiai"
+        ]
+      }
+    },
+    {
+      "id": "v.ketvirtis",
+      "lt": "ketvirtis",
+      "ru": "четверть (15 минут)",
+      "pos": "NOUN",
+      "gender": "M",
+      "forms": {
+        "GEN.SG": "ketvirčio"
+      },
+      "example": {
+        "lt": "Liko ketvirtis valandos.",
+        "ru": "Осталась четверть часа.",
+        "highlight": [
+          "ketvirtis"
+        ]
+      }
+    },
+    {
+      "id": "v.vidurdienis",
+      "lt": "vidurdienis",
+      "ru": "полдень",
+      "pos": "NOUN",
+      "gender": "M",
+      "forms": {
+        "GEN.SG": "vidurdienio"
+      },
+      "example": {
+        "lt": "Susitiksime vidurdienį.",
+        "ru": "Встретимся в полдень.",
+        "highlight": [
+          "vidurdienį"
+        ]
+      }
+    },
+    {
+      "id": "v.vidurnaktis",
+      "lt": "vidurnaktis",
+      "ru": "полночь",
+      "pos": "NOUN",
+      "gender": "M",
+      "forms": {
+        "GEN.SG": "vidurnakčio"
+      },
+      "example": {
+        "lt": "Filmas baigiasi apie vidurnaktį.",
+        "ru": "Фильм заканчивается около полуночи.",
+        "highlight": [
+          "vidurnaktį"
+        ]
+      }
+    },
+    {
+      "id": "p.puse_sesiu",
+      "lt": "pusė šešių",
+      "ru": "половина шестого (5:30)",
+      "example": {
+        "lt": "Dabar jau pusė šešių.",
+        "ru": "Сейчас уже половина шестого.",
+        "highlight": [
+          "pusė šešių"
+        ]
+      }
+    },
+    {
+      "id": "p.dvidesimt_po_dvieju",
+      "lt": "dvidešimt minučių po dviejų",
+      "ru": "двадцать минут третьего (2:20)",
+      "example": {
+        "lt": "Dabar dvidešimt minučių po dviejų.",
+        "ru": "Сейчас двадцать минут третьего.",
+        "highlight": [
+          "dvidešimt minučių po dviejų"
+        ]
+      }
+    },
+    {
+      "id": "p.be_penkiolikos_septynios",
+      "lt": "be penkiolikos septynios",
+      "ru": "без пятнадцати семь (6:45)",
+      "example": {
+        "lt": "Dabar be penkiolikos septynios.",
+        "ru": "Сейчас без пятнадцати семь.",
+        "highlight": [
+          "be penkiolikos septynios"
+        ]
+      }
+    },
+    {
+      "id": "p.be_desimties_astuonios",
+      "lt": "be dešimties aštuonios",
+      "ru": "без десяти восемь (7:50)",
+      "example": {
+        "lt": "Jau be dešimties aštuonios, skubėk!",
+        "ru": "Уже без десяти восемь, поторопись!",
+        "highlight": [
+          "be dešimties aštuonios"
+        ]
+      }
+    },
+    {
+      "id": "p.ketvirtis_po_septyniu",
+      "lt": "ketvirtis po septynių",
+      "ru": "четверть восьмого (7:15)",
+      "example": {
+        "lt": "Dabar ketvirtis po septynių.",
+        "ru": "Сейчас четверть восьмого.",
+        "highlight": [
+          "ketvirtis po septynių"
+        ]
+      }
+    },
+    {
+      "id": "v.sestas",
+      "lt": "šeštas",
+      "ru": "шестой",
+      "pos": "NUM",
+      "gender": "M",
+      "forms": {
+        "NOM.F": "šešta",
+        "ACC.F": "šeštą"
+      },
+      "example": {
+        "lt": "Aš baigiu darbą šeštą valandą.",
+        "ru": "Я заканчиваю работу в шесть часов.",
+        "highlight": [
+          "šeštą"
+        ]
+      }
+    },
+    {
+      "id": "v.septintas",
+      "lt": "septintas",
+      "ru": "седьмой",
+      "pos": "NUM",
+      "gender": "M",
+      "forms": {
+        "NOM.F": "septinta",
+        "ACC.F": "septintą"
+      },
+      "example": {
+        "lt": "Paskaita prasideda septintą valandą.",
+        "ru": "Лекция начинается в семь часов.",
+        "highlight": [
+          "septintą"
+        ]
+      }
+    },
+    {
+      "id": "v.astuntas",
+      "lt": "aštuntas",
+      "ru": "восьмой",
+      "pos": "NUM",
+      "gender": "M",
+      "forms": {
+        "NOM.F": "aštunta",
+        "ACC.F": "aštuntą"
+      },
+      "example": {
+        "lt": "Mokykla prasideda aštuntą valandą.",
+        "ru": "Школа начинается в восемь часов.",
+        "highlight": [
+          "aštuntą"
+        ]
+      }
+    },
+    {
+      "id": "v.devintas",
+      "lt": "devintas",
+      "ru": "девятый",
+      "pos": "NUM",
+      "gender": "M",
+      "forms": {
+        "NOM.F": "devinta",
+        "ACC.F": "devintą"
+      },
+      "example": {
+        "lt": "Biuras atsidaro devintą valandą.",
+        "ru": "Офис открывается в девять часов.",
+        "highlight": [
+          "devintą"
+        ]
+      }
+    },
+    {
+      "id": "v.desimtas",
+      "lt": "dešimtas",
+      "ru": "десятый",
+      "pos": "NUM",
+      "gender": "M",
+      "forms": {
+        "NOM.F": "dešimta",
+        "ACC.F": "dešimtą"
+      },
+      "example": {
+        "lt": "Traukinys išvažiuoja dešimtą valandą.",
+        "ru": "Поезд отправляется в десять часов.",
+        "highlight": [
+          "dešimtą"
+        ]
+      }
+    },
+    {
+      "id": "v.vienuoliktas",
+      "lt": "vienuoliktas",
+      "ru": "одиннадцатый",
+      "pos": "NUM",
+      "gender": "M",
+      "forms": {
+        "NOM.F": "vienuolikta",
+        "ACC.F": "vienuoliktą"
+      },
+      "example": {
+        "lt": "Susitikimas vyks vienuoliktą valandą.",
+        "ru": "Встреча пройдёт в одиннадцать часов.",
+        "highlight": [
+          "vienuoliktą"
+        ]
+      }
+    },
+    {
+      "id": "v.dvyliktas",
+      "lt": "dvyliktas",
+      "ru": "двенадцатый",
+      "pos": "NUM",
+      "gender": "M",
+      "forms": {
+        "NOM.F": "dvylikta",
+        "ACC.F": "dvyliktą"
+      },
+      "example": {
+        "lt": "Pietūs yra dvyliktą valandą.",
+        "ru": "Обед в двенадцать часов.",
+        "highlight": [
+          "dvyliktą"
+        ]
+      }
+    },
+    {
+      "id": "v.nuo",
+      "lt": "nuo",
+      "ru": "с, от (+ Kilmininkas)",
+      "pos": "PREP",
+      "example": {
+        "lt": "Kavinė dirba nuo aštuntos iki dešimtos.",
+        "ru": "Кафе работает с восьми до десяти.",
+        "highlight": [
+          "nuo"
+        ]
+      }
+    },
+    {
+      "id": "v.tvarkarastis",
+      "lt": "tvarkaraštis",
+      "ru": "расписание",
+      "pos": "NOUN",
+      "gender": "M",
+      "forms": {
+        "GEN.SG": "tvarkaraščio",
+        "ACC.SG": "tvarkaraštį"
+      },
+      "example": {
+        "lt": "Kur yra autobusų tvarkaraštis?",
+        "ru": "Где расписание автобусов?",
+        "highlight": [
+          "tvarkaraštis"
+        ]
+      }
+    },
+    {
+      "id": "v.data",
+      "lt": "data",
+      "ru": "дата",
+      "pos": "NOUN",
+      "gender": "F",
+      "forms": {
+        "GEN.SG": "datos",
+        "ACC.SG": "datą"
+      },
+      "example": {
+        "lt": "Kokia šiandien data?",
+        "ru": "Какое сегодня число?",
+        "highlight": [
+          "data"
+        ]
+      }
+    },
+    {
+      "id": "p.be_penkiolikos_septinta",
+      "lt": "be penkiolikos septintą",
+      "ru": "в без пятнадцати семь (в 6:45)",
+      "example": {
+        "lt": "Aš ateisiu be penkiolikos septintą.",
+        "ru": "Я приду без пятнадцати семь.",
+        "highlight": [
+          "be penkiolikos septintą"
+        ]
+      }
+    },
+    {
+      "id": "v.centas",
+      "lt": "centas",
+      "ru": "цент",
+      "pos": "NOUN",
+      "gender": "M",
+      "forms": {
+        "NOM.PL": "centai",
+        "GEN.PL": "centų"
+      },
+      "example": {
+        "lt": "Kava kainuoja du eurus penkiasdešimt centų.",
+        "ru": "Кофе стоит два евро пятьдесят центов.",
+        "highlight": [
+          "centų"
+        ]
+      }
+    },
+    {
+      "id": "v.kaina",
+      "lt": "kaina",
+      "ru": "цена",
+      "pos": "NOUN",
+      "gender": "F",
+      "forms": {
+        "GEN.SG": "kainos",
+        "ACC.SG": "kainą"
+      },
+      "example": {
+        "lt": "Tai labai gera kaina.",
+        "ru": "Это очень хорошая цена.",
+        "highlight": [
+          "kaina"
+        ]
+      }
+    },
+    {
+      "id": "v.pinigai",
+      "lt": "pinigai",
+      "ru": "деньги",
+      "pos": "NOUN",
+      "gender": "M",
+      "forms": {
+        "GEN.PL": "pinigų",
+        "INS.PL": "pinigais"
+      },
+      "example": {
+        "lt": "Ar turite smulkių pinigų?",
+        "ru": "У вас есть мелкие деньги?",
+        "highlight": [
+          "pinigų"
+        ]
+      }
+    },
+    {
+      "id": "v.grynieji",
+      "lt": "grynieji",
+      "ru": "наличные",
+      "pos": "NOUN",
+      "gender": "M",
+      "forms": {
+        "INS.PL": "grynaisiais"
+      },
+      "example": {
+        "lt": "Aš mokėsiu grynaisiais.",
+        "ru": "Я заплачу наличными.",
+        "highlight": [
+          "grynaisiais"
+        ]
+      }
+    },
+    {
+      "id": "v.graza",
+      "lt": "grąža",
+      "ru": "сдача",
+      "pos": "NOUN",
+      "gender": "F",
+      "forms": {
+        "GEN.SG": "grąžos",
+        "ACC.SG": "grąžą"
+      },
+      "example": {
+        "lt": "Štai jūsų grąža, du eurai.",
+        "ru": "Вот ваша сдача, два евро.",
+        "highlight": [
+          "grąža"
+        ]
+      }
+    },
+    {
+      "id": "v.cekis",
+      "lt": "čekis",
+      "ru": "чек",
+      "pos": "NOUN",
+      "gender": "M",
+      "forms": {
+        "GEN.SG": "čekio",
+        "ACC.SG": "čekį"
+      },
+      "example": {
+        "lt": "Ar jums reikia čekio?",
+        "ru": "Вам нужен чек?",
+        "highlight": [
+          "čekio"
+        ]
+      }
+    },
+    {
+      "id": "v.nuolaida",
+      "lt": "nuolaida",
+      "ru": "скидка",
+      "pos": "NOUN",
+      "gender": "F",
+      "forms": {
+        "GEN.SG": "nuolaidos",
+        "INS.SG": "nuolaida"
+      },
+      "example": {
+        "lt": "Šiandien viskam didelė nuolaida.",
+        "ru": "Сегодня на всё большая скидка.",
+        "highlight": [
+          "nuolaida"
+        ]
+      }
+    },
+    {
+      "id": "v.kasa",
+      "lt": "kasa",
+      "ru": "касса",
+      "pos": "NOUN",
+      "gender": "F",
+      "forms": {
+        "LOC.SG": "kasoje",
+        "GEN.SG": "kasos"
+      },
+      "example": {
+        "lt": "Prašom mokėti prie kasos.",
+        "ru": "Пожалуйста, оплатите на кассе.",
+        "highlight": [
+          "kasos"
+        ]
+      }
+    },
+    {
+      "id": "v.gramas",
+      "lt": "gramas",
+      "ru": "грамм",
+      "pos": "NOUN",
+      "gender": "M",
+      "forms": {
+        "NOM.PL": "gramai",
+        "GEN.PL": "gramų"
+      },
+      "example": {
+        "lt": "Prašom du šimtus gramų sūrio.",
+        "ru": "Пожалуйста, двести граммов сыра.",
+        "highlight": [
+          "gramų"
+        ]
+      }
+    },
+    {
+      "id": "v.litras",
+      "lt": "litras",
+      "ru": "литр",
+      "pos": "NOUN",
+      "gender": "M",
+      "forms": {
+        "NOM.PL": "litrai",
+        "GEN.SG": "litro",
+        "GEN.PL": "litrų"
+      },
+      "example": {
+        "lt": "Aš perku pusę litro pieno.",
+        "ru": "Я покупаю пол-литра молока.",
+        "highlight": [
+          "litro"
+        ]
+      }
+    },
+    {
+      "id": "p.be_grazos",
+      "lt": "be grąžos",
+      "ru": "без сдачи",
+      "example": {
+        "lt": "Štai dešimt eurų, be grąžos.",
+        "ru": "Вот десять евро, без сдачи.",
+        "highlight": [
+          "be grąžos"
+        ]
+      }
+    }
+  ],
+  "lessons": [
+    {
+      "id": "u14.l01",
+      "order": 1,
+      "title": "Skaičiai 11–1000",
+      "titleRu": "Числа 11–1000 и согласование",
+      "newVocab": [
+        "v.trylika",
+        "v.keturiolika",
+        "v.sesiolika",
+        "v.septyniolika",
+        "v.astuoniolika",
+        "v.devyniolika",
+        "v.sesiasdesimt",
+        "v.septyniasdesimt",
+        "v.astuoniasdesimt",
+        "v.devyniasdesimt",
+        "v.tukstantis",
+        "v.dvi"
+      ],
+      "exercises": [
+        {
+          "id": "u14.l01.e01",
+          "type": "match_pairs",
+          "kind": "LT_RU",
+          "pairs": [
+            ["trylika", "тринадцать"],
+            ["keturiolika", "четырнадцать"],
+            ["šešiolika", "шестнадцать"],
+            ["septyniolika", "семнадцать"]
+          ],
+          "vocabRefs": ["v.trylika", "v.keturiolika", "v.sesiolika", "v.septyniolika"]
+        },
+        {
+          "id": "u14.l01.e02",
+          "type": "match_pairs",
+          "kind": "LT_RU",
+          "pairs": [
+            ["aštuoniolika", "восемнадцать"],
+            ["devyniolika", "девятнадцать"],
+            ["šešiasdešimt", "шестьдесят"],
+            ["septyniasdešimt", "семьдесят"]
+          ],
+          "vocabRefs": ["v.astuoniolika", "v.devyniolika", "v.sesiasdesimt", "v.septyniasdesimt"]
+        },
+        {
+          "id": "u14.l01.e03",
+          "type": "match_pairs",
+          "kind": "LT_RU",
+          "pairs": [
+            ["aštuoniasdešimt", "восемьдесят"],
+            ["devyniasdešimt", "девяносто"],
+            ["tūkstantis", "тысяча"],
+            ["dvi", "две (ж. р.)"]
+          ],
+          "vocabRefs": ["v.astuoniasdesimt", "v.devyniasdesimt", "v.tukstantis", "v.dvi"]
+        },
+        {
+          "id": "u14.l01.e04",
+          "type": "cloze",
+          "lt": "Knyga kainuoja trylika ___.",
+          "ru": "Книга стоит тринадцать евро.",
+          "accepted": ["eurų"],
+          "options": ["eurų", "eurai", "euras", "eurą"],
+          "hint": "После 10–20 нужен Kilmininkas (родительный падеж) мн. ч.",
+          "grammarTag": "GEN.PL",
+          "vocabRefs": ["v.trylika"]
+        },
+        {
+          "id": "u14.l01.e05",
+          "type": "cloze",
+          "lt": "Aš turiu ___ knygas ir laukiu keturiolika minučių.",
+          "ru": "У меня есть две книги, и я жду четырнадцать минут.",
+          "accepted": ["dvi"],
+          "options": ["dvi", "du", "dviejų", "dviem"],
+          "hint": "Слово knyga женского рода",
+          "grammarTag": "NUM",
+          "vocabRefs": ["v.dvi", "v.keturiolika"]
+        },
+        {
+          "id": "u14.l01.e06",
+          "type": "word_bank",
+          "direction": "RU_LT",
+          "prompt": "Билет стоит восемнадцать евро.",
+          "answer": ["Bilietas", "kainuoja", "aštuoniolika", "eurų."],
+          "distractors": ["eurai.", "septyniolika", "euras."],
+          "grammarTag": "GEN.PL",
+          "vocabRefs": ["v.astuoniolika"]
+        },
+        {
+          "id": "u14.l01.e07",
+          "type": "cloze",
+          "lt": "Paltas kainuoja ___ eurų, o telefonas — beveik tūkstantį.",
+          "ru": "Пальто стоит девяносто евро, а телефон — почти тысячу.",
+          "accepted": ["devyniasdešimt"],
+          "options": ["devyniasdešimt", "devyniolika", "devyni", "aštuoniasdešimt"],
+          "hint": "Круглый десяток: 90",
+          "grammarTag": "NUM",
+          "vocabRefs": ["v.devyniasdesimt", "v.tukstantis"]
+        },
+        {
+          "id": "u14.l01.e08",
+          "type": "listen",
+          "mode": "assemble",
+          "lt": "Iki Kauno apie aštuoniasdešimt kilometrų.",
+          "ru": "До Каунаса около восьмидесяти километров.",
+          "accepted": ["Iki Kauno apie aštuoniasdešimt kilometrų."],
+          "vocabRefs": ["v.astuoniasdesimt"]
+        },
+        {
+          "id": "u14.l01.e09",
+          "type": "dialogue_choice",
+          "situation": "SHOP",
+          "context": [
+            {
+              "speaker": "A",
+              "lt": "Kiek studentų yra jūsų grupėje?",
+              "ru": "Сколько студентов в вашей группе?"
+            }
+          ],
+          "options": [
+            {
+              "lt": "Grupėje mokosi devyniolika studentų.",
+              "ru": "В группе учатся девятнадцать студентов.",
+              "correct": true
+            },
+            {
+              "lt": "Grupėje mokosi devyniolika studentai.",
+              "ru": "Неверный падеж после devyniolika.",
+              "why": "После чисел 10–20 существительное стоит в Kilmininkas (родительном падеже) мн. ч.: studentų."
+            },
+            {
+              "lt": "Grupėje mokosi devyniolika studentas.",
+              "ru": "Неверное число и падеж.",
+              "why": "Единственное число используется только после 1 (21, 31…), а после 19 нужно studentų."
+            }
+          ],
+          "grammarTag": "GEN.PL",
+          "vocabRefs": ["v.devyniolika", "v.sesiolika"]
+        },
+        {
+          "id": "u14.l01.e10",
+          "type": "shadowing",
+          "lt": "Šešiasdešimt, septyniasdešimt, septyniolika — trys nauji skaičiai.",
+          "ru": "Шестьдесят, семьдесят, семнадцать — три новых числа.",
+          "vocabRefs": ["v.sesiasdesimt", "v.septyniasdesimt", "v.septyniolika"]
+        }
+      ]
+    },
+    {
+      "id": "u14.l02",
+      "order": 2,
+      "title": "Kiek dabar valandų?",
+      "titleRu": "Который час? (Часы и минуты)",
+      "newVocab": [
+        "p.kiek_dabar_valandu",
+        "v.lygiai",
+        "v.ketvirtis",
+        "v.vidurdienis",
+        "v.vidurnaktis",
+        "p.puse_sesiu",
+        "p.dvidesimt_po_dvieju",
+        "p.be_penkiolikos_septynios",
+        "p.be_desimties_astuonios",
+        "p.ketvirtis_po_septyniu"
+      ],
+      "exercises": [
+        {
+          "id": "u14.l02.e01",
+          "type": "match_pairs",
+          "kind": "LT_RU",
+          "pairs": [
+            ["Kiek dabar valandų?", "Который сейчас час?"],
+            ["lygiai", "ровно"],
+            ["vidurdienis", "полдень"],
+            ["vidurnaktis", "полночь"]
+          ],
+          "vocabRefs": ["p.kiek_dabar_valandu", "v.lygiai", "v.vidurdienis", "v.vidurnaktis"]
+        },
+        {
+          "id": "u14.l02.e02",
+          "type": "match_pairs",
+          "kind": "LT_RU",
+          "pairs": [
+            ["pusė šešių", "половина шестого (5:30)"],
+            ["be penkiolikos septynios", "без пятнадцати семь (6:45)"],
+            ["be dešimties aštuonios", "без десяти восемь (7:50)"],
+            ["ketvirtis po septynių", "четверть восьмого (7:15)"]
+          ],
+          "vocabRefs": ["p.puse_sesiu", "p.be_penkiolikos_septynios", "p.be_desimties_astuonios", "p.ketvirtis_po_septyniu"]
+        },
+        {
+          "id": "u14.l02.e03",
+          "type": "cloze",
+          "lt": "Dabar dvidešimt minučių ___ dviejų.",
+          "ru": "Сейчас двадцать минут третьего (2:20).",
+          "accepted": ["po"],
+          "options": ["po", "be", "iki", "nuo"],
+          "hint": "1–29 минут после часа строятся с предлогом po (+ Kilmininkas)",
+          "grammarTag": "GEN.PL",
+          "vocabRefs": ["p.dvidesimt_po_dvieju"]
+        },
+        {
+          "id": "u14.l02.e04",
+          "type": "cloze",
+          "lt": "Jau ___ penkiolikos septynios, skubame!",
+          "ru": "Уже без пятнадцати семь (6:45), торопимся!",
+          "accepted": ["be"],
+          "options": ["be", "po", "su", "prie"],
+          "hint": "Для времени «без X минут» нужен предлог be (+ Kilmininkas)",
+          "grammarTag": "GEN.PL",
+          "vocabRefs": ["p.be_penkiolikos_septynios"]
+        },
+        {
+          "id": "u14.l02.e05",
+          "type": "word_bank",
+          "direction": "RU_LT",
+          "prompt": "Извините, который сейчас час?",
+          "answer": ["Atsiprašau,", "kiek", "dabar", "valandų?"],
+          "distractors": ["valanda?", "kelintas", "rytoj"],
+          "grammarTag": "GEN.PL",
+          "vocabRefs": ["p.kiek_dabar_valandu"]
+        },
+        {
+          "id": "u14.l02.e06",
+          "type": "word_bank",
+          "direction": "LT_RU",
+          "prompt": "Dabar pusė šešių.",
+          "answer": ["Сейчас", "половина", "шестого."],
+          "distractors": ["пятого.", "ровно", "без"],
+          "grammarTag": "GEN.PL",
+          "vocabRefs": ["p.puse_sesiu"]
+        },
+        {
+          "id": "u14.l02.e07",
+          "type": "listen",
+          "mode": "assemble",
+          "lt": "Dabar ketvirtis po septynių.",
+          "ru": "Сейчас четверть восьмого (7:15).",
+          "accepted": ["Dabar ketvirtis po septynių."],
+          "vocabRefs": ["v.ketvirtis", "p.ketvirtis_po_septyniu"]
+        },
+        {
+          "id": "u14.l02.e08",
+          "type": "translate",
+          "direction": "RU_LT",
+          "prompt": "Сейчас ровно восемь.",
+          "accepted": ["Dabar lygiai aštuonios.", "Dabar yra lygiai aštuonios.", "Dabar lygiai aštuonios valandos."],
+          "vocabRefs": ["v.lygiai"]
+        },
+        {
+          "id": "u14.l02.e09",
+          "type": "dialogue_choice",
+          "situation": "CITY",
+          "context": [
+            {
+              "speaker": "A",
+              "lt": "Kiek dabar valandų? Mano telefonas išsikrovė.",
+              "ru": "Который сейчас час? Мой телефон разрядился."
+            }
+          ],
+          "options": [
+            {
+              "lt": "Dabar be dešimties aštuonios.",
+              "ru": "Сейчас без десяти восемь (7:50).",
+              "correct": true
+            },
+            {
+              "lt": "Dabar be dešimt aštuonios.",
+              "ru": "Неверный падеж после be.",
+              "why": "Предлог be всегда требует Kilmininkas (родительного падежа): be dešimties."
+            },
+            {
+              "lt": "Dabar pusę šešių.",
+              "ru": "Неверный падеж для вопроса «который час».",
+              "why": "На вопрос «который час?» нужен Vardininkas: pusė šešių (а pusę šešių означает «во сколько?»)."
+            }
+          ],
+          "grammarTag": "GEN.PL",
+          "vocabRefs": ["p.be_desimties_astuonios", "p.dvidesimt_po_dvieju"]
+        },
+        {
+          "id": "u14.l02.e10",
+          "type": "shadowing",
+          "lt": "Susitiksime vidurdienį, o namo grįšiu apie vidurnaktį.",
+          "ru": "Встретимся в полдень, а домой вернусь около полуночи.",
+          "vocabRefs": ["v.vidurdienis", "v.vidurnaktis", "v.ketvirtis"]
+        }
+      ]
+    },
+    {
+      "id": "u14.l03",
+      "order": 3,
+      "title": "Kelintą valandą ir tvarkaraštis",
+      "titleRu": "Во сколько, расписание и даты",
+      "newVocab": [
+        "v.sestas",
+        "v.septintas",
+        "v.astuntas",
+        "v.devintas",
+        "v.desimtas",
+        "v.vienuoliktas",
+        "v.dvyliktas",
+        "v.nuo",
+        "v.tvarkarastis",
+        "v.data",
+        "p.be_penkiolikos_septinta"
+      ],
+      "exercises": [
+        {
+          "id": "u14.l03.e01",
+          "type": "match_pairs",
+          "kind": "LT_RU",
+          "pairs": [
+            ["šeštas", "шестой"],
+            ["septintas", "седьмой"],
+            ["aštuntas", "восьмой"],
+            ["devintas", "девятый"]
+          ],
+          "vocabRefs": ["v.sestas", "v.septintas", "v.astuntas", "v.devintas"]
+        },
+        {
+          "id": "u14.l03.e02",
+          "type": "match_pairs",
+          "kind": "LT_RU",
+          "pairs": [
+            ["dešimtas", "десятый"],
+            ["vienuoliktas", "одиннадцатый"],
+            ["dvyliktas", "двенадцатый"],
+            ["tvarkaraštis", "расписание"]
+          ],
+          "vocabRefs": ["v.desimtas", "v.vienuoliktas", "v.dvyliktas", "v.tvarkarastis"]
+        },
+        {
+          "id": "u14.l03.e03",
+          "type": "cloze",
+          "lt": "Kavinė dirba ___ aštuntos iki dešimtos.",
+          "ru": "Кафе работает с восьми до десяти.",
+          "accepted": ["nuo"],
+          "options": ["nuo", "po", "be", "su"],
+          "hint": "Связка «с ... до ...» строится с nuo ... iki ...",
+          "grammarTag": "GEN.SG",
+          "vocabRefs": ["v.nuo", "v.astuntas", "v.desimtas"]
+        },
+        {
+          "id": "u14.l03.e04",
+          "type": "cloze",
+          "lt": "Pietūs prasideda ___ valandą.",
+          "ru": "Обед начинается в двенадцать часов.",
+          "accepted": ["dvyliktą"],
+          "options": ["dvyliktą", "dvylikta", "dvylikos", "dvylika"],
+          "hint": "На вопрос «во сколько?» нужен Galininkas (винительный падеж) женского рода",
+          "grammarTag": "ACC.SG",
+          "vocabRefs": ["v.dvyliktas"]
+        },
+        {
+          "id": "u14.l03.e05",
+          "type": "word_bank",
+          "direction": "RU_LT",
+          "prompt": "Я приду без пятнадцати семь.",
+          "answer": ["Aš", "ateisiu", "be", "penkiolikos", "septintą."],
+          "distractors": ["septynios.", "po", "šeštą."],
+          "grammarTag": "ACC.SG",
+          "vocabRefs": ["p.be_penkiolikos_septinta", "v.septintas"]
+        },
+        {
+          "id": "u14.l03.e06",
+          "type": "cloze",
+          "lt": "Aš baigiu darbą ___ valandą, o susitikimas vyks vienuoliktą.",
+          "ru": "Я заканчиваю работу в шесть часов, а встреча пройдёт в одиннадцать.",
+          "accepted": ["šeštą"],
+          "options": ["šeštą", "šešta", "šešių", "šešios"],
+          "hint": "Вопрос «во сколько?» — Galininkas женского рода",
+          "grammarTag": "ACC.SG",
+          "vocabRefs": ["v.sestas", "v.vienuoliktas"]
+        },
+        {
+          "id": "u14.l03.e07",
+          "type": "word_bank",
+          "direction": "RU_LT",
+          "prompt": "Какое сегодня число?",
+          "answer": ["Kokia", "šiandien", "data?"],
+          "distractors": ["kiek", "valanda?", "laikas?"],
+          "vocabRefs": ["v.data"]
+        },
+        {
+          "id": "u14.l03.e08",
+          "type": "listen",
+          "mode": "assemble",
+          "lt": "Biuras atsidaro devintą valandą.",
+          "ru": "Офис открывается в девять часов.",
+          "accepted": ["Biuras atsidaro devintą valandą."],
+          "vocabRefs": ["v.devintas"]
+        },
+        {
+          "id": "u14.l03.e09",
+          "type": "dialogue_choice",
+          "situation": "TRANSPORT",
+          "context": [
+            {
+              "speaker": "A",
+              "lt": "Kelintą valandą atvažiuoja autobusas? Pažiūrėk į tvarkaraštį.",
+              "ru": "Во сколько приезжает автобус? Посмотри в расписание."
+            }
+          ],
+          "options": [
+            {
+              "lt": "Autobusas atvažiuoja be penkiolikos septintą.",
+              "ru": "Автобус приезжает без пятнадцати семь (в 6:45).",
+              "correct": true
+            },
+            {
+              "lt": "Autobusas atvažiuoja be penkiolikos septynios.",
+              "ru": "Неверный падеж для ответа на «во сколько?».",
+              "why": "be penkiolikos septynios отвечает на «который час?», а на «во сколько?» нужен Galininkas: septintą."
+            },
+            {
+              "lt": "Autobusas atvažiuoja nuo septinta.",
+              "ru": "Неверный предлог и падеж.",
+              "why": "nuo означает «с» и требует Kilmininkas (nuo septintos), а не точное время прибытия."
+            }
+          ],
+          "grammarTag": "ACC.SG",
+          "vocabRefs": ["v.tvarkarastis", "p.be_penkiolikos_septinta", "v.nuo"]
+        },
+        {
+          "id": "u14.l03.e10",
+          "type": "shadowing",
+          "lt": "Kokia šiandien data ir kelintą valandą prasideda koncertas?",
+          "ru": "Какое сегодня число и во сколько начинается концерт?",
+          "vocabRefs": ["v.data"]
+        }
+      ]
+    },
+    {
+      "id": "u14.l04",
+      "order": 4,
+      "title": "Kainos, grąža ir matai",
+      "titleRu": "Цены, сдача, скидки и меры",
+      "newVocab": [
+        "v.centas",
+        "v.kaina",
+        "v.pinigai",
+        "v.grynieji",
+        "v.graza",
+        "v.cekis",
+        "v.nuolaida",
+        "v.kasa",
+        "v.gramas",
+        "v.litras",
+        "p.be_grazos"
+      ],
+      "exercises": [
+        {
+          "id": "u14.l04.e01",
+          "type": "match_pairs",
+          "kind": "LT_RU",
+          "pairs": [
+            ["centas", "цент"],
+            ["kaina", "цена"],
+            ["pinigai", "деньги"],
+            ["grynieji", "наличные"]
+          ],
+          "vocabRefs": ["v.centas", "v.kaina", "v.pinigai", "v.grynieji"]
+        },
+        {
+          "id": "u14.l04.e02",
+          "type": "match_pairs",
+          "kind": "LT_RU",
+          "pairs": [
+            ["grąža", "сдача"],
+            ["čekis", "чек"],
+            ["nuolaida", "скидка"],
+            ["kasa", "касса"]
+          ],
+          "vocabRefs": ["v.graza", "v.cekis", "v.nuolaida", "v.kasa"]
+        },
+        {
+          "id": "u14.l04.e03",
+          "type": "match_pairs",
+          "kind": "LT_RU",
+          "pairs": [
+            ["gramas", "грамм"],
+            ["litras", "литр"],
+            ["be grąžos", "без сдачи"]
+          ],
+          "vocabRefs": ["v.gramas", "v.litras", "p.be_grazos"]
+        },
+        {
+          "id": "u14.l04.e04",
+          "type": "cloze",
+          "lt": "Kava kainuoja du eurus penkiasdešimt ___.",
+          "ru": "Кофе стоит два евро пятьдесят центов.",
+          "accepted": ["centų"],
+          "options": ["centų", "centai", "centas", "centą"],
+          "hint": "После penkiasdešimt нужен Kilmininkas (родительный падеж) мн. ч.",
+          "grammarTag": "GEN.PL",
+          "vocabRefs": ["v.centas"]
+        },
+        {
+          "id": "u14.l04.e05",
+          "type": "cloze",
+          "lt": "Prašom du šimtus ___ sūrio ir pusę litro pieno.",
+          "ru": "Пожалуйста, двести граммов сыра и пол-литра молока.",
+          "accepted": ["gramų"],
+          "options": ["gramų", "gramai", "gramas", "gramą"],
+          "hint": "После круглых сотен — Kilmininkas мн. ч.",
+          "grammarTag": "GEN.PL",
+          "vocabRefs": ["v.gramas", "v.litras"]
+        },
+        {
+          "id": "u14.l04.e06",
+          "type": "word_bank",
+          "direction": "RU_LT",
+          "prompt": "Вот десять евро, без сдачи.",
+          "answer": ["Štai", "dešimt", "eurų,", "be", "grąžos."],
+          "distractors": ["grąža.", "eurai,", "su"],
+          "grammarTag": "GEN.SG",
+          "vocabRefs": ["p.be_grazos", "v.graza"]
+        },
+        {
+          "id": "u14.l04.e07",
+          "type": "cloze",
+          "lt": "Aš mokėsiu ___ prie kasos.",
+          "ru": "Я заплачу наличными на кассе.",
+          "accepted": ["grynaisiais"],
+          "options": ["grynaisiais", "grynieji", "kortele", "pinigai"],
+          "hint": "«Наличными» — Įnagininkas (творительный падеж) мн. ч.",
+          "grammarTag": "INS.PL",
+          "vocabRefs": ["v.grynieji", "v.kasa"]
+        },
+        {
+          "id": "u14.l04.e08",
+          "type": "listen",
+          "mode": "assemble",
+          "lt": "Šiandien viskam didelė nuolaida, o tai gera kaina.",
+          "ru": "Сегодня на всё большая скидка, и это хорошая цена.",
+          "accepted": ["Šiandien viskam didelė nuolaida, o tai gera kaina."],
+          "vocabRefs": ["v.nuolaida", "v.kaina"]
+        },
+        {
+          "id": "u14.l04.e09",
+          "type": "dialogue_choice",
+          "situation": "SHOP",
+          "context": [
+            {
+              "speaker": "A",
+              "lt": "Ar turite smulkių pinigų? Ar jums reikia čekio?",
+              "ru": "У вас есть мелкие деньги? Вам нужен чек?"
+            }
+          ],
+          "options": [
+            {
+              "lt": "Taip, prašom čekį, o grąžos nereikia.",
+              "ru": "Да, пожалуйста, чек, а сдачи не нужно.",
+              "correct": true
+            },
+            {
+              "lt": "Taip, prašom čekis, o grąža nereikia.",
+              "ru": "Неверные падежи.",
+              "why": "После prašom нужен Galininkas (čekį), а с отрицанием nereikia — Kilmininkas (grąžos)."
+            },
+            {
+              "lt": "Štai pusę litras pieno.",
+              "ru": "Не согласовано с контекстом и неверный падеж.",
+              "why": "В ответе нужно ответить про деньги и чек; к тому же pusė требует Kilmininkas: pusė litro."
+            }
+          ],
+          "grammarTag": "GEN.SG",
+          "vocabRefs": ["v.pinigai", "v.cekis"]
+        },
+        {
+          "id": "u14.l04.e10",
+          "type": "shadowing",
+          "lt": "Štai jūsų čekis ir grąža — du eurai ir trisdešimt centų.",
+          "ru": "Вот ваш чек и сдача — два евро и тридцать центов.",
+          "vocabRefs": ["v.cekis", "v.graza", "v.centas"]
+        }
+      ]
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 {
   "id": "u10",
-  "version": 5,
+  "version": 6,
   "order": 6,
   "level": "A1",
   "title": "Namai, laikas ir buitis",
@@ -1322,8 +1322,8 @@
       "title": "Kelintas aukštas ir kambariai",
       "titleRu": "Этажи и планировка жилья",
       "newVocab": [
-        "v.kelintas",
         "v.aukstas_namas",
+        "v.kelintas",
         "v.pirmas",
         "v.antras",
         "v.trecias",
@@ -2208,29 +2208,29 @@
       "newVocab": [
         "v.maisto_produktai",
         "v.prekybos_centras",
-        "v.turgus",
         "v.kepykla",
         "v.sviezias",
-        "v.pusryciai",
         "v.pietus",
         "v.vakariene",
         "v.valgykla",
         "v.namie",
         "v.kose",
+        "v.pusryciai",
         "v.kiausinis",
         "v.sumustinis",
         "v.salotos",
-        "v.darzoves",
         "v.bulves",
         "v.vistiena",
         "v.makaronai",
         "v.varske",
+        "v.saltibarsciai",
+        "v.blynai",
+        "v.darzoves",
+        "v.turgus",
         "v.vaisiai",
         "v.patiekalas",
-        "v.megstamiausias",
         "v.cepelinai",
-        "v.saltibarsciai",
-        "v.blynai"
+        "v.megstamiausias"
       ],
       "exercises": [
         {

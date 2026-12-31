@@ -1,0 +1,1490 @@
+{
+  "id": "u15",
+  "version": 1,
+  "order": 14,
+  "level": "A2",
+  "title": "Gyvos kalbos niuansai",
+  "titleRu": "Отрицание наличия, «если бы» и причастия",
+  "icon": "compass",
+  "cheatSheet": {
+    "id": "u15.cs",
+    "pages": [
+      {
+        "title": "Отрицание наличия, неисчисляемые с turėti и «ловушка» būti",
+        "lessonIds": [
+          "u15.l01"
+        ],
+        "blocks": [
+          {
+            "type": "text",
+            "ru": "В литовском языке отрицание наличия строится через Kilmininkas (родительный падеж): вместо русского «здесь нет хлеба» или «Томаса нет дома» используется nėra + Kilmininkas (Tomo nėra namie, Parduotuvėje nėra duonos). Тот же Kilmininkas нужен после neturėti, а также с абстрактными и неисчисляемыми словами даже в утверждении (turiu laiko, turiu problemų, turiu reikalų)."
+          },
+          {
+            "type": "table",
+            "case": "GEN",
+            "header": [
+              "Утверждение (Vardininkas / Galininkas)",
+              "Отрицание (Kilmininkas)",
+              "Перевод"
+            ],
+            "rows": [
+              [
+                "Tomas yra namie.",
+                "Tomo nėra namie.",
+                "Томас дома. / Томаса нет дома."
+              ],
+              [
+                "Čia yra duonos.",
+                "Čia nėra duonos.",
+                "Здесь есть хлеб. / Здесь нет хлеба."
+              ],
+              [
+                "Aš turiu sprendimą.",
+                "Aš neturiu sprendimo.",
+                "У меня есть / нет решения."
+              ],
+              [
+                "Aš turiu laiko.",
+                "Aš neturiu laiko.",
+                "У меня есть / нет времени."
+              ]
+            ]
+          },
+          {
+            "type": "table",
+            "header": [
+              "Глагол",
+              "Значение",
+              "Пример"
+            ],
+            "rows": [
+              [
+                "galėti (galiu, gali, galime)",
+                "мочь, иметь возможность",
+                "Ar gali man padėti?"
+              ],
+              [
+                "reikėti (man reikia + Kilmininkas)",
+                "нужно (безлично)",
+                "Man reikia laiko."
+              ],
+              [
+                "privalėti (privalau, privalo)",
+                "быть обязанным, должным",
+                "Mokiniai privalo mokytis."
+              ]
+            ]
+          },
+          {
+            "type": "example",
+            "lt": "Tomo nėra namie, o aš šiandien neturiu laiko.",
+            "ru": "Томаса нет дома, а у меня сегодня нет времени.",
+            "highlight": [
+              "Tomo nėra",
+              "neturiu laiko"
+            ]
+          },
+          {
+            "type": "tip",
+            "ru": "Ловушка с būti в прошлом и будущем: в отличие от русского («я был студентом»), в литовском всегда сохраняется Vardininkas (именительный падеж): Aš buvau studentas. Jis bus gydytojas."
+          }
+        ]
+      },
+      {
+        "title": "Сослагательное наклонение (Tariamoji nuosaka): «если бы…»",
+        "lessonIds": [
+          "u15.l02"
+        ],
+        "blocks": [
+          {
+            "type": "text",
+            "ru": "Сослагательное наклонение (Tariamoji nuosaka) выражает мечты, гипотетические условия («если бы…») и мягкие советы («на твоём месте я бы…»). Оно образуется от основы инфинитива без -ti с помощью суффиксов -čiau, -tum, -tų, -tume, -tumėte. У возвратных глаголов частица -si ставится в конец (mokytis → mokyčiausi)."
+          },
+          {
+            "type": "table",
+            "header": [
+              "Местоимение",
+              "turėti / keliauti",
+              "būti",
+              "mokytis (возвратный)"
+            ],
+            "rows": [
+              [
+                "aš",
+                "turėčiau / keliaučiau",
+                "būčiau",
+                "mokyčiausi"
+              ],
+              [
+                "tu",
+                "turėtum / keliautum",
+                "būtum",
+                "mokytumeisi"
+              ],
+              [
+                "jis / ji / jie / jos",
+                "turėtų / keliautų",
+                "būtų",
+                "mokytųsi"
+              ],
+              [
+                "mes",
+                "turėtume / keliautume",
+                "būtume",
+                "mokytumėmės"
+              ],
+              [
+                "jūs",
+                "turėtumėte / keliautumėte",
+                "būtumėte",
+                "mokytumėtės"
+              ]
+            ]
+          },
+          {
+            "type": "example",
+            "lt": "Jeigu turėčiau daugiau laiko, keliaučiau į Italiją.",
+            "ru": "Если бы у меня было больше времени, я бы путешествовал в Италию.",
+            "highlight": [
+              "Jeigu turėčiau",
+              "keliaučiau"
+            ]
+          },
+          {
+            "type": "tip",
+            "ru": "В условных предложениях с jeigu («если») сослагательное наклонение ставится в ОБЕИХ частях: и в условии (Jeigu turėčiau), и в результате (keliaučiau). Для мягкого совета используйте конструкцию Tavo vietoje aš… («На твоём месте я бы…»)."
+          }
+        ]
+      },
+      {
+        "title": "Страдательные причастия (Neveikiamieji dalyviai)",
+        "lessonIds": [
+          "u15.l03"
+        ],
+        "blocks": [
+          {
+            "type": "text",
+            "ru": "Страдательные причастия описывают предмет, над которым совершено или совершается действие. В прошедшем времени используется суффикс -tas / -ta (atidarytas — открытый, parašytas — написанный), в настоящем — -mas / -ma (mėgstamas — любимый, skaitomas — читаемый). Они склоняются и согласуются с существительным как обычные прилагательные."
+          },
+          {
+            "type": "table",
+            "header": [
+              "Время",
+              "Суффикс",
+              "Примеры"
+            ],
+            "rows": [
+              [
+                "Прошедшее (результат)",
+                "-tas (м. р.) / -ta (ж. р.)",
+                "atidarytas, uždarytas, užimtas, paruoštas, parašytas"
+              ],
+              [
+                "Настоящее (процесс / свойство)",
+                "-mas (м. р.) / -ma (ж. р.)",
+                "mėgstamas (любимый), skaitomas (читаемый)"
+              ],
+              [
+                "Безличная форма",
+                "-ta (ср. род)",
+                "Čia uždaryta. Viskas paruošta."
+              ]
+            ]
+          },
+          {
+            "type": "example",
+            "lt": "Kavinė jau atidaryta, o šitas stalas užimtas.",
+            "ru": "Кафе уже открыто, а этот стол занят.",
+            "highlight": [
+              "atidaryta",
+              "užimtas"
+            ]
+          },
+          {
+            "type": "tip",
+            "ru": "Когда причастие стоит после глагола būti в значении безличного состояния («здесь закрыто», «всё готово»), оно заканчивается на -ta: Čia uždaryta, Viskas paruošta."
+          }
+        ]
+      },
+      {
+        "title": "Состояния человека и синтез конструкций A2+",
+        "lessonIds": [
+          "u15.l04"
+        ],
+        "blocks": [
+          {
+            "type": "text",
+            "ru": "Для описания текущего состояния человека в литовском активно используются действительные причастия прошедшего времени на -ęs (м. р.) / -usi (ж. р.) / -ę (мн. ч., м. р.) и прилагательные: pavargęs (уставший), užsiėmęs (занятой), pasiruošęs (готовый), ištroškęs (испытывающий жажду). Все они согласуются в роде и числе с подлежащим."
+          },
+          {
+            "type": "table",
+            "header": [
+              "Муж. род (jis)",
+              "Жен. род (ji)",
+              "Мн. ч. (jie / jūs)",
+              "Значение"
+            ],
+            "rows": [
+              [
+                "pavargęs",
+                "pavargusi",
+                "pavargę",
+                "уставший"
+              ],
+              [
+                "užsiėmęs",
+                "užsiėmusi",
+                "užsiėmę",
+                "занятый"
+              ],
+              [
+                "pasiruošęs",
+                "pasiruošusi",
+                "pasiruošę",
+                "готовый"
+              ],
+              [
+                "alkanas / patenkintas",
+                "alkana / patenkinta",
+                "alkani / patenkinti",
+                "голодный / довольный"
+              ]
+            ]
+          },
+          {
+            "type": "example",
+            "lt": "Po darbo esu pavargęs, bet viskas jau paruošta.",
+            "ru": "После работы я устал, но всё уже готово.",
+            "highlight": [
+              "pavargęs",
+              "viskas jau paruošta"
+            ]
+          },
+          {
+            "type": "tip",
+            "ru": "Обращение на «вы» (jūs) к группе людей или в нейтральной вежливой форме часто использует множественное число: Ar jūs esate pasiruošę? («Вы готовы?»)."
+          }
+        ]
+      }
+    ]
+  },
+  "vocabulary": [
+    {
+      "id": "v.nieko",
+      "lt": "nieko",
+      "ru": "ничего, никого (Kilmininkas)",
+      "pos": "PRON",
+      "example": {
+        "lt": "Šiandien nieko nėra namie.",
+        "ru": "Сегодня никого нет дома.",
+        "highlight": [
+          "nieko nėra"
+        ]
+      }
+    },
+    {
+      "id": "v.niekur",
+      "lt": "niekur",
+      "ru": "нигде, никуда",
+      "pos": "ADV",
+      "example": {
+        "lt": "Vakar aš niekur nėjau.",
+        "ru": "Вчера я никуда не ходил.",
+        "highlight": [
+          "niekur"
+        ]
+      }
+    },
+    {
+      "id": "v.reikalas",
+      "lt": "reikalas",
+      "ru": "дело, вопрос",
+      "pos": "NOUN",
+      "gender": "M",
+      "forms": {
+        "GEN.SG": "reikalo",
+        "GEN.PL": "reikalų"
+      },
+      "example": {
+        "lt": "Aš turiu daug reikalų mieste.",
+        "ru": "У меня много дел в городе.",
+        "highlight": [
+          "reikalų"
+        ]
+      }
+    },
+    {
+      "id": "v.problema",
+      "lt": "problema",
+      "ru": "проблема",
+      "pos": "NOUN",
+      "gender": "F",
+      "forms": {
+        "GEN.SG": "problemos",
+        "GEN.PL": "problemų"
+      },
+      "example": {
+        "lt": "Mes neturime problemų.",
+        "ru": "У нас нет проблем.",
+        "highlight": [
+          "problemų"
+        ]
+      }
+    },
+    {
+      "id": "v.sprendimas",
+      "lt": "sprendimas",
+      "ru": "решение",
+      "pos": "NOUN",
+      "gender": "M",
+      "forms": {
+        "GEN.SG": "sprendimo",
+        "ACC.SG": "sprendimą"
+      },
+      "example": {
+        "lt": "Mes turime gerą sprendimą.",
+        "ru": "У нас есть хорошее решение.",
+        "highlight": [
+          "sprendimą"
+        ]
+      }
+    },
+    {
+      "id": "v.vieta",
+      "lt": "vieta",
+      "ru": "место",
+      "pos": "NOUN",
+      "gender": "F",
+      "forms": {
+        "GEN.SG": "vietos",
+        "LOC.SG": "vietoje"
+      },
+      "example": {
+        "lt": "Ši vieta yra labai graži.",
+        "ru": "Это место очень красивое.",
+        "highlight": [
+          "vieta"
+        ]
+      }
+    },
+    {
+      "id": "v.galeti",
+      "lt": "galėti",
+      "ru": "мочь, иметь возможность",
+      "pos": "VERB",
+      "forms": {
+        "PRES.1SG": "galiu",
+        "PRES.2SG": "gali",
+        "PRES.3": "gali",
+        "PRES.1PL": "galime",
+        "PRES.2PL": "galite"
+      },
+      "example": {
+        "lt": "Ar tu gali man padėti?",
+        "ru": "Ты можешь мне помочь?",
+        "highlight": [
+          "gali"
+        ]
+      }
+    },
+    {
+      "id": "v.privaleti",
+      "lt": "privalėti",
+      "ru": "быть обязанным, должным",
+      "pos": "VERB",
+      "forms": {
+        "PRES.1SG": "privalau",
+        "PRES.3": "privalo",
+        "PRES.1PL": "privalome",
+        "PRES.2PL": "privalote"
+      },
+      "example": {
+        "lt": "Mokiniai privalo mokytis.",
+        "ru": "Ученики обязаны учиться.",
+        "highlight": [
+          "privalo"
+        ]
+      }
+    },
+    {
+      "id": "p.turiu_laiko",
+      "lt": "turiu laiko",
+      "ru": "у меня есть время",
+      "example": {
+        "lt": "Taip, aš turiu laiko šiandien.",
+        "ru": "Да, у меня есть время сегодня.",
+        "highlight": [
+          "turiu laiko"
+        ]
+      }
+    },
+    {
+      "id": "p.tomo_nera",
+      "lt": "Tomo nėra namie",
+      "ru": "Томаса нет дома",
+      "example": {
+        "lt": "Tomo nėra namie, jis darbe.",
+        "ru": "Томаса нет дома, он на работе.",
+        "highlight": [
+          "Tomo nėra namie"
+        ]
+      }
+    },
+    {
+      "id": "v.svajone",
+      "lt": "svajonė",
+      "ru": "мечта",
+      "pos": "NOUN",
+      "gender": "F",
+      "forms": {
+        "GEN.SG": "svajonės",
+        "ACC.SG": "svajonę"
+      },
+      "example": {
+        "lt": "Mano svajonė yra kalbėti lietuviškai.",
+        "ru": "Моя мечта — говорить по-литовски.",
+        "highlight": [
+          "svajonė"
+        ]
+      }
+    },
+    {
+      "id": "v.patarimas",
+      "lt": "patarimas",
+      "ru": "совет",
+      "pos": "NOUN",
+      "gender": "M",
+      "forms": {
+        "GEN.SG": "patarimo",
+        "ACC.SG": "patarimą"
+      },
+      "example": {
+        "lt": "Ačiū už gerą patarimą!",
+        "ru": "Спасибо за хороший совет!",
+        "highlight": [
+          "patarimą"
+        ]
+      }
+    },
+    {
+      "id": "v.buciau",
+      "lt": "būčiau",
+      "ru": "я был бы (būti, сосл.)",
+      "pos": "VERB",
+      "forms": {
+        "COND.1SG": "būčiau",
+        "COND.2PL": "būtumėte"
+      },
+      "example": {
+        "lt": "Aš būčiau labai laimingas.",
+        "ru": "Я был бы очень счастлив.",
+        "highlight": [
+          "būčiau"
+        ]
+      }
+    },
+    {
+      "id": "v.galeciau",
+      "lt": "galėčiau",
+      "ru": "я мог бы (galėti, сосл.)",
+      "pos": "VERB",
+      "forms": {
+        "COND.1SG": "galėčiau",
+        "COND.2PL": "galėtumėte"
+      },
+      "example": {
+        "lt": "Aš galėčiau ateiti rytoj.",
+        "ru": "Я мог бы прийти завтра.",
+        "highlight": [
+          "galėčiau"
+        ]
+      }
+    },
+    {
+      "id": "v.daryciau",
+      "lt": "daryčiau",
+      "ru": "я делал бы (daryti, сосл.)",
+      "pos": "VERB",
+      "forms": {
+        "COND.1SG": "daryčiau",
+        "COND.2PL": "darytumėte"
+      },
+      "example": {
+        "lt": "Aš taip nedaryčiau.",
+        "ru": "Я бы так не делал.",
+        "highlight": [
+          "nedaryčiau"
+        ]
+      }
+    },
+    {
+      "id": "v.keliauciau",
+      "lt": "keliaučiau",
+      "ru": "я путешествовал бы (keliauti, сосл.)",
+      "pos": "VERB",
+      "forms": {
+        "COND.1SG": "keliaučiau",
+        "COND.2PL": "keliautumėte"
+      },
+      "example": {
+        "lt": "Aš keliaučiau į Italiją.",
+        "ru": "Я бы путешествовал в Италию.",
+        "highlight": [
+          "keliaučiau"
+        ]
+      }
+    },
+    {
+      "id": "v.mokyciausi",
+      "lt": "mokyčiausi",
+      "ru": "я учился бы (mokytis, сосл.)",
+      "pos": "VERB",
+      "example": {
+        "lt": "Aš mokyčiausi lietuvių kalbos kasdien.",
+        "ru": "Я бы учил литовский язык каждый день.",
+        "highlight": [
+          "mokyčiausi"
+        ]
+      }
+    },
+    {
+      "id": "p.jeigu_tureciau",
+      "lt": "Jeigu turėčiau daugiau laiko",
+      "ru": "Если бы у меня было больше времени",
+      "example": {
+        "lt": "Jeigu turėčiau daugiau laiko, keliaučiau.",
+        "ru": "Если бы у меня было больше времени, я бы путешествовал.",
+        "highlight": [
+          "Jeigu turėčiau daugiau laiko"
+        ]
+      }
+    },
+    {
+      "id": "p.tavo_vietoje",
+      "lt": "Tavo vietoje",
+      "ru": "На твоём месте",
+      "example": {
+        "lt": "Tavo vietoje aš taip nedaryčiau.",
+        "ru": "На твоём месте я бы так не делал.",
+        "highlight": [
+          "Tavo vietoje"
+        ]
+      }
+    },
+    {
+      "id": "p.noreciau_gyventi",
+      "lt": "Norėčiau gyventi",
+      "ru": "Я хотел бы жить",
+      "example": {
+        "lt": "Norėčiau gyventi prie jūros.",
+        "ru": "Я хотел бы жить у моря.",
+        "highlight": [
+          "Norėčiau gyventi"
+        ]
+      }
+    },
+    {
+      "id": "v.atidarytas",
+      "lt": "atidarytas",
+      "ru": "открытый",
+      "pos": "ADJ",
+      "gender": "M",
+      "forms": {
+        "NOM.F": "atidaryta"
+      },
+      "example": {
+        "lt": "Kavinė jau atidaryta.",
+        "ru": "Кафе уже открыто.",
+        "highlight": [
+          "atidaryta"
+        ]
+      }
+    },
+    {
+      "id": "v.uzdarytas",
+      "lt": "uždarytas",
+      "ru": "закрытый",
+      "pos": "ADJ",
+      "gender": "M",
+      "forms": {
+        "NOM.F": "uždaryta"
+      },
+      "example": {
+        "lt": "Parduotuvė yra uždaryta.",
+        "ru": "Магазин закрыт.",
+        "highlight": [
+          "uždaryta"
+        ]
+      }
+    },
+    {
+      "id": "v.uzimtas_stalas",
+      "lt": "užimtas",
+      "ru": "занятый (о месте, столе)",
+      "pos": "ADJ",
+      "gender": "M",
+      "forms": {
+        "NOM.F": "užimta"
+      },
+      "example": {
+        "lt": "Šitas stalas jau užimtas.",
+        "ru": "Этот стол уже занят.",
+        "highlight": [
+          "užimtas"
+        ]
+      }
+    },
+    {
+      "id": "v.paruostas",
+      "lt": "paruoštas",
+      "ru": "готовый, приготовленный",
+      "pos": "ADJ",
+      "gender": "M",
+      "forms": {
+        "NOM.F": "paruošta"
+      },
+      "example": {
+        "lt": "Vakarienė jau paruošta.",
+        "ru": "Ужин уже готов.",
+        "highlight": [
+          "paruošta"
+        ]
+      }
+    },
+    {
+      "id": "v.parasytas",
+      "lt": "parašytas",
+      "ru": "написанный",
+      "pos": "ADJ",
+      "gender": "M",
+      "forms": {
+        "NOM.F": "parašyta"
+      },
+      "example": {
+        "lt": "Laiškas jau parašytas.",
+        "ru": "Письмо уже написано.",
+        "highlight": [
+          "parašytas"
+        ]
+      }
+    },
+    {
+      "id": "v.pirktas",
+      "lt": "pirktas",
+      "ru": "купленный",
+      "pos": "ADJ",
+      "gender": "M",
+      "forms": {
+        "NOM.F": "pirkta"
+      },
+      "example": {
+        "lt": "Duona pirkta šioje kepykloje.",
+        "ru": "Хлеб куплен в этой пекарне.",
+        "highlight": [
+          "pirkta"
+        ]
+      }
+    },
+    {
+      "id": "v.megstamas",
+      "lt": "mėgstamas",
+      "ru": "любимый",
+      "pos": "ADJ",
+      "gender": "M",
+      "forms": {
+        "NOM.F": "mėgstama"
+      },
+      "example": {
+        "lt": "Tai mano mėgstamas filmas.",
+        "ru": "Это мой любимый фильм.",
+        "highlight": [
+          "mėgstamas"
+        ]
+      }
+    },
+    {
+      "id": "v.skaitomas",
+      "lt": "skaitomas",
+      "ru": "читаемый",
+      "pos": "ADJ",
+      "gender": "M",
+      "forms": {
+        "NOM.F": "skaitoma"
+      },
+      "example": {
+        "lt": "Tai labai skaitoma knyga.",
+        "ru": "Это очень читаемая книга.",
+        "highlight": [
+          "skaitoma"
+        ]
+      }
+    },
+    {
+      "id": "v.pamestas",
+      "lt": "pamestas",
+      "ru": "потерянный",
+      "pos": "ADJ",
+      "gender": "M",
+      "forms": {
+        "ACC.SG": "pamestą",
+        "NOM.F": "pamesta"
+      },
+      "example": {
+        "lt": "Radau pamestą raktą.",
+        "ru": "Я нашёл потерянный ключ.",
+        "highlight": [
+          "pamestą"
+        ]
+      }
+    },
+    {
+      "id": "v.siustas",
+      "lt": "siųstas",
+      "ru": "отправленный, присланный",
+      "pos": "ADJ",
+      "gender": "M",
+      "forms": {
+        "ACC.SG": "siųstą",
+        "NOM.F": "siųsta"
+      },
+      "example": {
+        "lt": "Aš gavau vakar siųstą laišką.",
+        "ru": "Я получил вчера отправленное письмо.",
+        "highlight": [
+          "siųstą"
+        ]
+      }
+    },
+    {
+      "id": "v.pavarges",
+      "lt": "pavargęs",
+      "ru": "уставший",
+      "pos": "ADJ",
+      "gender": "M",
+      "forms": {
+        "NOM.F": "pavargusi",
+        "NOM.PL": "pavargę"
+      },
+      "example": {
+        "lt": "Po darbo aš esu labai pavargęs.",
+        "ru": "После работы я очень устал.",
+        "highlight": [
+          "pavargęs"
+        ]
+      }
+    },
+    {
+      "id": "v.uzsiemes",
+      "lt": "užsiėmęs",
+      "ru": "занятой",
+      "pos": "ADJ",
+      "gender": "M",
+      "forms": {
+        "NOM.F": "užsiėmusi",
+        "NOM.PL": "užsiėmę"
+      },
+      "example": {
+        "lt": "Atleiskite, dabar ji yra užsiėmusi.",
+        "ru": "Извините, сейчас она занята.",
+        "highlight": [
+          "užsiėmusi"
+        ]
+      }
+    },
+    {
+      "id": "v.pasiruoses",
+      "lt": "pasiruošęs",
+      "ru": "готовый",
+      "pos": "ADJ",
+      "gender": "M",
+      "forms": {
+        "NOM.F": "pasiruošusi",
+        "NOM.PL": "pasiruošę"
+      },
+      "example": {
+        "lt": "Ar jūs esate pasiruošę egzaminui?",
+        "ru": "Вы готовы к экзамену?",
+        "highlight": [
+          "pasiruošę"
+        ]
+      }
+    },
+    {
+      "id": "v.alkanas",
+      "lt": "alkanas",
+      "ru": "голодный",
+      "pos": "ADJ",
+      "gender": "M",
+      "forms": {
+        "NOM.F": "alkana",
+        "NOM.PL": "alkani"
+      },
+      "example": {
+        "lt": "Vaikas jau alkanas.",
+        "ru": "Ребёнок уже голоден.",
+        "highlight": [
+          "alkanas"
+        ]
+      }
+    },
+    {
+      "id": "v.istroskes",
+      "lt": "ištroškęs",
+      "ru": "испытывающий жажду",
+      "pos": "ADJ",
+      "gender": "M",
+      "forms": {
+        "NOM.F": "ištroškusi",
+        "NOM.PL": "ištroškę"
+      },
+      "example": {
+        "lt": "Po sporto aš esu ištroškęs.",
+        "ru": "После спорта я хочу пить.",
+        "highlight": [
+          "ištroškęs"
+        ]
+      }
+    },
+    {
+      "id": "v.patenkintas",
+      "lt": "patenkintas",
+      "ru": "довольный",
+      "pos": "ADJ",
+      "gender": "M",
+      "forms": {
+        "NOM.F": "patenkinta",
+        "NOM.PL": "patenkinti"
+      },
+      "example": {
+        "lt": "Mes esame labai patenkinti rezultatu.",
+        "ru": "Мы очень довольны результатом.",
+        "highlight": [
+          "patenkinti"
+        ]
+      }
+    },
+    {
+      "id": "v.tikras_sure",
+      "lt": "tikras",
+      "ru": "уверенный",
+      "pos": "ADJ",
+      "gender": "M",
+      "forms": {
+        "NOM.F": "tikra",
+        "NOM.PL": "tikri"
+      },
+      "example": {
+        "lt": "Ar tu esi tikras, kad tai tiesa?",
+        "ru": "Ты уверен, что это правда?",
+        "highlight": [
+          "tikras"
+        ]
+      }
+    },
+    {
+      "id": "p.viskas_paruosta",
+      "lt": "Viskas paruošta",
+      "ru": "Всё готово",
+      "example": {
+        "lt": "Sveiki atvykę, viskas paruošta!",
+        "ru": "Добро пожаловать, всё готово!",
+        "highlight": [
+          "viskas paruošta"
+        ]
+      }
+    },
+    {
+      "id": "p.cia_uzdaryta",
+      "lt": "Čia uždaryta",
+      "ru": "Здесь закрыто",
+      "example": {
+        "lt": "Deja, šiandien čia uždaryta.",
+        "ru": "К сожалению, сегодня здесь закрыто.",
+        "highlight": [
+          "čia uždaryta"
+        ]
+      }
+    },
+    {
+      "id": "p.jeigu_butu",
+      "lt": "Jeigu būtų šilčiau",
+      "ru": "Если бы было теплее",
+      "example": {
+        "lt": "Jeigu būtų šilčiau, eičiau į parką.",
+        "ru": "Если бы было теплее, я бы пошёл в парк.",
+        "highlight": [
+          "Jeigu būtų šilčiau"
+        ]
+      }
+    }
+  ],
+  "lessons": [
+    {
+      "id": "u15.l01",
+      "order": 1,
+      "title": "Nėra ir modaliniai veiksmažodžiai",
+      "titleRu": "Отрицание наличия и модальные глаголы",
+      "newVocab": [
+        "v.nieko",
+        "v.niekur",
+        "v.reikalas",
+        "v.problema",
+        "v.sprendimas",
+        "v.vieta",
+        "v.galeti",
+        "v.privaleti",
+        "p.turiu_laiko",
+        "p.tomo_nera"
+      ],
+      "exercises": [
+        {
+          "id": "u15.l01.e01",
+          "type": "match_pairs",
+          "kind": "LT_RU",
+          "pairs": [
+            ["nieko", "ничего / никого"],
+            ["niekur", "нигде / никуда"],
+            ["reikalas", "дело"],
+            ["sprendimas", "решение"]
+          ],
+          "vocabRefs": ["v.nieko", "v.niekur", "v.reikalas", "v.sprendimas"]
+        },
+        {
+          "id": "u15.l01.e02",
+          "type": "match_pairs",
+          "kind": "LT_RU",
+          "pairs": [
+            ["problema", "проблема"],
+            ["vieta", "место"],
+            ["galėti", "мочь"],
+            ["privalėti", "быть обязанным"]
+          ],
+          "vocabRefs": ["v.problema", "v.vieta", "v.galeti", "v.privaleti"]
+        },
+        {
+          "id": "u15.l01.e03",
+          "type": "cloze",
+          "lt": "___ nėra namie, jis darbe.",
+          "ru": "Томаса нет дома, он на работе.",
+          "accepted": ["Tomo"],
+          "options": ["Tomo", "Tomas", "Tomui", "Tomą"],
+          "hint": "При отрицании наличия с nėra нужен Kilmininkas (родительный падеж)",
+          "grammarTag": "GEN.SG",
+          "vocabRefs": ["p.tomo_nera"]
+        },
+        {
+          "id": "u15.l01.e04",
+          "type": "cloze",
+          "lt": "Mes neturime ___, mes turime gerą sprendimą.",
+          "ru": "У нас нет проблем, у нас есть хорошее решение.",
+          "accepted": ["problemų"],
+          "options": ["problemų", "problemos", "problemas", "problema"],
+          "hint": "После neturėti нужен Kilmininkas мн. ч.",
+          "grammarTag": "GEN.PL",
+          "vocabRefs": ["v.problema", "v.sprendimas"]
+        },
+        {
+          "id": "u15.l01.e05",
+          "type": "word_bank",
+          "direction": "RU_LT",
+          "prompt": "Да, у меня есть время сегодня.",
+          "answer": ["Taip,", "aš", "turiu", "laiko", "šiandien."],
+          "distractors": ["laikas", "laiką", "neturiu"],
+          "grammarTag": "GEN.SG",
+          "vocabRefs": ["p.turiu_laiko"]
+        },
+        {
+          "id": "u15.l01.e06",
+          "type": "cloze",
+          "lt": "Šiandien ___ nėra namie, vakar niekur nėjau.",
+          "ru": "Сегодня никого нет дома, вчера никуда не ходил.",
+          "accepted": ["nieko"],
+          "options": ["nieko", "niekas", "niekam", "niekuo"],
+          "hint": "Отрицание наличия с nėra требует Kilmininkas",
+          "grammarTag": "GEN.SG",
+          "vocabRefs": ["v.nieko", "v.niekur"]
+        },
+        {
+          "id": "u15.l01.e07",
+          "type": "word_bank",
+          "direction": "RU_LT",
+          "prompt": "У меня много дел в городе.",
+          "answer": ["Aš", "turiu", "daug", "reikalų", "mieste."],
+          "distractors": ["reikalai", "reikalas", "vietos"],
+          "grammarTag": "GEN.PL",
+          "vocabRefs": ["v.reikalas"]
+        },
+        {
+          "id": "u15.l01.e08",
+          "type": "listen",
+          "mode": "assemble",
+          "lt": "Ar tu gali man padėti?",
+          "ru": "Ты можешь мне помочь?",
+          "accepted": ["Ar tu gali man padėti?"],
+          "vocabRefs": ["v.galeti"]
+        },
+        {
+          "id": "u15.l01.e09",
+          "type": "dialogue_choice",
+          "situation": "MEETING",
+          "context": [
+            {
+              "speaker": "A",
+              "lt": "Ar Tomas yra biure? Ar jis turi laiko?",
+              "ru": "Томас в офисе? У него есть время?"
+            }
+          ],
+          "options": [
+            {
+              "lt": "Tomo nėra biure, jis šiandien neturi laiko.",
+              "ru": "Томаса нет в офисе, у него сегодня нет времени.",
+              "correct": true
+            },
+            {
+              "lt": "Tomas nėra biure, jis neturi laikas.",
+              "ru": "Неверные падежи при отрицании.",
+              "why": "И nėra, и neturėti требуют Kilmininkas (родительного падежа): Tomo nėra и neturi laiko."
+            },
+            {
+              "lt": "Aš privalau eiti į šią vietą.",
+              "ru": "Ответ не соответствует вопросу.",
+              "why": "Спросили о Томасе и его времени, нужно ответить с Tomo nėra и turiu/neturiu laiko."
+            }
+          ],
+          "grammarTag": "GEN.SG",
+          "vocabRefs": ["p.tomo_nera", "p.turiu_laiko", "v.vieta"]
+        },
+        {
+          "id": "u15.l01.e10",
+          "type": "shadowing",
+          "lt": "Mokiniai privalo mokytis, o aš buvau studentas.",
+          "ru": "Ученики обязаны учиться, а я был студентом.",
+          "vocabRefs": ["v.privaleti"]
+        }
+      ]
+    },
+    {
+      "id": "u15.l02",
+      "order": 2,
+      "title": "Jeigu… (Tariamoji nuosaka)",
+      "titleRu": "Сослагательное наклонение «если бы…»",
+      "newVocab": [
+        "v.svajone",
+        "v.patarimas",
+        "v.buciau",
+        "v.galeciau",
+        "v.daryciau",
+        "v.keliauciau",
+        "v.mokyciausi",
+        "p.jeigu_tureciau",
+        "p.tavo_vietoje",
+        "p.noreciau_gyventi"
+      ],
+      "exercises": [
+        {
+          "id": "u15.l02.e01",
+          "type": "match_pairs",
+          "kind": "LT_RU",
+          "pairs": [
+            ["būčiau", "я был бы"],
+            ["galėčiau", "я мог бы"],
+            ["daryčiau", "я делал бы"],
+            ["keliaučiau", "я путешествовал бы"]
+          ],
+          "vocabRefs": ["v.buciau", "v.galeciau", "v.daryciau", "v.keliauciau"]
+        },
+        {
+          "id": "u15.l02.e02",
+          "type": "match_pairs",
+          "kind": "LT_RU",
+          "pairs": [
+            ["svajonė", "мечта"],
+            ["patarimas", "совет"],
+            ["mokyčiausi", "я учился бы"],
+            ["Tavo vietoje", "на твоём месте"]
+          ],
+          "vocabRefs": ["v.svajone", "v.patarimas", "v.mokyciausi", "p.tavo_vietoje"]
+        },
+        {
+          "id": "u15.l02.e03",
+          "type": "cloze",
+          "lt": "Jeigu turėčiau daugiau laiko, ___ į Italiją.",
+          "ru": "Если бы у меня было больше времени, я бы путешествовал в Италию.",
+          "accepted": ["keliaučiau"],
+          "options": ["keliaučiau", "keliauju", "keliavau", "keliausiu"],
+          "hint": "После jeigu + -čiau в главной части тоже нужно сослагательное наклонение",
+          "grammarTag": "VERB",
+          "vocabRefs": ["p.jeigu_tureciau", "v.keliauciau"]
+        },
+        {
+          "id": "u15.l02.e04",
+          "type": "cloze",
+          "lt": "Aš ___ lietuvių kalbos kasdien.",
+          "ru": "Я бы учил литовский язык каждый день.",
+          "accepted": ["mokyčiausi"],
+          "options": ["mokyčiausi", "mokausi", "mokiau", "mokysiuosi"],
+          "hint": "У возвратных глаголов в сослагательном -si стоит в конце: -čiausi",
+          "grammarTag": "VERB",
+          "vocabRefs": ["v.mokyciausi"]
+        },
+        {
+          "id": "u15.l02.e05",
+          "type": "word_bank",
+          "direction": "RU_LT",
+          "prompt": "На твоём месте я бы так не делал.",
+          "answer": ["Tavo", "vietoje", "aš", "taip", "nedaryčiau."],
+          "distractors": ["nedarau.", "būčiau", "galėčiau"],
+          "grammarTag": "VERB",
+          "vocabRefs": ["p.tavo_vietoje", "v.daryciau"]
+        },
+        {
+          "id": "u15.l02.e06",
+          "type": "word_bank",
+          "direction": "RU_LT",
+          "prompt": "Я хотел бы жить у моря.",
+          "answer": ["Norėčiau", "gyventi", "prie", "jūros."],
+          "distractors": ["Noriu", "jūrą.", "būčiau"],
+          "vocabRefs": ["p.noreciau_gyventi"]
+        },
+        {
+          "id": "u15.l02.e07",
+          "type": "listen",
+          "mode": "assemble",
+          "lt": "Aš galėčiau ateiti rytoj ir padėti.",
+          "ru": "Я мог бы прийти завтра и помочь.",
+          "accepted": ["Aš galėčiau ateiti rytoj ir padėti."],
+          "vocabRefs": ["v.galeciau"]
+        },
+        {
+          "id": "u15.l02.e08",
+          "type": "translate",
+          "direction": "RU_LT",
+          "prompt": "Я был бы очень счастлив.",
+          "accepted": ["Aš būčiau labai laimingas.", "Būčiau labai laimingas.", "Aš būčiau labai laiminga."],
+          "vocabRefs": ["v.buciau"]
+        },
+        {
+          "id": "u15.l02.e09",
+          "type": "dialogue_choice",
+          "situation": "MEETING",
+          "context": [
+            {
+              "speaker": "A",
+              "lt": "Kokia yra tavo svajonė?",
+              "ru": "Какая у тебя мечта?"
+            }
+          ],
+          "options": [
+            {
+              "lt": "Jeigu turėčiau daugiau laiko, norėčiau gyventi prie jūros.",
+              "ru": "Если бы у меня было больше времени, я хотел бы жить у моря.",
+              "correct": true
+            },
+            {
+              "lt": "Jeigu turiu daugiau laiko, gyvenau prie jūros.",
+              "ru": "Несовпадение наклонений и времён.",
+              "why": "Для гипотетической мечты обе части строятся в сослагательном наклонении: turėčiau … norėčiau."
+            },
+            {
+              "lt": "Ačiū už gerą patarimą, bet aš neinu.",
+              "ru": "Ответ не соответствует вопросу.",
+              "why": "Собеседник спросил о мечте (svajonė), а не дал совет (patarimas)."
+            }
+          ],
+          "vocabRefs": ["v.svajone", "p.jeigu_tureciau", "p.noreciau_gyventi"]
+        },
+        {
+          "id": "u15.l02.e10",
+          "type": "shadowing",
+          "lt": "Ačiū už gerą patarimą!",
+          "ru": "Спасибо за хороший совет!",
+          "vocabRefs": ["v.patarimas"]
+        }
+      ]
+    },
+    {
+      "id": "u15.l03",
+      "order": 3,
+      "title": "Neveikiamieji dalyviai",
+      "titleRu": "Страдательные причастия (-tas, -mas)",
+      "newVocab": [
+        "v.atidarytas",
+        "v.uzdarytas",
+        "v.uzimtas_stalas",
+        "v.paruostas",
+        "v.parasytas",
+        "v.pirktas",
+        "v.megstamas",
+        "v.skaitomas",
+        "v.pamestas",
+        "v.siustas"
+      ],
+      "exercises": [
+        {
+          "id": "u15.l03.e01",
+          "type": "match_pairs",
+          "kind": "LT_RU",
+          "pairs": [
+            ["atidarytas", "открытый"],
+            ["uždarytas", "закрытый"],
+            ["užimtas", "занятый"],
+            ["paruoštas", "готовый"]
+          ],
+          "vocabRefs": ["v.atidarytas", "v.uzdarytas", "v.uzimtas_stalas", "v.paruostas"]
+        },
+        {
+          "id": "u15.l03.e02",
+          "type": "match_pairs",
+          "kind": "LT_RU",
+          "pairs": [
+            ["parašytas", "написанный"],
+            ["pirktas", "купленный"],
+            ["mėgstamas", "любимый"],
+            ["skaitomas", "читаемый"]
+          ],
+          "vocabRefs": ["v.parasytas", "v.pirktas", "v.megstamas", "v.skaitomas"]
+        },
+        {
+          "id": "u15.l03.e03",
+          "type": "cloze",
+          "lt": "Kavinė jau ___, o parduotuvė dar uždaryta.",
+          "ru": "Кафе уже открыто, а магазин ещё закрыт.",
+          "accepted": ["atidaryta"],
+          "options": ["atidaryta", "atidarytas", "uždaryta", "užimta"],
+          "hint": "Kavinė женского рода, поэтому причастие оканчивается на -ta",
+          "grammarTag": "ADJ",
+          "vocabRefs": ["v.atidarytas", "v.uzdarytas"]
+        },
+        {
+          "id": "u15.l03.e04",
+          "type": "cloze",
+          "lt": "Aš radau ___ raktą ir vakar siųstą laišką.",
+          "ru": "Я нашёл потерянный ключ и вчера отправленное письмо.",
+          "accepted": ["pamestą"],
+          "options": ["pamestą", "pamestas", "pamesta", "siųstas"],
+          "hint": "Прямое дополнение стоит в Galininkas (винительном падеже): raktą → pamestą",
+          "grammarTag": "ACC.SG",
+          "vocabRefs": ["v.pamestas", "v.siustas"]
+        },
+        {
+          "id": "u15.l03.e05",
+          "type": "word_bank",
+          "direction": "RU_LT",
+          "prompt": "Этот стол уже занят.",
+          "answer": ["Šitas", "stalas", "jau", "užimtas."],
+          "distractors": ["užimta.", "atidarytas.", "paruoštas."],
+          "grammarTag": "ADJ",
+          "vocabRefs": ["v.uzimtas_stalas"]
+        },
+        {
+          "id": "u15.l03.e06",
+          "type": "word_bank",
+          "direction": "RU_LT",
+          "prompt": "Это мой любимый фильм.",
+          "answer": ["Tai", "mano", "mėgstamas", "filmas."],
+          "distractors": ["mėgstama", "skaitomas", "pirktas"],
+          "vocabRefs": ["v.megstamas"]
+        },
+        {
+          "id": "u15.l03.e07",
+          "type": "cloze",
+          "lt": "Vakarienė jau ___, o laiškas jau parašytas.",
+          "ru": "Ужин уже готов, а письмо уже написано.",
+          "accepted": ["paruošta"],
+          "options": ["paruošta", "paruoštas", "parašytas", "pirkta"],
+          "hint": "Vakarienė женского рода",
+          "grammarTag": "ADJ",
+          "vocabRefs": ["v.paruostas", "v.parasytas"]
+        },
+        {
+          "id": "u15.l03.e08",
+          "type": "listen",
+          "mode": "assemble",
+          "lt": "Duona pirkta šioje kepykloje, tai skaitoma knyga.",
+          "ru": "Хлеб куплен в этой пекарне, это читаемая книга.",
+          "accepted": ["Duona pirkta šioje kepykloje, tai skaitoma knyga."],
+          "vocabRefs": ["v.pirktas", "v.skaitomas"]
+        },
+        {
+          "id": "u15.l03.e09",
+          "type": "dialogue_choice",
+          "situation": "CAFE",
+          "context": [
+            {
+              "speaker": "A",
+              "lt": "Ar ši kavinė atidaryta? Ar gavote siųstą laišką?",
+              "ru": "Это кафе открыто? Вы получили отправленное письмо?"
+            }
+          ],
+          "options": [
+            {
+              "lt": "Taip, kavinė atidaryta, o siųstą laišką jau gavau.",
+              "ru": "Да, кафе открыто, а отправленное письмо я уже получил.",
+              "correct": true
+            },
+            {
+              "lt": "Taip, kavinė atidarytas, o laiškas pamestą.",
+              "ru": "Неверное согласование рода и падежа.",
+              "why": "Kavinė женского рода (atidaryta), а подлежащее laiškas стоит в Vardininkas (pamestas)."
+            },
+            {
+              "lt": "Ne, čia labai skaitoma knyga.",
+              "ru": "Ответ не относится к вопросу.",
+              "why": "Нужно ответить об открытии кафе и письме, а не о книге."
+            }
+          ],
+          "vocabRefs": ["v.atidarytas", "v.siustas", "v.pamestas"]
+        },
+        {
+          "id": "u15.l03.e10",
+          "type": "shadowing",
+          "lt": "Laiškas jau parašytas, duona pirkta, o kavinė uždaryta.",
+          "ru": "Письмо уже написано, хлеб куплен, а кафе закрыто.",
+          "vocabRefs": ["v.parasytas", "v.pirktas", "v.uzdarytas"]
+        }
+      ]
+    },
+    {
+      "id": "u15.l04",
+      "order": 4,
+      "title": "Būsenos ir sintezė (A2+)",
+      "titleRu": "Состояния человека и живая речь",
+      "newVocab": [
+        "v.pavarges",
+        "v.uzsiemes",
+        "v.pasiruoses",
+        "v.alkanas",
+        "v.istroskes",
+        "v.patenkintas",
+        "v.tikras_sure",
+        "p.viskas_paruosta",
+        "p.cia_uzdaryta",
+        "p.jeigu_butu"
+      ],
+      "exercises": [
+        {
+          "id": "u15.l04.e01",
+          "type": "match_pairs",
+          "kind": "LT_RU",
+          "pairs": [
+            ["pavargęs", "уставший"],
+            ["užsiėmęs", "занятой"],
+            ["pasiruošęs", "готовый"],
+            ["ištroškęs", "испытывающий жажду"]
+          ],
+          "vocabRefs": ["v.pavarges", "v.uzsiemes", "v.pasiruoses", "v.istroskes"]
+        },
+        {
+          "id": "u15.l04.e02",
+          "type": "match_pairs",
+          "kind": "LT_RU",
+          "pairs": [
+            ["alkanas", "голодный"],
+            ["patenkintas", "довольный"],
+            ["tikras", "уверенный"],
+            ["Čia uždaryta", "здесь закрыто"]
+          ],
+          "vocabRefs": ["v.alkanas", "v.patenkintas", "v.tikras_sure", "p.cia_uzdaryta"]
+        },
+        {
+          "id": "u15.l04.e03",
+          "type": "cloze",
+          "lt": "Atleiskite, dabar ji yra ___ ir labai pavargusi.",
+          "ru": "Извините, сейчас она занята и очень устала.",
+          "accepted": ["užsiėmusi"],
+          "options": ["užsiėmusi", "užsiėmęs", "užsiėmę", "pasiruošusi"],
+          "hint": "Подлежащее ji женского рода → -usi",
+          "grammarTag": "ADJ",
+          "vocabRefs": ["v.uzsiemes", "v.pavarges"]
+        },
+        {
+          "id": "u15.l04.e04",
+          "type": "cloze",
+          "lt": "Ar jūs esate ___ egzaminui? Viskas jau paruošta.",
+          "ru": "Вы готовы к экзамену? Всё уже готово.",
+          "accepted": ["pasiruošę"],
+          "options": ["pasiruošę", "pasiruošęs", "pavargę", "patenkinti"],
+          "hint": "После jūs esate используется форма множественного числа на -ę",
+          "grammarTag": "ADJ",
+          "vocabRefs": ["v.pasiruoses", "p.viskas_paruosta"]
+        },
+        {
+          "id": "u15.l04.e05",
+          "type": "word_bank",
+          "direction": "RU_LT",
+          "prompt": "Если бы было теплее, я бы пошёл в парк.",
+          "answer": ["Jeigu", "būtų", "šilčiau,", "eičiau", "į", "parką."],
+          "distractors": ["yra", "einu", "parke."],
+          "grammarTag": "VERB",
+          "vocabRefs": ["p.jeigu_butu"]
+        },
+        {
+          "id": "u15.l04.e06",
+          "type": "word_bank",
+          "direction": "RU_LT",
+          "prompt": "Мы очень довольны результатом.",
+          "answer": ["Mes", "esame", "labai", "patenkinti", "rezultatu."],
+          "distractors": ["patenkintas", "alkani", "rezultatas."],
+          "vocabRefs": ["v.patenkintas"]
+        },
+        {
+          "id": "u15.l04.e07",
+          "type": "cloze",
+          "lt": "Ar tu esi ___, kad tai tiesa? Po sporto vaikas alkanas.",
+          "ru": "Ты уверен, что это правда? После спорта ребёнок голоден.",
+          "accepted": ["tikras"],
+          "options": ["tikras", "tikra", "alkanas", "ištroškęs"],
+          "hint": "Мужской род ед. ч.: tu esi tikras",
+          "grammarTag": "ADJ",
+          "vocabRefs": ["v.tikras_sure", "v.alkanas"]
+        },
+        {
+          "id": "u15.l04.e08",
+          "type": "listen",
+          "mode": "assemble",
+          "lt": "Deja, šiandien čia uždaryta, o aš ištroškęs.",
+          "ru": "К сожалению, сегодня здесь закрыто, а я хочу пить.",
+          "accepted": ["Deja, šiandien čia uždaryta, o aš ištroškęs."],
+          "vocabRefs": ["p.cia_uzdaryta", "v.istroskes"]
+        },
+        {
+          "id": "u15.l04.e09",
+          "type": "dialogue_choice",
+          "situation": "HOME",
+          "context": [
+            {
+              "speaker": "A",
+              "lt": "Ar tu jau pavargęs? Viskas paruošta vakarienei.",
+              "ru": "Ты уже устал? Всё готово к ужину."
+            }
+          ],
+          "options": [
+            {
+              "lt": "Taip, esu pavargęs ir labai alkanas, ačiū!",
+              "ru": "Да, я устал и очень голоден, спасибо!",
+              "correct": true
+            },
+            {
+              "lt": "Taip, esu pavargusi ir labai patenkinti.",
+              "ru": "Смешаны род и число.",
+              "why": "После aš esu все описания должны совпадать по роду и числу (pavargęs … alkanas или pavargusi … patenkinta)."
+            },
+            {
+              "lt": "Jeigu būtų šilčiau, būčiau darbe.",
+              "ru": "Ответ не относится к ужину.",
+              "why": "Здесь уместнее ответить о самочувствии и поблагодарить за готовый ужин."
+            }
+          ],
+          "vocabRefs": ["v.pavarges", "p.viskas_paruosta", "v.alkanas"]
+        },
+        {
+          "id": "u15.l04.e10",
+          "type": "shadowing",
+          "lt": "Jeigu būtų šilčiau, eičiau į parką, nes dabar esu užsiėmęs.",
+          "ru": "Если бы было теплее, я бы пошёл в парк, но сейчас я занят.",
+          "vocabRefs": ["p.jeigu_butu", "v.uzsiemes"]
+        }
+      ]
+    }
+  ]
+}

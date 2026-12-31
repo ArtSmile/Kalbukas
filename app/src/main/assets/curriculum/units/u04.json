@@ -1,6 +1,6 @@
 {
   "id": "u04",
-  "version": 4,
+  "version": 5,
   "order": 4,
   "level": "A1",
   "title": "Šeima ir diena",
@@ -1668,7 +1668,6 @@
       "title": "Mano diena",
       "titleRu": "Мой день",
       "newVocab": [
-        "v.keltis",
         "v.pusryciauti",
         "v.dirbti",
         "v.pietauti",
@@ -1676,11 +1675,12 @@
         "v.miegoti",
         "v.skambinti",
         "v.rasyti",
-        "v.skaityti",
-        "v.knyga",
         "v.anksti",
+        "v.keltis",
         "v.velai",
-        "v.daznai"
+        "v.daznai",
+        "v.skaityti",
+        "v.knyga"
       ],
       "exercises": [
         {

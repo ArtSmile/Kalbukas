@@ -219,7 +219,7 @@ class GamificationAndShopRepositoryTest {
             val freshQuests = db.gamificationDao().getQuests(today)
             assertThat(freshQuests).hasSize(3)
             assertThat(freshQuests.all { it.progress == 0 && !it.claimed }).isTrue()
-            assertThat(db.contentDao().counts().units).isEqualTo(13)
+            assertThat(db.contentDao().counts().units).isEqualTo(15)
 
             val savedSettings = settings.settings.first()
             assertThat(savedSettings.themeMode).isEqualTo(ThemeMode.DARK)

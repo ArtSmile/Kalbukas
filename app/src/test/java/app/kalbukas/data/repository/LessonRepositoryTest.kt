@@ -72,7 +72,7 @@ class LessonRepositoryTest {
     fun `every lesson decodes all of its exercises in order`() =
         runTest {
             val ids = lessonIds()
-            assertThat(ids).hasSize(52)
+            assertThat(ids).hasSize(60)
             val types = mutableSetOf<String>()
             ids.forEach { id ->
                 val lesson = repository.getLesson(id)!!

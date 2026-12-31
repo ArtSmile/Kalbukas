@@ -117,6 +117,7 @@ import app.kalbukas.ui.components.LocalBottomBarPadding
 import app.kalbukas.ui.components.STAGE_COLLAPSE_RANGE
 import app.kalbukas.ui.components.STAGE_COMPACT_BAR_HEIGHT
 import app.kalbukas.ui.components.StatusBarAppearanceEffect
+import app.kalbukas.ui.components.TintedPill
 import app.kalbukas.ui.components.rememberKalbukasHaptics
 import app.kalbukas.ui.theme.KalbukasMotion
 import app.kalbukas.ui.theme.KalbukasTextStyles
@@ -349,6 +350,9 @@ fun LearnScreen(
                     if (heroModel != null) {
                         LearnHeroStage(
                             model = heroModel,
+                            todayXp = state.todayXp,
+                            dailyGoalXp = state.dailyGoalXp,
+                            streakDays = state.streakDays,
                             onLaunch = { onStartLesson(heroModel.targetLesson.lesson.id) },
                         )
                     }
@@ -473,20 +477,56 @@ private fun resolveLearnHeroModel(units: List<PathUnit>): LearnHeroModel? {
 @Composable
 private fun LearnHeroStage(
     model: LearnHeroModel,
+    todayXp: Int,
+    dailyGoalXp: Int,
+    streakDays: Int,
     onLaunch: () -> Unit,
 ) {
     val tokens = KalbukasTheme.colors
-    val contentColor = tokens.onUnitBanner
-    val progress =
-        if (model.totalRegular > 0) {
-            (model.completedRegular.toFloat() / model.totalRegular).coerceIn(0f, 1f)
-        } else {
-            0f
+    val contentColor = tokens.onStreakCard
+    val goalReached = model.hasAnyCompleted && dailyGoalXp > 0 && todayXp >= dailyGoalXp
+    val remainingXp = (dailyGoalXp - todayXp).coerceAtLeast(0)
+    val xpPillText =
+        when {
+            !model.hasAnyCompleted -> stringResource(R.string.learn_hero_xp_goal, dailyGoalXp)
+            goalReached -> stringResource(R.string.learn_hero_xp_done, todayXp)
+            else -> stringResource(R.string.learn_hero_xp_today, todayXp, dailyGoalXp)
         }
+    val streakPillText =
+        if (streakDays > 0) {
+            stringResource(R.string.learn_hero_streak_days, streakDays)
+        } else {
+            stringResource(R.string.learn_hero_streak_start)
+        }
+    val headlineText =
+        when {
+            !model.hasAnyCompleted -> stringResource(R.string.learn_hero_start_title)
+            goalReached -> stringResource(R.string.learn_hero_done_title)
+            else -> stringResource(R.string.learn_hero_continue_title)
+        }
+    val subtitleText =
+        when {
+            !model.hasAnyCompleted -> stringResource(R.string.learn_hero_start_body)
+            goalReached -> stringResource(R.string.learn_hero_done_body)
+            else -> stringResource(R.string.learn_hero_continue_body, remainingXp)
+        }
+    val nextKicker =
+        if (model.hasAnyCompleted) {
+            stringResource(R.string.learn_hero_next_kicker, model.targetUnit.unit.order)
+        } else {
+            stringResource(R.string.learn_hero_start_kicker, model.targetUnit.unit.order)
+        }
+    val ctaText =
+        when {
+            !model.hasAnyCompleted -> stringResource(R.string.learn_hero_cta_start)
+            goalReached -> stringResource(R.string.learn_hero_cta_more)
+            else -> stringResource(R.string.learn_hero_cta_continue)
+        }
+
     Surface(
         modifier = Modifier.fillMaxWidth(),
         shape = RoundedCornerShape(bottomStart = 28.dp, bottomEnd = 28.dp),
-        color = tokens.unitBanner,
+        color = tokens.streakCardBg,
         contentColor = contentColor,
         shadowElevation = 0.dp,
     ) {
@@ -495,74 +535,39 @@ private fun LearnHeroStage(
                 Modifier
                     .fillMaxWidth()
                     .bannerWaveAccents(
-                        color1 = Color.White.copy(alpha = 0.07f),
-                        color2 = tokens.bannerAccent.copy(alpha = 0.16f),
-                        color3 = tokens.cvPurple.copy(alpha = 0.14f),
+                        color1 = tokens.pillYellowBg.copy(alpha = 0.28f),
+                        color2 = tokens.darkCardBg.copy(alpha = 0.14f),
+                        color3 = Color.White.copy(alpha = 0.08f),
                     ).statusBarsPadding()
                     .padding(start = 20.dp, end = 20.dp, top = 14.dp, bottom = 20.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp),
+            verticalArrangement = Arrangement.spacedBy(13.dp),
         ) {
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                Surface(
-                    shape = CircleShape,
-                    color = tokens.pillYellowBg,
-                    contentColor = tokens.pillYellowFg,
-                ) {
-                    Text(
-                        text =
-                            if (model.hasAnyCompleted) {
-                                stringResource(
-                                    R.string.learn_hero_eyebrow_continue,
-                                    model.targetUnit.unit.order,
-                                    model.targetLesson.lesson.order,
-                                ).uppercase()
-                            } else {
-                                stringResource(R.string.learn_hero_eyebrow_start).uppercase()
-                            },
-                        style =
-                            MaterialTheme.typography.labelSmall.copy(
-                                fontWeight = FontWeight.Bold,
-                                letterSpacing = 0.6.sp,
-                            ),
-                        maxLines = 1,
-                        softWrap = false,
-                        modifier = Modifier.padding(horizontal = 11.dp, vertical = 5.dp),
-                    )
-                }
-                GlassPill(contentColor = contentColor) {
-                    Text(
-                        text =
-                            if (model.hasAnyCompleted) {
-                                stringResource(
-                                    R.string.learn_hero_progress_pill,
-                                    model.completedRegular,
-                                    model.totalRegular,
-                                )
-                            } else {
-                                stringResource(R.string.learn_hero_lessons_pill, model.totalRegular)
-                            },
-                        style = MaterialTheme.typography.labelMedium,
-                        fontWeight = FontWeight.Bold,
-                        color = contentColor,
-                        maxLines = 1,
-                        softWrap = false,
-                        modifier = Modifier.padding(horizontal = 11.dp, vertical = 5.dp),
-                    )
-                }
+                TintedPill(
+                    text = xpPillText,
+                    containerColor = tokens.darkCardBg,
+                    contentColor = tokens.darkCardFg,
+                    borderColor = Color.Transparent,
+                    uppercase = false,
+                )
+                TintedPill(
+                    text = streakPillText,
+                    iconRes = if (streakDays > 0) R.drawable.ic_flame else null,
+                    iconTint = tokens.streakCardBg,
+                    containerColor = tokens.darkCardFg,
+                    contentColor = tokens.darkCardBg,
+                    borderColor = Color.Transparent,
+                    uppercase = false,
+                )
             }
 
             Column(verticalArrangement = Arrangement.spacedBy(5.dp)) {
                 Text(
-                    text =
-                        if (model.hasAnyCompleted) {
-                            model.targetLesson.lesson.titleRu
-                        } else {
-                            stringResource(R.string.learn_hero_start_title)
-                        },
+                    text = headlineText,
                     style = MaterialTheme.typography.headlineMedium,
                     color = contentColor,
                     maxLines = 2,
@@ -570,55 +575,79 @@ private fun LearnHeroStage(
                     modifier = Modifier.semantics { heading() },
                 )
                 Text(
-                    text =
-                        if (model.hasAnyCompleted) {
-                            stringResource(
-                                R.string.learn_hero_continue_subtitle,
-                                model.targetUnit.unit.titleRu,
-                                model.targetLesson.lesson.title,
-                            )
-                        } else {
-                            stringResource(R.string.learn_hero_start_body)
-                        },
+                    text = subtitleText,
                     style = MaterialTheme.typography.bodyMedium,
-                    color = contentColor.copy(alpha = 0.88f),
-                    maxLines = 3,
+                    color = contentColor.copy(alpha = 0.92f),
+                    maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
                 )
             }
 
-            if (model.hasAnyCompleted) {
-                BannerProgressBar(
-                    progress = progress,
-                    contentColor = contentColor,
-                    barHeight = 7.dp,
-                )
-            } else {
-                GlassPill(
-                    contentColor = contentColor,
-                    shape = RoundedCornerShape(16.dp),
-                    modifier = Modifier.fillMaxWidth(),
+            Surface(
+                shape = RoundedCornerShape(16.dp),
+                color = tokens.darkCardBg.copy(alpha = 0.18f),
+                border = BorderStroke(1.dp, contentColor.copy(alpha = 0.22f)),
+                modifier = Modifier.fillMaxWidth(),
+            ) {
+                Row(
+                    modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 10.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(10.dp),
                 ) {
-                    Row(
-                        modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 10.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(10.dp),
+                    Box(
+                        contentAlignment = Alignment.Center,
+                        modifier =
+                            Modifier
+                                .size(28.dp)
+                                .background(tokens.pillYellowBg, CircleShape),
                     ) {
-                        LevelChip(level = model.targetUnit.unit.level)
+                        Text(
+                            text =
+                                model.targetLesson.lesson.order
+                                    .toString(),
+                            style = MaterialTheme.typography.labelLarge,
+                            fontWeight = FontWeight.ExtraBold,
+                            color = tokens.pillYellowFg,
+                            maxLines = 1,
+                        )
+                    }
+                    Column(
+                        modifier = Modifier.weight(1f),
+                        verticalArrangement = Arrangement.spacedBy(1.dp),
+                    ) {
+                        Text(
+                            text = nextKicker.uppercase(),
+                            style =
+                                MaterialTheme.typography.labelSmall.copy(
+                                    fontWeight = FontWeight.Bold,
+                                    letterSpacing = 0.6.sp,
+                                ),
+                            color = contentColor.copy(alpha = 0.78f),
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                        )
                         Text(
                             text =
                                 stringResource(
-                                    R.string.learn_hero_first_lesson,
+                                    R.string.learn_hero_next_lesson,
                                     model.targetLesson.lesson.titleRu,
                                     model.targetLesson.lesson.title,
                                 ),
                             style = MaterialTheme.typography.labelLarge,
+                            fontWeight = FontWeight.SemiBold,
                             color = contentColor,
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis,
-                            modifier = Modifier.weight(1f),
                         )
                     }
+                    Text(
+                        text = stringResource(R.string.learn_hero_duration),
+                        style = MaterialTheme.typography.labelMedium,
+                        fontWeight = FontWeight.Bold,
+                        color = tokens.pillYellowBg,
+                        maxLines = 1,
+                        softWrap = false,
+                    )
                 }
             }
 
@@ -633,14 +662,7 @@ private fun LearnHeroStage(
                 )
                 Spacer(Modifier.width(8.dp))
                 Text(
-                    text =
-                        stringResource(
-                            if (model.hasAnyCompleted) {
-                                R.string.learn_hero_cta_continue
-                            } else {
-                                R.string.learn_hero_cta_start
-                            },
-                        ),
+                    text = ctaText,
                     style = MaterialTheme.typography.titleSmall,
                 )
             }
@@ -1647,6 +1669,9 @@ private val previewState =
     LearnUiState(
         loading = false,
         openMistakes = 3,
+        todayXp = 20,
+        dailyGoalXp = 30,
+        streakDays = 5,
         units =
             listOf(
                 PathUnit(

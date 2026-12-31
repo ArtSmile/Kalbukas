@@ -1,6 +1,6 @@
 {
   "id": "u11",
-  "version": 5,
+  "version": 6,
   "order": 7,
   "level": "A1",
   "title": "Apranga, pomėgiai ir kultūra",
@@ -1160,16 +1160,16 @@
         "v.deveti",
         "v.dzinsai",
         "v.kelnes",
-        "v.megztinis",
         "v.marskineliai",
         "v.paltas",
         "v.salikas",
         "v.kepure",
-        "v.kostiumas",
         "v.sijonas",
         "v.sortai",
         "v.kasdienis",
         "v.oficialus",
+        "v.kostiumas",
+        "v.megztinis",
         "v.siltas"
       ],
       "exercises": [
@@ -1456,8 +1456,8 @@
         "v.tamsus",
         "v.violetinis",
         "v.smelio",
-        "v.rengtis",
         "v.teatras",
+        "v.rengtis",
         "v.koncertas",
         "v.puosnus",
         "v.elegantiskas"

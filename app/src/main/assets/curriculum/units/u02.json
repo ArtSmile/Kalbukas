@@ -1,6 +1,6 @@
 {
   "id": "u02",
-  "version": 6,
+  "version": 7,
   "order": 2,
   "level": "A1",
   "title": "Kavinėje",
@@ -1163,16 +1163,16 @@
       "titleRu": "В кафе",
       "newVocab": [
         "v.kavine",
-        "v.kava",
-        "v.arbata",
-        "v.pienas",
         "v.vanduo",
-        "v.cukrus",
-        "v.su",
-        "v.be",
+        "p.ko_noretumete",
+        "v.kava",
         "v.noreti",
+        "v.arbata",
         "v.gerti",
-        "p.ko_noretumete"
+        "v.pienas",
+        "v.su",
+        "v.cukrus",
+        "v.be"
       ],
       "exercises": [
         {
@@ -1434,16 +1434,16 @@
       "title": "Maistas",
       "titleRu": "Еда",
       "newVocab": [
+        "v.mesa",
+        "v.obuolys",
+        "v.valgyti",
         "v.duona",
         "v.suris",
-        "v.sriuba",
-        "v.mesa",
-        "v.zuvis",
-        "v.obuolys",
-        "v.pyragas",
-        "v.valgyti",
         "v.megti",
-        "v.skanus"
+        "v.zuvis",
+        "v.skanus",
+        "v.sriuba",
+        "v.pyragas"
       ],
       "exercises": [
         {
@@ -1714,6 +1714,7 @@
       "title": "Skaičiai ir kainos",
       "titleRu": "Числа и цены",
       "newVocab": [
+        "v.euras",
         "v.vienas",
         "v.du",
         "v.trys",
@@ -1726,10 +1727,9 @@
         "v.desimt",
         "v.dvidesimt",
         "v.simtas",
-        "v.euras",
-        "v.kiek",
+        "p.kiek_kainuoja",
         "v.kainuoti",
-        "p.kiek_kainuoja"
+        "v.kiek"
       ],
       "exercises": [
         {
@@ -2028,8 +2028,8 @@
       "title": "Parduotuvėje",
       "titleRu": "В магазине",
       "newVocab": [
-        "v.parduotuve",
         "v.pirkti",
+        "v.parduotuve",
         "v.kilogramas",
         "v.butelis",
         "v.daug",
@@ -2037,12 +2037,12 @@
         "v.pigus",
         "v.brangus",
         "v.dar",
-        "v.saskaita",
-        "v.kortele",
-        "v.moketi",
         "p.prasom_saskaita",
+        "v.saskaita",
         "p.tai_viskas",
-        "p.ar_galiu_moketi_kortele"
+        "p.ar_galiu_moketi_kortele",
+        "v.kortele",
+        "v.moketi"
       ],
       "exercises": [
         {

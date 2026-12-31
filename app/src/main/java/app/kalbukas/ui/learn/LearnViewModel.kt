@@ -3,6 +3,7 @@ package app.kalbukas.ui.learn
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import app.kalbukas.domain.model.PathUnit
+import app.kalbukas.domain.repository.GamificationRepository
 import app.kalbukas.domain.repository.MistakeRepository
 import app.kalbukas.domain.repository.SettingsRepository
 import app.kalbukas.domain.usecase.JumpToLessonUseCase
@@ -24,6 +25,9 @@ data class LearnUiState(
     val units: List<PathUnit> = emptyList(),
     val openMistakes: Int = 0,
     val unlockAllPending: Boolean = false,
+    val todayXp: Int = 0,
+    val dailyGoalXp: Int = 30,
+    val streakDays: Int = 0,
 )
 
 sealed interface LearnEffect {
@@ -36,6 +40,7 @@ class LearnViewModel
     constructor(
         observePath: ObserveLearningPathUseCase,
         mistakes: MistakeRepository,
+        gamification: GamificationRepository,
         private val settings: SettingsRepository,
         private val jumpToLesson: JumpToLessonUseCase,
     ) : ViewModel() {
@@ -44,12 +49,16 @@ class LearnViewModel
                 observePath(),
                 mistakes.observeOpenCount(),
                 settings.settings.map { it.unlockAllPending }.distinctUntilChanged(),
-            ) { units, open, unlockPending ->
+                gamification.observeProfileStats(),
+            ) { units, open, unlockPending, stats ->
                 LearnUiState(
                     loading = false,
                     units = units,
                     openMistakes = open,
                     unlockAllPending = unlockPending,
+                    todayXp = stats.todayXp,
+                    dailyGoalXp = stats.dailyGoalXp,
+                    streakDays = stats.streak.current,
                 )
             }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT_MS), LearnUiState())
 

@@ -1,6 +1,6 @@
 {
   "id": "u12",
-  "version": 5,
+  "version": 6,
   "order": 8,
   "level": "A1",
   "title": "Kelionės, šalys ir egzaminas",
@@ -1170,8 +1170,8 @@
       "titleRu": "О своей стране и сравнение",
       "newVocab": [
         "v.savo",
-        "v.kuris",
         "v.labiausiai",
+        "v.kuris",
         "v.sostine",
         "v.gyventojai",
         "v.kalnai",
@@ -1458,8 +1458,8 @@
         "v.buhaltere",
         "v.dizaineris",
         "v.imone",
-        "v.atostogauti",
         "v.kitas",
+        "v.atostogauti",
         "p.noreciau",
         "v.svajoti",
         "p.is_namu"

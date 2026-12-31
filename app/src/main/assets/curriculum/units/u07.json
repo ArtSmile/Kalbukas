@@ -1,6 +1,6 @@
 {
   "id": "u07",
-  "version": 6,
+  "version": 7,
   "order": 11,
   "level": "A2",
   "title": "Sveikata ir paslaugos",
@@ -1079,16 +1079,16 @@
       "newVocab": [
         "v.sveikata",
         "v.ligonine",
-        "v.galva",
-        "v.gerkle",
         "v.temperatura",
-        "v.skaudeti",
         "v.kosulys",
         "v.sloga",
-        "v.nugara",
         "v.ranka",
         "v.koja",
-        "v.jaustis"
+        "v.jaustis",
+        "v.skaudeti",
+        "v.galva",
+        "v.gerkle",
+        "v.nugara"
       ],
       "exercises": [
         {
@@ -1335,12 +1335,12 @@
         "v.tablete",
         "v.arbata_zoleliu",
         "v.pagalbos_nr",
-        "v.pastas",
         "v.siuntinys",
+        "v.pastas",
         "v.uzregistruoti",
         "v.paslauga",
-        "v.svarbus",
         "v.dokumentas",
+        "v.svarbus",
         "v.parasas"
       ],
       "exercises": [
@@ -1575,11 +1575,11 @@
         "v.drabuziai",
         "v.striuke",
         "v.batai",
-        "v.marskiniai",
         "v.suknele",
         "v.dydis",
         "v.spalva",
         "v.baltas",
+        "v.marskiniai",
         "v.juodas",
         "v.melynas",
         "v.geresnis",
@@ -1806,12 +1806,12 @@
       "title": "Mandagūs prašymai",
       "titleRu": "Вежливые просьбы и обращения",
       "newVocab": [
-        "p.ar_galetumete",
-        "v.pakartoti",
         "v.paaiskinti",
         "v.palaukti",
         "v.parodyti",
         "v.leciau",
+        "v.pakartoti",
+        "p.ar_galetumete",
         "v.garsiau",
         "v.ponas",
         "v.ponia",

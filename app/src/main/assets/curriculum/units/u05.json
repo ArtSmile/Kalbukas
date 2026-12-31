@@ -1,6 +1,6 @@
 {
   "id": "u05",
-  "version": 6,
+  "version": 7,
   "order": 9,
   "level": "A2",
   "title": "Darbas ir laisvalaikis",
@@ -1160,9 +1160,9 @@
         "v.inzinierius",
         "v.programuotojas",
         "v.vairuotojas",
-        "v.vadove",
         "v.kolega",
         "v.projektas",
+        "v.vadove",
         "v.susitikimas",
         "v.kompiuteris"
       ],
@@ -1387,15 +1387,15 @@
       "titleRu": "Что тебе нравится?",
       "newVocab": [
         "v.patikti",
-        "v.reiketi",
         "v.padeti",
         "v.duoti",
         "v.dovana",
         "v.pagalba",
+        "v.reiketi",
         "v.laikas",
         "v.idomi",
-        "v.lengvas",
         "v.sunkus",
+        "v.lengvas",
         "v.uzimtas",
         "v.laisvas"
       ],
@@ -1865,14 +1865,14 @@
         "v.zmones",
         "v.draugai",
         "v.knygos",
-        "v.zodziai",
         "v.klausimas",
         "v.atsakymas",
         "v.diena",
         "v.metai",
-        "v.mokytis",
         "v.kalba",
+        "v.mokytis",
         "v.naujas",
+        "v.zodziai",
         "v.visas"
       ],
       "exercises": [

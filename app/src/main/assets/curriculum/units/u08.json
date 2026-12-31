@@ -1,6 +1,6 @@
 {
   "id": "u08",
-  "version": 6,
+  "version": 7,
   "order": 12,
   "level": "A2",
   "title": "Gyvenimas Lietuvoje",
@@ -1016,8 +1016,8 @@
         "v.lankyti",
         "v.prisiminti",
         "v.paprastai",
-        "v.veluoti",
-        "v.retai"
+        "v.retai",
+        "v.veluoti"
       ],
       "exercises": [
         {
@@ -1240,12 +1240,12 @@
       "title": "Nuomonė ir argumentai",
       "titleRu": "Мнение и аргументы",
       "newVocab": [
-        "v.manyti",
         "v.sutikti",
         "v.priezastis",
         "v.ideja",
-        "v.nuomone",
         "v.kad",
+        "v.manyti",
+        "v.nuomone",
         "v.jeigu",
         "v.nors",
         "v.taciau",
@@ -1485,10 +1485,10 @@
         "v.akmuo",
         "v.gintaras",
         "v.kultura",
-        "v.tradicija",
         "v.svente",
         "v.gamta",
         "v.grazus",
+        "v.tradicija",
         "v.senas",
         "v.tikras",
         "v.sviesus",

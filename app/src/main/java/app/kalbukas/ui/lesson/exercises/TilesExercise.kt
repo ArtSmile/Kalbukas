@@ -37,6 +37,22 @@ import app.kalbukas.domain.model.WordBankExercise
 import app.kalbukas.ui.components.rememberKalbukasHaptics
 import app.kalbukas.ui.lesson.CurrentExercise
 import app.kalbukas.ui.theme.KalbukasMotion
+import java.util.Locale
+
+private val TILE_LOCALE: Locale = Locale.forLanguageTag("lt")
+
+internal fun formatBankTile(word: String): String = word.lowercase(TILE_LOCALE)
+
+internal fun formatPlacedTile(
+    word: String,
+    isFirst: Boolean,
+): String {
+    val lower = formatBankTile(word)
+    if (!isFirst || lower.isEmpty()) return lower
+    return lower.replaceFirstChar { ch ->
+        if (ch.isLowerCase()) ch.titlecase(TILE_LOCALE) else ch.toString()
+    }
+}
 
 /** Word bank (SPEC.md §3.4 type 1): build the translation from tiles. */
 @Composable
@@ -102,7 +118,13 @@ private fun TilesBoard(
         instruction = instruction,
         checkEnabled = chosen.value.isNotEmpty() && !env.locked,
         showCheck = !env.locked,
-        onCheck = { env.actions.submitTiles(chosen.value.map { current.tiles[it] }) },
+        onCheck = {
+            env.actions.submitTiles(
+                chosen.value.mapIndexed { position, index ->
+                    formatPlacedTile(current.tiles[index], isFirst = position == 0)
+                },
+            )
+        },
     ) {
         prompt()
         Surface(
@@ -141,8 +163,8 @@ private fun TilesBoard(
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                     verticalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
-                    chosen.value.forEach { index ->
-                        val word = current.tiles[index]
+                    chosen.value.forEachIndexed { position, index ->
+                        val word = formatPlacedTile(current.tiles[index], isFirst = position == 0)
                         val label = stringResource(R.string.exercise_remove_tile, word)
                         Tile(word = word, enabled = !env.locked, placed = true, label = label) {
                             haptics.tap()
@@ -160,11 +182,12 @@ private fun TilesBoard(
         ) {
             current.tiles.forEachIndexed { index, word ->
                 val used = index in chosen.value
-                val label = stringResource(R.string.exercise_add_tile, word)
+                val bankWord = formatBankTile(word)
+                val label = stringResource(R.string.exercise_add_tile, bankWord)
                 if (used) {
-                    TilePlaceholder(word)
+                    TilePlaceholder(bankWord)
                 } else {
-                    Tile(word = word, enabled = !env.locked, placed = false, label = label) {
+                    Tile(word = bankWord, enabled = !env.locked, placed = false, label = label) {
                         haptics.tap()
                         chosen.value = chosen.value + index
                     }

@@ -586,7 +586,7 @@ private val previewAbout =
         supertonicLicense =
             "BigScience Open RAIL-M License\n" +
                 "Full license text shipped in assets/licenses/LICENSE-SUPERTONIC.",
-        currentVersion = "1.5.8",
+        currentVersion = "1.6.0",
     )
 
 @Preview(name = "Light 360dp", widthDp = 360, showBackground = true)

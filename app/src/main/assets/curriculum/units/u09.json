@@ -1,6 +1,6 @@
 {
   "id": "u09",
-  "version": 5,
+  "version": 6,
   "order": 5,
   "level": "A1",
   "title": "Apie save ir kalbas",
@@ -2133,8 +2133,8 @@
         "v.laisvai",
         "v.studijuoti",
         "v.kodel",
-        "v.pagal",
         "v.vadovelis",
+        "v.pagal",
         "v.universitetas",
         "v.mokykla",
         "v.kursai",
