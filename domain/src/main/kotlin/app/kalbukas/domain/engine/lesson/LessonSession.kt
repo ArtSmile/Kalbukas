@@ -1,6 +1,7 @@
 package app.kalbukas.domain.engine.lesson
 
 import app.kalbukas.domain.model.Exercise
+import app.kalbukas.domain.model.ShadowingExercise
 
 enum class SessionMode {
     /** A lesson from the learning path. */
@@ -59,6 +60,7 @@ data class SessionSummary(
     /** Exercises answered correctly on their last try (the ones "Fix mistakes" marks as fixed). */
     val fixedExerciseIds: Set<String>,
     val wrongExerciseIds: Set<String>,
+    val shadowingCount: Int = 0,
 )
 
 /**
@@ -80,6 +82,7 @@ class LessonSession(
     private var comboXp = 0
     private var firstTryCorrect = 0
     private var graded = 0
+    private var shadowingCorrect = 0
     private var anyWrong = false
     private var lastGrade: Grade? = null
     private val lastGrades = LinkedHashMap<String, Grade>()
@@ -106,6 +109,7 @@ class LessonSession(
                 if (item.attempt == 0) {
                     firstTryCorrect++
                     graded++
+                    if (item.exercise is ShadowingExercise) shadowingCorrect++
                 }
                 lastGrades[item.exercise.id] = grade
             }
@@ -185,6 +189,7 @@ class LessonSession(
             heartsLeft = hearts,
             fixedExerciseIds = fixed.toSet(),
             wrongExerciseIds = wrongIds.toSet(),
+            shadowingCount = shadowingCorrect,
         )
     }
 }

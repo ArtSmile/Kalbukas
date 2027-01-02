@@ -116,4 +116,11 @@ class LessonSessionTest {
         assertThat(summary.xp.total).isEqualTo(2)
         assertThat(summary.gintarai).isEqualTo(0)
     }
+
+    @Test
+    fun `shadowing count tracks only correct shadowing exercises`() {
+        val session = LessonSession(exercises(3))
+        val summary = (session.answer(Grade.CORRECT, Grade.NEUTRAL, Grade.CORRECT) as SessionState.Finished).summary
+        assertThat(summary.shadowingCount).isEqualTo(2)
+    }
 }

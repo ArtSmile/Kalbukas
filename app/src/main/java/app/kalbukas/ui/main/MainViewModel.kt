@@ -2,7 +2,9 @@ package app.kalbukas.ui.main
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import app.kalbukas.di.IoDispatcher
 import app.kalbukas.domain.model.AnswerStrictness
+import app.kalbukas.domain.model.LocalCalendar
 import app.kalbukas.domain.model.StreakCelebration
 import app.kalbukas.domain.model.ThemeMode
 import app.kalbukas.domain.model.UserSettings
@@ -13,10 +15,12 @@ import app.kalbukas.domain.update.AppUpdateManager
 import app.kalbukas.domain.update.ReleaseInfo
 import app.kalbukas.domain.update.UpdateState
 import app.kalbukas.domain.usecase.SyncContentUseCase
+import app.kalbukas.platform.audio.ClipIndex
 import app.kalbukas.platform.audio.SpeechOutput
 import app.kalbukas.platform.notifications.ReminderScheduler
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -25,7 +29,9 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import java.time.Clock
+import java.time.LocalDate
 import javax.inject.Inject
 
 sealed interface StartupState {
@@ -48,8 +54,11 @@ class MainViewModel
         private val settings: SettingsRepository,
         private val appUpdateManager: AppUpdateManager,
         private val speech: SpeechOutput,
+        private val clipIndex: ClipIndex,
+        @param:IoDispatcher private val ioDispatcher: CoroutineDispatcher,
         private val clock: Clock,
     ) : ViewModel() {
+        private var lastRefreshedDate: LocalDate? = null
         private val _startup = MutableStateFlow<StartupState>(StartupState.Loading)
         val startup: StateFlow<StartupState> = _startup.asStateFlow()
 
@@ -117,14 +126,30 @@ class MainViewModel
             }
         }
 
+        fun onAppForegrounded() {
+            if (_startup.value != StartupState.Ready) return
+            val now = clock.instant()
+            val today = LocalCalendar.localDate(now, clock.zone)
+            val previous = lastRefreshedDate
+            if (previous != null && previous != today) {
+                lastRefreshedDate = today
+                viewModelScope.launch {
+                    gamification.refreshDaily(now)
+                    league.sync(now)
+                }
+            }
+        }
+
         fun sync() {
             _startup.value = StartupState.Loading
             viewModelScope.launch {
                 _startup.value =
                     try {
                         syncContent()
+                        withContext(ioDispatcher) { clipIndex.warmUp() }
                         val now = clock.instant()
                         gamification.refreshDaily(now)
+                        lastRefreshedDate = LocalCalendar.localDate(now, clock.zone)
                         league.sync(now)
                         val s = settings.settings.first()
                         reminders.schedule(s.notificationsEnabled, s.reminderMinuteOfDay)

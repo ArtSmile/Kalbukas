@@ -30,17 +30,15 @@ import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.rememberTextMeasurer
-import androidx.compose.ui.text.style.Hyphens
-import androidx.compose.ui.text.style.LineBreak
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import app.kalbukas.R
 import app.kalbukas.domain.model.GrammaticalCase
 import app.kalbukas.domain.model.ThemeMode
+import app.kalbukas.ui.theme.KalbukasTextStyles
 import app.kalbukas.ui.theme.KalbukasTheme
 import kotlin.math.ceil
 
@@ -299,23 +297,10 @@ private fun resolveCustomWeights(
 }
 
 @Composable
-private fun tableHeaderStyle(): TextStyle =
-    MaterialTheme.typography.labelMedium.copy(
-        fontWeight = FontWeight.SemiBold,
-        lineHeight = 16.sp,
-        hyphens = Hyphens.Auto,
-        lineBreak = LineBreak.Heading,
-    )
+private fun tableHeaderStyle(): TextStyle = KalbukasTextStyles.tableHeader
 
 @Composable
-private fun tableCellStyle(): TextStyle =
-    MaterialTheme.typography.bodySmall.copy(
-        fontSize = 13.sp,
-        lineHeight = 18.sp,
-        hyphens = Hyphens.Auto,
-        lineBreak = LineBreak.Heading,
-        fontFeatureSettings = "tnum",
-    )
+private fun tableCellStyle(): TextStyle = KalbukasTextStyles.tableCell
 
 @Composable
 private fun FitGridTable(
@@ -387,23 +372,9 @@ private fun StackedCardsTable(
 ) {
     val scheme = MaterialTheme.colorScheme
     val dividerColor = scheme.outlineVariant.copy(alpha = 0.6f)
-    val labelStyle =
-        MaterialTheme.typography.labelSmall.copy(
-            fontWeight = FontWeight.Medium,
-            lineHeight = 15.sp,
-            hyphens = Hyphens.Auto,
-        )
-    val titleStyle =
-        MaterialTheme.typography.bodyMedium.copy(
-            fontWeight = FontWeight.SemiBold,
-            lineHeight = 20.sp,
-        )
-    val valueStyle =
-        MaterialTheme.typography.bodySmall.copy(
-            fontSize = 13.5.sp,
-            lineHeight = 19.sp,
-            fontFeatureSettings = "tnum",
-        )
+    val labelStyle = KalbukasTextStyles.tableCardLabel
+    val titleStyle = KalbukasTextStyles.tableCardTitle
+    val valueStyle = KalbukasTextStyles.tableCardValue
     val textMeasurer = rememberTextMeasurer()
     val density = LocalDensity.current
 

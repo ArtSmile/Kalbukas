@@ -21,6 +21,7 @@ import app.kalbukas.domain.model.AchievementMetric
 import app.kalbukas.domain.model.AchievementStatus
 import app.kalbukas.domain.model.ActivityDay
 import app.kalbukas.domain.model.DailyQuest
+import app.kalbukas.domain.model.DailySummary
 import app.kalbukas.domain.model.DomainEvent
 import app.kalbukas.domain.model.LeagueTier
 import app.kalbukas.domain.model.LocalCalendar
@@ -38,18 +39,16 @@ import app.kalbukas.domain.repository.GamificationRepository
 import app.kalbukas.domain.repository.HeartsRepository
 import app.kalbukas.domain.repository.SettingsRepository
 import app.kalbukas.domain.repository.StreakRepository
-import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
-import kotlinx.coroutines.flow.flow
+import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.map
-import kotlinx.coroutines.launch
 import kotlinx.serialization.builtins.ListSerializer
 import kotlinx.serialization.builtins.MapSerializer
 import kotlinx.serialization.builtins.serializer
@@ -86,15 +85,31 @@ class GamificationRepositoryImpl
         private val intListSerializer = ListSerializer(Int.serializer())
         private val stringIntMapSerializer = MapSerializer(String.serializer(), Int.serializer())
 
-        private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+        private val activeDate = MutableStateFlow(LocalCalendar.localDate(clock.instant(), clock.zone))
         private val _streakCelebration = MutableStateFlow<StreakCelebration?>(null)
         override val streakCelebration: StateFlow<StreakCelebration?> = _streakCelebration.asStateFlow()
+
+        @Volatile
+        private var cachedQuestTemplates: Pair<Long, List<QuestTemplate>>? = null
+
+        @Volatile
+        private var cachedAchievements: Pair<Long, List<AchievementDefinition>>? = null
+
+        @Volatile
+        private var cachedQuestRewards: Pair<Long, QuestRewards>? = null
+
+        private fun syncActiveDate(date: LocalDate) {
+            if (activeDate.value != date) {
+                activeDate.value = date
+            }
+        }
 
         override fun dismissStreakCelebration() {
             _streakCelebration.value = null
         }
 
         override suspend fun resetProgress(now: Instant) {
+            syncActiveDate(LocalCalendar.localDate(now, clock.zone))
             db.withTransaction {
                 gamificationDao.clearLessonProgress()
                 gamificationDao.clearFsrsCards()
@@ -119,15 +134,12 @@ class GamificationRepositoryImpl
         }
 
         init {
-            scope.launch {
-                eventBus.events.collect { event ->
-                    handleEvent(event)
-                }
-            }
+            eventBus.subscribe(::handleEvent)
         }
 
         override suspend fun refreshDaily(now: Instant) {
             val today = LocalCalendar.localDate(now, clock.zone)
+            syncActiveDate(today)
             val freezes = walletDao.getInventoryItem(ITEM_FREEZE)?.count ?: 0
             val currentStreak = streakRepo.streak.first()
             val eval = StreakEngine.evaluateOnOpen(currentStreak, today, freezes)
@@ -164,48 +176,65 @@ class GamificationRepositoryImpl
                 instant.takeIf { it.isAfter(clock.instant()) }
             }
 
-        override fun observeQuestBoard(): Flow<QuestBoard> {
-            val today = LocalCalendar.localDate(clock.instant(), clock.zone).toString()
-            return combine(
-                gamificationDao.observeQuests(today),
-                contentDao.observeQuestTemplates(),
-                walletDao.observeBalance(), // refreshes after bonus claim transaction
-            ) { rows, templateEntities, _ ->
-                val templates = templateEntities.map { it.toDomain() }.associateBy { it.id }
-                val rewards = loadQuestRewards()
-                val bonusClaimed = walletDao.countTx(REASON_QUEST_BONUS, today) > 0
-                val quests =
-                    rows.mapNotNull { row ->
-                        val template = templates[row.templateId] ?: return@mapNotNull null
-                        DailyQuest(
-                            localDate = row.localDate,
-                            slot = row.slot,
-                            templateId = row.templateId,
-                            difficulty = template.difficulty,
-                            metric = template.metric,
-                            titleRu = QuestEngine.formatTitle(template, row.target),
-                            target = row.target,
-                            progress = row.progress,
-                            rewardGintarai = rewards.forDifficulty(template.difficulty),
-                            claimed = row.claimed,
-                        )
-                    }
-                QuestBoard(
-                    localDate = today,
-                    quests = quests,
-                    allThreeBonus = rewards.allThreeBonus,
-                    bonusClaimed = bonusClaimed,
-                )
+        @OptIn(ExperimentalCoroutinesApi::class)
+        override fun observeDailySummary(): Flow<DailySummary> =
+            activeDate.flatMapLatest { today ->
+                combine(
+                    xpDao.observeDayXp(today.toString()),
+                    settingsRepo.settings.map { it.dailyGoalXp }.distinctUntilChanged(),
+                    streakRepo.streak.map { it.current }.distinctUntilChanged(),
+                ) { todayXp, goal, streakDays ->
+                    DailySummary(todayXp = todayXp, dailyGoalXp = goal, streakDays = streakDays)
+                }
             }
-        }
+
+        @OptIn(ExperimentalCoroutinesApi::class)
+        override fun observeQuestBoard(): Flow<QuestBoard> =
+            activeDate.flatMapLatest { todayDate ->
+                val today = todayDate.toString()
+                combine(
+                    gamificationDao.observeQuests(today),
+                    contentDao.observeQuestTemplates(),
+                    contentDao.observeConfig(ContentImporter.CONFIG_QUEST_REWARDS),
+                    walletDao.observeTxCount(REASON_QUEST_BONUS, today),
+                ) { rows, templateEntities, configEntity, bonusTxCount ->
+                    val templates = templateEntities.map { it.toDomain() }.associateBy { it.id }
+                    val rewards = parseQuestRewards(configEntity?.json)
+                    val bonusClaimed = bonusTxCount > 0
+                    val quests =
+                        rows.mapNotNull { row ->
+                            val template = templates[row.templateId] ?: return@mapNotNull null
+                            DailyQuest(
+                                localDate = row.localDate,
+                                slot = row.slot,
+                                templateId = row.templateId,
+                                difficulty = template.difficulty,
+                                metric = template.metric,
+                                titleRu = QuestEngine.formatTitle(template, row.target),
+                                target = row.target,
+                                progress = row.progress,
+                                rewardGintarai = rewards.forDifficulty(template.difficulty),
+                                claimed = row.claimed,
+                            )
+                        }
+                    QuestBoard(
+                        localDate = today,
+                        quests = quests,
+                        allThreeBonus = rewards.allThreeBonus,
+                        bonusClaimed = bonusClaimed,
+                    )
+                }
+            }
 
         override suspend fun claimQuest(
             slot: Int,
             now: Instant,
         ): Int {
-            val today = LocalCalendar.localDate(now, clock.zone).toString()
+            val todayDate = LocalCalendar.localDate(now, clock.zone)
+            syncActiveDate(todayDate)
+            val today = todayDate.toString()
             val rewards = loadQuestRewards()
-            val templates = contentDao.getAllQuestTemplates().map { it.toDomain() }.associateBy { it.id }
+            val templates = loadQuestTemplates().associateBy { it.id }
             return db.withTransaction {
                 val rows = gamificationDao.getQuests(today)
                 val targetRow = rows.firstOrNull { it.slot == slot } ?: return@withTransaction 0
@@ -260,7 +289,7 @@ class GamificationRepositoryImpl
             }
 
         override suspend fun evaluateAchievements(now: Instant) {
-            val defs = contentDao.getAllAchievements().map { it.toDomain() }
+            val defs = loadAchievements()
             if (defs.isEmpty()) return
 
             val streak = streakRepo.streak.first()
@@ -323,110 +352,108 @@ class GamificationRepositoryImpl
             }
         }
 
-        override fun observeProfileStats(): Flow<ProfileStats> {
-            val today = LocalCalendar.localDate(clock.instant(), clock.zone)
-            val firstDay = today.withDayOfMonth(1)
-            val lastDay = today.withDayOfMonth(today.lengthOfMonth())
-            val fromDate = firstDay.toString()
-            val toDate = today.toString()
+        @OptIn(ExperimentalCoroutinesApi::class)
+        override fun observeProfileStats(): Flow<ProfileStats> =
+            activeDate.flatMapLatest { today ->
+                val firstDay = today.withDayOfMonth(1)
+                val lastDay = today.withDayOfMonth(today.lengthOfMonth())
+                val fromDate = firstDay.toString()
+                val toDate = today.toString()
 
-            val coreFlow =
-                combine(
-                    xpDao.observeTotalXp(),
-                    xpDao.observeDayXp(toDate),
-                    settingsRepo.settings,
-                    streakRepo.streak,
-                    walletDao.observeBalance(),
-                ) { totalXp, todayXp, settings, streak, balance ->
-                    CoreStats(totalXp, todayXp, settings, streak, balance)
-                }
-
-            val progressFlow =
-                combine(
-                    walletDao.observeInventory(),
-                    fsrsDao.observeLearnedCount(),
-                    gamificationDao.observeDuelsWon(),
-                    storyDao.observeCompletedCount(),
-                    contentDao.observeTotalLessonCount(),
-                ) { inventory, learned, duelsWon, stories, totalLessons ->
-                    ProgressBundle(inventory, learned, duelsWon, stories, totalLessons)
-                }
-
-            val metaFlow =
-                combine(
-                    lessonDao.observeCompletedCount(),
-                    leagueDao.observeState(),
-                    contentDao.observeLeagues(),
-                    observeAchievements(),
-                    xpDao.observeDays(fromDate, lastDay.toString()),
-                ) { lessons, leagueState, leagues, achievements, days ->
-                    MetaBundle(lessons, leagueState?.currentTier ?: 1, leagues, achievements, days)
-                }
-
-            val heartsFlow =
-                flow {
-                    val loaded = heartsRepo.load()
-                    emit(HeartsPolicy.current(loaded, clock.instant()))
-                }
-
-            return combine(coreFlow, progressFlow, metaFlow, heartsFlow) { core, prog, meta, hearts ->
-                val now = clock.instant()
-                val freezes = prog.inventory.firstOrNull { it.itemId == ITEM_FREEZE }?.count ?: 0
-                val boosterUntil =
-                    prog.inventory
-                        .firstOrNull { it.itemId == ITEM_BOOST }
-                        ?.activeUntil
-                        ?.let(Instant::ofEpochMilli)
-                        ?.takeIf { it.isAfter(now) }
-                val currentTier =
-                    meta.leagues
-                        .firstOrNull { it.tier == meta.tier }
-                        ?.let { LeagueTier(it.tier, it.id, it.name, it.nameRu) }
-                val nextHeartMin =
-                    if (hearts.hearts < HeartsPolicy.MAX_HEARTS) {
-                        Duration
-                            .between(now, hearts.updatedAt.plus(HeartsPolicy.REFILL_INTERVAL))
-                            .toMinutes()
-                            .coerceAtLeast(1)
-                    } else {
-                        null
-                    }
-                val daysByDate = meta.days.associateBy { it.localDate }
-                val calendar =
-                    (0 until today.lengthOfMonth()).map { offset ->
-                        val d = firstDay.plusDays(offset.toLong()).toString()
-                        val e = daysByDate[d]
-                        ActivityDay(d, e?.xp ?: 0, e?.lessons ?: 0, e?.reviews ?: 0, e?.frozen ?: false)
+                val coreFlow =
+                    combine(
+                        xpDao.observeTotalXp(),
+                        xpDao.observeDayXp(toDate),
+                        settingsRepo.settings,
+                        streakRepo.streak,
+                        walletDao.observeBalance(),
+                    ) { totalXp, todayXp, settings, streak, balance ->
+                        CoreStats(totalXp, todayXp, settings, streak, balance)
                     }
 
-                ProfileStats(
-                    totalXp = core.totalXp,
-                    todayXp = core.todayXp,
-                    dailyGoalXp = core.settings.dailyGoalXp,
-                    streak = core.streak,
-                    gintarai = core.balance,
-                    freezes = freezes,
-                    activeBoosterUntil = boosterUntil,
-                    challengeMode = core.settings.challengeMode,
-                    hearts = hearts.hearts,
-                    maxHearts = HeartsPolicy.MAX_HEARTS,
-                    nextHeartMinutes = nextHeartMin,
-                    cardsLearned = prog.learned,
-                    duelsWon = prog.duelsWon,
-                    storiesCompleted = prog.stories,
-                    lessonsCompleted = meta.lessons,
-                    totalLessons = prog.totalLessons,
-                    currentTier = currentTier,
-                    achievementsUnlocked = meta.achievements.count { it.tierReached > 0 },
-                    achievementsTotal = meta.achievements.size,
-                    activityDays = calendar,
-                    todayDate = toDate,
-                )
+                val progressFlow =
+                    combine(
+                        walletDao.observeInventory(),
+                        fsrsDao.observeLearnedCount(),
+                        gamificationDao.observeDuelsWon(),
+                        storyDao.observeCompletedCount(),
+                        contentDao.observeTotalLessonCount(),
+                    ) { inventory, learned, duelsWon, stories, totalLessons ->
+                        ProgressBundle(inventory, learned, duelsWon, stories, totalLessons)
+                    }
+
+                val metaFlow =
+                    combine(
+                        lessonDao.observeCompletedCourseCount(),
+                        leagueDao.observeState(),
+                        contentDao.observeLeagues(),
+                        observeAchievements(),
+                        xpDao.observeDays(fromDate, lastDay.toString()),
+                    ) { lessons, leagueState, leagues, achievements, days ->
+                        MetaBundle(lessons, leagueState?.currentTier ?: 1, leagues, achievements, days)
+                    }
+
+                val heartsFlow = heartsRepo.observe().map { HeartsPolicy.current(it, clock.instant()) }
+
+                combine(coreFlow, progressFlow, metaFlow, heartsFlow) { core, prog, meta, hearts ->
+                    val now = clock.instant()
+                    val freezes = prog.inventory.firstOrNull { it.itemId == ITEM_FREEZE }?.count ?: 0
+                    val boosterUntil =
+                        prog.inventory
+                            .firstOrNull { it.itemId == ITEM_BOOST }
+                            ?.activeUntil
+                            ?.let(Instant::ofEpochMilli)
+                            ?.takeIf { it.isAfter(now) }
+                    val currentTier =
+                        meta.leagues
+                            .firstOrNull { it.tier == meta.tier }
+                            ?.let { LeagueTier(it.tier, it.id, it.name, it.nameRu) }
+                    val nextHeartMin =
+                        if (hearts.hearts < HeartsPolicy.MAX_HEARTS) {
+                            Duration
+                                .between(now, hearts.updatedAt.plus(HeartsPolicy.REFILL_INTERVAL))
+                                .toMinutes()
+                                .coerceAtLeast(1)
+                        } else {
+                            null
+                        }
+                    val daysByDate = meta.days.associateBy { it.localDate }
+                    val calendar =
+                        (0 until today.lengthOfMonth()).map { offset ->
+                            val d = firstDay.plusDays(offset.toLong()).toString()
+                            val e = daysByDate[d]
+                            ActivityDay(d, e?.xp ?: 0, e?.lessons ?: 0, e?.reviews ?: 0, e?.frozen ?: false)
+                        }
+
+                    ProfileStats(
+                        totalXp = core.totalXp,
+                        todayXp = core.todayXp,
+                        dailyGoalXp = core.settings.dailyGoalXp,
+                        streak = core.streak,
+                        gintarai = core.balance,
+                        freezes = freezes,
+                        activeBoosterUntil = boosterUntil,
+                        challengeMode = core.settings.challengeMode,
+                        hearts = hearts.hearts,
+                        maxHearts = HeartsPolicy.MAX_HEARTS,
+                        nextHeartMinutes = nextHeartMin,
+                        cardsLearned = prog.learned,
+                        duelsWon = prog.duelsWon,
+                        storiesCompleted = prog.stories,
+                        lessonsCompleted = meta.lessons,
+                        totalLessons = prog.totalLessons,
+                        currentTier = currentTier,
+                        achievementsUnlocked = meta.achievements.count { it.tierReached > 0 },
+                        achievementsTotal = meta.achievements.size,
+                        activityDays = calendar,
+                        todayDate = toDate,
+                    )
+                }
             }
-        }
 
         private suspend fun handleEvent(event: DomainEvent) {
             val today = LocalCalendar.localDate(event.at, clock.zone)
+            syncActiveDate(today)
             ensureQuestsForDate(today)
 
             when (event) {
@@ -542,7 +569,7 @@ class GamificationRepositoryImpl
         private suspend fun ensureQuestsForDate(date: LocalDate) {
             val dateStr = date.toString()
             if (gamificationDao.getQuests(dateStr).isNotEmpty()) return
-            val templates = contentDao.getAllQuestTemplates().map { it.toDomain() }
+            val templates = loadQuestTemplates()
             val generated = QuestEngine.generateForDate(date, templates)
             if (generated.isNotEmpty()) {
                 gamificationDao.upsertQuests(
@@ -559,7 +586,7 @@ class GamificationRepositoryImpl
             delta: Int,
         ) {
             val dateStr = date.toString()
-            val templates = contentDao.getAllQuestTemplates().map { it.toDomain() }.associateBy { it.id }
+            val templates = loadQuestTemplates().associateBy { it.id }
             val rows = gamificationDao.getQuests(dateStr)
             val updated =
                 rows.mapNotNull { row ->
@@ -576,7 +603,7 @@ class GamificationRepositoryImpl
             delta: Long,
             now: Instant,
         ) {
-            val defs = contentDao.getAllAchievements().map { it.toDomain() }.filter { it.metric == metric }
+            val defs = loadAchievements().filter { it.metric == metric }
             if (defs.isEmpty()) return
             db.withTransaction {
                 defs.forEach { def ->
@@ -594,8 +621,42 @@ class GamificationRepositoryImpl
             }
         }
 
+        private suspend fun loadQuestTemplates(): List<QuestTemplate> {
+            val stamp = contentDao.getContentStamp()
+            val cached = cachedQuestTemplates
+            if (stamp > 0L && cached != null && cached.first == stamp) return cached.second
+            val loaded = contentDao.getAllQuestTemplates().map { it.toDomain() }
+            if (stamp > 0L && loaded.isNotEmpty()) {
+                cachedQuestTemplates = stamp to loaded
+            }
+            return loaded
+        }
+
+        private suspend fun loadAchievements(): List<AchievementDefinition> {
+            val stamp = contentDao.getContentStamp()
+            val cached = cachedAchievements
+            if (stamp > 0L && cached != null && cached.first == stamp) return cached.second
+            val loaded = contentDao.getAllAchievements().map { it.toDomain() }
+            if (stamp > 0L && loaded.isNotEmpty()) {
+                cachedAchievements = stamp to loaded
+            }
+            return loaded
+        }
+
         private suspend fun loadQuestRewards(): QuestRewards {
-            val raw = contentDao.getConfig(ContentImporter.CONFIG_QUEST_REWARDS)?.json ?: return DEFAULT_QUEST_REWARDS
+            val stamp = contentDao.getContentStamp()
+            val cached = cachedQuestRewards
+            if (stamp > 0L && cached != null && cached.first == stamp) return cached.second
+            val raw = contentDao.getConfig(ContentImporter.CONFIG_QUEST_REWARDS)?.json
+            val loaded = parseQuestRewards(raw)
+            if (stamp > 0L && raw != null) {
+                cachedQuestRewards = stamp to loaded
+            }
+            return loaded
+        }
+
+        private fun parseQuestRewards(raw: String?): QuestRewards {
+            if (raw == null) return DEFAULT_QUEST_REWARDS
             val map = ContentJson.decodeFromString(stringIntMapSerializer, raw)
             return QuestRewards(
                 easy = map["EASY"] ?: 10,

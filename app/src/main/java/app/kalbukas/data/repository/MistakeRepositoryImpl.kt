@@ -11,7 +11,9 @@ import kotlinx.serialization.builtins.ListSerializer
 import kotlinx.serialization.builtins.serializer
 import java.time.Instant
 import javax.inject.Inject
+import javax.inject.Singleton
 
+@Singleton
 class MistakeRepositoryImpl
     @Inject
     constructor(private val dao: MistakeDao) : MistakeRepository {

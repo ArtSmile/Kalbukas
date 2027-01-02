@@ -4,6 +4,7 @@ import app.kalbukas.domain.model.DomainEvent
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.asSharedFlow
+import java.util.concurrent.CopyOnWriteArrayList
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -14,8 +15,16 @@ class DomainEventBus
     constructor() {
         private val mutableEvents = MutableSharedFlow<DomainEvent>(extraBufferCapacity = 64)
         val events: SharedFlow<DomainEvent> = mutableEvents.asSharedFlow()
+        private val handlers = CopyOnWriteArrayList<suspend (DomainEvent) -> Unit>()
 
-        fun publish(event: DomainEvent) {
-            mutableEvents.tryEmit(event)
+        fun subscribe(handler: suspend (DomainEvent) -> Unit) {
+            handlers += handler
+        }
+
+        suspend fun publish(event: DomainEvent) {
+            mutableEvents.emit(event)
+            for (handler in handlers) {
+                handler(event)
+            }
         }
     }

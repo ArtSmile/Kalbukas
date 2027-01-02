@@ -8,6 +8,8 @@ import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontVariation
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.Hyphens
+import androidx.compose.ui.text.style.LineBreak
 import androidx.compose.ui.text.style.LineHeightStyle
 import androidx.compose.ui.unit.sp
 import app.kalbukas.R
@@ -192,6 +194,95 @@ object KalbukasTextStyles {
             fontSize = 18.sp,
             lineHeight = 27.sp,
             fontWeight = FontWeight.Medium,
+        )
+
+    val kickerUppercase: TextStyle =
+        KalbukasTypography.labelSmall.copy(
+            fontWeight = FontWeight.Bold,
+            letterSpacing = 0.6.sp,
+        )
+
+    val pillUppercase: TextStyle =
+        KalbukasTypography.labelSmall.copy(
+            fontWeight = FontWeight.SemiBold,
+            letterSpacing = 0.5.sp,
+        )
+
+    val streakSplashNumber: TextStyle =
+        KalbukasTypography.displayLarge.copy(
+            fontSize = 64.sp,
+            lineHeight = 68.sp,
+            fontWeight = FontWeight.ExtraBold,
+        )
+
+    val tableHeader: TextStyle =
+        KalbukasTypography.labelMedium.copy(
+            fontWeight = FontWeight.SemiBold,
+            lineHeight = 16.sp,
+            hyphens = Hyphens.Auto,
+            lineBreak = LineBreak.Heading,
+        )
+
+    val tableCell: TextStyle =
+        KalbukasTypography.bodySmall.copy(
+            fontSize = 13.sp,
+            lineHeight = 18.sp,
+            hyphens = Hyphens.Auto,
+            lineBreak = LineBreak.Heading,
+            fontFeatureSettings = "tnum",
+        )
+
+    val tableCardLabel: TextStyle =
+        KalbukasTypography.labelSmall.copy(
+            fontWeight = FontWeight.Medium,
+            lineHeight = 15.sp,
+            hyphens = Hyphens.Auto,
+        )
+
+    val tableCardTitle: TextStyle =
+        KalbukasTypography.bodyMedium.copy(
+            fontWeight = FontWeight.SemiBold,
+            lineHeight = 20.sp,
+        )
+
+    val tableCardValue: TextStyle =
+        KalbukasTypography.bodySmall.copy(
+            fontSize = 13.5.sp,
+            lineHeight = 19.sp,
+            fontFeatureSettings = "tnum",
+        )
+
+    val ratingButtonLabel: TextStyle =
+        KalbukasTypography.labelLarge.copy(
+            fontSize = 13.sp,
+            fontWeight = FontWeight.Bold,
+        )
+
+    val ratingIntervalLabel: TextStyle =
+        KalbukasTypography.labelSmall.copy(
+            fontWeight = FontWeight.SemiBold,
+        )
+
+    val vocabCardTranslation: TextStyle =
+        KalbukasTypography.titleMedium.copy(
+            fontSize = 18.sp,
+            lineHeight = 24.sp,
+            fontWeight = FontWeight.Medium,
+        )
+
+    val shadowingTranslation: TextStyle =
+        KalbukasTypography.titleMedium.copy(
+            fontSize = 16.sp,
+            lineHeight = 22.sp,
+            fontWeight = FontWeight.Normal,
+        )
+
+    val matchTileLabel: TextStyle =
+        KalbukasTypography.bodyLarge.copy(
+            fontWeight = FontWeight.Medium,
+            lineHeight = 20.sp,
+            hyphens = Hyphens.Auto,
+            lineBreak = LineBreak.Heading,
         )
 
     fun statNumber(compact: Boolean): TextStyle =

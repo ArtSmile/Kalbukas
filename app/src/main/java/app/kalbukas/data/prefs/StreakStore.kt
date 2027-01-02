@@ -11,8 +11,10 @@ import app.kalbukas.domain.repository.StreakRepository
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 import javax.inject.Inject
+import javax.inject.Singleton
 
 /** DataStore `streak` (SPEC.md §4, §5.5). */
+@Singleton
 class StreakStore
     @Inject
     constructor(

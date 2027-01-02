@@ -45,7 +45,7 @@ import app.kalbukas.data.db.entity.WalletTxEntity
 import app.kalbukas.data.db.entity.XpEventEntity
 
 @Database(
-    version = 3,
+    version = 4,
     exportSchema = true,
     entities = [
         // content

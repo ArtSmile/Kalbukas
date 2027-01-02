@@ -21,8 +21,8 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import app.kalbukas.domain.model.GrammaticalCase
+import app.kalbukas.ui.theme.KalbukasTextStyles
 import app.kalbukas.ui.theme.KalbukasTheme
 
 /**
@@ -104,10 +104,7 @@ fun TintedPill(
     val label = if (uppercase) text.uppercase() else text
     val style =
         if (uppercase) {
-            MaterialTheme.typography.labelSmall.copy(
-                fontWeight = FontWeight.SemiBold,
-                letterSpacing = 0.5.sp,
-            )
+            KalbukasTextStyles.pillUppercase
         } else {
             MaterialTheme.typography.labelMedium.copy(
                 fontWeight = FontWeight.SemiBold,

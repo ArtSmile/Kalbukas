@@ -1,14 +1,11 @@
 package app.kalbukas.ui.shop
 
 import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import androidx.compose.foundation.interaction.MutableInteractionSource
-import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -44,7 +41,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.scale
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -360,18 +356,11 @@ private fun ShopItemCard(
     val item = catalog.item
     val scheme = MaterialTheme.colorScheme
     val baltic = KalbukasTheme.colors
-    val interactionSource = remember { MutableInteractionSource() }
-    val pressed by interactionSource.collectIsPressedAsState()
-    val scale by animateFloatAsState(
-        targetValue = if (pressed) 0.985f else 1f,
-        animationSpec = KalbukasMotion.snappySpring(),
-        label = "shop-card-${item.id}",
-    )
 
     KalbukasCard(
         borderColor = if (catalog.equipped) scheme.primary else scheme.outlineVariant,
         borderWidth = if (catalog.equipped) 1.5.dp else 1.dp,
-        modifier = Modifier.fillMaxWidth().scale(scale),
+        modifier = Modifier.fillMaxWidth(),
     ) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -389,11 +378,11 @@ private fun ShopItemCard(
             when (item.kind) {
                 ShopItemKind.STREAK_FREEZE -> {
                     val maxed = catalog.ownedCount >= (item.maxOwned ?: 2)
-                    if (!maxed) BuyButton(item.price, canAfford, interactionSource, onBuy)
+                    if (!maxed) BuyButton(item.price, canAfford, onBuy)
                 }
 
                 ShopItemKind.XP_BOOST, ShopItemKind.HEART_REFILL -> {
-                    BuyButton(item.price, canAfford, interactionSource, onBuy)
+                    BuyButton(item.price, canAfford, onBuy)
                 }
             }
         }
@@ -436,7 +425,6 @@ private fun IconBadge(
 private fun BuyButton(
     price: Int,
     canAfford: Boolean,
-    @Suppress("UNUSED_PARAMETER") interactionSource: MutableInteractionSource,
     onBuy: () -> Unit,
 ) {
     PrimaryPillButton(

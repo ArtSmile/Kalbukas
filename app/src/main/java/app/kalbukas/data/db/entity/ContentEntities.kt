@@ -39,7 +39,7 @@ data class LessonEntity(
     val newVocabJson: String,
 )
 
-@Entity(tableName = "exercise", indices = [Index("lessonId")])
+@Entity(tableName = "exercise", indices = [Index("lessonId"), Index("unitId")])
 data class ExerciseEntity(
     @PrimaryKey val id: String,
     val lessonId: String,

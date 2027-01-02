@@ -3,6 +3,7 @@ package app.kalbukas.data.repository
 import android.app.Application
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import app.kalbukas.data.db.KalbukasDatabase
+import app.kalbukas.domain.engine.gamification.DomainEventBus
 import app.kalbukas.domain.engine.lesson.SessionMode
 import app.kalbukas.domain.engine.lesson.SessionSummary
 import app.kalbukas.domain.engine.lesson.XpBreakdown
@@ -26,7 +27,7 @@ class MistakeAndProgressRepositoryTest {
     private val zone = ZoneId.of("Europe/Vilnius")
     private val clock = Clock.fixed(Instant.parse("2026-12-20T22:30:00Z"), zone)
     private val mistakes = MistakeRepositoryImpl(db.mistakeDao())
-    private val progress = ProgressRepositoryImpl(db, clock)
+    private val progress = ProgressRepositoryImpl(db, clock, DomainEventBus())
 
     @After
     fun tearDown() {

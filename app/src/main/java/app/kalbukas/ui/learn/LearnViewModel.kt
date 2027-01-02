@@ -49,16 +49,16 @@ class LearnViewModel
                 observePath(),
                 mistakes.observeOpenCount(),
                 settings.settings.map { it.unlockAllPending }.distinctUntilChanged(),
-                gamification.observeProfileStats(),
-            ) { units, open, unlockPending, stats ->
+                gamification.observeDailySummary(),
+            ) { units, open, unlockPending, summary ->
                 LearnUiState(
                     loading = false,
                     units = units,
                     openMistakes = open,
                     unlockAllPending = unlockPending,
-                    todayXp = stats.todayXp,
-                    dailyGoalXp = stats.dailyGoalXp,
-                    streakDays = stats.streak.current,
+                    todayXp = summary.todayXp,
+                    dailyGoalXp = summary.dailyGoalXp,
+                    streakDays = summary.streakDays,
                 )
             }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT_MS), LearnUiState())
 

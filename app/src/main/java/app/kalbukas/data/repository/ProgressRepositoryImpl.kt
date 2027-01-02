@@ -18,13 +18,15 @@ import kotlinx.coroutines.flow.map
 import java.time.Clock
 import java.time.Instant
 import javax.inject.Inject
+import javax.inject.Singleton
 
+@Singleton
 class ProgressRepositoryImpl
     @Inject
     constructor(
         private val db: KalbukasDatabase,
         private val clock: Clock,
-        private val eventBus: DomainEventBus = DomainEventBus(),
+        private val eventBus: DomainEventBus,
     ) : ProgressRepository {
         private val lessonDao = db.lessonProgressDao()
         private val walletDao = db.walletDao()
@@ -86,7 +88,7 @@ class ProgressRepositoryImpl
                                 lessonId = lessonId,
                                 perfect = summary.perfect,
                                 maxCombo = summary.maxCombo,
-                                shadowingCount = 0,
+                                shadowingCount = summary.shadowingCount,
                                 at = at,
                             ),
                         )
@@ -142,20 +144,28 @@ class ProgressRepositoryImpl
             val millis = at.toEpochMilli()
             val newlyCompleted = mutableListOf<String>()
             db.withTransaction {
-                preceding.forEach { item ->
-                    val existing = lessonDao.get(item.id)
-                    if (existing == null || existing.completions == 0) {
-                        lessonDao.upsert(
+                val existingById =
+                    lessonDao
+                        .getByIds(preceding.map { it.id })
+                        .associateBy { it.lessonId }
+                val toInsert =
+                    preceding.mapNotNull { item ->
+                        val existing = existingById[item.id]
+                        if (existing == null || existing.completions == 0) {
+                            newlyCompleted += item.id
                             LessonProgressEntity(
                                 lessonId = item.id,
                                 status = LessonStatus.COMPLETED.name,
                                 bestAccuracy = JUMP_NON_PERFECT_ACCURACY,
                                 completions = 1,
                                 lastCompletedAt = millis,
-                            ),
-                        )
-                        newlyCompleted += item.id
+                            )
+                        } else {
+                            null
+                        }
                     }
+                if (toInsert.isNotEmpty()) {
+                    lessonDao.upsertAll(toInsert)
                 }
             }
             return newlyCompleted

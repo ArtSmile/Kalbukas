@@ -10,6 +10,7 @@ import app.kalbukas.data.repository.CaseLabRepositoryImpl
 import app.kalbukas.data.repository.LessonRepositoryImpl
 import app.kalbukas.data.repository.StoryRepositoryImpl
 import app.kalbukas.domain.audio.StoryVoices
+import app.kalbukas.domain.engine.gamification.DomainEventBus
 import app.kalbukas.domain.model.CheatSheetBlock
 import app.kalbukas.domain.model.ClozeExercise
 import app.kalbukas.domain.model.DialogueChoiceExercise
@@ -89,7 +90,7 @@ class ClipCoverageTest {
                     .filterIsInstance<CheatSheetBlock.Example>()
                     .forEach { phrases += it.lt }
             }
-            val stories = StoryRepositoryImpl(db, Clock.systemUTC())
+            val stories = StoryRepositoryImpl(db, Clock.systemUTC(), DomainEventBus())
             db.contentDao().observeStories().first().forEach { row ->
                 stories.getStory(row.id)!!.lines.forEach { line ->
                     val voice = StoryVoices.voiceForSpeaker(line.speaker)

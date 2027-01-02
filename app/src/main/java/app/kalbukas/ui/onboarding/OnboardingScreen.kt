@@ -46,8 +46,10 @@ import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.Slider
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.rememberSliderState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableIntStateOf
@@ -688,11 +690,20 @@ private fun VoiceSpeedStep(
             }
 
             val steps = ((SPEED_RANGE.endInclusive - SPEED_RANGE.start) / SPEED_STEP).roundToInt() - 1
+            val coerced = speed.coerceIn(SPEED_RANGE)
+            val sliderState = rememberSliderState(value = coerced, steps = steps, trackRange = SPEED_RANGE)
+            SideEffect {
+                if (kotlin.math.abs(sliderState.value - coerced) > 0.001f) {
+                    sliderState.value = coerced
+                }
+            }
             Slider(
-                value = speed.coerceIn(SPEED_RANGE),
-                onValueChange = { onSpeedChange((it / SPEED_STEP).roundToInt() * SPEED_STEP) },
-                valueRange = SPEED_RANGE,
-                steps = steps,
+                state = sliderState,
+                onValueChange = { raw ->
+                    val snapped = (raw / SPEED_STEP).roundToInt() * SPEED_STEP
+                    sliderState.value = snapped
+                    onSpeedChange(snapped)
+                },
             )
 
             OutlinedButton(

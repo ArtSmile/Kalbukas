@@ -64,7 +64,6 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.kalbukas.R
@@ -84,6 +83,7 @@ import app.kalbukas.ui.components.TintedPill
 import app.kalbukas.ui.components.highlighted
 import app.kalbukas.ui.components.rememberKalbukasHaptics
 import app.kalbukas.ui.theme.KalbukasMotion
+import app.kalbukas.ui.theme.KalbukasTextStyles
 import app.kalbukas.ui.theme.KalbukasTheme
 import kotlinx.coroutines.launch
 import java.time.Duration
@@ -583,11 +583,7 @@ private fun RatingTile(
         ) {
             Text(
                 text = name,
-                style =
-                    MaterialTheme.typography.labelLarge.copy(
-                        fontSize = 13.sp,
-                        fontWeight = FontWeight.Bold,
-                    ),
+                style = KalbukasTextStyles.ratingButtonLabel,
                 color = palette.accent,
                 maxLines = 1,
                 softWrap = false,
@@ -599,11 +595,7 @@ private fun RatingTile(
             ) {
                 Text(
                     text = interval,
-                    style =
-                        MaterialTheme.typography.labelSmall.copy(
-                            fontSize = 11.sp,
-                            fontWeight = FontWeight.SemiBold,
-                        ),
+                    style = KalbukasTextStyles.ratingIntervalLabel,
                     color = palette.content,
                     maxLines = 1,
                     softWrap = false,

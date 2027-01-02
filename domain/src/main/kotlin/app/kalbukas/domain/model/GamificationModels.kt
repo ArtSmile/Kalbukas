@@ -208,6 +208,12 @@ data class DuelOutcome(
     val xpEarned: Int,
 )
 
+data class DailySummary(
+    val todayXp: Int,
+    val dailyGoalXp: Int,
+    val streakDays: Int,
+)
+
 data class ProfileStats(
     val totalXp: Int,
     val todayXp: Int,

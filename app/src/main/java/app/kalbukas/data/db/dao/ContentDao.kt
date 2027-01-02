@@ -107,7 +107,7 @@ interface ContentDao {
     )
     fun observeLessons(): Flow<List<LessonWithCount>>
 
-    @Query("SELECT COUNT(*) FROM lesson")
+    @Query("SELECT COUNT(*) FROM lesson l INNER JOIN unit u ON u.id = l.unitId WHERE u.standalone = 0")
     fun observeTotalLessonCount(): Flow<Int>
 
     @Query("SELECT * FROM exercise WHERE lessonId = :lessonId ORDER BY sort_order")
@@ -202,6 +202,9 @@ interface ContentDao {
     @Query("SELECT * FROM case_drill ORDER BY id")
     suspend fun getAllDrills(): List<CaseDrillEntity>
 
+    @Query("SELECT * FROM case_drill WHERE caseCode = :code ORDER BY id")
+    suspend fun getDrillsByCase(code: String): List<CaseDrillEntity>
+
     @Query("SELECT * FROM case_drill WHERE id IN (:ids)")
     suspend fun getDrillsByIds(ids: List<String>): List<CaseDrillEntity>
 
@@ -280,6 +283,12 @@ interface ContentDao {
 
     @Query("SELECT * FROM content_config WHERE `key` = :key")
     suspend fun getConfig(key: String): ContentConfigEntity?
+
+    @Query("SELECT * FROM content_config WHERE `key` = :key")
+    fun observeConfig(key: String): Flow<ContentConfigEntity?>
+
+    @Query("SELECT COUNT(*) * 1000000 + COALESCE(SUM(version), 0) FROM content_meta")
+    suspend fun getContentStamp(): Long
 
     // --- statistics (tests, debug) ---
     @Query(

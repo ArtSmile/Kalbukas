@@ -155,33 +155,61 @@ object AppModule {
 @Module
 @InstallIn(SingletonComponent::class)
 abstract class BindingsModule {
-    @Binds abstract fun contentSync(impl: ContentImporter): ContentSync
+    @Binds
+    @Singleton
+    abstract fun contentSync(impl: ContentImporter): ContentSync
 
-    @Binds abstract fun curriculum(impl: CurriculumRepositoryImpl): CurriculumRepository
+    @Binds
+    @Singleton
+    abstract fun curriculum(impl: CurriculumRepositoryImpl): CurriculumRepository
 
-    @Binds abstract fun progress(impl: ProgressRepositoryImpl): ProgressRepository
+    @Binds
+    @Singleton
+    abstract fun progress(impl: ProgressRepositoryImpl): ProgressRepository
 
-    @Binds abstract fun lessons(impl: LessonRepositoryImpl): LessonRepository
+    @Binds
+    @Singleton
+    abstract fun lessons(impl: LessonRepositoryImpl): LessonRepository
 
-    @Binds abstract fun mistakes(impl: MistakeRepositoryImpl): MistakeRepository
+    @Binds
+    @Singleton
+    abstract fun mistakes(impl: MistakeRepositoryImpl): MistakeRepository
 
-    @Binds abstract fun review(impl: ReviewRepositoryImpl): ReviewRepository
+    @Binds
+    @Singleton
+    abstract fun review(impl: ReviewRepositoryImpl): ReviewRepository
 
-    @Binds abstract fun stories(impl: StoryRepositoryImpl): StoryRepository
+    @Binds
+    @Singleton
+    abstract fun stories(impl: StoryRepositoryImpl): StoryRepository
 
-    @Binds abstract fun caseLab(impl: CaseLabRepositoryImpl): CaseLabRepository
+    @Binds
+    @Singleton
+    abstract fun caseLab(impl: CaseLabRepositoryImpl): CaseLabRepository
 
-    @Binds abstract fun league(impl: LeagueRepositoryImpl): LeagueRepository
+    @Binds
+    @Singleton
+    abstract fun league(impl: LeagueRepositoryImpl): LeagueRepository
 
-    @Binds abstract fun duel(impl: DuelRepositoryImpl): DuelRepository
+    @Binds
+    @Singleton
+    abstract fun duel(impl: DuelRepositoryImpl): DuelRepository
 
-    @Binds abstract fun gamification(impl: GamificationRepositoryImpl): GamificationRepository
+    @Binds
+    @Singleton
+    abstract fun gamification(impl: GamificationRepositoryImpl): GamificationRepository
 
-    @Binds abstract fun shop(impl: ShopRepositoryImpl): ShopRepository
+    @Binds
+    @Singleton
+    abstract fun shop(impl: ShopRepositoryImpl): ShopRepository
 
-    @Binds abstract fun hearts(impl: HeartsStore): HeartsRepository
+    @Binds
+    @Singleton
+    abstract fun hearts(impl: HeartsStore): HeartsRepository
 
-    @Binds abstract fun speechOutput(impl: CascadingSpeechOutput): SpeechOutput
+    @Binds
+    @Singleton
+    abstract fun speechOutput(impl: CascadingSpeechOutput): SpeechOutput
 
     @Binds
     @Singleton

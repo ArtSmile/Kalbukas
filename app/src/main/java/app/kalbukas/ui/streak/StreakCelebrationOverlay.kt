@@ -51,7 +51,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import app.kalbukas.R
 import app.kalbukas.domain.engine.random.SplitMix64
 import app.kalbukas.domain.model.StreakCelebration
@@ -62,6 +61,7 @@ import app.kalbukas.ui.components.KalbukasCard
 import app.kalbukas.ui.components.rememberKalbukasHaptics
 import app.kalbukas.ui.theme.KalbukasButtonDefaults
 import app.kalbukas.ui.theme.KalbukasMotion
+import app.kalbukas.ui.theme.KalbukasTextStyles
 import app.kalbukas.ui.theme.KalbukasTheme
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -190,12 +190,7 @@ fun StreakCelebrationOverlay(
 
                 Text(
                     text = countAnim.value.roundToInt().toString(),
-                    style =
-                        MaterialTheme.typography.displayLarge.copy(
-                            fontSize = 64.sp,
-                            lineHeight = 68.sp,
-                            fontWeight = FontWeight.ExtraBold,
-                        ),
+                    style = KalbukasTextStyles.streakSplashNumber,
                     color = baltic.streak,
                     modifier = Modifier.scale(flameScale.value),
                 )

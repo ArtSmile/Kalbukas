@@ -23,13 +23,15 @@ import kotlinx.coroutines.flow.map
 import java.time.Clock
 import java.time.Instant
 import javax.inject.Inject
+import javax.inject.Singleton
 
+@Singleton
 class StoryRepositoryImpl
     @Inject
     constructor(
         private val db: KalbukasDatabase,
         private val clock: Clock,
-        private val eventBus: DomainEventBus = DomainEventBus(),
+        private val eventBus: DomainEventBus,
     ) : StoryRepository {
         private val contentDao = db.contentDao()
         private val progressDao = db.storyProgressDao()

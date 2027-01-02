@@ -15,11 +15,22 @@ import app.kalbukas.domain.repository.LessonRepository
 import kotlinx.serialization.builtins.ListSerializer
 import kotlinx.serialization.builtins.MapSerializer
 import kotlinx.serialization.builtins.serializer
+import java.util.concurrent.ConcurrentHashMap
 import javax.inject.Inject
+import javax.inject.Singleton
 
+@Singleton
 class LessonRepositoryImpl
     @Inject
     constructor(private val dao: ContentDao) : LessonRepository {
+        @Volatile
+        private var cachedStressMarks: Pair<Long, Map<String, String>>? = null
+
+        @Volatile
+        private var cachedCheatSheetsStamp: Long = 0L
+
+        private val cachedCheatSheets = ConcurrentHashMap<String, CheatSheet>()
+
         override suspend fun getLesson(lessonId: String): LessonContent? {
             val lesson = dao.getLesson(lessonId) ?: return null
             val exercises = dao.getExercises(lessonId).map { decodeExercise(it.payloadJson) }
@@ -85,16 +96,36 @@ class LessonRepositoryImpl
             return ids.mapNotNull { byId[it] }
         }
 
-        override suspend fun stressMarks(): Map<String, String> =
-            dao.getStressMarks().associate {
-                it.lt to it.ltStress
+        override suspend fun stressMarks(): Map<String, String> {
+            val stamp = dao.getContentStamp()
+            val cached = cachedStressMarks
+            if (stamp > 0L && cached != null && cached.first == stamp) {
+                return cached.second
             }
+            val loaded = dao.getStressMarks().associate { it.lt to it.ltStress }
+            if (stamp > 0L) {
+                cachedStressMarks = stamp to loaded
+            }
+            return loaded
+        }
 
         override suspend fun getCheatSheet(unitId: String): CheatSheet? {
+            val stamp = dao.getContentStamp()
+            if (stamp > 0L) {
+                if (cachedCheatSheetsStamp != stamp) {
+                    cachedCheatSheets.clear()
+                    cachedCheatSheetsStamp = stamp
+                }
+                cachedCheatSheets[unitId]?.let { return it }
+            }
             val unit = dao.getUnit(unitId) ?: return null
             val sheet = dao.getCheatSheet(unitId) ?: return null
             val pages = ContentJson.decodeFromString(ListSerializer(CheatSheetPageDto.serializer()), sheet.pagesJson)
-            return CheatSheet(unitId, unit.titleRu, pages.map { it.toDomain() })
+            val result = CheatSheet(unitId, unit.titleRu, pages.map { it.toDomain() })
+            if (stamp > 0L) {
+                cachedCheatSheets[unitId] = result
+            }
+            return result
         }
 
         private companion object {

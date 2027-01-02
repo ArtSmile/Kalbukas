@@ -11,6 +11,7 @@ import app.kalbukas.domain.engine.answer.AnswerChecker
 import app.kalbukas.domain.engine.fsrs.CardState
 import app.kalbukas.domain.engine.fsrs.FsrsScheduler
 import app.kalbukas.domain.engine.fsrs.Rating
+import app.kalbukas.domain.engine.gamification.DomainEventBus
 import app.kalbukas.domain.model.AnswerStrictness
 import app.kalbukas.domain.model.GrammaticalCase
 import app.kalbukas.domain.model.NewCard
@@ -52,7 +53,7 @@ class DeckAndStoryRepositoryTest {
             ContentImporter(assets, db, clock, Dispatchers.IO).sync()
         }
         deck = ReviewRepositoryImpl(db, clock)
-        stories = StoryRepositoryImpl(db, clock)
+        stories = StoryRepositoryImpl(db, clock, DomainEventBus())
         caseLab = CaseLabRepositoryImpl(db.contentDao())
     }
 

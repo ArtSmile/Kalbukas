@@ -256,7 +256,7 @@ class LeagueRepositoryImpl
                 }
 
             mutableSnapshot.value = snapshot
-            finalizedEvent?.let(eventBus::publish)
+            finalizedEvent?.let { eventBus.publish(it) }
             return snapshot
         }
 

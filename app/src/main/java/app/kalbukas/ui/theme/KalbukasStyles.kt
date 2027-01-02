@@ -4,7 +4,7 @@ import androidx.compose.material3.ButtonColors
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 
@@ -31,7 +31,7 @@ fun Modifier.bannerWaveAccents(
     color2: Color,
     color3: Color,
 ): Modifier =
-    drawBehind {
+    drawWithCache {
         val w = size.width
         val h = size.height
         val wave1 =
@@ -56,7 +56,9 @@ fun Modifier.bannerWaveAccents(
                 lineTo(w, h)
                 close()
             }
-        drawPath(wave1, color = color1)
-        drawPath(wave2, color = color2)
-        drawPath(wave3, color = color3)
+        onDrawBehind {
+            drawPath(wave1, color = color1)
+            drawPath(wave2, color = color2)
+            drawPath(wave3, color = color3)
+        }
     }

@@ -40,18 +40,16 @@ import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.Hyphens
-import androidx.compose.ui.text.style.LineBreak
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import app.kalbukas.R
 import app.kalbukas.domain.model.MatchPairsExercise
 import app.kalbukas.ui.components.rememberKalbukasHaptics
 import app.kalbukas.ui.lesson.CurrentExercise
 import app.kalbukas.ui.theme.KalbukasMotion
+import app.kalbukas.ui.theme.KalbukasTextStyles
 import app.kalbukas.ui.theme.KalbukasTheme
 
 /**
@@ -291,13 +289,7 @@ private fun PairCard(
             }
             Text(
                 text = text,
-                style =
-                    MaterialTheme.typography.bodyLarge.copy(
-                        fontWeight = FontWeight.Medium,
-                        lineHeight = 20.sp,
-                        hyphens = Hyphens.Auto,
-                        lineBreak = LineBreak.Heading,
-                    ),
+                style = KalbukasTextStyles.matchTileLabel,
                 color = textColor,
                 textAlign = TextAlign.Center,
                 maxLines = 3,

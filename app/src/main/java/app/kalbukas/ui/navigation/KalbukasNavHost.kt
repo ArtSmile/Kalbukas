@@ -52,7 +52,6 @@ import app.kalbukas.domain.update.UpdateState
 import app.kalbukas.ui.components.KalbukasFloatingNavBar
 import app.kalbukas.ui.components.LocalBottomBarPadding
 import app.kalbukas.ui.league.LeagueScreenRoute
-import app.kalbukas.ui.placeholder.StubScreen
 import app.kalbukas.ui.profile.ProfileScreenRoute
 import app.kalbukas.ui.review.ReviewScreenRoute
 import app.kalbukas.ui.stories.StoriesScreenRoute

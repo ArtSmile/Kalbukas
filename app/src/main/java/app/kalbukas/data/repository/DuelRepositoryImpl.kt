@@ -15,7 +15,9 @@ import app.kalbukas.domain.repository.DuelRepository
 import java.time.Clock
 import java.time.Instant
 import javax.inject.Inject
+import javax.inject.Singleton
 
+@Singleton
 class DuelRepositoryImpl
     @Inject
     constructor(

@@ -40,11 +40,12 @@ import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.SegmentedButton
 import androidx.compose.material3.SegmentedButtonDefaults
+import androidx.compose.material3.SheetValue
 import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
-import androidx.compose.material3.rememberModalBottomSheetState
+import androidx.compose.material3.rememberBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -68,7 +69,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import app.kalbukas.R
 import app.kalbukas.domain.model.CheatSheet
 import app.kalbukas.domain.model.LessonVocab
@@ -83,6 +83,7 @@ import app.kalbukas.ui.components.SessionRoundIconButton
 import app.kalbukas.ui.components.TintedPill
 import app.kalbukas.ui.components.rememberKalbukasHaptics
 import app.kalbukas.ui.theme.KalbukasMotion
+import app.kalbukas.ui.theme.KalbukasTextStyles
 import kotlinx.coroutines.launch
 
 /** Two-step pre-lesson preparation screen: Step 1 (Theory) → Step 2 (New Words) → Practice. */
@@ -561,12 +562,7 @@ private fun VocabFlashCard(
                         )
                         Text(
                             text = item.ru,
-                            style =
-                                MaterialTheme.typography.titleMedium.copy(
-                                    fontSize = 18.sp,
-                                    lineHeight = 24.sp,
-                                    fontWeight = FontWeight.Medium,
-                                ),
+                            style = KalbukasTextStyles.vocabCardTranslation,
                             color = scheme.onSurfaceVariant,
                         )
                     }
@@ -728,7 +724,11 @@ fun LessonReferenceSheet(
     onSpeak: (String) -> Unit,
     onDismiss: () -> Unit,
 ) {
-    val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+    val sheetState =
+        rememberBottomSheetState(
+            initialValue = SheetValue.Hidden,
+            enabledValues = setOf(SheetValue.Hidden, SheetValue.Expanded),
+        )
     val haptics = rememberKalbukasHaptics()
     val hasWords = state.newVocab.isNotEmpty()
     val hasTheory = state.cheatSheet?.pages?.isNotEmpty() == true

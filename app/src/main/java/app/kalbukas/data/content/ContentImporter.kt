@@ -41,6 +41,7 @@ import kotlinx.coroutines.withContext
 import kotlinx.serialization.encodeToString
 import java.time.Clock
 import javax.inject.Inject
+import javax.inject.Singleton
 
 /**
  * Imports curriculum JSON from assets into Room (SPEC.md ADR-6, §3.2).
@@ -48,6 +49,7 @@ import javax.inject.Inject
  * Each manifest entry is imported in its own transaction when its version differs from `content_meta`.
  * Only content tables are rewritten, so user progress that references stable ids survives every re-import.
  */
+@Singleton
 class ContentImporter
     @Inject
     constructor(

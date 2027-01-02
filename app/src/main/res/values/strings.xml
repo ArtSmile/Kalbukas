@@ -636,9 +636,6 @@
     <string name="update_err_io">Не удалось сохранить файл обновления на устройстве.</string>
     <string name="update_err_install">Не удалось открыть установщик Android: %1$s</string>
 
-    <!-- Stub screens -->
-    <string name="stub_title">Скоро</string>
-
     <!-- Tables -->
     <string name="table_scroll_hint_right">Листай таблицу вправо →</string>
     <string name="table_scroll_hint_both">← Листай таблицу →</string>

@@ -87,36 +87,39 @@ class LessonViewModelTest {
         lessonId: String?,
         settings: UserSettings = UserSettings(autoplayAudio = false),
         caseCode: String? = null,
-    ) = LessonViewModel(
-        savedStateHandle =
-            SavedStateHandle(
-                listOfNotNull(
-                    lessonId?.let { LessonViewModel.LESSON_ID_ARG to it },
-                    caseCode?.let { LessonViewModel.CASE_CODE_ARG to it },
-                ).toMap(),
-            ),
-        lessons = LessonRepositoryImpl(db.contentDao()),
-        mistakes = MistakeRepositoryImpl(db.mistakeDao()),
-        progress = ProgressRepositoryImpl(db, clock),
-        review = ReviewRepositoryImpl(db, clock),
-        caseLab = CaseLabRepositoryImpl(db.contentDao()),
-        settingsRepository = FakeSettings(settings),
-        heartsRepository = FakeHearts(),
-        gamification =
-            GamificationRepositoryImpl(
-                db = db,
-                streakRepo = FakeStreak(),
-                settingsRepo = FakeSettings(settings),
-                heartsRepo = FakeHearts(),
-                eventBus = DomainEventBus(),
-                clock = clock,
-            ),
-        league = LeagueRepositoryImpl(db, clock, DomainEventBus()),
-        speech = FakeSpeech(spoken),
-        recognition = SpeechRecognition(context),
-        recorder = VoiceRecorder(context),
-        clock = clock,
-    )
+    ): LessonViewModel {
+        val bus = DomainEventBus()
+        return LessonViewModel(
+            savedStateHandle =
+                SavedStateHandle(
+                    listOfNotNull(
+                        lessonId?.let { LessonViewModel.LESSON_ID_ARG to it },
+                        caseCode?.let { LessonViewModel.CASE_CODE_ARG to it },
+                    ).toMap(),
+                ),
+            lessons = LessonRepositoryImpl(db.contentDao()),
+            mistakes = MistakeRepositoryImpl(db.mistakeDao()),
+            progress = ProgressRepositoryImpl(db, clock, bus),
+            review = ReviewRepositoryImpl(db, clock),
+            caseLab = CaseLabRepositoryImpl(db.contentDao()),
+            settingsRepository = FakeSettings(settings),
+            heartsRepository = FakeHearts(),
+            gamification =
+                GamificationRepositoryImpl(
+                    db = db,
+                    streakRepo = FakeStreak(),
+                    settingsRepo = FakeSettings(settings),
+                    heartsRepo = FakeHearts(),
+                    eventBus = bus,
+                    clock = clock,
+                ),
+            league = LeagueRepositoryImpl(db, clock, bus),
+            speech = FakeSpeech(spoken),
+            recognition = SpeechRecognition(context),
+            recorder = VoiceRecorder(context),
+            clock = clock,
+        )
+    }
 
     @Test
     fun `a lesson with one mistake repeats it, saves progress and logs the mistake`() =
@@ -152,7 +155,12 @@ class LessonViewModelTest {
             assertThat(db.walletDao().observeBalance().first()).isEqualTo(5)
             // the lesson's new words are now in the review deck
             awaitDb { db.fsrsDao().countCards() == 12 }
-            awaitState(vm) { it.finished?.newCards == 12 }
+            awaitState(vm) { it.finished?.newCards == 12 && it.finished.quests.isNotEmpty() }
+            assertThat(
+                vm.state.value.finished!!
+                    .quests
+                    .any { it.progress > 0 },
+            ).isTrue()
         }
 
     @Test
@@ -387,7 +395,7 @@ class LessonViewModelTest {
     @Test
     fun `fastForwardToLesson marks preceding regular lessons non-perfect and preserves perfect or standalone`() =
         runBlocking<Unit> {
-            val progressRepo = ProgressRepositoryImpl(db, clock)
+            val progressRepo = ProgressRepositoryImpl(db, clock, DomainEventBus())
             db.lessonProgressDao().upsert(
                 app.kalbukas.data.db.entity.LessonProgressEntity(
                     lessonId = "u01.l01",
@@ -516,16 +524,18 @@ class LessonViewModelTest {
     }
 
     private class FakeHearts : HeartsRepository {
-        private var state: HeartsState? = null
+        private val state = MutableStateFlow<HeartsState?>(null)
 
-        override suspend fun load() = state
+        override fun observe() = state
+
+        override suspend fun load() = state.value
 
         override suspend fun save(state: HeartsState) {
-            this.state = state
+            this.state.value = state
         }
 
         override suspend fun clear() {
-            state = null
+            state.value = null
         }
     }
 

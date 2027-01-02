@@ -156,10 +156,6 @@ class GamificationAndShopRepositoryTest {
 
             assertThat(repo.streakCelebration.value).isNull()
             eventBus.publish(DomainEvent.XpGained(10, XpSource.LESSON, t1))
-            val deadline = System.currentTimeMillis() + 2_000
-            while (repo.streakCelebration.value == null && System.currentTimeMillis() < deadline) {
-                kotlinx.coroutines.delay(15)
-            }
             val first = repo.streakCelebration.value
             assertThat(first).isNotNull()
             assertThat(first!!.streakDays).isEqualTo(1)
@@ -168,7 +164,6 @@ class GamificationAndShopRepositoryTest {
 
             repo.dismissStreakCelebration()
             eventBus.publish(DomainEvent.XpGained(15, XpSource.REVIEW, t1.plusSeconds(60)))
-            kotlinx.coroutines.delay(120)
             assertThat(repo.streakCelebration.value).isNull()
         }
 
@@ -237,16 +232,18 @@ class GamificationAndShopRepositoryTest {
     }
 
     private class FakeHearts(initial: HeartsState?) : HeartsRepository {
-        private var state = initial
+        private val state = MutableStateFlow(initial)
 
-        override suspend fun load() = state
+        override fun observe() = state
+
+        override suspend fun load() = state.value
 
         override suspend fun save(state: HeartsState) {
-            this.state = state
+            this.state.value = state
         }
 
         override suspend fun clear() {
-            this.state = null
+            state.value = null
         }
     }
 

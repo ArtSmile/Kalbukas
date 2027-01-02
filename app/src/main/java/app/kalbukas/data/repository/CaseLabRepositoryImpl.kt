@@ -11,7 +11,9 @@ import app.kalbukas.domain.model.CefrLevel
 import app.kalbukas.domain.model.GrammaticalCase
 import app.kalbukas.domain.repository.CaseLabRepository
 import javax.inject.Inject
+import javax.inject.Singleton
 
+@Singleton
 class CaseLabRepositoryImpl
     @Inject
     constructor(private val dao: ContentDao) : CaseLabRepository {
@@ -31,11 +33,10 @@ class CaseLabRepositoryImpl
             )
         }
 
-        override suspend fun drills(case: GrammaticalCase?): List<CaseDrill> =
-            dao
-                .getAllDrills()
-                .filter { case == null || it.caseCode == case.code }
-                .mapNotNull { it.toDomain() }
+        override suspend fun drills(case: GrammaticalCase?): List<CaseDrill> {
+            val rows = if (case == null) dao.getAllDrills() else dao.getDrillsByCase(case.code)
+            return rows.mapNotNull { it.toDomain() }
+        }
     }
 
 internal fun CaseDrillEntity.toDomain(): CaseDrill? {

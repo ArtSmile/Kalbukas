@@ -24,4 +24,23 @@ val MIGRATION_2_3 =
         }
     }
 
-val ALL_MIGRATIONS = arrayOf(MIGRATION_1_2, MIGRATION_2_3)
+/** v3 → v4: composite indices for hot FSRS, review log, wallet, and unit-delete queries. */
+val MIGRATION_3_4 =
+    object : Migration(3, 4) {
+        override fun migrate(db: SupportSQLiteDatabase) {
+            db.execSQL("CREATE INDEX IF NOT EXISTS `index_exercise_unitId` ON `exercise` (`unitId`)")
+            db.execSQL("CREATE INDEX IF NOT EXISTS `index_fsrs_card_state_due` ON `fsrs_card` (`state`, `due`)")
+            db.execSQL(
+                "CREATE INDEX IF NOT EXISTS `index_fsrs_card_state_createdAt` ON `fsrs_card` (`state`, `createdAt`)",
+            )
+            db.execSQL(
+                "CREATE INDEX IF NOT EXISTS `index_fsrs_review_log_state_reviewedAt` " +
+                    "ON `fsrs_review_log` (`state`, `reviewedAt`)",
+            )
+            db.execSQL(
+                "CREATE INDEX IF NOT EXISTS `index_wallet_tx_reason_refId` ON `wallet_tx` (`reason`, `refId`)",
+            )
+        }
+    }
+
+val ALL_MIGRATIONS = arrayOf(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4)

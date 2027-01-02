@@ -43,7 +43,7 @@ class MigrationTest {
     }
 
     @Test
-    fun `v1 to v3 keeps cards and progress, adds story progress and unit standalone`() =
+    fun `v1 to v4 keeps cards and progress, adds story progress, unit standalone, and indices`() =
         runTest {
             createVersion1 { db ->
                 db.execSQL(

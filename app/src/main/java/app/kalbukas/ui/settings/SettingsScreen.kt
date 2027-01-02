@@ -35,8 +35,10 @@ import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.material3.rememberSliderState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -439,11 +441,20 @@ private fun SpeedSlider(
     Column {
         Text(label, style = MaterialTheme.typography.titleMedium)
         val steps = ((range.endInclusive - range.start) / SPEED_STEP).roundToInt() - 1
+        val coerced = value.coerceIn(range)
+        val sliderState = rememberSliderState(value = coerced, steps = steps, trackRange = range)
+        SideEffect {
+            if (kotlin.math.abs(sliderState.value - coerced) > 0.001f) {
+                sliderState.value = coerced
+            }
+        }
         Slider(
-            value = value.coerceIn(range),
-            onValueChange = { onChange((it / SPEED_STEP).roundToInt() * SPEED_STEP) },
-            valueRange = range,
-            steps = steps,
+            state = sliderState,
+            onValueChange = { raw ->
+                val snapped = (raw / SPEED_STEP).roundToInt() * SPEED_STEP
+                sliderState.value = snapped
+                onChange(snapped)
+            },
         )
     }
 }

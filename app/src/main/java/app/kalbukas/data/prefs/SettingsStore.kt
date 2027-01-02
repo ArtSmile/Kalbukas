@@ -16,8 +16,10 @@ import app.kalbukas.domain.repository.SettingsRepository
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 import javax.inject.Inject
+import javax.inject.Singleton
 
 /** DataStore `settings` (SPEC.md §4). Missing keys fall back to the defaults of [UserSettings]. */
+@Singleton
 class SettingsStore
     @Inject
     constructor(

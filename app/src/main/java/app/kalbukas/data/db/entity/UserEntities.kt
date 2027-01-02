@@ -18,7 +18,15 @@ data class LessonProgressEntity(
     val lastCompletedAt: Long?,
 )
 
-@Entity(tableName = "fsrs_card", indices = [Index("due"), Index("vocabId")])
+@Entity(
+    tableName = "fsrs_card",
+    indices = [
+        Index("due"),
+        Index("vocabId"),
+        Index(value = ["state", "due"]),
+        Index(value = ["state", "createdAt"]),
+    ],
+)
 data class FsrsCardEntity(
     @PrimaryKey val id: String,
     val vocabId: String?,
@@ -41,7 +49,10 @@ data class FsrsCardEntity(
     val userRu: String? = null,
 )
 
-@Entity(tableName = "fsrs_review_log", indices = [Index("cardId")])
+@Entity(
+    tableName = "fsrs_review_log",
+    indices = [Index("cardId"), Index(value = ["state", "reviewedAt"])],
+)
 data class FsrsReviewLogEntity(
     @PrimaryKey(autoGenerate = true) val id: Long = 0,
     val cardId: String,
@@ -80,7 +91,7 @@ data class XpEventEntity(
     val weekId: String,
 )
 
-@Entity(tableName = "wallet_tx")
+@Entity(tableName = "wallet_tx", indices = [Index(value = ["reason", "refId"])])
 data class WalletTxEntity(
     @PrimaryKey(autoGenerate = true) val id: Long = 0,
     val delta: Int,

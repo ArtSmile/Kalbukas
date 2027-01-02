@@ -36,6 +36,11 @@ class ClipIndex
 
         val size: Int get() = clips.size
 
+        /** Triggers eager loading of `audio/index.json` (call from a background dispatcher). */
+        fun warmUp() {
+            clips.size
+        }
+
         /** Asset paths of all indexed clips. */
         val assetPaths: List<String> get() = clips.values.map { "$ROOT${it.f}" }
 

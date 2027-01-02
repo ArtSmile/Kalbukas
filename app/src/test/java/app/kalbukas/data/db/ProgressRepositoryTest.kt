@@ -5,6 +5,7 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import app.cash.turbine.test
 import app.kalbukas.data.db.entity.LessonProgressEntity
 import app.kalbukas.data.repository.ProgressRepositoryImpl
+import app.kalbukas.domain.engine.gamification.DomainEventBus
 import app.kalbukas.domain.model.LessonProgress
 import app.kalbukas.inMemoryDatabase
 import com.google.common.truth.Truth.assertThat
@@ -18,7 +19,7 @@ import org.robolectric.annotation.Config
 @Config(application = Application::class)
 class ProgressRepositoryTest {
     private val db = inMemoryDatabase()
-    private val repository = ProgressRepositoryImpl(db, java.time.Clock.systemUTC())
+    private val repository = ProgressRepositoryImpl(db, java.time.Clock.systemUTC(), DomainEventBus())
 
     @After
     fun tearDown() {

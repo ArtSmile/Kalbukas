@@ -37,6 +37,7 @@ class CascadingSpeechOutput
         override val bundledClipCount: Int get() = clips.size
 
         private var player: MediaPlayer? = null
+        private var lastAppliedSpeed: Float = 1.0f
         private var tts: TextToSpeech? = null
         private var pendingTts: Pair<String, Float>? = null
 
@@ -76,7 +77,7 @@ class CascadingSpeechOutput
 
         @MainThread
         override fun stop() {
-            releasePlayer()
+            resetPlayer()
             runCatching { tts?.stop() }
             pendingTts = null
             speakingState.value = null
@@ -92,8 +93,9 @@ class CascadingSpeechOutput
             speed: Float,
         ) {
             runCatching {
-                val mp = MediaPlayer()
-                player = mp
+                val mp =
+                    player?.also { runCatching { it.reset() } }
+                        ?: MediaPlayer().also { player = it }
                 mp.setAudioAttributes(
                     AudioAttributes
                         .Builder()
@@ -104,7 +106,7 @@ class CascadingSpeechOutput
                 setAssetDataSource(mp, asset)
                 mp.setOnCompletionListener {
                     if (player === mp) {
-                        releasePlayer()
+                        resetPlayer()
                         speakingState.compareAndSet(text, null)
                     }
                 }
@@ -116,9 +118,10 @@ class CascadingSpeechOutput
                     true
                 }
                 mp.prepare()
-                if (speed != 1.0f) {
+                if (speed != 1.0f || lastAppliedSpeed != 1.0f) {
                     runCatching {
                         mp.playbackParams = mp.playbackParams.setSpeed(speed).setPitch(1.0f)
+                        lastAppliedSpeed = speed
                     }
                 }
                 if (!mp.isPlaying) mp.start()
@@ -146,9 +149,16 @@ class CascadingSpeechOutput
             }
         }
 
+        private fun resetPlayer() {
+            val active = player ?: return
+            runCatching { if (active.isPlaying) active.stop() }
+            runCatching { active.reset() }
+        }
+
         private fun releasePlayer() {
             val active = player ?: return
             player = null
+            lastAppliedSpeed = 1.0f
             runCatching { active.stop() }
             runCatching { active.release() }
         }

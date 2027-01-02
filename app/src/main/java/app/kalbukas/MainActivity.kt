@@ -30,6 +30,11 @@ class MainActivity : ComponentActivity() {
     @Inject lateinit var soundEffects: SoundEffects
     private val viewModel: MainViewModel by viewModels()
 
+    override fun onStart() {
+        super.onStart()
+        viewModel.onAppForegrounded()
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         val splash = installSplashScreen()
         super.onCreate(savedInstanceState)

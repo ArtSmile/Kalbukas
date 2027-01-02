@@ -11,6 +11,7 @@ import app.kalbukas.domain.model.CaseDrill
 import app.kalbukas.domain.model.CaseInfo
 import app.kalbukas.domain.model.CheatSheet
 import app.kalbukas.domain.model.ContentSyncReport
+import app.kalbukas.domain.model.DailySummary
 import app.kalbukas.domain.model.DeckStats
 import app.kalbukas.domain.model.DuelOutcome
 import app.kalbukas.domain.model.DuelQuestion
@@ -174,6 +175,8 @@ interface MistakeRepository {
 }
 
 interface HeartsRepository {
+    fun observe(): Flow<HeartsState?>
+
     suspend fun load(): HeartsState?
 
     suspend fun save(state: HeartsState)
@@ -242,6 +245,8 @@ interface GamificationRepository {
 
     /** Recomputes all 14 achievement metrics and grants rewards for newly crossed tiers. */
     suspend fun evaluateAchievements(now: Instant)
+
+    fun observeDailySummary(): Flow<DailySummary>
 
     fun observeProfileStats(): Flow<ProfileStats>
 

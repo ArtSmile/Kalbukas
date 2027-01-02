@@ -20,7 +20,9 @@ import kotlinx.coroutines.flow.map
 import java.time.Clock
 import java.time.Instant
 import javax.inject.Inject
+import javax.inject.Singleton
 
+@Singleton
 class ReviewRepositoryImpl
     @Inject
     constructor(

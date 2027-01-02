@@ -30,17 +30,31 @@ interface LessonProgressDao {
     @Query("SELECT * FROM lesson_progress WHERE lessonId = :lessonId")
     suspend fun get(lessonId: String): LessonProgressEntity?
 
+    @Query("SELECT * FROM lesson_progress WHERE lessonId IN (:lessonIds)")
+    suspend fun getByIds(lessonIds: List<String>): List<LessonProgressEntity>
+
     @Query("SELECT COUNT(*) FROM lesson_progress WHERE status = 'COMPLETED'")
     suspend fun countCompleted(): Int
 
     @Query("SELECT COUNT(*) FROM lesson_progress WHERE status = 'COMPLETED'")
     fun observeCompletedCount(): Flow<Int>
 
+    @Query(
+        "SELECT COUNT(*) FROM lesson_progress lp " +
+            "INNER JOIN lesson l ON l.id = lp.lessonId " +
+            "INNER JOIN unit u ON u.id = l.unitId " +
+            "WHERE lp.status = 'COMPLETED' AND u.standalone = 0",
+    )
+    fun observeCompletedCourseCount(): Flow<Int>
+
     @Query("SELECT COUNT(*) FROM lesson_progress WHERE status = 'COMPLETED' AND bestAccuracy >= 0.999")
     suspend fun countPerfect(): Int
 
     @Upsert
     suspend fun upsert(progress: LessonProgressEntity)
+
+    @Upsert
+    suspend fun upsertAll(items: List<LessonProgressEntity>)
 }
 
 @Dao
@@ -179,6 +193,9 @@ interface WalletDao {
 
     @Query("SELECT COUNT(*) FROM wallet_tx WHERE reason = :reason AND refId = :refId")
     suspend fun countTx(reason: String, refId: String): Int
+
+    @Query("SELECT COUNT(*) FROM wallet_tx WHERE reason = :reason AND refId = :refId")
+    fun observeTxCount(reason: String, refId: String): Flow<Int>
 
     @Upsert
     suspend fun upsertInventory(item: InventoryEntity)
